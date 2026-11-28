@@ -1473,6 +1473,8 @@ class _AmountCard extends StatelessWidget {
             for (final (label, text, tag, onLine) in lines)
               MissingUnderline(
                 missing: label == missingLine,
+                // As the divider above the details.
+                inset: 14,
                 child: _Line(
                   label: label,
                   value: text,

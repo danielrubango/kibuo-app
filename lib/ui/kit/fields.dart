@@ -728,10 +728,14 @@ class MissingUnderline extends StatelessWidget {
     super.key,
     required this.missing,
     required this.child,
+    this.inset = 0,
   });
 
   final bool missing;
   final Widget child;
+
+  /// Kept clear at each end, to line up with a divider that stops short.
+  final double inset;
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
@@ -740,20 +744,21 @@ class MissingUnderline extends StatelessWidget {
     curve: Curves.easeOutCubic,
     child: child,
     builder: (context, shown, child) => CustomPaint(
-      foregroundPainter: shown == 0 ? null : _Underline(shown),
+      foregroundPainter: shown == 0 ? null : _Underline(shown, inset),
       child: child,
     ),
   );
 }
 
 class _Underline extends CustomPainter {
-  const _Underline(this.shown);
+  const _Underline(this.shown, this.inset);
 
   final double shown;
+  final double inset;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final half = size.width * shown / 2;
+    final half = (size.width - 2 * inset) * shown / 2;
     final middle = size.width / 2;
     canvas.drawLine(
       Offset(middle - half, size.height - 1),
@@ -765,7 +770,8 @@ class _Underline extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Underline old) => old.shown != shown;
+  bool shouldRepaint(_Underline old) =>
+      old.shown != shown || old.inset != inset;
 }
 
 /// Saving with a field missing: the refusal is felt, and the page scrolls
