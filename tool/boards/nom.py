@@ -80,14 +80,24 @@ def name_field():
             f'<span style="font-size: 12px; color: {MUTED}">La première ligne donne son nom à la dépense.</span></section>')
 
 
+def note_field():
+    """The note alone, empty: an example in grey says it can name the
+    expense (owner, 28 November 2026)."""
+    return (f'<section style="background: {C["surface"]}; border-radius: 18px; padding: 12px 16px 14px; display: flex; '
+            f'flex-direction: column; gap: 6px">'
+            f'<span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: {INK2}">{svg("lines", 16)}Note</span>'
+            f'<span style="font-size: 16px; color: {MUTED}">Ex. : Netflix, loyer de la maison…</span></section>')
+
+
 def save():
     return (f'<div style="min-height: 54px; border-radius: 18px; background: {C["mint"]}; display: flex; align-items: center; '
             f'justify-content: center; font-size: 16px; font-weight: 700">Enregistrer</div>')
 
 
-def entry(title, name_under_amount):
+def entry(title, name_under_amount, field=None):
+    field = field or name_field
     body = head() + tabs() + amount()
-    body += (name_field() + form() + attachments()) if name_under_amount else (form() + attachments() + name_field())
+    body += (field() + form() + attachments()) if name_under_amount else (form() + attachments() + field())
     return shell(title, body + save())
 
 
@@ -141,16 +151,18 @@ if __name__ == '__main__':
     project = sys.argv[1]
     boards = [
         ('NomSaisieA', entry('Nom · saisie A', False),
-         'Saisie A · « Nom ou note » reste en bas, à la place de Note', 0),
+         'Saisie A · « Nom ou note » reste en bas, à la place de Note (non retenue)', 0),
         ('NomSaisieB', entry('Nom · saisie B', True),
-         'Saisie B · « Nom ou note » monte sous le montant', 470),
+         'Saisie B · « Nom ou note » monte sous le montant (non retenue)', 470),
+        ('NomSaisieC', entry('Nom · saisie C', False, note_field),
+         'Saisie C · la note seule, à sa place ; un exemple en grisé dit qu’elle peut nommer la dépense (retenue)', 2120),
         ('NomLigneA', listing('Nom · ligne A', False),
-         'Ligne A · le nom en titre, la catégorie sur la ligne grise', 1060),
+         'Ligne A · le nom en titre, la catégorie sur la ligne grise (retenue)', 1060),
         ('NomLigneB', listing('Nom · ligne B', True),
-         'Ligne B · le nom en titre, la catégorie dans une petite pastille', 1530),
+         'Ligne B · le nom en titre, la catégorie dans une petite pastille (non retenue)', 1530),
     ]
     for name, html, _, _ in boards:
         write(project, name, html)
     if os.path.exists(os.path.join(project, 'canvas.json')):
         place(project, [(n, t, x) for n, _, t, x in boards], y=10800,
-              note=('titreNom', 'Le nom d’une opération · où le saisir (A ou B), comment la ligne le montre (A ou B)'))
+              note=('titreNom', 'Le nom d’une opération · saisie C et ligne A retenues'))
