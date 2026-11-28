@@ -278,6 +278,84 @@ void main() {
     date: now,
   );
 
+  testWidgets('no rate yet: saving opens the details on the rate', (
+    tester,
+  ) async {
+    // PRODUCT, « Champ manquant », 28 November 2026: a missing field in a
+    // folded part unfolds it.
+    await data.currencies.addCurrency('CDF');
+    await start(tester);
+    await tester.tap(find.text('\$'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Franc congolais'));
+    await tester.pumpAndSettle();
+    await type(tester, '1 4 000');
+    await tester.tap(find.text('Terminé'));
+    await tester.pumpAndSettle();
+    await chooseTaxi(tester);
+    expect(find.textContaining('Taux pour 1'), findsNothing, reason: 'folded');
+
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Taux pour 1'), findsOneWidget);
+    expect(await data.transactions.all(), isEmpty);
+  });
+
+  testWidgets('another currency keeps the digits, without its cents', (
+    tester,
+  ) async {
+    await data.currencies.addCurrency('CDF');
+    await data.currencies.setRate('USD', 'CDF', RateValue.parse('2800'));
+    await start(tester);
+    await type(tester, '1 2 , 5 0');
+    await tester.tap(find.text('Terminé'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('\$'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Franc congolais'));
+    await tester.pumpAndSettle();
+    await chooseTaxi(tester);
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+
+    final t = (await data.transactions.all()).single;
+    expect(
+      t.paid,
+      const Money(1200, 'CDF'),
+      reason: 'the francs have no cents',
+    );
+  });
+
+  testWidgets('another account keeps the amount and its currency', (
+    tester,
+  ) async {
+    await data.currencies.addCurrency('CDF');
+    await data.currencies.setRate('USD', 'CDF', RateValue.parse('2800'));
+    final poche = await data.accounts.create(
+      name: 'Poche',
+      type: AccountType.cash,
+      opening: const Money(10000000, 'CDF'),
+      openingDate: DateTime.utc(2026, 11, 1),
+    );
+    await start(tester);
+    await type(tester, '1 0');
+    await tester.tap(find.text('Terminé'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Compte'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Poche'));
+    await tester.pumpAndSettle();
+    await chooseTaxi(tester);
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+
+    // 10 $ paid from francs: 28 000 FC leave Poche.
+    final t = (await data.transactions.all()).single;
+    expect(t.accountId, poche);
+    expect(t.paid, const Money(1000, 'USD'));
+    expect(t.total.total, const Money(2800000, 'CDF'));
+  });
+
   testWidgets('editing keeps the rate frozen when it was saved', (
     tester,
   ) async {

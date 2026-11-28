@@ -217,6 +217,16 @@ String typeKey(String typed, String k, {required int decimals}) {
   return typed == '0' ? (add == '000' ? typed : add) : '$typed$add';
 }
 
+/// [typed] for another currency with [decimals]: the same digits, less the
+/// cents it cannot have (PRODUCT, 28 November 2026).
+String typedFor(String typed, {required int decimals}) {
+  final parts = typed.split(',');
+  if (parts.length < 2) return typed;
+  if (decimals == 0) return parts[0];
+  final cents = parts[1];
+  return '${parts[0]},${cents.substring(0, cents.length.clamp(0, decimals))}';
+}
+
 /// « ← » on [typed]: all of it when it is [selected], else its last
 /// character.
 String eraseKey(String typed, {required bool selected}) => selected
