@@ -30,7 +30,23 @@ class OperationLabels {
     required this.account,
     required this.accountCurrency,
     this.toAccount,
+    this.name,
   });
+
+  /// The first line of its note, which names it (PRODUCT, 28 November
+  /// 2026); none without a note, and none for a debt, whose note names the
+  /// person.
+  final String? name;
+
+  /// Its category alone: « Taxi » for « Transport › Taxi ».
+  String get categoryLast => categoryPath.split(' › ').last;
+
+  /// What its row is called: its name, else its category.
+  String get title => name ?? categoryLast;
+
+  /// [rest] on its row's grey line, after its category when its name is
+  /// the title (« Internet · CCa · 13:05 », board NomLigneA).
+  String grey(String rest) => name == null ? rest : '$categoryLast · $rest';
 
   /// None for a transfer.
   final CategoryInfo? category;
@@ -63,7 +79,15 @@ class OperationLabels {
     final account = accounts.where((a) => a.id == t.accountId).firstOrNull;
     final to = accounts.where((a) => a.id == t.toAccountId).firstOrNull;
     final name = category == null ? '' : categoryName(l, category);
+    final firstLine = t.note?.split('\n').first.trim() ?? '';
     return OperationLabels(
+      // A note that only says its category again names nothing new.
+      name:
+          firstLine.isEmpty ||
+              debtOweOf(category?.key) != null ||
+              firstLine.toLowerCase() == name.toLowerCase()
+          ? null
+          : firstLine,
       category: category,
       categoryPath: t.kind == EntryKind.transfer
           ? l.transferTitle(to?.name ?? '')
@@ -485,7 +509,7 @@ class _SavedSheet extends StatelessWidget {
                       labels.toAccount ?? '',
                       operationWhen(context, t.date, DateTime.now()),
                     )
-                  : '${labels.categoryPath.split(' › ').last} · '
+                  : '${labels.title} · '
                         '${labels.account} · '
                         '${operationWhen(context, t.date, DateTime.now())}',
               amount: signedTotal(context, t),

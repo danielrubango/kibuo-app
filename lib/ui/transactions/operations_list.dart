@@ -1026,14 +1026,14 @@ class _OperationsScreenState extends State<OperationsScreen> {
 
   /// One operation: a draft's card, an ignored or planned row, or a row.
   Widget _row(AppLocalizations l, TransactionInfo t, OperationLabels labels) {
-    final title = (labels.categoryPath.split(' › ').last, null);
+    final title = (labels.title, null);
     final Widget child;
     if (t.isDraft) {
       child = DraftCard(
         t: t,
         labels: labels,
         title: title,
-        subtitle: (l.draftFromRecurrence(labels.account), null),
+        subtitle: (labels.grey(l.draftFromRecurrence(labels.account)), null),
         onTap: () => _openDraft(t),
         onIgnore: () => _ignore(t, labels),
         onValidate: () => _validate(t, labels),
@@ -1043,7 +1043,7 @@ class _OperationsScreenState extends State<OperationsScreen> {
         t: t,
         labels: labels,
         title: title,
-        subtitle: (labels.account, null),
+        subtitle: (labels.grey(labels.account), null),
         tag: t.isIgnored ? l.recurrenceIgnored : l.plannedTag,
         onTap: () => t.isPlanned ? _openRecurrence(t) : _openDraft(t),
       );
@@ -1053,8 +1053,10 @@ class _OperationsScreenState extends State<OperationsScreen> {
         labels: labels,
         title: title,
         subtitle: (
-          '${labels.account} · '
-              '${DateFormat.Hm(_lang).format(t.date.toLocal())}',
+          labels.grey(
+            '${labels.account} · '
+            '${DateFormat.Hm(_lang).format(t.date.toLocal())}',
+          ),
           null,
         ),
         onTap: () => _open(t),

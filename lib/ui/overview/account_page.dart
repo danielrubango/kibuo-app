@@ -349,10 +349,12 @@ class _AccountPageState extends State<AccountPage> {
           OperationRow(
             t: t,
             labels: labels,
-            title: (labels.categoryPath.split(' › ').last, null),
+            title: (labels.title, null),
             subtitle: (
-              '${labels.account} · '
-                  '${DateFormat.Hm(_lang).format(t.date.toLocal())}',
+              labels.grey(
+                '${labels.account} · '
+                '${DateFormat.Hm(_lang).format(t.date.toLocal())}',
+              ),
               null,
             ),
             amount: amount(t),

@@ -314,10 +314,12 @@ class _LinePageState extends State<LinePage> {
           OperationRow(
             t: t,
             labels: labels,
-            title: (labels.categoryPath.split(' › ').last, null),
+            title: (labels.title, null),
             subtitle: (
-              '${labels.account} · '
-                  '${detailOf?.call(t) ?? DateFormat.Hm(_lang).format(t.date.toLocal())}',
+              labels.grey(
+                '${labels.account} · '
+                '${detailOf?.call(t) ?? DateFormat.Hm(_lang).format(t.date.toLocal())}',
+              ),
               null,
             ),
             onTap: () => _open(t),

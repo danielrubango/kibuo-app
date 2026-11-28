@@ -480,13 +480,15 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
               child: OperationRow(
                 t: t,
                 labels: labels,
-                title: (labels.categoryPath.split(' › ').last, null),
+                title: (labels.title, null),
                 subtitle: (
-                  [
-                    if (labels.categoryPath.contains(' › '))
-                      labels.categoryPath.split(' › ').first,
-                    labels.account,
-                  ].join(' · '),
+                  labels.name == null
+                      ? [
+                          if (labels.categoryPath.contains(' › '))
+                            labels.categoryPath.split(' › ').first,
+                          labels.account,
+                        ].join(' · ')
+                      : labels.grey(labels.account),
                   null,
                 ),
                 onTap: () => _openOperation(t),

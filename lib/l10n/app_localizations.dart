@@ -2366,10 +2366,10 @@ abstract class AppLocalizations {
   /// **'Note'**
   String get entryNote;
 
-  /// Entry: entryNoteHint
+  /// Entry: an example in the empty note; its first line names the operation (PRODUCT, 28 November 2026).
   ///
   /// In fr, this message translates to:
-  /// **'Ajouter une note'**
+  /// **'Ex. : Netflix, loyer de la maison…'**
   String get entryNoteHint;
 
   /// Entry: entryToday

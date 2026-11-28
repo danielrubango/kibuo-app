@@ -113,6 +113,27 @@ void main() {
     }
   }
 
+  testWidgets('a note names its operation: its first line is the title', (
+    tester,
+  ) async {
+    // PRODUCT, 28 and 29 November 2026 (boards NomSaisieC, NomLigneA).
+    await data.transactions.create(
+      kind: EntryKind.expense,
+      accountId: mpesa,
+      categoryId: 'default-taxi',
+      paid: const Money(1200, 'USD'),
+      fees: 0,
+      date: today,
+      note: 'Netflix\nAbonnement de décembre',
+    );
+    await start(tester);
+    expect(find.text('Netflix'), findsOneWidget);
+    expect(find.textContaining('Taxi · M-Pesa'), findsOneWidget);
+    expect(find.textContaining('Abonnement'), findsNothing);
+    // Without a note, the category stays the title.
+    expect(find.text('Taxi'), findsOneWidget);
+  });
+
   testWidgets('the month: entries, exits, share spent, what is left', (
     tester,
   ) async {
