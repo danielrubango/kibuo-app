@@ -790,12 +790,15 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       final path = labels.categoryPath.split(' › ');
       cards.add(
         RedoCard(
-          title: path.last,
+          title: labels.title,
           amount: signedTotal(context, t),
           color: kindColors(t.kind).ink,
           subtitle: [
             labels.account,
-            if (path.length > 1) path.first,
+            if (labels.name != null)
+              path.last
+            else if (path.length > 1)
+              path.first,
           ].join(' · '),
           value: t,
         ),

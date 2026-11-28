@@ -509,7 +509,7 @@ class _SavedSheet extends StatelessWidget {
                       labels.toAccount ?? '',
                       operationWhen(context, t.date, DateTime.now()),
                     )
-                  : '${labels.categoryPath.split(' › ').last} · '
+                  : '${labels.title} · '
                         '${labels.account} · '
                         '${operationWhen(context, t.date, DateTime.now())}',
               amount: signedTotal(context, t),
