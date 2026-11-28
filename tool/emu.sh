@@ -36,7 +36,7 @@ for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
 # « 000 »), else the smallest touchable element whose label holds it, else
 # the smallest element at all.
 spot() {
-  elements | awk -F '\t' -v t="$1" '$5 == t && !ex { ex = $2; ey = $3 }
+  elements | awk -F '\t' -v t="$1" '($5 "") == (t "") && !ex { ex = $2; ey = $3 }
   index($5, t) {
     if ($1 == 1 && (!cx || $4 < ca)) { cx = $2; cy = $3; ca = $4 }
     if (!ax || $4 < aa) { ax = $2; ay = $3; aa = $4 }
