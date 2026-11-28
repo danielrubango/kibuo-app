@@ -78,7 +78,7 @@ Emulator (AVD `Pixel_10_Kibuo`, in English, `emulator-5554`):
 ~/Library/Android/sdk/emulator/emulator -avd Pixel_10_Kibuo -no-snapshot-save &
 ```
 
-Build and install on the emulator, then, after the walkthrough, on the owner's phone (Poco X3 NFC, `abe5999d`). With both connected, every `adb` command takes `-s`.
+Build and install on the emulator, then, after the walkthrough, on the owner's phone (Poco X3 NFC, `abe5999d`). With both connected, every `adb` command takes `-s`. Walk the app by what the screen says, not by coordinates: `tool/emu.sh` (`texts`, `wait`, `tap`, `back`, `scroll`, `shot`); read `texts`, and take a `shot` only to judge appearance.
 
 ```bash
 flutter build apk --profile
