@@ -278,6 +278,34 @@ void main() {
     date: now,
   );
 
+  testWidgets('a new expense opens on the last account used, first in line', (
+    tester,
+  ) async {
+    // PRODUCT, 28 November 2026: the last account of this kind is proposed,
+    // the most used over 90 days come first.
+    final poche = await data.accounts.create(
+      name: 'Poche',
+      type: AccountType.cash,
+      opening: const Money(5000, 'USD'),
+      openingDate: DateTime.utc(2026, 11, 1),
+    );
+    await data.transactions.create(
+      kind: EntryKind.expense,
+      accountId: poche,
+      categoryId: 'default-taxi',
+      paid: const Money(100, 'USD'),
+      fees: 0,
+      date: now.subtract(const Duration(days: 1)),
+    );
+    await start(tester);
+    expect(find.text('Poche'), findsOneWidget, reason: 'proposed');
+
+    await tester.tap(find.text('Compte'));
+    await tester.pumpAndSettle();
+    double top(String name) => tester.getTopLeft(find.text(name).last).dy;
+    expect(top('Poche'), lessThan(top('M-Pesa')));
+  });
+
   testWidgets('no rate yet: saving opens the details on the rate', (
     tester,
   ) async {
