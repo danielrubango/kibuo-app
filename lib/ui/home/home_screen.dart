@@ -419,8 +419,8 @@ class _HomeScreenState extends State<HomeScreen> {
             OperationRow(
               t: t,
               labels: labels,
-              title: (labels.categoryPath.split(' › ').last, null),
-              subtitle: (rhythmOnly(l, lang, schedule), null),
+              title: (labels.title, null),
+              subtitle: (labels.grey(rhythmOnly(l, lang, schedule)), null),
               tag: l.plannedTag,
               onTap: () async {
                 await openRuleCard(context, widget.data, t.id);

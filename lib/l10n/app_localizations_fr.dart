@@ -1400,7 +1400,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get entryNote => 'Note';
 
   @override
-  String get entryNoteHint => 'Ajouter une note';
+  String get entryNoteHint => 'Ex. : Netflix, loyer de la maison…';
 
   @override
   String get entryToday => 'Aujourd’hui';

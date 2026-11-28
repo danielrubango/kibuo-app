@@ -53,7 +53,8 @@ class _Item {
   final String? group;
   final String? toAccount;
 
-  String get title => labels.categoryPath.split(' › ').last;
+  /// Its name, else its category (PRODUCT, 28 November 2026).
+  String get title => labels.title;
 }
 
 /// What a search found in one operation, and where.
@@ -203,7 +204,12 @@ class _SearchScreenState extends State<SearchScreen> {
   /// the account, then its note, then its amount (PRODUCT).
   _Found? _match(SearchQuery q, _Item i) {
     final day = DateFormat.MMMd(_lang).format(i.t.date.toLocal());
-    final parts = [day, ?i.group, i.labels.account];
+    // Named, it shows its category on the second line.
+    final parts = [
+      day,
+      if (i.labels.name != null) i.labels.categoryLast else ?i.group,
+      i.labels.account,
+    ];
     final sub = parts.join(' · ');
     final title = i.title;
     if (q.find(title) case final hit?) {
@@ -218,6 +224,10 @@ class _SearchScreenState extends State<SearchScreen> {
       at += part.length + 3;
     }
     if (i.toAccount case final to? when q.find(to) != null) {
+      return _Found(i, (title, null), (sub, null), false);
+    }
+    // Named, it is still found by its category and the one above.
+    if (i.labels.name != null && q.find(i.labels.categoryPath) != null) {
       return _Found(i, (title, null), (sub, null), false);
     }
     final note = i.t.note;

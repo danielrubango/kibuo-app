@@ -205,7 +205,7 @@ Future<FollowedData> loadFollowedData(
     final labels = await OperationLabels.of(context, data, t);
     coming.add((
       day: p.day,
-      label: labels.categoryPath,
+      label: labels.name ?? labels.categoryPath,
       amount: t.total.total,
       out: t.kind != EntryKind.income,
       debt: null,
