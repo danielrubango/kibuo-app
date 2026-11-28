@@ -32,13 +32,15 @@ for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
 '
 }
 
-# Where to touch for <text>: the smallest touchable element whose label
-# holds it, else the smallest element at all.
+# Where to touch for <text>: an element labelled exactly <text> (« 0 », not
+# « 000 »), else the smallest touchable element whose label holds it, else
+# the smallest element at all.
 spot() {
-  elements | awk -F '\t' -v t="$1" 'index($5, t) {
+  elements | awk -F '\t' -v t="$1" '$5 == t && !ex { ex = $2; ey = $3 }
+  index($5, t) {
     if ($1 == 1 && (!cx || $4 < ca)) { cx = $2; cy = $3; ca = $4 }
     if (!ax || $4 < aa) { ax = $2; ay = $3; aa = $4 }
-  } END { if (cx) print cx, cy; else if (ax) print ax, ay }'
+  } END { if (ex) print ex, ey; else if (cx) print cx, cy; else if (ax) print ax, ay }'
 }
 
 case "$1" in
