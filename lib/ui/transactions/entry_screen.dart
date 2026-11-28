@@ -10,6 +10,7 @@ import 'package:kibuo/data/project_repository.dart';
 import 'package:kibuo/data/recurring_repository.dart';
 import 'package:kibuo/data/reminder_store.dart';
 import 'package:kibuo/data/transaction_repository.dart';
+import 'package:kibuo/domain/accounts/account_use.dart';
 import 'package:kibuo/domain/money/currency.dart';
 import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
@@ -138,6 +139,23 @@ class EntryScreen extends StatefulWidget {
 class _EntryScreenState extends State<EntryScreen> {
   late EntryKind _kind = widget.initial?.kind ?? widget.kind;
   List<AccountInfo> _accounts = const [];
+
+  /// The saved operations, for the accounts' order and the one proposed.
+  List<AccountUse> _uses = const [];
+
+  /// The most used accounts first (PRODUCT, 28 November 2026).
+  List<AccountInfo> _byUse(List<AccountInfo> accounts) {
+    final byId = {for (final a in accounts) a.id: a};
+    return [
+      for (final id in orderByUse(
+        [for (final a in accounts) a.id],
+        _uses,
+        _now(),
+      ))
+        byId[id]!,
+    ];
+  }
+
   List<CustomAccountType> _types = const [];
   List<CategoryInfo> _categories = const [];
   AccountInfo? _account;
@@ -224,13 +242,26 @@ class _EntryScreenState extends State<EntryScreen> {
 
   Future<void> _load() async {
     final data = widget.data;
-    final accounts = await data.accounts.accounts();
+    _uses = [
+      for (final t in await data.transactions.all())
+        (
+          account: t.accountId,
+          to: t.toAccountId,
+          kind: t.kind,
+          at: t.date.toLocal(),
+        ),
+    ];
+    final accounts = _byUse(await data.accounts.accounts());
     final types = await data.accounts.types();
     final initial = widget.initial;
+    // The one it was opened from, else the last of this kind, else the most
+    // used (PRODUCT, 28 November 2026).
+    final proposed =
+        initial?.accountId ??
+        widget.accountId ??
+        lastUsed(_kind, [for (final a in accounts) a.id], _uses, _now());
     final account =
-        accounts
-            .where((a) => a.id == (initial?.accountId ?? widget.accountId))
-            .firstOrNull ??
+        accounts.where((a) => a.id == proposed).firstOrNull ??
         (accounts.isEmpty ? null : accounts.first);
     final categories = await data.categories.categories(_kind.category);
     CategoryInfo? category;
@@ -485,7 +516,7 @@ class _EntryScreenState extends State<EntryScreen> {
         ),
       ),
     );
-    final accounts = await widget.data.accounts.accounts();
+    final accounts = _byUse(await widget.data.accounts.accounts());
     if (!mounted) return;
     AccountInfo? fresh(AccountInfo? a) =>
         a == null ? null : accounts.where((x) => x.id == a.id).firstOrNull;
@@ -569,7 +600,7 @@ class _EntryScreenState extends State<EntryScreen> {
     if (kind == EntryKind.transfer) {
       // Two accounts first (PRODUCT), then back to this entry.
       if (!await transferAccountsReady(context, widget.data)) return;
-      final accounts = await widget.data.accounts.accounts();
+      final accounts = _byUse(await widget.data.accounts.accounts());
       if (!mounted) return;
       setState(() {
         _accounts = accounts;
