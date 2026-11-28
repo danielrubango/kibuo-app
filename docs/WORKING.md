@@ -52,7 +52,7 @@ Le design se fait sur un artifact « Design » de claude.ai, `https://claude.ai/
 | Quoi | Valeur |
 |---|---|
 | Flutter | 3.47.9, canal stable, Dart 3.13.7, installé par fvm (`~/fvm/default/bin` dans le PATH) |
-| Émulateur | AVD `Pixel_10_Kibuo`, en anglais, `emulator-5554` |
+| Émulateur | AVD `Pixel_10_Kibuo`, en anglais, `emulator-5554` ; 4 Go de mémoire et l'affichage confié au Mac (`hw.ramSize=4G`, `hw.gpu.enabled=yes`, `hw.gpu.mode=host` dans `~/.android/avd/Pixel_10_Kibuo.avd/config.ini`, accord du propriétaire, 29 novembre 2026 ; avant : 2 Go, sans accélération). Démarrage en 17 s. |
 | Utilisateur Android d'essai | Aucun : `kibuo-essai` a été supprimé le 25 novembre 2026 pour libérer l'émulateur. Pour tester un premier lancement, en créer un le temps de l'essai, puis le supprimer |
 | Téléphone du propriétaire | Xiaomi Poco X3 NFC (M2007J20CG), Android 15, série adb `abe5999d` |
 | Dépôt de l'app | https://github.com/danielrubango/kibuo-app (`origin`), privé |
