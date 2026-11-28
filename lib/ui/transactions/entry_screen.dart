@@ -328,9 +328,15 @@ class _EntryScreenState extends State<EntryScreen> {
     final paidCurrency = await currencies.currency(paid ?? account.currency);
     if (!mounted) return;
     setState(() {
+      // A rate typed for the old pair of currencies no longer holds.
+      if (account.currency != _account?.currency) {
+        _rateTyped = false;
+        _rateText = '';
+      }
       _account = account;
       _accountCurrency = accountCurrency;
       _paidCurrency = paidCurrency;
+      _typed = typedFor(_typed, decimals: _decimalsOf(paidCurrency));
       _fees = '';
     });
     await _loadToday();
@@ -508,6 +514,12 @@ class _EntryScreenState extends State<EntryScreen> {
   bool get _categoryMissing => !_transfer && _category == null;
   bool get _toMissing => _transfer && _to == null;
 
+  /// A conversion without its rate: the rate's line is in the folded
+  /// details.
+  bool get _rateMissing => _converts && _rate == null;
+
+  static int _decimalsOf(CurrencyInfo c) => c.usesDecimals ? c.digits : 0;
+
   void _trySave() {
     if (_canSave) {
       _save();
@@ -525,6 +537,11 @@ class _EntryScreenState extends State<EntryScreen> {
         : null;
     if (first != null) {
       showMissing(first);
+    } else if (_rateMissing) {
+      // The missing field is folded away: the details unfold on it
+      // (PRODUCT, « Champ manquant », 28 November 2026).
+      setState(() => _open = true);
+      showMissing(_amountKey);
     } else {
       // Refused for another reason, already said on screen.
       Haptics.refuse();
@@ -602,7 +619,9 @@ class _EntryScreenState extends State<EntryScreen> {
         _toCurrency = null;
       });
     }
-    await _setAccount(picked);
+    // What was paid stays: its amount and its currency (PRODUCT, 28
+    // November 2026); a transfer is sent in its account's currency.
+    await _setAccount(picked, paid: _transfer ? null : _paidCurrency?.code);
   }
 
   Future<void> _chooseTo() async {
@@ -640,7 +659,9 @@ class _EntryScreenState extends State<EntryScreen> {
     final paid = await widget.data.currencies.currency(code);
     setState(() {
       _paidCurrency = paid;
-      _typed = '';
+      // The digits stay, less the cents the currency cannot have (PRODUCT,
+      // 28 November 2026).
+      _typed = typedFor(_typed, decimals: _decimalsOf(paid));
       _rateTyped = false;
       _rateText = '';
     });
@@ -1123,6 +1144,9 @@ class _EntryScreenState extends State<EntryScreen> {
                         : _money(total.total),
                     open: _open,
                     onToggle: () => setState(() => _open = !_open),
+                    missingLine: _tried && _rateMissing
+                        ? l.entryRateFor(currencyOf(_direction.$1).symbol)
+                        : null,
                     lines: _transfer
                         ? _transferLines(l, moved)
                         : [
@@ -1348,10 +1372,15 @@ class _AmountCard extends StatelessWidget {
     required this.onToggle,
     required this.lines,
     this.missing = false,
+    this.missingLine,
   });
 
   /// No amount when saving: outlined in red.
   final bool missing;
+
+  /// The label of a line of the details missing when saving: underlined in
+  /// red.
+  final String? missingLine;
 
   final EntryKind kind;
   final String value;
@@ -1442,7 +1471,17 @@ class _AmountCard extends StatelessWidget {
           Divider(height: 1, color: edge, indent: 14, endIndent: 14),
           if (open)
             for (final (label, text, tag, onLine) in lines)
-              _Line(label: label, value: text, tag: tag, onTap: onLine),
+              MissingUnderline(
+                missing: label == missingLine,
+                // As the divider above the details.
+                inset: 14,
+                child: _Line(
+                  label: label,
+                  value: text,
+                  tag: tag,
+                  onTap: onLine,
+                ),
+              ),
           InkWell(
             onTap: onToggle,
             child: Padding(

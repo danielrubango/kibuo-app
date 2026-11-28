@@ -22,6 +22,14 @@ void main() {
     expect(typeAll('1 , , 2'), '1,2');
   });
 
+  test('another currency keeps the digits, cut to its decimals', () {
+    expect(typedFor('12,50', decimals: 0), '12');
+    expect(typedFor('12,5', decimals: 2), '12,5');
+    expect(typedFor('1,234', decimals: 2), '1,23');
+    expect(typedFor('14000', decimals: 2), '14000');
+    expect(typedFor('0,', decimals: 0), '0');
+  });
+
   test('without cents: no comma, and « 000 » adds three zeros', () {
     expect(typeAll('1 4 000', decimals: 0), '14000');
     expect(typeAll('1 , 2', decimals: 0), '12');
