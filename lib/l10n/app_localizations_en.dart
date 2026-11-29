@@ -4046,7 +4046,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceDark => 'Dark';
 
   @override
-  String get appearanceSystem => 'Same as the phone';
+  String get appearanceSystem => 'System';
 
   @override
   String get settingsBackup => 'Backup and restore';

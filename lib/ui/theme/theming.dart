@@ -7,9 +7,9 @@ import 'package:kibuo/data/appearance_store.dart';
 import 'package:kibuo/domain/appearance.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 
-/// Réglages › Apparence (PRODUCT: Thème sombre, 29 November 2026): Clair,
-/// Sombre, or Comme le téléphone, the default. Read before kibuo's first
-/// screen ([loadAppearance]), changed by its sheet; [KibuoTheming] follows.
+/// Réglages › Apparence (PRODUCT: Thème sombre, 29 November 2026): Système,
+/// the default, Clair or Sombre. Read before kibuo's first screen
+/// ([loadAppearance]), changed by its sheet; [KibuoTheming] follows.
 final appearanceChoice = ValueNotifier<Appearance>(Appearance.system);
 
 /// Reads the appearance kept on this phone, before kibuo's first screen and

@@ -24,8 +24,8 @@ String appearanceName(AppLocalizations l, Appearance choice) =>
       Appearance.system => l.appearanceSystem,
     };
 
-/// Réglages › Apparence, a sheet like Langue's: Clair, Sombre, Comme le
-/// téléphone, the current one checked; touching one chooses it and closes.
+/// Réglages › Apparence, a sheet like Langue's: Système, Clair, Sombre, the
+/// current one checked; touching one chooses it and closes.
 Future<void> showAppearanceSheet(
   BuildContext context,
   AppearanceStore store,

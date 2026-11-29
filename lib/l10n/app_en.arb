@@ -1049,7 +1049,7 @@
   "settingsAppearance": "Appearance",
   "appearanceLight": "Light",
   "appearanceDark": "Dark",
-  "appearanceSystem": "Same as the phone",
+  "appearanceSystem": "System",
   "settingsBackup": "Backup and restore",
   "settingsLockOn": "On",
   "settingsLockOff": "Off",

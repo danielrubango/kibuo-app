@@ -77,8 +77,8 @@ class MainActivity : FlutterFragmentActivity() {
                     return@setMethodCallHandler result.success(false)
                 }
                 // Réglages › Apparence: Android 12+ keeps kibuo's choice as
-                // kibuo's own, so its start screen opens in it too; « Comme
-                // le téléphone » gives kibuo back the phone's setting.
+                // kibuo's own, so its start screen opens in it too;
+                // « Système » gives kibuo back the phone's setting.
                 if (call.method == "appNightMode") {
                     if (Build.VERSION.SDK_INT >= 31) {
                         getSystemService(UiModeManager::class.java).setApplicationNightMode(

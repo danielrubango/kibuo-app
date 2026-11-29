@@ -150,7 +150,7 @@ Identité d'un utilisateur auprès du service en ligne. Toujours écrit en entie
 _Avoid_ : compte, seul, pour ce sens ; profil
 
 **Apparence** (`Appearance`) :
-Réglage de kibuo : Clair, Sombre ou Comme le téléphone, ce dernier par défaut. Propre au téléphone, il ne voyage pas dans une sauvegarde.
+Réglage de kibuo : Système (par défaut, qui suit le réglage du téléphone), Clair ou Sombre. Propre au téléphone, il ne voyage pas dans une sauvegarde.
 
 **Nuit** (`KibuoPalette.night`) :
 La palette sombre de kibuo, sur fond bleu nuit ; l'autre est la palette claire (`KibuoPalette.day`).

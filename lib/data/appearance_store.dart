@@ -10,7 +10,7 @@ class AppearanceStore {
 
   static const _key = 'appearance';
 
-  /// The choice made on this phone; « Comme le téléphone » when none was,
+  /// The choice made on this phone; « Système » when none was,
   /// or when the vault cannot be read.
   Future<Appearance> read() async {
     try {

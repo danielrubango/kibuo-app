@@ -145,7 +145,7 @@ Commencée pendant le test fermé (26 novembre 2026). Le propriétaire a décid�
 
 - [x] Le démarrage revu : l'accueil prêt, une transition du logo à l'accueil (transition A, 29 novembre 2026)
 - [x] Les teintes du logo et la palette sombre, sur le canvas (palette A Nuit, logo actuel pour les deux thèmes, 29 novembre 2026)
-- [x] Toute l'app en sombre, puis le réglage « Apparence » : clair, sombre ou comme le téléphone (29 novembre 2026, [backlog/theme-sombre.md](backlog/theme-sombre.md))
+- [x] Toute l'app en sombre, puis le réglage « Apparence » : système, clair ou sombre (29 novembre 2026, [backlog/theme-sombre.md](backlog/theme-sombre.md))
 
 ## Version 0.5 : Accompagner
 

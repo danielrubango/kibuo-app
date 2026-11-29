@@ -4090,7 +4090,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get appearanceDark => 'Sombre';
 
   @override
-  String get appearanceSystem => 'Comme le téléphone';
+  String get appearanceSystem => 'Système';
 
   @override
   String get settingsBackup => 'Sauvegarde et restauration';

@@ -6331,10 +6331,10 @@ abstract class AppLocalizations {
   /// **'Sombre'**
   String get appearanceDark;
 
-  /// Réglages › Apparence, the default: kibuo light or dark as the phone's own setting is.
+  /// Réglages › Apparence, the default and the first choice: kibuo light or dark as the phone's own setting is.
   ///
   /// In fr, this message translates to:
-  /// **'Comme le téléphone'**
+  /// **'Système'**
   String get appearanceSystem;
 
   /// Plus and Réglages.
