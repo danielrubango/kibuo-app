@@ -2766,5 +2766,11 @@
   "csvOpening": "Solde de départ",
   "@csvOpening": {"description": "CSV file: a line's type, an account's starting balance."},
   "csvDraft": "Brouillon",
-  "@csvDraft": {"description": "CSV file: a draft's status."}
+  "@csvDraft": {"description": "CSV file: a draft's status."},
+  "backupSendCopy": "Envoyer une copie",
+  "@backupSendCopy": {"description": "Backup done (canvas CopieB): the button that opens the phone's share menu with the backup just made."},
+  "backupCopyWarning": "Sans mot de passe, quiconque reçoit ce fichier peut le lire.",
+  "@backupCopyWarning": {"description": "Backup done (canvas CopieB): the amber sentence above « Envoyer une copie », for a backup without a password."},
+  "backupCopyFailed": "La copie n’a pas pu être envoyée.",
+  "@backupCopyFailed": {"description": "Backup done: the message when the share menu could not open."}
 }

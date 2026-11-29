@@ -10,6 +10,7 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
 import 'package:kibuo/ui/backup/backup_sheet.dart';
+import 'package:kibuo/ui/backup/share_file.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
@@ -25,6 +26,9 @@ class _Service extends BackupService {
   /// The password kibuo remembers, if any.
   String? remembered;
   bool written = false;
+
+  /// A real file to write, when the test reads it.
+  File? made;
 
   @override
   Future<BackupState> state() async =>
@@ -47,7 +51,7 @@ class _Service extends BackupService {
   }) async {
     this.password = password;
     written = true;
-    return File('/tmp/kibuo-out/kibuo-2026-11-24-2104.kibuo');
+    return made ?? File('/tmp/kibuo-out/kibuo-2026-11-24-2104.kibuo');
   }
 
   @override
@@ -93,8 +97,9 @@ void main() {
   Future<void> open(
     WidgetTester tester,
     _Service service,
-    _Folders folders,
-  ) async {
+    _Folders folders, {
+    ShareFile? share,
+  }) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
@@ -109,8 +114,13 @@ void main() {
         home: Scaffold(
           body: Builder(
             builder: (context) => TextButton(
-              onPressed: () =>
-                  runBackup(context, service, folders: folders, now: () => now),
+              onPressed: () => runBackup(
+                context,
+                service,
+                folders: folders,
+                now: () => now,
+                share: share ?? (file, {required type}) async => false,
+              ),
               child: const Text('ouvrir'),
             ),
           ),
@@ -229,5 +239,39 @@ void main() {
     expect(service.password, 'retenu-123');
     expect(find.bySemanticsLabel('Chiffrée'), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 10));
+  });
+
+  testWidgets('a copy sent: the share menu gets the file the folder got, '
+      'then kibuo keeps none', (tester) async {
+    final work = Directory.systemTemp.createTempSync('kibuo-out-');
+    final made = File('${work.path}/kibuo-2026-11-24-2104.kibuo')
+      ..writeAsStringSync('the backup');
+    final service = _Service(db, folder: folder, last: DateTime(2026, 11, 22))
+      ..made = made;
+    final folders = _Folders();
+    File? sent;
+    String? content;
+    await open(
+      tester,
+      service,
+      folders,
+      share: (file, {required type}) async {
+        sent = file;
+        content = file.readAsStringSync();
+        return true;
+      },
+    );
+
+    await tester.tap(find.text('Sauvegarder'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.text('Envoyer une copie'));
+    await tester.pumpAndSettle();
+
+    expect(sent?.path, made.path);
+    expect(sent!.uri.pathSegments.last, folders.wrote);
+    expect(content, 'the backup');
+    expect(made.existsSync(), isFalse, reason: 'its copy is forgotten');
+    expect(find.text('Sauvegarde faite'), findsNothing);
   });
 }

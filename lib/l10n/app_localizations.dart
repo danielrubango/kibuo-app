@@ -8376,6 +8376,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Brouillon'**
   String get csvDraft;
+
+  /// Backup done (canvas CopieB): the button that opens the phone's share menu with the backup just made.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer une copie'**
+  String get backupSendCopy;
+
+  /// Backup done (canvas CopieB): the amber sentence above « Envoyer une copie », for a backup without a password.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans mot de passe, quiconque reçoit ce fichier peut le lire.'**
+  String get backupCopyWarning;
+
+  /// Backup done: the message when the share menu could not open.
+  ///
+  /// In fr, this message translates to:
+  /// **'La copie n’a pas pu être envoyée.'**
+  String get backupCopyFailed;
 }
 
 class _AppLocalizationsDelegate

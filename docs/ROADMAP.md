@@ -138,7 +138,7 @@ Commencée pendant le test fermé (26 novembre 2026). Le propriétaire a décid�
 ## Version 0.3 : Vos données, ailleurs
 
 - [x] Export CSV (planche `ExportCSV`, 29 novembre 2026)
-- [ ] Envoyer une sauvegarde ailleurs (Drive, WhatsApp, e-mail) ([backlog/partage-sauvegarde.md](backlog/partage-sauvegarde.md))
+- [x] Envoyer une sauvegarde ailleurs (Drive, WhatsApp, e-mail) : « Envoyer une copie » dans « Sauvegarde faite », 29 novembre 2026 ([backlog/partage-sauvegarde.md](backlog/partage-sauvegarde.md))
 
 ## Version 0.4 : Thème sombre
 

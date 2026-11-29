@@ -32,7 +32,7 @@ Chrome dessine la planche comme le canvas ; lire l'image avant de publier.
 
 ## Publier
 
-Avec l'outil Artifact, `action: "publish"` : `url` du canvas, `root` sur le dossier de travail (celui qui contient `project/`), `file_path` sur `project/canvas.json`, et `files` qui nomme les planches nouvelles ou changées (`{"project/JourJ3.dc.html": "project/JourJ3.dc.html"}`). Les fichiers non envoyés restent tels quels.
+Avec l'outil Artifact, `action: "publish"` : `url` du canvas, `root` sur le dossier de travail (celui qui contient `project/`), `file_path` sur le chemin complet de `<dossier>/project/canvas.json` (un chemin relatif se lit depuis le dépôt, pas depuis `root` : refusé le 29 novembre 2026), et `files` qui nomme les planches nouvelles ou changées (`{"project/JourJ3.dc.html": "project/JourJ3.dc.html"}`). Les fichiers non envoyés restent tels quels.
 
 ## Après le choix du propriétaire
 

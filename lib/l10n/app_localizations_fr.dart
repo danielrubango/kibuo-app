@@ -5504,4 +5504,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get csvDraft => 'Brouillon';
+
+  @override
+  String get backupSendCopy => 'Envoyer une copie';
+
+  @override
+  String get backupCopyWarning =>
+      'Sans mot de passe, quiconque reçoit ce fichier peut le lire.';
+
+  @override
+  String get backupCopyFailed => 'La copie n’a pas pu être envoyée.';
 }

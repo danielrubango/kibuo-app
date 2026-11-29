@@ -57,6 +57,10 @@ class UsageEvent {
   /// A CSV export shared, nothing of its content (PRODUCT: Export CSV).
   static const exported = UsageEvent._('csv_exported');
 
+  /// A backup's copy sent elsewhere, nothing of its content (PRODUCT:
+  /// Envoyer une copie).
+  static const backupShared = UsageEvent._('backup_shared');
+
   /// A code created to lock kibuo.
   static const lockOn = UsageEvent._('lock_turned_on');
 
@@ -78,6 +82,7 @@ class UsageEvent {
     opened,
     restored,
     exported,
+    backupShared,
     lockOn,
     UsageEvent.language('fr'),
     UsageEvent.language('en'),

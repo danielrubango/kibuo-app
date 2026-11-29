@@ -79,6 +79,12 @@ Décidé le 29 novembre 2026 (PRODUCT, Export CSV). Les tests du fichier sont da
 | Pas de taux vers la devise principale : « Montant en CDF » vide | « in English: « , » and a decimal point; no rate, no main amount » |
 | Une note ou un nom qui commence par =, +, - ou @ prend une apostrophe, pour qu'un tableur ne le lise pas comme une formule ; un « ; », des guillemets ou un retour à la ligne restent dans leur case | « a text a spreadsheet would run gets an apostrophe; separators, quotes and new lines stay inside quotes » |
 
+## Sauvegardes
+
+| Cas | Test |
+|---|---|
+| « Envoyer une copie » remet au menu de partage le fichier même que le dossier a reçu (chiffré quand la sauvegarde l'est), puis kibuo efface sa copie | `test/backup_sheet_test.dart` « a copy sent: the share menu gets the file the folder got, then kibuo keeps none » |
+
 ## Noms et notes
 
 | Cas | Test |

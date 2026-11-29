@@ -5453,4 +5453,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csvDraft => 'Draft';
+
+  @override
+  String get backupSendCopy => 'Send a copy';
+
+  @override
+  String get backupCopyWarning =>
+      'Without a password, anyone who receives this file can read it.';
+
+  @override
+  String get backupCopyFailed => 'The copy could not be sent.';
 }
