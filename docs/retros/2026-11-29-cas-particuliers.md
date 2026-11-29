@@ -17,7 +17,7 @@ Aucun test ne l'a vu : tous tournent à l'heure du Mac (Dubaï, UTC+4), sur des 
 
 ## Améliorations de l'environnement, par gravité
 
-1. **Les tests ne tournent jamais à l'heure des utilisateurs** (fait le 29 novembre : `tool/check.sh` lance tout à l'heure de Lubumbashi, et les calculs à celle de New York ; l'émulateur reste à l'heure de Dubaï, à régler avec l'accord du propriétaire).
+1. **Les tests ne tournent jamais à l'heure des utilisateurs** (fait le 29 novembre : `tool/check.sh` lance tout à l'heure de Lubumbashi, et les calculs à celle de New York ; l'émulateur est à l'heure de Lubumbashi depuis le même jour, avec l'accord du propriétaire).
    - Constat : le Mac et l'émulateur sont à Dubaï (UTC+4), le propriétaire et les testeurs en RD Congo (UTC+1 et UTC+2). Les tests ne voient donc pas les écarts entre l'heure locale et le temps universel.
    - Ce qui le rend possible : Dart suit la variable `TZ` (vérifié : `TZ=Africa/Lubumbashi` donne UTC+2, `TZ=America/New_York` UTC−5).
    - À faire : que `tool/check.sh` relance `test/domain` et `test/data` à Lubumbashi et à New York, un décalage de chaque côté du temps universel ; et régler l'émulateur sur `Africa/Lubumbashi`, comme le téléphone.

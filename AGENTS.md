@@ -73,10 +73,10 @@ After changing a Drift table or query; then, for a schema change:
 dart run drift_dev make-migrations
 ```
 
-Emulator (AVD `Pixel_10_Kibuo`, in English, `emulator-5554`):
+Emulator (AVD `Pixel_10_Kibuo`, in English, `emulator-5554`), on the users' time, Lubumbashi (the owner, 29 November 2026):
 
 ```bash
-~/Library/Android/sdk/emulator/emulator -avd Pixel_10_Kibuo -no-snapshot-save &
+~/Library/Android/sdk/emulator/emulator -avd Pixel_10_Kibuo -no-snapshot-save -timezone Africa/Lubumbashi &
 ```
 
 Build and install on the emulator, then, after the walkthrough, on the owner's phone (Poco X3 NFC, `abe5999d`). With both connected, every `adb` command takes `-s`. Walk the app by what the screen says, not by coordinates: `tool/emu.sh` (`start`, `texts`, `wait`, `tap`, `type`, `back`, `scroll`, `shot`); read `texts`, and take a `shot` only to judge appearance.
@@ -96,7 +96,7 @@ adb -s abe5999d install -r build/app/outputs/flutter-apk/app-profile.apk
 Before any AAB, open the release build on the clean emulator `Kibuo_Release` (Android 17): R8 shrinks release builds and once removed a class WorkManager needs, so every phone crashed at launch (26 November 2026). Profile builds hide this. Checklist: [docs/releases/](docs/releases/README.md).
 
 ```bash
-~/Library/Android/sdk/emulator/emulator -avd Kibuo_Release -no-snapshot-save &
+~/Library/Android/sdk/emulator/emulator -avd Kibuo_Release -no-snapshot-save -timezone Africa/Lubumbashi &
 ```
 
 No test Android user any more: `kibuo-essai` was removed on 25 November 2026 to free the emulator. To try a first launch without touching the main profile, create one for the occasion, then remove it (two running users saturate the emulator):

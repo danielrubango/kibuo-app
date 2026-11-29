@@ -4,7 +4,7 @@ Les cas limites, ceux que les données réelles finissent par trouver. Chacun re
 
 **À chaque étape**, dire quels cas elle touche, et les couvrir par un test écrit d'abord. Un cas trouvé en route, sur l'émulateur ou sur le téléphone du propriétaire, s'ajoute ici avec son test.
 
-**Fuseaux horaires** : `tool/check.sh` lance toute la suite à l'heure de Lubumbashi (UTC+2, celle des utilisateurs), puis `test/domain` et `test/data` à l'heure de New York (UTC−5), de l'autre côté du temps universel. Le Mac et l'émulateur sont, eux, à l'heure de Dubaï (UTC+4).
+**Fuseaux horaires** : `tool/check.sh` lance toute la suite à l'heure de Lubumbashi (UTC+2, celle des utilisateurs), puis `test/domain` et `test/data` à l'heure de New York (UTC−5), de l'autre côté du temps universel. Le Mac est, lui, à l'heure de Dubaï (UTC+4) ; l'émulateur, comme le téléphone du propriétaire, à celle de Lubumbashi (`-timezone Africa/Lubumbashi` au lancement, depuis le 29 novembre 2026).
 
 ## Comptes et soldes
 
