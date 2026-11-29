@@ -9,6 +9,14 @@ dart format --output=none --set-exit-if-changed lib test
 echo "Analysis…"
 flutter analyze --fatal-infos
 
+# Flutter's clock reads a typed hour by the phone's 12/24-hour setting, not
+# as it shows it: every clock opens through showKibuoClock.
+echo "Clocks…"
+if grep -rn "showTimePicker(" lib | grep -v "^lib/ui/kit/clock.dart:"; then
+  echo "Open the clock with showKibuoClock (lib/ui/kit/clock.dart)." >&2
+  exit 1
+fi
+
 # In the users' time zone (Lubumbashi, UTC+2), not the Mac's: an account's
 # start once fell at 02:00 there and nobody saw it (docs/CAS-PARTICULIERS.md).
 echo "Tests, Lubumbashi time…"
