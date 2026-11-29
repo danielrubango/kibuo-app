@@ -2,7 +2,7 @@
 
 De quoi dessiner et coder un écran nouveau qui ressemble à kibuo, sans le canvas. Les **valeurs** viennent du code : en cas de doute, le code fait foi (`lib/ui/theme/`, `lib/ui/kit/`). Les **règles d'écran et les décisions** (où se place quoi, pourquoi, quand validé) sont dans [DIRECTION.md](DIRECTION.md). Les planches sont dans [boards/](boards/) ; la page « Système de design » du canvas y correspond (`DSCouleurs`, `DSTextes`, `DSEspaces`, `DSChamps`, `DSBoutons`, `DSListes`, `DSFeuilles`, `DSPolices`).
 
-Thème clair seulement ; le sombre est au [backlog](../backlog/theme-sombre.md).
+Thème clair, et thème sombre en cours (palette Nuit, ci-dessous, décidée le 29 novembre 2026 ; [backlog](../backlog/theme-sombre.md)).
 
 ## Couleurs
 
@@ -64,6 +64,40 @@ Le nom gardé dans la base, puis la teinte de la tuile et de la barre (27 novemb
 | `blurVeil` | encre à 32 %, sur un flou de 8 | Le fond flouté, derrière une tuile agrandie seulement (27 novembre 2026) |
 | `barShadow` | encre à 18 % | Barre flottante (clavier, sélection) |
 | `fanShadow` | noir à 25 % | Choix de l'éventail du + |
+
+### Thème sombre : la palette Nuit
+
+Retenue par le propriétaire le 29 novembre 2026 (variante A, planches `SombreA-accueil` et `SombreA-ajouter`, dessinées par `tool/boards/sombre.py`). Chaque jeton garde son rôle ; sa valeur change avec le thème. Les valeurs **vues** sont celles des planches validées ; les autres en sont **dérivées** (même teinte, éclaircie pour se lire sur le fond nuit) et se valident sur les écrans, à l'émulateur et au téléphone.
+
+| Jeton | Clair | Nuit | |
+|---|---|---|---|
+| `background` | `#EEF1F7` | `#0E1320` | vue |
+| `surface` | `#FFFFFF` | `#181F31` | vue |
+| barre du bas | `#FFFFFF` (`surface`) | `#232C43`, bord `#2B3550` | vue |
+| `ink` | `#0E1320` | `#EEF1F7` | vue |
+| `inkSecondary` | `#525D73` | `#A4AEC2` | vue |
+| `inkMuted` | `#8A93A6` | `#7C869B` | vue |
+| `line` | `#C9CFDB` | `#3A4560` | dérivée |
+| `lineStrong` | `#B6BDCB` | `#4A5672` | dérivée |
+| `track` | `#DDE2EC` | `#2B3550` | vue |
+| `fill` | `#E4E8F0` | `#232C43` | vue |
+| `fillSoft` | `#F4F6FA` | `#1C2438` | dérivée |
+| `mint` | `#5EEAB5` | `#5EEAB5`, texte en `#0E1320` dessus | vue |
+| `coin` | `#FFC247` | `#FFC247` | vue |
+| `accent` | `#0A7355` | `#5EEAB5` | vue |
+| `accentTint` | `#E9F8F1` | `#15302A` | dérivée |
+| `accentTintStrong` | `#D5F2E4` | `#1A3D33` | vue |
+| `accentStripInk` | `#0A5A43` | `#9BF2CF` | vue |
+| `debtInk` | `#8A4B12` | `#F5B58A` | vue |
+| `debtTint` | `#FFE6D3` | `#3A2A22` | vue |
+| `danger` | `#B3321A` | `#FFB4A2` | vue |
+| `projectInk` | `#33528A` | `#A9C0EE` | vue |
+| `projectTint` | `#E1E8F6` | `#22304D` | vue |
+| `warning`, `warningInk`, `warningTint` | `#D99A1C`, `#8A5A00`, `#FCEFD2` | `#F2B84B`, `#F2C66B`, `#3A2E12` | dérivées |
+| `scrim` | encre à 42 % | noir à 55 % | vue |
+| `barShadow`, `fanShadow` | encre à 18 %, noir à 25 % | noir à 45 % | dérivées |
+
+Les autres teintes (brouillons, bords, pointillés, graphiques, couleurs des catégories) suivent la même règle et se fixent en construisant, écran par écran. Le logo garde sa teinte actuelle dans les deux thèmes (variante A de `LogoTeinteA`) ; sur la nuit, l'encre du bord de la pièce et de la fente se fond dans le fond.
 
 ## Typographie
 

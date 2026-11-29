@@ -290,9 +290,9 @@ if __name__ == '__main__':
     palettes = [('Clair', LIGHT), ('A', NUIT), ('B', GRAPHITE), ('C', PROFONDE)]
     titles = {
         'Clair': 'Pour comparer · l’app d’aujourd’hui, en clair',
-        'A': 'A · Nuit : fond bleu nuit #0E1320, cartes #181F31, la palette notée au backlog',
-        'B': 'B · Graphite : gris neutre #121212, cartes #1E1E1E, à la manière d’Android',
-        'C': 'C · Nuit profonde : presque noir #05070D, cartes #0F131C, pour les écrans OLED',
+        'A': 'A · Nuit : fond bleu nuit #0E1320, cartes #181F31, la palette notée au backlog (retenue)',
+        'B': 'B · Graphite : gris neutre #121212, cartes #1E1E1E, à la manière d’Android (non retenue)',
+        'C': 'C · Nuit profonde : presque noir #05070D, cartes #0F131C, pour les écrans OLED (non retenue)',
     }
     boards = []
     for i, (key, P) in enumerate(palettes):
@@ -304,20 +304,20 @@ if __name__ == '__main__':
         boards.append((name + '-ajouter', titles[key] + ' · la feuille « Ajouter » et son voile', x, 16100))
     logos = [
         ('A', mark(C['mint']), mark(C['mint']),
-         'A · l’actuel : tirelire menthe, pièce ambre cerclée d’encre. Sur la nuit, l’encre de la pièce et de la fente se fond dans le fond.'),
+         'A · l’actuel : tirelire menthe, pièce ambre cerclée d’encre. Sur la nuit, l’encre de la pièce et de la fente se fond dans le fond. (retenue pour les deux thèmes)'),
         ('B', mark(C['accent']), mark(C['accent']),
-         'B · tirelire vert foncé #0A7355 : plus sobre sur le clair, peu visible sur la nuit.'),
+         'B · tirelire vert foncé #0A7355 : plus sobre sur le clair, peu visible sur la nuit. (non retenue)'),
         ('C', mark('#FFFFFF'), mark('#FFFFFF'),
-         'C · tirelire blanche : faite pour la nuit ; sur le clair, elle se perd.'),
+         'C · tirelire blanche : faite pour la nuit ; sur le clair, elle se perd. (non retenue)'),
         ('D', mark(C['mint'], outline=True), mark(C['mint'], outline=True),
-         'D · la tirelire en contour menthe, la pièce pleine.'),
+         'D · la tirelire en contour menthe, la pièce pleine. (non retenue)'),
     ]
     for i, (letter, light, night, note) in enumerate(logos):
         write(project, f'LogoTeinte{letter}', tints(letter, light, night, note))
     place(project, [(n, t, x) for n, t, x, y in boards if y == 14900], y=14900, h=H,
-          note=('titreSombre', 'Thème sombre · trois palettes sur l’accueil (à comparer avec le clair)'))
+          note=('titreSombre', 'Thème sombre · trois palettes sur l’accueil · A · Nuit retenue'))
     place(project, [(n, t, x) for n, t, x, y in boards if y == 16100], y=16100, h=H,
           note=('titreSombreFeuille', 'Thème sombre · la feuille « Ajouter » et son voile, dans chaque palette'))
     place(project, [(f'LogoTeinte{letter}', note, i * 470) for i, (letter, _, _, note) in enumerate(logos)],
           y=17300,
-          note=('titreLogoTeintes', 'Logo · quatre teintes, chacune sur le fond clair et sur le fond nuit'))
+          note=('titreLogoTeintes', 'Logo · quatre teintes, sur fond clair et fond nuit · A retenue pour les deux thèmes'))
