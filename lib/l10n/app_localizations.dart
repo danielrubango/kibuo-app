@@ -2360,6 +2360,12 @@ abstract class AppLocalizations {
   /// **'Date'**
   String get entryDate;
 
+  /// Entry, a debt operation and a repayment: the time of the operation, touched on its own (PRODUCT, 29 November 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure'**
+  String get entryTime;
+
   /// Entry: entryFees
   ///
   /// In fr, this message translates to:

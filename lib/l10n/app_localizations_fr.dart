@@ -1399,6 +1399,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get entryDate => 'Date';
 
   @override
+  String get entryTime => 'Heure';
+
+  @override
   String get entryFees => 'Frais';
 
   @override

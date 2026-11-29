@@ -9,6 +9,7 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/kit/amount_sheet.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
+import 'package:kibuo/ui/kit/clock.dart';
 import 'package:kibuo/ui/kit/confirm_sheet.dart';
 import 'package:kibuo/ui/kit/fields.dart';
 import 'package:kibuo/ui/kit/form_top_bar.dart';
@@ -650,14 +651,33 @@ class _RepaySheetState extends State<_RepaySheet> {
     );
     if (picked != null) {
       setState(() {
-        // Today keeps its time, like any operation; another day, midnight.
+        // Today keeps its time, like any operation; another day starts
+        // from noon, as in the entry (PRODUCT, 29 November 2026).
         final today =
             picked.year == now.year &&
             picked.month == now.month &&
             picked.day == now.day;
-        _date = today ? now : picked;
+        _date = today
+            ? now
+            : DateTime(picked.year, picked.month, picked.day, 12);
       });
     }
+  }
+
+  /// The time alone: the clock (PRODUCT, 29 November 2026). A repayment
+  /// never moves into the future.
+  Future<void> _pickTime() async {
+    final time = await showKibuoClock(context, TimeOfDay.fromDateTime(_date));
+    if (time == null || !mounted) return;
+    final now = widget.now();
+    final picked = DateTime(
+      _date.year,
+      _date.month,
+      _date.day,
+      time.hour,
+      time.minute,
+    );
+    setState(() => _date = picked.isAfter(now) ? now : picked);
   }
 
   Future<void> _pickRate() async {
@@ -819,6 +839,11 @@ class _RepaySheetState extends State<_RepaySheet> {
                   ? l.entryToday
                   : _upper(DateFormat.MMMd(lang).format(_date)),
               onTap: _pickDate,
+            ),
+            ValueRow(
+              label: l.entryTime,
+              value: DateFormat.Hm(lang).format(_date),
+              onTap: _pickTime,
             ),
             if (_converts)
               ValueRow(

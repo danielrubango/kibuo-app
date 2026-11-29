@@ -8,6 +8,8 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/accounts/account_form_screen.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
+import 'package:kibuo/ui/kit/clock.dart';
+import 'package:kibuo/ui/kit/fields.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/lock/protect_sheet.dart';
 import 'package:kibuo/ui/money/money_format.dart';
@@ -571,6 +573,9 @@ class _DebtOperationSheet extends StatefulWidget {
 
 class _DebtOperationSheetState extends State<_DebtOperationSheet> {
   List<AccountInfo> _accounts = const [];
+
+  /// Every account with its balance, for the floor.
+  List<AccountInfo> _all = const [];
   late String _account = widget.t.accountId;
   late DateTime _date = widget.t.date.toLocal();
 
@@ -584,12 +589,43 @@ class _DebtOperationSheetState extends State<_DebtOperationSheet> {
     final all = await widget.data.accounts.accounts();
     final mine = all.where((a) => a.id == widget.t.accountId).firstOrNull;
     if (!mounted) return;
-    setState(
-      () => _accounts = [
+    setState(() {
+      _all = all;
+      _accounts = [
         for (final a in all)
           if (mine == null || a.currency == mine.currency) a,
-      ],
+      ];
+    });
+  }
+
+  /// Moved to another account, the operation follows the floor, as in the
+  /// entry (PRODUCT, 29 November 2026).
+  OverdraftRefusal? get _refusal {
+    final t = widget.t;
+    final change = effectsOf(t)[t.accountId] ?? 0;
+    return checkOverdraft(
+      accounts: _all,
+      after: {_account: change},
+      date: _date.toUtc(),
+      before: effectsOf(t),
+      beforeDate: t.date,
     );
+  }
+
+  /// The time alone: the clock (PRODUCT, 29 November 2026). A saved
+  /// operation never moves into the future.
+  Future<void> _pickTime() async {
+    final time = await showKibuoClock(context, TimeOfDay.fromDateTime(_date));
+    if (time == null || !mounted) return;
+    final now = DateTime.now();
+    final picked = DateTime(
+      _date.year,
+      _date.month,
+      _date.day,
+      time.hour,
+      time.minute,
+    );
+    setState(() => _date = picked.isAfter(now) ? now : picked);
   }
 
   Future<void> _pickAccount() async {
@@ -644,6 +680,7 @@ class _DebtOperationSheetState extends State<_DebtOperationSheet> {
     final lang = Localizations.localeOf(context).languageCode;
     final name =
         _accounts.where((a) => a.id == _account).firstOrNull?.name ?? '';
+    final refusal = _refusal;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -659,12 +696,34 @@ class _DebtOperationSheetState extends State<_DebtOperationSheet> {
               value: DateFormat.yMMMd(lang).format(_date),
               onTap: _pickDate,
             ),
+            SettingsRow(
+              label: l.entryTime,
+              value: DateFormat.Hm(lang).format(_date),
+              onTap: _pickTime,
+            ),
           ],
         ),
+        if (refusal case final refusal?) ...[
+          const SizedBox(height: 8),
+          RefusalLine(
+            text: refusal.account.id == _account
+                ? l.overdraftAvailable(
+                    context.money(refusal.available),
+                    refusal.account.name,
+                  )
+                : l.overdraftWouldGo(
+                    refusal.account.name,
+                    context.money(refusal.after),
+                  ),
+          ),
+        ],
         const SizedBox(height: 8),
         HelpText(l.debtOpLocked),
         const SizedBox(height: 16),
-        KibuoButton(label: l.entrySave, onPressed: _save),
+        KibuoButton(
+          label: l.entrySave,
+          onPressed: refusal == null ? _save : null,
+        ),
       ],
     );
   }
