@@ -101,7 +101,7 @@ void main() {
     expect([for (final t in await repo.all()) t.id], [newer, older]);
   });
 
-  test('the account’s balance follows its operations from its date', () async {
+  test('the account’s balance follows all its operations', () async {
     await expense(paid: const Money(1400000, 'CDF'), rate: rate, fees: 20);
     await expense(kind: EntryKind.income, paid: const Money(1000, 'USD'));
     await expense(
@@ -110,11 +110,10 @@ void main() {
     );
 
     final account = (await accounts.accounts()).single;
-    expect(
-      account.balance,
-      const Money(12000 - 520 + 1000, 'USD'),
-      reason: 'the one before the starting date does not count',
-    );
+    // Before the starting date too: the start moves back to it (PRODUCT,
+    // 29 November 2026).
+    expect(account.balance, const Money(12000 - 520 + 1000 - 99, 'USD'));
+    expect(account.openingDate, DateTime.utc(2026, 10, 20));
   });
 
   test('a currency used to pay stays among the user’s currencies', () async {
@@ -213,7 +212,7 @@ void main() {
     });
 
     test(
-      'before the receiving account’s start, it changes only the sender',
+      'before the receiving account’s start, it reaches it all the same',
       () async {
         final late = await accounts.create(
           name: 'Rawbank',
@@ -231,11 +230,7 @@ void main() {
 
         final b = await balances();
         expect(b[mpesa], const Money(7000, 'USD'));
-        expect(
-          b[late],
-          const Money(10000, 'USD'),
-          reason: 'counted in its start',
-        );
+        expect(b[late], const Money(15000, 'USD'));
       },
     );
   });

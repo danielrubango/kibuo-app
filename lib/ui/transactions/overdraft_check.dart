@@ -29,8 +29,9 @@ class OverdraftRefusal {
 
 /// Checks replacing [before] (an operation dated [beforeDate], or nothing)
 /// by [after] (dated [date]) against today's balances. Only a change that
-/// lowers an account is checked, so money can always come in; an operation
-/// dated before an account's start doesn't touch it.
+/// lowers an account is checked, so money can always come in. Whatever its
+/// date, an operation counts in its account, as in its balance (PRODUCT,
+/// 29 November 2026).
 OverdraftRefusal? checkOverdraft({
   required List<AccountInfo> accounts,
   required Map<String, int> after,
@@ -40,9 +41,7 @@ OverdraftRefusal? checkOverdraft({
 }) {
   for (final account in accounts) {
     int counted(Map<String, int> effects, DateTime? when) =>
-        when == null || when.isBefore(account.openingDate)
-        ? 0
-        : effects[account.id] ?? 0;
+        when == null ? 0 : effects[account.id] ?? 0;
     final undone = counted(before, beforeDate);
     final done = counted(after, date);
     if (done - undone >= 0) continue;

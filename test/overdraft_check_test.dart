@@ -93,14 +93,16 @@ void main() {
     expect(r!.account.id, 'savings', reason: 'it would end at −20 \$');
   });
 
-  test('before the account’s start, an operation does not touch it', () {
+  test('before the account’s start, an operation counts like any other', () {
+    // PRODUCT, 29 November 2026: whatever its date, it is in the balance,
+    // so the floor holds for it too.
     expect(
       checkOverdraft(
         accounts: [account('mpesa', 0)],
         after: {'mpesa': -6000},
         date: DateTime.utc(2026, 10, 20),
       ),
-      isNull,
+      isNotNull,
     );
   });
 }

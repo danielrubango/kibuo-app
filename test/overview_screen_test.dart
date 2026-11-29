@@ -243,8 +243,9 @@ void main() {
   testWidgets('I open Patrimoine: what I have, and what each account did', (
     tester,
   ) async {
-    // Cash opens just after midnight: what it paid earlier that night is
-    // not in its balance, so not in the worth nor among the accounts.
+    // Cash opens just after midnight: what it paid earlier that night
+    // counts all the same, in its balance, the worth and the accounts
+    // (PRODUCT, 29 November 2026).
     final cash = await data.accounts.create(
       name: 'Cash',
       type: AccountType.cash,
@@ -276,11 +277,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Patrimoine'));
     await tester.pumpAndSettle();
-    expect(find.text('Cash'), findsNothing);
-    // 2 × 1 000 $ opened, +1 200 $ of salary, −500 $ of taxi, −2 $ of fees.
-    // The total, and all of it available: no project, no debt.
-    expect(textPlain('2 698,00 \$'), findsNWidgets(2));
-    expect(find.textContaining('+698,00'), findsOneWidget);
+    expect(find.text('Cash'), findsOneWidget);
+    expect(textPlain('−10,00 \$'), findsOneWidget);
+    // 2 × 1 000 $ opened, +1 200 $ of salary, −500 $ of taxi, −2 $ of fees,
+    // −10 $ from Cash. The total, and all of it available: no project, no
+    // debt.
+    expect(textPlain('2 688,00 \$'), findsNWidgets(2));
+    expect(find.textContaining('+688,00'), findsOneWidget);
     expect(find.textContaining('ce mois-ci'), findsOneWidget);
     // Rawbank: the salary and the transfer in; M-Pesa: the taxi, the
     // transfer out and its fees.
