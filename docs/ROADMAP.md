@@ -16,6 +16,7 @@ kibuo sort tôt sur Google Play, puis s'enrichit version par version :
 **Les numéros de version** (décidé le 26 novembre 2026) :
 
 - Pendant le test fermé, les paquets sont des `v0.1.0-alpha-N` ; dès qu'on y ajoute une nouveauté (par exemple l'Aperçu), ils deviennent des `v0.1.0-beta-N`. Ce qui est prêt au passage en production sort en `v0.1.0`.
+- Les versions 0.2 à 0.5 ci-dessous sont des lots de nouveautés : tant que la 0.1 n'est pas publiée, ils sortent dans les paquets `v0.1.0-beta-N`, sans changer le numéro (rappel du propriétaire, 29 novembre 2026).
 - Après la production : `v0.2.0`, `v0.3.0`… avec les nouveautés suivantes.
 - Quand kibuo est stable : `v1.0.0`, avec le site en Laravel et le Compte kibuo dans le cloud.
 
@@ -142,7 +143,9 @@ Commencée pendant le test fermé (26 novembre 2026). Le propriétaire a décid�
 
 ## Version 0.4 : Thème sombre
 
-- [ ] Toutes les maquettes en sombre, puis le choix clair, sombre ou réglage du téléphone ([backlog/theme-sombre.md](backlog/theme-sombre.md))
+- [ ] Le démarrage revu : sans écran noir, l'accueil prêt, une transition du logo à l'accueil (29 novembre 2026)
+- [ ] Les teintes du logo et la palette sombre, sur le canvas
+- [ ] Toute l'app en sombre, puis le réglage « Apparence » : clair, sombre ou comme le téléphone ([backlog/theme-sombre.md](backlog/theme-sombre.md))
 
 ## Version 0.5 : Accompagner
 
