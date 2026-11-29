@@ -6742,7 +6742,7 @@ abstract class AppLocalizations {
   /// Privacy policy (À propos).
   ///
   /// In fr, this message translates to:
-  /// **'Une sauvegarde est un fichier que vous rangez où vous voulez. Avec un mot de passe, elle est chiffrée ; sans mot de passe, quiconque a le fichier peut la lire. Rangée dans un service en ligne ou partagée, elle suit les règles de ce service.'**
+  /// **'Une sauvegarde est un fichier que vous rangez où vous voulez. Avec un mot de passe, elle est chiffrée ; sans mot de passe, quiconque a le fichier peut la lire. Rangée dans un service en ligne ou partagée, elle suit les règles de ce service. Un export CSV n’est jamais chiffré : quiconque a le fichier peut le lire.'**
   String get privacyBackupsBody;
 
   /// Privacy policy (À propos).
@@ -8136,6 +8136,246 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Dépensé, Reçu et Épargne en'**
   String get followShownAs;
+
+  /// CSV export (canvas ExportCSV): the screen's title, and its line on Sauvegarde and Réglages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter en CSV'**
+  String get exportTitle;
+
+  /// CSV export: the period's section title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Période'**
+  String get exportPeriod;
+
+  /// CSV export: every operation, since the first.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout'**
+  String get exportAll;
+
+  /// CSV export: the budget year.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette année'**
+  String get exportThisYear;
+
+  /// CSV export: the budget month.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce mois-ci'**
+  String get exportThisMonth;
+
+  /// CSV export: a custom period, from « Du » to « Au ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir…'**
+  String get exportChoose;
+
+  /// CSV export: under « Tout », the first line's day (« 1er septembre 2026 »).
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis le {date}'**
+  String exportSince(String date);
+
+  /// CSV export: how many operations a period holds.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune opération} =1{1 opération} other{{count} opérations}}'**
+  String exportOperations(int count);
+
+  /// CSV export: the accounts' section title, and their sheet's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes'**
+  String get exportAccounts;
+
+  /// CSV export: no account chosen, all of them.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tous les comptes'**
+  String get exportAllAccounts;
+
+  /// CSV export: under « Tous les comptes ».
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 compte} other{{count} comptes}}'**
+  String exportAccountsCount(int count);
+
+  /// CSV export: under the chosen accounts' names.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 compte sur {total}} other{{count} comptes sur {total}}}'**
+  String exportAccountsOf(int count, int total);
+
+  /// CSV export, accounts sheet: the archived accounts' group.
+  ///
+  /// In fr, this message translates to:
+  /// **'Archivés'**
+  String get exportArchived;
+
+  /// CSV export: the drafts and notes section title.
+  ///
+  /// In fr, this message translates to:
+  /// **'À inclure'**
+  String get exportInclude;
+
+  /// CSV export: a switch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les brouillons'**
+  String get exportDrafts;
+
+  /// CSV export: under « Les brouillons ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Marqués « Brouillon » dans le fichier'**
+  String get exportDraftsHelp;
+
+  /// CSV export: a switch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les notes'**
+  String get exportNotes;
+
+  /// CSV export: under « Les notes ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Une colonne de plus'**
+  String get exportNotesHelp;
+
+  /// CSV export: the line under the cards.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un fichier .csv qui s’ouvre dans Excel ou Google Sheets. Il ne sert pas à restaurer : pour cela, faites une sauvegarde.'**
+  String get exportInfo;
+
+  /// CSV export: the button at the bottom.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucune opération à exporter} =1{Exporter 1 opération} other{Exporter {count} opérations}}'**
+  String exportButton(int count);
+
+  /// CSV export: the message once the file is shared.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 opération exportée} other{{count} opérations exportées}}'**
+  String exportDone(int count);
+
+  /// CSV export: the message when the file could not be shared.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’export n’a pas pu se faire.'**
+  String get exportFailed;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date'**
+  String get csvDate;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Heure'**
+  String get csvTime;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type'**
+  String get csvType;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compte'**
+  String get csvAccount;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Catégorie'**
+  String get csvCategory;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sous-catégorie'**
+  String get csvSubcategory;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant'**
+  String get csvAmount;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Devise'**
+  String get csvCurrency;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais'**
+  String get csvFees;
+
+  /// CSV file: a column's title, the other side of a transfer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre compte'**
+  String get csvOtherAccount;
+
+  /// CSV file: a column's title, the amount in the main currency (« Montant en CDF »).
+  ///
+  /// In fr, this message translates to:
+  /// **'Montant en {code}'**
+  String csvAmountIn(String code);
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Note'**
+  String get csvNote;
+
+  /// CSV file: a column's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Statut'**
+  String get csvStatus;
+
+  /// CSV file: a line's type.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépense'**
+  String get csvExpense;
+
+  /// CSV file: a line's type.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenu'**
+  String get csvIncome;
+
+  /// CSV file: a line's type.
+  ///
+  /// In fr, this message translates to:
+  /// **'Transfert'**
+  String get csvTransfer;
+
+  /// CSV file: a line's type, an account's starting balance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde de départ'**
+  String get csvOpening;
+
+  /// CSV file: a draft's status.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get csvDraft;
 }
 
 class _AppLocalizationsDelegate

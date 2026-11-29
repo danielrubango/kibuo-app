@@ -205,4 +205,4 @@ class PrivacyPolicyScreen extends StatelessWidget {
 }
 
 /// The day the privacy policy was last changed.
-const privacyPolicyDate = '2026-11-26';
+const privacyPolicyDate = '2026-11-29';

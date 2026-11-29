@@ -97,7 +97,7 @@ Rien n'est codé avant la fin de cette phase.
 - [x] Sauvegarde manuelle
 - [x] Restauration par remplacement, dont « J'ai une sauvegarde » au premier écran du premier lancement
 - [x] Sauvegardes automatiques optionnelles, dont leur interrupteur à l'étape 4 du premier lancement
-- [ ] Export CSV (déplacé en version 0.3)
+- [x] Export CSV (déplacé en version 0.3, livré le 29 novembre 2026)
 
 ## Version 0.1 : première publication sur Google Play
 
@@ -137,7 +137,7 @@ Commencée pendant le test fermé (26 novembre 2026). Le propriétaire a décid�
 
 ## Version 0.3 : Vos données, ailleurs
 
-- [ ] Export CSV (planche `ExportCSV`)
+- [x] Export CSV (planche `ExportCSV`, 29 novembre 2026)
 - [ ] Envoyer une sauvegarde ailleurs (Drive, WhatsApp, e-mail) ([backlog/partage-sauvegarde.md](backlog/partage-sauvegarde.md))
 
 ## Version 0.4 : Thème sombre

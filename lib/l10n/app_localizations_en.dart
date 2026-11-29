@@ -4319,7 +4319,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyBackupsBody =>
-      'A backup is a file you store wherever you like. With a password, it is encrypted; without one, anyone who has the file can read it. Stored in an online service or shared, it follows that service’s rules.';
+      'A backup is a file you store wherever you like. With a password, it is encrypted; without one, anyone who has the file can read it. Stored in an online service or shared, it follows that service’s rules. A CSV export is never encrypted: anyone who has the file can read it.';
 
   @override
   String get privacyCopyTitle => 'The system’s copy';
@@ -5286,4 +5286,171 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get followShownAs => 'Spent, Received and Savings as';
+
+  @override
+  String get exportTitle => 'Export to CSV';
+
+  @override
+  String get exportPeriod => 'Period';
+
+  @override
+  String get exportAll => 'All';
+
+  @override
+  String get exportThisYear => 'This year';
+
+  @override
+  String get exportThisMonth => 'This month';
+
+  @override
+  String get exportChoose => 'Choose…';
+
+  @override
+  String exportSince(String date) {
+    return 'Since $date';
+  }
+
+  @override
+  String exportOperations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count operations',
+      one: '1 operation',
+      zero: 'No operations',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportAccounts => 'Accounts';
+
+  @override
+  String get exportAllAccounts => 'All accounts';
+
+  @override
+  String exportAccountsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accounts',
+      one: '1 account',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportAccountsOf(int count, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accounts of $total',
+      one: '1 account of $total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportArchived => 'Archived';
+
+  @override
+  String get exportInclude => 'Include';
+
+  @override
+  String get exportDrafts => 'Drafts';
+
+  @override
+  String get exportDraftsHelp => 'Marked “Draft” in the file';
+
+  @override
+  String get exportNotes => 'Notes';
+
+  @override
+  String get exportNotesHelp => 'One more column';
+
+  @override
+  String get exportInfo =>
+      'A .csv file that opens in Excel or Google Sheets. It can’t be restored: for that, make a backup.';
+
+  @override
+  String exportButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Export $count operations',
+      one: 'Export 1 operation',
+      zero: 'No operations to export',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String exportDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count operations exported',
+      one: '1 operation exported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportFailed => 'The export could not be made.';
+
+  @override
+  String get csvDate => 'Date';
+
+  @override
+  String get csvTime => 'Time';
+
+  @override
+  String get csvType => 'Type';
+
+  @override
+  String get csvAccount => 'Account';
+
+  @override
+  String get csvCategory => 'Category';
+
+  @override
+  String get csvSubcategory => 'Subcategory';
+
+  @override
+  String get csvAmount => 'Amount';
+
+  @override
+  String get csvCurrency => 'Currency';
+
+  @override
+  String get csvFees => 'Fees';
+
+  @override
+  String get csvOtherAccount => 'Other account';
+
+  @override
+  String csvAmountIn(String code) {
+    return 'Amount in $code';
+  }
+
+  @override
+  String get csvNote => 'Note';
+
+  @override
+  String get csvStatus => 'Status';
+
+  @override
+  String get csvExpense => 'Expense';
+
+  @override
+  String get csvIncome => 'Income';
+
+  @override
+  String get csvTransfer => 'Transfer';
+
+  @override
+  String get csvOpening => 'Opening balance';
+
+  @override
+  String get csvDraft => 'Draft';
 }

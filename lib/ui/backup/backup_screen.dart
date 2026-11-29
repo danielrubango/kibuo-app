@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:kibuo/data/backup_service.dart';
+import 'package:kibuo/data/export_source.dart';
 import 'package:kibuo/domain/backup/backup_rules.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/backup/auto_backup.dart';
@@ -9,6 +10,7 @@ import 'package:kibuo/ui/backup/auto_backup_task.dart';
 import 'package:kibuo/ui/backup/backup_files.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
 import 'package:kibuo/ui/backup/backup_sheet.dart';
+import 'package:kibuo/ui/backup/export_screen.dart';
 import 'package:kibuo/ui/backup/password_sheet.dart';
 import 'package:kibuo/ui/backup/restore_sheet.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
@@ -20,7 +22,8 @@ import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
 /// Plus › Sauvegarde (canvas Sauvegarde): the mint card with the last date
 /// and « Sauvegarder maintenant », then « Sauvegarde automatique » and the
-/// folder in one card, then « Restaurer une sauvegarde ».
+/// folder in one card, then « Restaurer une sauvegarde », then the green
+/// « Exporter en CSV ».
 class BackupScreen extends StatefulWidget {
   const BackupScreen({
     super.key,
@@ -30,6 +33,7 @@ class BackupScreen extends StatefulWidget {
     this.restore,
     this.files,
     this.schedule = scheduleAutoBackup,
+    this.export,
   });
 
   final BackupService service;
@@ -44,6 +48,9 @@ class BackupScreen extends StatefulWidget {
 
   /// Where the backup to restore is chosen.
   final BackupFiles? files;
+
+  /// What « Exporter en CSV » reads; none, no line (PRODUCT: Export CSV).
+  final ExportSource? export;
 
   @override
   State<BackupScreen> createState() => _BackupScreenState();
@@ -264,6 +271,19 @@ class _BackupScreenState extends State<BackupScreen> {
                           onPressed: _restore,
                         ),
                       ],
+                    ),
+                  ),
+                ],
+                if (widget.export case final source?) ...[
+                  const SizedBox(height: 12),
+                  // Canvas Sauvegarde: a green link under the cards.
+                  ActionUnderCard(
+                    label: l.exportTitle,
+                    color: KibuoColors.accent,
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ExportScreen(source: source),
+                      ),
                     ),
                   ),
                 ],

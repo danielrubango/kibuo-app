@@ -10,6 +10,7 @@ import 'package:kibuo/data/category_repository.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/debt_repository.dart';
+import 'package:kibuo/data/export_source.dart';
 import 'package:kibuo/data/hint_store.dart';
 import 'package:kibuo/data/long_amounts_store.dart';
 import 'package:kibuo/data/month_start_store.dart';
@@ -347,10 +348,14 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   Future<void> _openBackup() async {
     final backups = _entryData(context)?.backups;
     if (backups == null) return;
+    final db = KibuoData.maybeOf(context);
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) =>
-            BackupScreen(service: backups, restore: _restoreTools()),
+        builder: (_) => BackupScreen(
+          service: backups,
+          restore: _restoreTools(),
+          export: db == null ? null : ExportSource(db),
+        ),
       ),
     );
   }

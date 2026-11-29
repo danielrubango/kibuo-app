@@ -4,6 +4,7 @@ import 'package:kibuo/data/account_repository.dart';
 import 'package:kibuo/data/backup_service.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
+import 'package:kibuo/data/export_source.dart';
 import 'package:kibuo/data/first_launch_store.dart';
 import 'package:kibuo/data/long_amounts_store.dart';
 import 'package:kibuo/data/month_start_store.dart';
@@ -13,6 +14,7 @@ import 'package:kibuo/domain/money/long_amounts.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/accounts/account_types_screen.dart';
 import 'package:kibuo/ui/backup/backup_screen.dart';
+import 'package:kibuo/ui/backup/export_screen.dart';
 import 'package:kibuo/ui/backup/restore_sheet.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/design_system_screen.dart';
@@ -182,8 +184,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
             SettingsRow(
               label: l.settingsBackup,
               onTap: () => _push(
-                BackupScreen(service: backups, restore: widget.restore),
+                BackupScreen(
+                  service: backups,
+                  restore: widget.restore,
+                  export: ExportSource(db),
+                ),
               ),
+            ),
+            // Shown from version 0.3 (PRODUCT, canvas Reglages).
+            SettingsRow(
+              label: l.exportTitle,
+              onTap: () => _push(ExportScreen(source: ExportSource(db))),
             ),
           ],
         ),
