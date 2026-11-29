@@ -130,6 +130,7 @@ Décidé le 23 novembre 2026 :
 - Une dette garde sa propre devise ; un remboursement depuis un compte dans une autre devise se convertit au taux du jour, corrigeable, puis figé, comme une dépense.
 - La personne est un nom tapé librement, avec les noms déjà utilisés proposés en tapant.
 - Un remboursement ne dépasse jamais le reste dû (pré-rempli) ; atteindre le reste solde la dette.
+- L'opération d'une dette (« Emprunté à … », « Remboursé à … ») se modifie dans sa petite feuille : son compte (de la même devise), sa date au calendrier, et une ligne « Heure » qui ouvre l'horloge seule ; changer de compte suit la règle du découvert, comme dans la saisie (propriétaire, 29 novembre 2026 ; avant, ni l'heure ni le découvert). Rembourser montre aussi une ligne « Heure » sous la date, et un autre jour qu'aujourd'hui propose 12:00, comme la saisie (écart à la planche RembourserV3, accepté le 29 novembre 2026).
 - Une dette ancienne s'enregistre sans compte (interrupteur éteint) : seul le reste dû est noté ; ses remboursements peuvent sortir d'un compte.
 - Une nouvelle dette propose son compte comme la saisie : celui de la dernière entrée d'argent pour un emprunt, de la dernière sortie pour un prêt, sinon le plus utilisé sur 90 jours (propriétaire, 29 novembre 2026).
 - Le rappel d'une dette est la même ligne « Rappel » que pour les récurrences (par défaut, Aucun, le jour même, 1, 2, 3, 7 jours).
