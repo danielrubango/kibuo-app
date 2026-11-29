@@ -43,6 +43,7 @@ No agent attribution in commits or pull requests: no `Co-Authored-By` line namin
 - [docs/adr/](docs/adr/): before touching storage, currencies, backups, security or sync.
 - [docs/backlog/](docs/backlog/): when a request belongs after the V1, or to record one that does.
 - [docs/ROADMAP.md](docs/ROADMAP.md): the phases and their boxes.
+- [docs/CAS-PARTICULIERS.md](docs/CAS-PARTICULIERS.md): before testing a change to balances, dates, currencies or debts; each edge case and the test that covers it.
 
 ## Commands
 

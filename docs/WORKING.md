@@ -60,6 +60,10 @@ Le design se fait sur un artifact « Design » de claude.ai, `https://claude.ai/
 
 Les commandes exactes (lancer l'émulateur, construire, installer, l'utilisateur d'essai) sont dans [AGENTS.md](../AGENTS.md).
 
+### Lire le téléphone du propriétaire
+
+Pour comprendre un chiffre qu'il voit, avec son accord : il déverrouille son téléphone et ouvre kibuo lui-même (ne jamais taper ses codes), puis `DEVICE=abe5999d tool/emu.sh texts`, en lecture seule (aucune saisie, rien d'enregistré), et l'écran remis où on l'a trouvé. Une version d'essai ne s'installe pas par-dessus celle de Google Play (signatures différentes) : Android refuse, et on ne désinstalle jamais. Ainsi trouvé le 29 novembre 2026 : le départ des comptes à minuit en temps universel ([CAS-PARTICULIERS.md](CAS-PARTICULIERS.md)).
+
 ### Avec deux appareils branchés
 
 Chaque commande `adb` prend `-s emulator-5554` ou `-s abe5999d`.

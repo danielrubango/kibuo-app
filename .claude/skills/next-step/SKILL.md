@@ -22,7 +22,7 @@ Done when the new branch is checked out.
 
 ## 3. Prove
 
-For critical logic (balances, conversions, recurrences, backup and restore, migrations), write the test first and watch it go _red_ for the expected reason. For interface work, write the on-device checklist. For design work, list the screens and states to be shown.
+For critical logic (balances, conversions, recurrences, backup and restore, migrations), write the test first and watch it go _red_ for the expected reason. Name the edge cases of `docs/CAS-PARTICULIERS.md` the step touches; each gets a test, and a new case found on the way joins the list. For interface work, write the on-device checklist. For design work, list the screens and states to be shown.
 
 Done when every behaviour in the step has a red test, a checklist line or a listed state.
 
