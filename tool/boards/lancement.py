@@ -9,6 +9,7 @@ tool/capture_screens_test.dart (780 × 1688), and home.png, the Accueil of
 variant DemarrerA rendered at twice its size (see the README of this folder).
 """
 import base64
+import math
 import os
 import sys
 
@@ -319,45 +320,105 @@ def demarrer_c():
 BOX = 281.6 * W / 411.43  # the start screen's logo box, as in demarrage.py
 CX, CY = W / 2, H / 2
 BANDS = [(0, 92), (92, 250), (250, 640), (640, 760), (760, H)]
+LOOP = 5.0
+
+# The logo's geometry (lib/ui/brand/kibuo_mark.dart), in its 96 units.
+COIN_R, COIN_Y, SLOT_TOP = 10.0, 27.0, 35.0
 
 
-def data(path, kind):
-    return f'data:image/{kind};base64,' + base64.b64encode(open(path, 'rb').read()).decode()
+def data(path):
+    """A PNG as a data URL."""
+    return 'data:image/png;base64,' + base64.b64encode(open(path, 'rb').read()).decode()
 
 
-def logo():
-    """The piggy bank with its coin, which drops into the slot (class coin)
-    while the body squashes a little (class body)."""
+def coin_y(t):
+    """The coin's centre, t seconds into the loop: at rest as in the logo,
+    it lifts 7 units, then falls 29 as under gravity, deep enough that its
+    edge is gone into the slot too (revised with the owner, 30 November
+    2026: the coin must really go into the piggy bank)."""
+    if t <= 1.30:
+        return COIN_Y
+    if t <= 1.55:
+        x = (t - 1.30) / .25
+        return COIN_Y - 7 * (1 - (1 - x) ** 3)
+    if t <= 1.85:
+        x = (t - 1.55) / .30
+        return COIN_Y - 7 + 29 * x * x
+    return COIN_Y + 22
+
+
+def chord(cy):
+    """The coin's width along the top of the slot, where the app draws its
+    edge (KibuoMarkPainter, « the coin's edge along the slot »): the slot's
+    lip follows the coin, which goes in under it."""
+    dy = SLOT_TOP - cy
+    return 2 * math.sqrt(COIN_R ** 2 - dy ** 2) if abs(dy) < COIN_R else 0.0
+
+
+def squash(t):
+    """The piggy bank takes the coin: 3 % wider and 4 % lower from its base,
+    then round again, as at the start."""
+    def ease(x):
+        return x * x * (3 - 2 * x)
+    if t <= 1.80 or t >= 2.08:
+        return 0.0
+    if t <= 1.92:
+        return ease((t - 1.80) / .12)
+    return 1 - ease((t - 1.92) / .16)
+
+
+def keyframes(name, value, start=1.25, end=2.15, step=.025):
+    """A keyframe every [step] seconds of the loop from [start] to [end],
+    from [value] (a CSS transform), held before and after."""
+    times = [0.0] + [start + k * step for k in range(round((end - start) / step) + 1)] + [LOOP]
+    return f'@keyframes {name}{{' + ''.join(f'{100 * t / LOOP:.2f}%{{transform:{value(t)}}}' for t in times) + '}'
+
+
+def mark_svg(t=None, size=BOX, view='0 0 96 96', style=None):
+    """The logo, animated (t None) or still at t seconds."""
     ink, coin, mint = C['ink'], C['coin'], C['mint']
-    return (f'<svg viewBox="0 0 96 96" width="{BOX:.1f}" height="{BOX:.1f}" style="position: absolute; '
-            f'left: {CX - BOX / 2:.1f}px; top: {CY - BOX / 2:.1f}px; overflow: visible">'
-            f'<circle class="body loop" cx="48" cy="48" r="25" fill="{mint}"/>'
-            f'<clipPath id="slot"><rect x="0" y="0" width="96" height="35"/></clipPath>'
-            f'<g clip-path="url(#slot)"><g class="coin loop"><circle cx="48" cy="27" r="10" fill="{coin}"/>'
-            f'<circle cx="48" cy="27" r="10" fill="none" stroke="{ink}" stroke-width="2.5"/>'
-            f'<line x1="45" y1="28.5" x2="51" y2="28.5" stroke="{ink}" stroke-opacity=".45" stroke-width="1.8" '
-            f'stroke-linecap="round"/></g></g>'
-            f'<rect x="37" y="35" width="22" height="5" rx="2.5" fill="{ink}"/></svg>')
+    if t is None:
+        body, move, lip = 'class="body loop"', 'class="coin loop"', 'class="lip loop"'
+    else:
+        s = squash(t)
+        body = (f'transform="translate(48 73) scale({1 + .03 * s:.4f} {1 - .04 * s:.4f}) translate(-48 -73)"')
+        move = f'transform="translate(0 {coin_y(t) - COIN_Y:.3f})"'
+        lip = f'transform="translate(48 0) scale({chord(coin_y(t)) / 20:.4f} 1) translate(-48 0)"'
+    place_at = style or (f'position: absolute; left: {CX - BOX / 2:.1f}px; top: {CY - BOX / 2:.1f}px; overflow: visible')
+    clip = f'slot{"" if t is None else str(round(t * 1000))}'
+    return (f'<svg viewBox="{view}" width="{size:.1f}" height="{size:.1f}" style="{place_at}">'
+            f'<circle {body} cx="48" cy="48" r="25" fill="{mint}"/>'
+            f'<clipPath id="{clip}"><rect x="0" y="0" width="96" height="{SLOT_TOP:g}"/></clipPath>'
+            f'<g clip-path="url(#{clip})"><g {move}>'
+            f'<circle cx="48" cy="{COIN_Y:g}" r="{COIN_R:g}" fill="{coin}"/>'
+            f'<circle cx="48" cy="{COIN_Y:g}" r="{COIN_R:g}" fill="none" stroke="{ink}" stroke-width="2.5"/>'
+            f'<line x1="45" y1="{COIN_Y + 1.5:g}" x2="51" y2="{COIN_Y + 1.5:g}" stroke="{ink}" stroke-opacity=".45" '
+            f'stroke-width="1.8" stroke-linecap="round"/></g>'
+            f'<rect {lip} x="38" y="{SLOT_TOP - 1.25:g}" width="20" height="2.5" fill="{ink}"/></g>'
+            f'<rect x="37" y="{SLOT_TOP:g}" width="22" height="5" rx="2.5" fill="{ink}"/></svg>')
 
 
 def fin(title, step4, home_png, words=None):
-    """Step 4, « Commencer » touched: its content goes, the coin drops into
-    the piggy bank, then Accueil's blocks rise (transition A). 5 s, looping."""
+    """Step 4, « Commencer » touched: its content goes, the coin lifts and
+    drops into the piggy bank, which takes it, then Accueil's blocks rise
+    (transition A). 5 s, looping."""
     bands = ''.join(
-        f'<div class="rise loop" style="position: absolute; left: 0; top: {t}px; width: {W}px; height: {b - t}px; '
-        f'background-image: url({home_png}); background-size: {W}px {H}px; background-position: 0 -{t}px; '
-        f'animation-delay: {i * 80}ms"></div>' for i, (t, b) in enumerate(BANDS))
+        f'<div class="home rise loop" style="position: absolute; left: 0; top: {t}px; width: {W}px; height: {b - t}px; '
+        f'background-position: 0 -{t}px; animation-delay: {i * 80}ms"></div>' for i, (t, b) in enumerate(BANDS))
     line = (f'<b class="words loop" style="position: absolute; left: 0; right: 0; top: {CY + 92:.0f}px; text-align: center; '
             f'font-family: {DISPLAY}; font-size: 22px; color: {INK}">{words}</b>') if words else ''
-    css = ('.loop{animation-duration:5s;animation-iteration-count:infinite;animation-fill-mode:both}'
+    css = (f'.home{{background-image:url({home_png});background-size:{W}px {H}px;background-repeat:no-repeat}}'
+           '.loop{animation-duration:5s;animation-iteration-count:infinite;animation-fill-mode:both}'
            '@keyframes step{0%,16%{opacity:1}22%,94%{opacity:0}100%{opacity:1}}.step{animation-name:step}'
            '@keyframes mark{0%,18%{opacity:0;transform:scale(.96)}24%,52%{opacity:1;transform:scale(1)}'
            '58%,100%{opacity:0;transform:scale(.94)}}.mark{animation-name:mark}'
-           '@keyframes coin{0%,28%{transform:translateY(0)}40%,100%{transform:translateY(20px)}}'
-           '.coin{animation-name:coin;animation-timing-function:cubic-bezier(.5,0,.9,.6)}'
-           '@keyframes body{0%,39%{transform:scale(1,1)}42%{transform:scale(1.03,.96)}47%,100%{transform:scale(1,1)}}'
-           '.body{animation-name:body;transform-box:view-box;transform-origin:48px 73px}'
-           '@keyframes words{0%,40%{opacity:0;transform:translateY(6px)}45%,52%{opacity:1;transform:translateY(0)}'
+           + keyframes('coin', lambda t: f'translateY({coin_y(t) - COIN_Y:.3f}px)')
+           + '.coin{animation-name:coin;animation-timing-function:linear}'
+           + keyframes('lip', lambda t: f'scaleX({chord(coin_y(t)) / 20:.4f})')
+           + '.lip{animation-name:lip;animation-timing-function:linear;transform-box:view-box;transform-origin:48px 35px}'
+           + keyframes('body', lambda t: f'scale({1 + .03 * squash(t):.4f},{1 - .04 * squash(t):.4f})')
+           + '.body{animation-name:body;animation-timing-function:linear;transform-box:view-box;transform-origin:48px 73px}'
+           '@keyframes words{0%,41%{opacity:0;transform:translateY(6px)}46%,52%{opacity:1;transform:translateY(0)}'
            '58%,100%{opacity:0}}.words{animation-name:words}'
            '@keyframes rise{0%,55%{opacity:0;transform:translateY(18px)}62%,92%{opacity:1;transform:translateY(0)}'
            '97%,100%{opacity:0}}.rise{animation-name:rise;animation-timing-function:cubic-bezier(.2,.8,.2,1)}')
@@ -376,7 +437,7 @@ def fin(title, step4, home_png, words=None):
 </helmet>
 <div style="width: {W}px; height: {H}px; position: relative; overflow: hidden; background: {C["background"]}">
 <img class="step loop" src="{step4}" style="position: absolute; left: 0; top: 0; width: {W}px; height: {H}px">
-<div class="mark loop" style="position: absolute; inset: 0; transform-origin: {CX}px {CY}px">{logo()}</div>
+<div class="mark loop" style="position: absolute; inset: 0; transform-origin: {CX}px {CY}px">{mark_svg()}</div>
 {line}
 {bands}
 </div>
@@ -386,27 +447,67 @@ def fin(title, step4, home_png, words=None):
 '''
 
 
+FRAMES = [(1.30, 'au repos, comme le logo'), (1.47, 'elle se soulève'), (1.64, 'elle tombe'),
+          (1.73, 'elle passe sous le bord de la fente'), (1.80, 'presque dedans'),
+          (1.90, 'dedans : la tirelire s’aplatit'), (2.08, 'ronde à nouveau')]
+FRAME_W, STRIP_H = 150, 270
+
+
+def chute():
+    """The coin's fall, frame by frame, the top of the piggy bank enlarged."""
+    cells = ''.join(
+        f'<div style="width: {FRAME_W}px; display: flex; flex-direction: column; align-items: center; gap: 8px">'
+        f'<div style="flex: none; width: {FRAME_W}px; height: {FRAME_W}px; border-radius: 18px; background: {C["background"]}; '
+        f'overflow: hidden">{mark_svg(t, FRAME_W, "22 2 52 52", "display: block")}</div>'
+        f'<span style="font-size: 13px; font-weight: 600">{t - 1.30:.2f} s</span>'
+        f'<span style="font-size: 12px; line-height: 16px; color: {INK2}; text-align: center">{what}</span></div>'
+        for t, what in FRAMES)
+    width = len(FRAMES) * (FRAME_W + 12) + 28
+    return f'''<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>La chute de la pièce, image par image</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{{margin:0}}</style>
+</helmet>
+<div style="width: {width}px; height: {STRIP_H}px; box-sizing: border-box; padding: 20px; display: flex; gap: 12px; background: {C["surface"]}; color: {INK}; font-family: Inter, sans-serif">{cells}</div>
+</x-dc>
+</body>
+</html>
+''', width
+
+
 BOARDS = [
     ('LancementComptesA', 'A · le compte fait se range en ligne au-dessus, un nouveau formulaire s’ouvre dessous ; '
-                          'le taux sous le solde quand la devise n’est pas la principale', 0),
-    ('LancementComptesB', 'B · le premier compte comme aujourd’hui ; les autres en lignes, chacun fait dans sa page', 470),
-    ('LancementComptesBPage', 'B · « Ajouter un autre compte » : la page du nouveau compte, le taux sous le solde', 900),
-    ('DemarrerA', 'A · toute la liste, chaque pas se coche seul ; « Masquer » en bas', 0),
-    ('DemarrerB', 'B · un pas à la fois, avec son bouton ; « Plus tard » passe au suivant, ✕ masque', 470),
-    ('DemarrerC', 'C · les pas en petites cartes côte à côte, qui défilent', 940),
-    ('LancementFinA', 'A · la pièce tombe dans la tirelire, puis les blocs de l’accueil montent', 0),
-    ('LancementFinB', 'B · la même chose, avec « Tout est prêt » quand la pièce est tombée', 470),
+                          'le taux sous le solde quand la devise n’est pas la principale (non retenue)', 0),
+    ('LancementComptesB', 'B · le premier compte comme aujourd’hui ; les autres en lignes, chacun fait dans sa page '
+                          '(retenue)', 470),
+    ('LancementComptesBPage', 'B · « Ajouter un autre compte » : la page du nouveau compte, le taux sous le solde '
+                              '(retenue)', 900),
+    ('DemarrerA', 'A · toute la liste, chaque pas se coche seul ; « Masquer » en bas (retenue)', 0),
+    ('DemarrerB', 'B · un pas à la fois, avec son bouton ; « Plus tard » passe au suivant, ✕ masque (non retenue)', 470),
+    ('DemarrerC', 'C · les pas en petites cartes côte à côte, qui défilent (non retenue)', 940),
+    ('LancementFinA', 'A · la pièce tombe dans la tirelire, puis les blocs de l’accueil montent (non retenue)', 0),
+    ('LancementFinB', 'B · avec « Tout est prêt » quand la pièce est tombée (retenue ; chute revue le 30 novembre : '
+                      'la pièce se soulève, tombe et entre sous le bord de la fente)', 470),
 ]
 
 if __name__ == '__main__':
     project, folder = sys.argv[1], sys.argv[2]
-    step4 = data(os.path.join(folder, 'lancement_4.png'), 'png')
-    home_png = data(os.path.join(folder, 'home.png'), 'png')
+    step4 = data(os.path.join(folder, 'lancement_4.png'))
+    home_png = data(os.path.join(folder, 'home.png'))
+    strip, strip_w = chute()
     html = {
         'LancementComptesA': comptes_a(), 'LancementComptesB': comptes_b(), 'LancementComptesBPage': comptes_b_page(),
         'DemarrerA': demarrer_a(), 'DemarrerB': demarrer_b(), 'DemarrerC': demarrer_c(),
         'LancementFinA': fin('Fin du premier lancement · A', step4, home_png),
         'LancementFinB': fin('Fin du premier lancement · B', step4, home_png, 'Tout est prêt'),
+        'LancementChute': strip,
     }
     for name, page in html.items():
         write(project, name, page)
@@ -414,13 +515,16 @@ if __name__ == '__main__':
         # The two long accounts boards show the whole step, scrolled.
         heights = {'LancementComptesA': 1010, 'LancementComptesB': 900}
         rows = [(BOARDS[0:3], 20000, ('titreLancementComptes',
-                                       'Premier lancement · plusieurs comptes et leur taux (étape 3)')),
+                                       'Premier lancement · plusieurs comptes et leur taux (étape 3) · B retenue')),
                 (BOARDS[3:6], 21600, ('titreDemarrer',
-                                       'Accueil · « Pour bien démarrer », la carte des premiers pas')),
+                                       'Accueil · « Pour bien démarrer », la carte des premiers pas · A retenue')),
                 (BOARDS[6:8], 22900, ('titreLancementFin',
-                                       'Premier lancement · la fin, à « Commencer » (animées, en boucle toutes les 5 s)'))]
+                                       'Premier lancement · la fin, à « Commencer » · B retenue '
+                                       '(animées, en boucle toutes les 5 s)'))]
         for boards, y, note in rows:
             place(project, boards, y=y, note=note)
             for name, title, x in boards:
                 if name in heights:
                     place(project, [(name, title, x)], y=y, h=heights[name])
+        place(project, [('LancementChute', 'B · la chute de la pièce, image par image, le haut de la tirelire agrandi',
+                         940)], y=22900, w=strip_w, h=STRIP_H)
