@@ -763,6 +763,8 @@
   "@entryCategory": {"description": "Entry: entryCategory"},
   "entryDate": "Date",
   "@entryDate": {"description": "Entry: entryDate"},
+  "entryTime": "Heure",
+  "@entryTime": {"description": "Entry, a debt operation and a repayment: the time of the operation, touched on its own (PRODUCT, 29 November 2026)."},
   "entryFees": "Frais",
   "@entryFees": {"description": "Entry: entryFees"},
   "entryNone": "Aucun",

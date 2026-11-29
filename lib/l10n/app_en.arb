@@ -388,6 +388,7 @@
   "entryAccount": "Account",
   "entryCategory": "Category",
   "entryDate": "Date",
+  "entryTime": "Time",
   "entryFees": "Fees",
   "entryNone": "None",
   "entryChoose": "Choose",

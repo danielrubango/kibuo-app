@@ -1,6 +1,7 @@
 #!/bin/sh
 # Drives kibuo on an Android device by what the screen says, not by
-# coordinates: Flutter hands its labels to Android, and uiautomator reads them.
+# coordinates: Flutter hands its labels to Android, and uiautomator reads them,
+# a text field's label and example included (tap "Nom du compte").
 #
 #   tool/emu.sh start                  open kibuo, until its window has the focus
 #   tool/emu.sh texts                  the labels on screen, one per line
@@ -27,7 +28,7 @@ elements() {
   $adb shell cat /sdcard/kibuo-ui.xml 2>/dev/null | python3 -c '
 import html, re, sys
 for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
-    label = " ".join(v for v in re.findall(r"(?:text|content-desc)=\"([^\"]*)\"", node) if v)
+    label = " ".join(v for v in re.findall(r"(?:text|content-desc|hint)=\"([^\"]*)\"", node) if v)
     label = " | ".join(html.unescape(label).replace(" ", " ").replace("\xa0", " ").splitlines())
     box = re.search(r"bounds=\"\[(\d+),(\d+)\]\[(\d+),(\d+)\]\"", node)
     if not label or not box:

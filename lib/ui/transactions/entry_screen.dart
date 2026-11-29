@@ -20,6 +20,7 @@ import 'package:kibuo/ui/accounts/account_form_screen.dart';
 import 'package:kibuo/ui/accounts/account_types.dart';
 import 'package:kibuo/ui/categories/category_labels.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
+import 'package:kibuo/ui/kit/clock.dart';
 import 'package:kibuo/ui/kit/fields.dart';
 import 'package:kibuo/ui/kit/form_top_bar.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
@@ -773,9 +774,7 @@ class _EntryScreenState extends State<EntryScreen> {
     final proposed = !widget.editing && day != today
         ? const TimeOfDay(hour: 12, minute: 0)
         : TimeOfDay.fromDateTime(_date);
-    final time =
-        await showTimePicker(context: context, initialTime: proposed) ??
-        proposed;
+    final time = await showKibuoClock(context, proposed) ?? proposed;
     if (!mounted) return;
     var picked = DateTime(day.year, day.month, day.day, time.hour, time.minute);
     // A saved operation never moves into the future.
@@ -789,10 +788,7 @@ class _EntryScreenState extends State<EntryScreen> {
   /// The time alone, touched at the right of the date: the clock, without
   /// the calendar (PRODUCT, 29 November 2026).
   Future<void> _chooseTime() async {
-    final time = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay.fromDateTime(_date),
-    );
+    final time = await showKibuoClock(context, TimeOfDay.fromDateTime(_date));
     if (time == null || !mounted) return;
     final now = _now();
     var picked = DateTime(

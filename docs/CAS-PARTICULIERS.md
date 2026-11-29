@@ -29,6 +29,7 @@ Les cas limites, ceux que les données réelles finissent par trouver. Chacun re
 | Une récurrence qui passerait sous le plancher devient un brouillon | `test/data/recurring_repository_test.dart` « an expense that would go below the floor becomes a draft » |
 | La sortie de −510 $ du téléphone du propriétaire (29 novembre 2026) : notée à 01:07 le 28, avant le départ de Poche (02:00), elle ne comptait ni n'était vérifiée ; sa date changée au 29, l'ancienne règle la refusait (« 0,00 $ disponibles sur Poche », les emprunts ne comptant pas) et ne passait qu'avec le découvert autorisé par « Autoriser » | `test/data/account_repository_test.dart` « a date changed, on either side of the start: the balance stays » |
 | Une opération dont on change la date, de part et d'autre du départ d'un compte : le solde ne bouge pas, le plancher ne refuse rien de plus, et avant le départ, le départ recule | `test/data/account_repository_test.dart` « a date changed, on either side of the start: the balance stays » |
+| Une opération de dette (« Emprunté à … », « Remboursé à … ») déplacée vers un compte qui ne peut pas la payer : refusée, avec le message de la saisie (« 0 FC disponibles sur Essai ») | `test/debt_operation_test.dart` « a repayment moved to an account that cannot pay: refused » |
 
 ## Dates et heures
 
@@ -39,6 +40,9 @@ Les cas limites, ceux que les données réelles finissent par trouver. Chacun re
 | Le 31 dans un mois plus court, pour une récurrence | `test/domain/schedule_test.dart` « the 31st falls on the last day of shorter months, then comes back » |
 | Une opération datée plus tard devient prévue ; une opération enregistrée ne passe pas dans le futur | `test/future_entry_test.dart` « dated later: planned, not saved, never refused » |
 | Un autre jour propose 12:00 ; l'heure se change seule | `test/entry_screen_test.dart` « the time is touched on its own; another day starts at noon » |
+| L'heure d'une opération de dette se change seule, dans sa petite feuille | `test/debt_operation_test.dart` « a debt’s operation: its time changes on its own » |
+| Rembourser un autre jour qu'aujourd'hui propose 12:00 ; l'heure se change seule | `test/debt_operation_test.dart` « a repayment on another day starts at noon; its time alone » |
+| L'app en français sur un téléphone réglé en 12 heures : l'horloge est en 24 heures, et « 8 » tapé après midi donnait 20:00 (« 14 » était refusé). Toute horloge s'ouvre par `showKibuoClock`, et `tool/check.sh` refuse l'horloge nue de Flutter (29 novembre 2026, vu sur l'émulateur, en anglais) | `test/debt_operation_test.dart` « a repayment on another day starts at noon; its time alone » |
 | Des jours comptés sur le calendrier, pas en heures | `test/domain/backup_rules_test.dart` « counts days on the calendar, not hours » |
 | Une saisie à cheval sur un changement d'heure (il n'y en a pas en RD Congo, mais à New York) | à couvrir |
 

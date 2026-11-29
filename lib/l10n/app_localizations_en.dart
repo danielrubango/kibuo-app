@@ -1382,6 +1382,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get entryDate => 'Date';
 
   @override
+  String get entryTime => 'Time';
+
+  @override
   String get entryFees => 'Fees';
 
   @override
