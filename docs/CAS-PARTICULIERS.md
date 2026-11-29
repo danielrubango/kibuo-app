@@ -85,6 +85,14 @@ Décidé le 29 novembre 2026 (PRODUCT, Export CSV). Les tests du fichier sont da
 |---|---|
 | « Envoyer une copie » remet au menu de partage le fichier même que le dossier a reçu (chiffré quand la sauvegarde l'est), puis kibuo efface sa copie | `test/backup_sheet_test.dart` « a copy sent: the share menu gets the file the folder got, then kibuo keeps none » |
 
+## Démarrage
+
+| Cas | Test |
+|---|---|
+| Le logo reste tant que le premier écran n'a pas ses chiffres : l'accueil ne se montre jamais vide (sur l'émulateur, ses chiffres arrivaient 2,5 s après lui) | `test/start_gate_test.dart` « the logo stays until the first screen has its figures » |
+| Un premier écran qui ne dirait jamais qu'il est prêt ne garde pas le logo plus de 8 s | `test/start_gate_test.dart` « a first screen that never says it is ready holds the logo 8 s at most » |
+| La fin de la transition ne reconstruit pas l'accueil (vu sur l'émulateur : un écran vide, puis l'accueil sans cartes) | à l'œil sur l'émulateur, 29 novembre 2026 |
+
 ## Noms et notes
 
 | Cas | Test |

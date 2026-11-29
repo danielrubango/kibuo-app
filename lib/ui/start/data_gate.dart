@@ -7,6 +7,7 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/backup/backup_files.dart';
 import 'package:kibuo/ui/backup/start_restore_sheet.dart';
 import 'package:kibuo/ui/lock/recovery_screens.dart';
+import 'package:kibuo/ui/start/start_entrance.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_icons.dart';
 
@@ -146,36 +147,41 @@ class _DataGateState extends State<DataGate> {
             ),
           ),
         ),
-        final Unreadable unreadable => WhenBackupOpened(
-          onOpened: (picked) => _restoreUnreadable(unreadable, picked),
-          child: UnreadableScreen(
-            onBackup: () async {
-              final picked = await DeviceBackupFiles.instance.pick();
-              if (picked != null) await _restoreUnreadable(unreadable, picked);
-            },
-            onRecover: !unreadable.canRecover
-                ? null
-                : () => Navigator.of(context).push<bool>(
-                    MaterialPageRoute(
-                      builder: (_) => RecoveryEntryScreen(
-                        onCode: (code) async {
-                          final reopened = await unreadable.recover(code);
-                          if (reopened is! Opened) return false;
-                          setState(() {
-                            _opening = Future.value(reopened);
-                          });
-                          await widget.onRecovered?.call();
-                          return true;
-                        },
+        final Unreadable unreadable => _toldReady(
+          context,
+          WhenBackupOpened(
+            onOpened: (picked) => _restoreUnreadable(unreadable, picked),
+            child: UnreadableScreen(
+              onBackup: () async {
+                final picked = await DeviceBackupFiles.instance.pick();
+                if (picked != null) {
+                  await _restoreUnreadable(unreadable, picked);
+                }
+              },
+              onRecover: !unreadable.canRecover
+                  ? null
+                  : () => Navigator.of(context).push<bool>(
+                      MaterialPageRoute(
+                        builder: (_) => RecoveryEntryScreen(
+                          onCode: (code) async {
+                            final reopened = await unreadable.recover(code);
+                            if (reopened is! Opened) return false;
+                            setState(() {
+                              _opening = Future.value(reopened);
+                            });
+                            await widget.onRecovered?.call();
+                            return true;
+                          },
+                        ),
                       ),
                     ),
-                  ),
-            onStartOver: () {
-              final reopening = unreadable.startOver();
-              setState(() {
-                _opening = reopening;
-              });
-            },
+              onStartOver: () {
+                final reopening = unreadable.startOver();
+                setState(() {
+                  _opening = reopening;
+                });
+              },
+            ),
           ),
         ),
         // The start screen covers the opening; this never shows for long.
@@ -183,6 +189,15 @@ class _DataGateState extends State<DataGate> {
       },
     );
   }
+}
+
+/// [screen], the logo leaving for it at once: it needs no figures (canvas
+/// DemarrageTA).
+Widget _toldReady(BuildContext context, Widget screen) {
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => StartEntrance.tellReady(context),
+  );
+  return screen;
 }
 
 class UnreadableScreen extends StatelessWidget {

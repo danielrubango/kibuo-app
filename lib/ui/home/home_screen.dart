@@ -32,6 +32,7 @@ import 'package:kibuo/ui/recurrences/planned_operation.dart';
 import 'package:kibuo/ui/recurrences/recurrences_screen.dart';
 import 'package:kibuo/ui/recurrences/rhythm_text.dart';
 import 'package:kibuo/ui/settings/currency_screens.dart';
+import 'package:kibuo/ui/start/start_entrance.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 import 'package:kibuo/ui/transactions/entry_flow.dart';
@@ -111,6 +112,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   /// The debts and receivables not settled (PRODUCT: Dettes et créances).
   List<DebtLine> _debts = const [];
+
+  /// The start screen was told the figures are shown (canvas DemarrageTA).
+  bool _toldReady = false;
   Map<String, ExchangeRate> _rates = const {};
 
   /// One side of the home cards, in the main currency.
@@ -278,6 +282,13 @@ class _HomeScreenState extends State<HomeScreen> {
       _debts = debts;
       _rates = rates;
     });
+    // The logo leaves only now: Accueil never shows empty (PRODUCT).
+    if (!_toldReady) {
+      _toldReady = true;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => StartEntrance.tellReady(context),
+      );
+    }
   }
 
   Future<void> _openCurrencies() async {
@@ -301,98 +312,122 @@ class _HomeScreenState extends State<HomeScreen> {
       // Room for the floating bar and its fade.
       padding: const EdgeInsets.fromLTRB(16, 16, 16, KibuoTheme.belowTabBar),
       children: [
-        TabHeader(
-          title: TabHeader.text(l.homeTitle),
-          subtitle: _capitalized(DateFormat.MMMMEEEEd(lang).format(now)),
+        RiseIn(
+          order: 0,
+          child: TabHeader(
+            title: TabHeader.text(l.homeTitle),
+            subtitle: _capitalized(DateFormat.MMMMEEEEd(lang).format(now)),
+          ),
         ),
         if (available != null && month != null && main != null) ...[
           const SizedBox(height: 16),
-          _AvailableCard(
-            tone: _Tone.of(available.amount.minor),
-            help: available.amount.minor > 0
-                ? l.homeAvailableHelp
-                : available.amount.minor == 0
-                ? l.homeAvailableZero
-                : (_total?.amount.minor ?? -1) >= 0
-                // Below zero only because of what the projects hold.
-                ? l.homeAvailableTaken(
-                    formatMoney(
-                      Money(-available.amount.minor, main.code),
-                      main,
-                      lang,
+          RiseIn(
+            order: 1,
+            child: _AvailableCard(
+              tone: _Tone.of(available.amount.minor),
+              help: available.amount.minor > 0
+                  ? l.homeAvailableHelp
+                  : available.amount.minor == 0
+                  ? l.homeAvailableZero
+                  : (_total?.amount.minor ?? -1) >= 0
+                  // Below zero only because of what the projects hold.
+                  ? l.homeAvailableTaken(
+                      formatMoney(
+                        Money(-available.amount.minor, main.code),
+                        main,
+                        lang,
+                      ),
+                    )
+                  : l.homeAvailableBelow,
+              long: isLong(available.amount),
+              amount: (short) => (short ? formatShort : formatMoney)(
+                available.amount,
+                main,
+                lang,
+              ),
+              onTap: widget.onOpenAccounts,
+              strip: widget.onOpenProjects == null || _total == null
+                  ? null
+                  : _ProjectsStrip(
+                      tone: _Tone.of(available.amount.minor),
+                      total: formatMoney(_total!.amount, main, lang),
+                      held: _hasProjects
+                          ? formatMoney(_held!.amount, main, lang)
+                          : null,
+                      onTap: _hasProjects
+                          ? widget.onOpenProjects!
+                          : widget.onNewProject ?? widget.onOpenProjects!,
                     ),
-                  )
-                : l.homeAvailableBelow,
-            long: isLong(available.amount),
-            amount: (short) => (short ? formatShort : formatMoney)(
-              available.amount,
-              main,
-              lang,
             ),
-            onTap: widget.onOpenAccounts,
-            strip: widget.onOpenProjects == null || _total == null
-                ? null
-                : _ProjectsStrip(
-                    tone: _Tone.of(available.amount.minor),
-                    total: formatMoney(_total!.amount, main, lang),
-                    held: _hasProjects
-                        ? formatMoney(_held!.amount, main, lang)
-                        : null,
-                    onTap: _hasProjects
-                        ? widget.onOpenProjects!
-                        : widget.onNewProject ?? widget.onOpenProjects!,
-                  ),
           ),
           if (available.withoutRate.isNotEmpty) ...[
             const SizedBox(height: 8),
-            HelpText(l.accountsNoRateNote(available.withoutRate.join(', '))),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextAction(
-                label: l.accountsAddRate,
-                onPressed: _openCurrencies,
+            RiseIn(
+              order: 1,
+              child: HelpText(
+                l.accountsNoRateNote(available.withoutRate.join(', ')),
+              ),
+            ),
+            RiseIn(
+              order: 1,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: TextAction(
+                  label: l.accountsAddRate,
+                  onPressed: _openCurrencies,
+                ),
               ),
             ),
           ],
           const SizedBox(height: 16),
-          _MonthCard(
-            name: _capitalized(
-              DateFormat.MMMM(lang).format(periodOf(now).month),
+          RiseIn(
+            order: 2,
+            child: _MonthCard(
+              name: _capitalized(
+                DateFormat.MMMM(lang).format(periodOf(now).month),
+              ),
+              totals: month,
+              today: (now, periodOf(now)),
+              money: (m, short) =>
+                  (short ? formatShort : formatMoney)(m, main, lang),
+              signed: (m, short) => short
+                  ? '${m.minor > 0 ? '+' : ''}'
+                        '${formatShort(m, main, lang, symbol: false)}'
+                  : formatSigned(m, main, lang),
+              onTap: widget.onOpenMonth,
             ),
-            totals: month,
-            today: (now, periodOf(now)),
-            money: (m, short) =>
-                (short ? formatShort : formatMoney)(m, main, lang),
-            signed: (m, short) => short
-                ? '${m.minor > 0 ? '+' : ''}'
-                      '${formatShort(m, main, lang, symbol: false)}'
-                : formatSigned(m, main, lang),
-            onTap: widget.onOpenMonth,
           ),
           // Under the month, as soon as something is owed (PRODUCT).
           if (_debts.isNotEmpty && widget.onOpenDebts != null) ...[
             const SizedBox(height: 8),
-            DebtHomeCards(
-              owe: _side(DebtDirection.owe, main, lang),
-              owed: _side(DebtDirection.owed, main, lang),
-              onOpen: widget.onOpenDebts!,
+            RiseIn(
+              order: 3,
+              child: DebtHomeCards(
+                owe: _side(DebtDirection.owe, main, lang),
+                owed: _side(DebtDirection.owed, main, lang),
+                onOpen: widget.onOpenDebts!,
+              ),
             ),
           ],
         ],
         if (_todo.isNotEmpty)
-          TodoSection(
-            items: _todo,
-            actions: _actions(context),
-            onSeeAll: () => Navigator.of(context).push<void>(
-              MaterialPageRoute(
-                builder: (_) => TodoListScreen(
-                  loader: _loader(context),
-                  actions: _actions(context),
+          RiseIn(
+            order: 4,
+            child: TodoSection(
+              items: _todo,
+              actions: _actions(context),
+              onSeeAll: () => Navigator.of(context).push<void>(
+                MaterialPageRoute(
+                  builder: (_) => TodoListScreen(
+                    loader: _loader(context),
+                    actions: _actions(context),
+                  ),
                 ),
               ),
             ),
           ),
-        if (_coming.isNotEmpty || _comingDebts.isNotEmpty) ..._upcoming(l),
+        if (_coming.isNotEmpty || _comingDebts.isNotEmpty)
+          for (final block in _upcoming(l)) RiseIn(order: 5, child: block),
       ],
     );
   }

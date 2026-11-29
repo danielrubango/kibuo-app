@@ -153,11 +153,11 @@ if __name__ == '__main__':
               data(os.path.join(folder, 'bar.png'), 'png'))
     boards = [
         ('DemarrageTA', variant_a(images),
-         'A · le logo s’efface, les blocs de l’accueil montent l’un après l’autre (0,6 s)', 0),
+         'A · le logo s’efface, les blocs de l’accueil montent l’un après l’autre (0,6 s) (retenue)', 0),
         ('DemarrageTB', variant_b(images),
-         'B · le logo part vers le haut, l’accueil glisse du bas (0,6 s)', 470),
+         'B · le logo part vers le haut, l’accueil glisse du bas (0,6 s) (non retenue)', 470),
         ('DemarrageTC', variant_c(images),
-         'C · la tirelire s’étire jusqu’à devenir la carte « Disponible », l’accueil apparaît autour (0,7 s)', 940),
+         'C · la tirelire s’étire jusqu’à devenir la carte « Disponible », l’accueil apparaît autour (0,7 s) (non retenue)', 940),
         ('DemarrageAujourdhui', today(images),
          'Pour comparer · aujourd’hui : un fondu de 0,2 s, l’accueil vide, puis ses cartes d’un coup', 1530),
     ]
@@ -165,4 +165,4 @@ if __name__ == '__main__':
         write(project, name, html)
     if os.path.exists(os.path.join(project, 'canvas.json')):
         place(project, [(n, t, x) for n, _, t, x in boards], y=13400, h=H,
-              note=('titreDemarrage', 'Démarrage · du logo à l’accueil · trois transitions animées, en boucle toutes les 5 s'))
+              note=('titreDemarrage', 'Démarrage · du logo à l’accueil · A retenue (animées, en boucle toutes les 5 s)'))
