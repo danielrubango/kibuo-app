@@ -1,7 +1,9 @@
+import 'dart:async';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:kibuo/data/appearance_store.dart';
 import 'package:kibuo/data/backup_file.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/key_vault.dart';
@@ -29,14 +31,19 @@ import 'package:path_provider/path_provider.dart';
 /// The app's navigator, to show screens from outside a screen's context.
 final navigator = GlobalKey<NavigatorState>();
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerBundledLicences();
   const vault = SecureKeyVault();
   // « Aider à améliorer kibuo » (ADR 0013): nothing leaves before a yes.
-  usage.attach(
-    vault: vault,
-    sink: PostHogSender(vault: vault, folder: getApplicationSupportDirectory()),
+  unawaited(
+    usage.attach(
+      vault: vault,
+      sink: PostHogSender(
+        vault: vault,
+        folder: getApplicationSupportDirectory(),
+      ),
+    ),
   );
   final showError = FlutterError.onError;
   FlutterError.onError = (details) {
@@ -63,6 +70,10 @@ void main() {
     return result;
   });
   final lockLoading = lock.load();
+  // Réglages › Apparence before the first screen, so kibuo opens in it; a
+  // phone slow to answer shows its own setting until then.
+  await loadAppearance(const AppearanceStore(vault))
+      .timeout(const Duration(seconds: 1), onTimeout: () {});
   runApp(
     KibuoTheming(
       child: KibuoApp(
@@ -72,6 +83,7 @@ void main() {
         eraseAndStartOver: () async {
           final result = await eraseAndStartOver(folder: await folder);
           await lock.load();
+          await loadAppearance(const AppearanceStore(vault));
           return result;
         },
         replaceWithBackup: (contents) async =>

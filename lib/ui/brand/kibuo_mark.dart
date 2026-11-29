@@ -12,6 +12,9 @@ import 'package:kibuo/ui/theme/kibuo_colors.dart';
 /// [coinDrop] moves the coin down into the slot, in logo units; the part that
 /// enters the slot is hidden by it. [squash] (0 to 1) flattens the piggy
 /// bank a little from its base, as when it takes the coin.
+///
+/// Its ink stays the same in both themes (DIRECTION, `LogoTeinteA`): at
+/// night, the coin's edge and the slot melt into the background.
 class KibuoMarkPainter extends CustomPainter {
   const KibuoMarkPainter({this.coinDrop = 0, this.squash = 0});
 
@@ -37,7 +40,7 @@ class KibuoMarkPainter extends CustomPainter {
 
     final coinY = _coinY + coinDrop;
     final edge = Paint()
-      ..color = KibuoColors.ink
+      ..color = KibuoColors.onMint
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.5;
     canvas
@@ -60,14 +63,14 @@ class KibuoMarkPainter extends CustomPainter {
         Offset(45, coinY + 1.5),
         Offset(51, coinY + 1.5),
         Paint()
-          ..color = KibuoColors.ink.withValues(alpha: .45)
+          ..color = KibuoColors.onMint.withValues(alpha: .45)
           ..strokeWidth = 1.8
           ..strokeCap = StrokeCap.round,
       )
       ..restore()
       ..drawRRect(
         RRect.fromLTRBR(37, _slotTop, 59, 40, const Radius.circular(2.5)),
-        Paint()..color = KibuoColors.ink,
+        Paint()..color = KibuoColors.onMint,
       )
       ..restore();
   }

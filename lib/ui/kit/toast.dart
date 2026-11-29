@@ -115,7 +115,7 @@ class _Toast extends StatelessWidget {
           padding: EdgeInsets.only(bottom: action == null ? 12 : 0),
           child: Row(
             children: [
-              Icon(KibuoIcons.check, size: 20, color: KibuoColors.mint),
+              Icon(KibuoIcons.check, size: 20, color: KibuoColors.accentOnInk),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -127,7 +127,7 @@ class _Toast extends StatelessWidget {
                 TextButton(
                   onPressed: onAction,
                   style: TextButton.styleFrom(
-                    foregroundColor: KibuoColors.mint,
+                    foregroundColor: KibuoColors.accentOnInk,
                     minimumSize: const Size(
                       KibuoTheme.heightTouch,
                       KibuoTheme.heightTouch,

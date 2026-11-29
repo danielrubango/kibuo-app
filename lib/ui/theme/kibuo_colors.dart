@@ -10,6 +10,10 @@ abstract final class KibuoColors {
   /// The palette in use, set with the app's brightness (`KibuoTheming`).
   static KibuoPalette current = KibuoPalette.day;
 
+  /// Whether kibuo is in « Nuit », for the few colours made rather than
+  /// read from the palette (a category's tile).
+  static bool get isNight => identical(current, KibuoPalette.night);
+
   // Base.
   static Color get background => current.background;
 
@@ -164,6 +168,10 @@ abstract final class KibuoColors {
   /// The green of an arrow or a word on mint, whatever the theme.
   static Color get accentOnMint => current.accentOnMint;
 
+  /// The green of an icon or a word on ink (a toast, a tip): mint on the
+  /// dark ink of the day, the day's green on the light ink of the night.
+  static Color get accentOnInk => current.accentOnInk;
+
   /// The floating bottom bar (SYSTEM: barre du bas).
   static Color get bar => current.bar;
 
@@ -235,6 +243,7 @@ class KibuoPalette {
     required this.fanShadow,
     required this.onMint,
     required this.accentOnMint,
+    required this.accentOnInk,
     required this.bar,
     required this.barEdge,
     required this.bottomBarShadow,
@@ -298,6 +307,7 @@ class KibuoPalette {
   final Color fanShadow;
   final Color onMint;
   final Color accentOnMint;
+  final Color accentOnInk;
   final Color bar;
   final Color barEdge;
   final Color bottomBarShadow;
@@ -362,6 +372,7 @@ class KibuoPalette {
     fanShadow: Color(0x40000000),
     onMint: Color(0xFF0E1320),
     accentOnMint: Color(0xFF0A7355),
+    accentOnInk: Color(0xFF5EEAB5),
     bar: Color(0xFFFFFFFF),
     barEdge: Color(0xFFDDE2EC),
     bottomBarShadow: Color(0x290E1320),
@@ -429,6 +440,7 @@ class KibuoPalette {
     fanShadow: Color(0x80000000),
     onMint: Color(0xFF0E1320),
     accentOnMint: Color(0xFF0A7355),
+    accentOnInk: Color(0xFF0A7355),
     bar: Color(0xFF232C43),
     barEdge: Color(0xFF2B3550),
     bottomBarShadow: Color(0x73000000),

@@ -149,6 +149,12 @@ Espace à protection renforcée où sont gardées les cartes virtuelles.
 Identité d'un utilisateur auprès du service en ligne. Toujours écrit en entier, pour le distinguer d'un compte.
 _Avoid_ : compte, seul, pour ce sens ; profil
 
+**Apparence** (`Appearance`) :
+Réglage de kibuo : Clair, Sombre ou Comme le téléphone, ce dernier par défaut. Propre au téléphone, il ne voyage pas dans une sauvegarde.
+
+**Nuit** (`KibuoPalette.night`) :
+La palette sombre de kibuo, sur fond bleu nuit ; l'autre est la palette claire (`KibuoPalette.day`).
+
 **Appareil** (`Device`) :
 Téléphone ou autre terminal où l'application contient les données de l'utilisateur.
 

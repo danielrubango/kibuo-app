@@ -4,6 +4,8 @@
 /// into an event, and [usageEventAllowed] refuses one that slipped in.
 library;
 
+import 'package:kibuo/domain/appearance.dart';
+
 /// The four tabs.
 enum UsageTab { home, operations, overview, more }
 
@@ -68,6 +70,10 @@ class UsageEvent {
   factory UsageEvent.language(String code) =>
       UsageEvent._('language_changed', {'language': code});
 
+  /// The appearance changed in Réglages (PRODUCT: Thème sombre).
+  factory UsageEvent.appearance(Appearance choice) =>
+      UsageEvent._('appearance_changed', {'appearance': choice.name});
+
   final String name;
   final Map<String, Object> properties;
 
@@ -86,6 +92,7 @@ class UsageEvent {
     lockOn,
     UsageEvent.language('fr'),
     UsageEvent.language('en'),
+    for (final a in Appearance.values) UsageEvent.appearance(a),
   ];
 }
 
@@ -98,6 +105,7 @@ final _allowed = <String, bool Function(Object)>{
   'automatic': (v) => v is bool,
   'outcome': (v) => v == 'done' || v == 'failed',
   'language': (v) => v is String && RegExp(r'^[a-z]{2}$').hasMatch(v),
+  'appearance': (v) => Appearance.values.any((a) => a.name == v),
 };
 
 final _eventName = RegExp(r'^[a-z_]{3,32}$');

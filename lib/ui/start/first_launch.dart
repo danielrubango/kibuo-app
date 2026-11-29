@@ -375,7 +375,7 @@ class _AppIcon extends StatelessWidget {
       width: 88,
       height: 88,
       decoration: BoxDecoration(
-        color: KibuoColors.ink,
+        color: KibuoPalette.night.background,
         borderRadius: BorderRadius.circular(88 * 22 / 96),
       ),
       child: const CustomPaint(painter: KibuoMarkPainter()),

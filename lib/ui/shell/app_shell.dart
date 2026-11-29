@@ -1270,7 +1270,9 @@ class _HoldTip extends StatelessWidget {
               ),
               TextButton(
                 onPressed: onDone,
-                style: TextButton.styleFrom(foregroundColor: KibuoColors.mint),
+                style: TextButton.styleFrom(
+                  foregroundColor: KibuoColors.accentOnInk,
+                ),
                 child: Text(l.plusHoldTipDone),
               ),
             ],

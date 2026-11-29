@@ -60,7 +60,8 @@ class ColorGrid<T> extends StatelessWidget {
                           child: Icon(
                             KibuoIcons.checkBold,
                             size: 18,
-                            color: KibuoColors.ink,
+                            // The hues stay light at night.
+                            color: KibuoColors.onMint,
                           ),
                         )
                       : null,

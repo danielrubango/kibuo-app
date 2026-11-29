@@ -150,7 +150,7 @@ class _Logo extends StatelessWidget {
     width: 72,
     height: 72,
     decoration: BoxDecoration(
-      color: KibuoColors.ink,
+      color: KibuoPalette.night.background,
       borderRadius: BorderRadius.circular(72 * 22 / 96),
     ),
     child: const CustomPaint(painter: KibuoMarkPainter()),
