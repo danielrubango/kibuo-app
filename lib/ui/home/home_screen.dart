@@ -308,6 +308,21 @@ class _HomeScreenState extends State<HomeScreen> {
         if (available != null && month != null && main != null) ...[
           const SizedBox(height: 16),
           _AvailableCard(
+            tone: _Tone.of(available.amount.minor),
+            help: available.amount.minor > 0
+                ? l.homeAvailableHelp
+                : available.amount.minor == 0
+                ? l.homeAvailableZero
+                : (_total?.amount.minor ?? -1) >= 0
+                // Below zero only because of what the projects hold.
+                ? l.homeAvailableTaken(
+                    formatMoney(
+                      Money(-available.amount.minor, main.code),
+                      main,
+                      lang,
+                    ),
+                  )
+                : l.homeAvailableBelow,
             long: isLong(available.amount),
             amount: (short) => (short ? formatShort : formatMoney)(
               available.amount,
@@ -318,6 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
             strip: widget.onOpenProjects == null || _total == null
                 ? null
                 : _ProjectsStrip(
+                    tone: _Tone.of(available.amount.minor),
                     total: formatMoney(_total!.amount, main, lang),
                     held: _hasProjects
                         ? formatMoney(_held!.amount, main, lang)
@@ -454,13 +470,76 @@ class _HomeScreenState extends State<HomeScreen> {
 
 /// « Disponible », the amount, « à dépenser librement »: mint, 22 round,
 /// opening Comptes.
+/// What the available amount says: mint above zero, white at zero, pink
+/// below (DIRECTION; boards Total_positif, Total_zero, Total_negatif).
+enum _Tone {
+  positive(
+    card: KibuoColors.mint,
+    strip: KibuoColors.accentTintStrong,
+    label: KibuoColors.accentDeep,
+    amount: KibuoColors.ink,
+    arrow: KibuoColors.accent,
+    stripInk: KibuoColors.accentStripInk,
+  ),
+  zero(
+    card: KibuoColors.surface,
+    strip: KibuoColors.background,
+    label: KibuoColors.inkSecondary,
+    amount: KibuoColors.ink,
+    arrow: KibuoColors.ink,
+    stripInk: KibuoColors.inkSecondary,
+    edge: KibuoColors.track,
+  ),
+  negative(
+    card: KibuoColors.dangerTint,
+    strip: KibuoColors.dangerSoft,
+    label: KibuoColors.dangerDeep,
+    amount: KibuoColors.danger,
+    arrow: KibuoColors.danger,
+    stripInk: KibuoColors.dangerDeep,
+  );
+
+  const _Tone({
+    required this.card,
+    required this.strip,
+    required this.label,
+    required this.amount,
+    required this.arrow,
+    required this.stripInk,
+    this.edge,
+  });
+
+  final Color card;
+  final Color strip;
+  final Color label;
+  final Color amount;
+  final Color arrow;
+  final Color stripInk;
+
+  /// A thin grey line around the card and its strip, at zero.
+  final Color? edge;
+
+  static _Tone of(int minor) => minor > 0
+      ? positive
+      : minor == 0
+      ? zero
+      : negative;
+}
+
 class _AvailableCard extends StatelessWidget {
   const _AvailableCard({
+    required this.tone,
+    required this.help,
     required this.amount,
     required this.long,
     this.onTap,
     this.strip,
   });
+
+  final _Tone tone;
+
+  /// Under the amount: « à dépenser librement », or what is wrong.
+  final String help;
 
   /// « Total … · dont projets … › » just under, close, in a paler mint.
   final Widget? strip;
@@ -479,13 +558,18 @@ class _AvailableCard extends StatelessWidget {
       child: Column(
         children: [
           Material(
-            color: KibuoColors.mint,
-            borderRadius: strip == null
-                ? BorderRadius.circular(KibuoTheme.radiusFeatured)
-                : const BorderRadius.vertical(
-                    top: Radius.circular(KibuoTheme.radiusFeatured),
-                    bottom: Radius.circular(8),
-                  ),
+            color: tone.card,
+            shape: RoundedRectangleBorder(
+              borderRadius: strip == null
+                  ? BorderRadius.circular(KibuoTheme.radiusFeatured)
+                  : const BorderRadius.vertical(
+                      top: Radius.circular(KibuoTheme.radiusFeatured),
+                      bottom: Radius.circular(8),
+                    ),
+              side: tone.edge == null
+                  ? BorderSide.none
+                  : BorderSide(color: tone.edge!),
+            ),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onTap,
@@ -507,7 +591,7 @@ class _AvailableCard extends StatelessWidget {
                             style: KibuoType.help.copyWith(
                               fontWeight: FontWeight.w500,
                               fontVariations: const [FontVariation.weight(500)],
-                              color: KibuoColors.accentDeep,
+                              color: tone.label,
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -515,21 +599,22 @@ class _AvailableCard extends StatelessWidget {
                             long: long,
                             style: KibuoType.bigAmount.copyWith(
                               height: 42 / 34,
+                              color: tone.amount,
                             ),
                             span: (short) => TextSpan(text: amount(short)),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            l.homeAvailableHelp,
+                            help,
                             style: KibuoType.caption.copyWith(
-                              color: KibuoColors.accentDeep,
+                              color: tone.label,
                             ),
                           ),
                         ],
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const CardArrow(color: KibuoColors.accent),
+                    CardArrow(color: tone.arrow),
                   ],
                 ),
               ),
@@ -545,7 +630,15 @@ class _AvailableCard extends StatelessWidget {
 /// « Total 1 248,50 $ » and « dont projets 300,00 $ › » (canvas
 /// Total_positif), or « + Créer un projet » without any.
 class _ProjectsStrip extends StatelessWidget {
-  const _ProjectsStrip({required this.total, required this.onTap, this.held});
+  const _ProjectsStrip({
+    required this.tone,
+    required this.total,
+    required this.onTap,
+    this.held,
+  });
+
+  /// The available amount's tone, paler.
+  final _Tone tone;
 
   final String total;
   final String? held;
@@ -554,7 +647,7 @@ class _ProjectsStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    const ink = KibuoColors.accentStripInk;
+    final ink = tone.stripInk;
     TextSpan part(String label, String value) => TextSpan(
       children: [
         TextSpan(text: '$label '),
@@ -566,10 +659,15 @@ class _ProjectsStrip extends StatelessWidget {
     );
     final held = this.held;
     return Material(
-      color: KibuoColors.accentTintStrong,
-      borderRadius: const BorderRadius.vertical(
-        top: Radius.circular(8),
-        bottom: Radius.circular(KibuoTheme.radiusCard),
+      color: tone.strip,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(8),
+          bottom: Radius.circular(KibuoTheme.radiusCard),
+        ),
+        side: tone.edge == null
+            ? BorderSide.none
+            : BorderSide(color: tone.edge!),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -602,11 +700,16 @@ class _ProjectsStrip extends StatelessWidget {
                   Text(
                     '+ ${l.homeNewProject}',
                     style: KibuoType.body
-                        .copyWith(fontSize: 13, color: KibuoColors.accent)
+                        .copyWith(
+                          fontSize: 13,
+                          color: tone == _Tone.positive
+                              ? KibuoColors.accent
+                              : ink,
+                        )
                         .weight(600),
                   ),
                 const SizedBox(width: 2),
-                const CardArrow(color: ink),
+                CardArrow(color: ink),
               ],
             ),
           ),

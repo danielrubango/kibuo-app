@@ -306,6 +306,51 @@ void main() {
     expect(top('Poche'), lessThan(top('M-Pesa')));
   });
 
+  testWidgets('the time is touched on its own; another day starts at noon', (
+    tester,
+  ) async {
+    // PRODUCT, 29 November 2026. A 24-hour clock, as phones show it here.
+    tester.platformDispatcher.alwaysUse24HourFormatTestValue = true;
+    addTearDown(tester.platformDispatcher.clearAlwaysUse24HourTestValue);
+    await start(tester);
+    await type(tester, '1 0');
+    await tester.tap(find.text('Terminé'));
+    await tester.pumpAndSettle();
+    await chooseTaxi(tester);
+
+    // Another day: the clock proposes 12:00.
+    await tester.tap(find.text('Date'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('14'));
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TimePickerDialog), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.text('12:00'), findsOneWidget);
+
+    // The time alone: the clock, without the calendar.
+    await tester.tap(find.text('12:00'));
+    await tester.pumpAndSettle();
+    expect(find.byType(DatePickerDialog), findsNothing);
+    expect(find.byType(TimePickerDialog), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.keyboard_outlined));
+    await tester.pumpAndSettle();
+    final fields = find.descendant(
+      of: find.byType(TimePickerDialog),
+      matching: find.byType(TextField),
+    );
+    await tester.enterText(fields.first, '8');
+    await tester.enterText(fields.last, '15');
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Enregistrer'));
+    await tester.pumpAndSettle();
+    final t = (await data.transactions.all()).single;
+    expect(t.date.toLocal(), DateTime(2026, 11, 14, 8, 15));
+  });
+
   testWidgets('no rate yet: saving opens the details on the rate', (
     tester,
   ) async {
