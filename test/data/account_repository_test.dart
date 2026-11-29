@@ -181,6 +181,75 @@ void main() {
     },
   );
 
+  test(
+    'a date changed, on either side of the start: the balance stays',
+    () async {
+      // The owner's phone, 29 November 2026: the Transport noted at 01:07,
+      // then moved to the next day. Before, its first date fell before
+      // Poche's start, so it counted for nothing; the new one counted, the
+      // borrowings did not, and the floor refused the change. Now every
+      // date counts: moving an operation never changes a balance, and before
+      // the start it moves the start back.
+      final poche = await repo.create(
+        name: 'Poche',
+        type: AccountType.cash,
+        opening: const Money(0, 'USD'),
+        openingDate: DateTime.utc(2026, 11, 28),
+      );
+      final debts = DebtRepository(db);
+      for (var i = 0; i < 2; i++) {
+        await debts.create(
+          direction: DebtDirection.owe,
+          person: 'Olinde',
+          amount: const Money(25500, 'USD'),
+          openedOn: DateTime(2026, 11, 28, 1, 6),
+          accountId: poche,
+        );
+      }
+      final ops = TransactionRepository(db);
+      final id = await ops.create(
+        kind: EntryKind.expense,
+        accountId: poche,
+        categoryId: 'default-taxi',
+        paid: const Money(51000, 'USD'),
+        fees: 0,
+        date: DateTime(2026, 11, 28, 1, 7),
+      );
+      Future<void> moveTo(DateTime date) => ops.update(
+        id,
+        kind: EntryKind.expense,
+        accountId: poche,
+        categoryId: 'default-taxi',
+        paid: const Money(51000, 'USD'),
+        fees: 0,
+        date: date,
+      );
+      expect((await repo.accounts()).single.balance, const Money(0, 'USD'));
+
+      final t = (await ops.get(id))!;
+      final next = DateTime(2026, 11, 29, 1, 7);
+      expect(
+        checkOverdraft(
+          accounts: await repo.accounts(),
+          after: effectsOf(t),
+          date: next.toUtc(),
+          before: effectsOf(t),
+          beforeDate: t.date,
+        ),
+        isNull,
+        reason: 'only its date changes: nothing more goes out',
+      );
+      await moveTo(next);
+      expect((await repo.accounts()).single.balance, const Money(0, 'USD'));
+
+      // Back before the start: the balance stays, the start follows it.
+      await moveTo(DateTime(2026, 11, 20, 12));
+      final account = (await repo.accounts()).single;
+      expect(account.balance, const Money(0, 'USD'));
+      expect(account.openingDate, DateTime(2026, 11, 20, 12).toUtc());
+    },
+  );
+
   test('a new account keeps its starting balance as its balance', () async {
     final id = await repo.create(
       name: 'M-Pesa',
