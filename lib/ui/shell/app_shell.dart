@@ -65,6 +65,7 @@ import 'package:kibuo/ui/shell/add_sheet.dart';
 import 'package:kibuo/ui/shell/plus_fan.dart';
 import 'package:kibuo/ui/shell/tab_icons.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
+import 'package:kibuo/ui/start/start_entrance.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_icons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
@@ -1042,51 +1043,63 @@ class _BottomBar extends StatelessWidget {
       right: 12,
       bottom: 12 + bottom,
       height: 68,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: KibuoColors.surface,
-          borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: KibuoColors.track),
-          boxShadow: [
-            BoxShadow(
-              color: KibuoColors.ink.withValues(alpha: 0.16),
-              blurRadius: 30,
-              offset: const Offset(0, 10),
-            ),
-          ],
-        ),
-        child: Row(
-          children: [
-            tab(_Tab.home, AppLocalizations.of(context).tabHome, TabGlyph.home),
-            tab(
-              _Tab.operations,
-              AppLocalizations.of(context).tabOperations,
-              TabGlyph.operations,
-            ),
-            Expanded(
-              child: OverflowBox(
-                minWidth: 0,
-                minHeight: 0,
-                maxHeight: 140,
-                child: Transform.translate(
-                  offset: const Offset(0, -26),
-                  child: _PlusButton(
-                    key: plusKey,
-                    onTap: onPlusTap,
-                    onHoldStart: onPlusHoldStart,
-                    onHoldMove: onPlusHoldMove,
-                    onHoldEnd: onPlusHoldEnd,
+      // Last of Accueil's blocks to rise (canvas DemarrageTA).
+      child: RiseIn(
+        order: 5,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: KibuoColors.surface,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: KibuoColors.track),
+            boxShadow: [
+              BoxShadow(
+                color: KibuoColors.ink.withValues(alpha: 0.16),
+                blurRadius: 30,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Row(
+            children: [
+              tab(
+                _Tab.home,
+                AppLocalizations.of(context).tabHome,
+                TabGlyph.home,
+              ),
+              tab(
+                _Tab.operations,
+                AppLocalizations.of(context).tabOperations,
+                TabGlyph.operations,
+              ),
+              Expanded(
+                child: OverflowBox(
+                  minWidth: 0,
+                  minHeight: 0,
+                  maxHeight: 140,
+                  child: Transform.translate(
+                    offset: const Offset(0, -26),
+                    child: _PlusButton(
+                      key: plusKey,
+                      onTap: onPlusTap,
+                      onHoldStart: onPlusHoldStart,
+                      onHoldMove: onPlusHoldMove,
+                      onHoldEnd: onPlusHoldEnd,
+                    ),
                   ),
                 ),
               ),
-            ),
-            tab(
-              _Tab.overview,
-              AppLocalizations.of(context).tabOverview,
-              TabGlyph.overview,
-            ),
-            tab(_Tab.more, AppLocalizations.of(context).tabMore, TabGlyph.more),
-          ],
+              tab(
+                _Tab.overview,
+                AppLocalizations.of(context).tabOverview,
+                TabGlyph.overview,
+              ),
+              tab(
+                _Tab.more,
+                AppLocalizations.of(context).tabMore,
+                TabGlyph.more,
+              ),
+            ],
+          ),
         ),
       ),
     );

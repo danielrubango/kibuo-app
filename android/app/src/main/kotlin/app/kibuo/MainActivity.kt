@@ -29,6 +29,12 @@ class MainActivity : FlutterFragmentActivity() {
 
     override fun onCreate(savedInstanceState: android.os.Bundle?) {
         super.onCreate(savedInstanceState)
+        // Android 12+: its start screen leaves at once instead of fading,
+        // which dimmed the logo for an instant: kibuo's own start screen
+        // draws the same logo at the same place (PRODUCT: Démarrage).
+        if (Build.VERSION.SDK_INT >= 31) {
+            splashScreen.setOnExitAnimationListener { view -> view.remove() }
+        }
         // Opened with a .kibuo file (PRODUCT: Restauration).
         if (savedInstanceState == null) backupFiles.onIntent(intent)
     }

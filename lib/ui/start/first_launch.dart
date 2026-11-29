@@ -25,6 +25,7 @@ import 'package:kibuo/ui/lock/lock_controller.dart';
 import 'package:kibuo/ui/settings/currency_screens.dart';
 import 'package:kibuo/ui/settings/language_sheet.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
+import 'package:kibuo/ui/start/start_entrance.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 import 'package:path_provider/path_provider.dart';
@@ -88,6 +89,12 @@ class _FirstLaunchGateState extends State<FirstLaunchGate> {
         _needed = needed;
         _step = step;
       });
+      // The first launch needs no figures: the logo can leave.
+      if (needed) {
+        WidgetsBinding.instance.addPostFrameCallback(
+          (_) => StartEntrance.tellReady(context),
+        );
+      }
     }
   }
 
