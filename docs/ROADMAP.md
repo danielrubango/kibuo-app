@@ -143,7 +143,7 @@ Commencée pendant le test fermé (26 novembre 2026). Le propriétaire a décid�
 
 ## Version 0.4 : Thème sombre
 
-- [ ] Le démarrage revu : sans écran noir, l'accueil prêt, une transition du logo à l'accueil (29 novembre 2026)
+- [x] Le démarrage revu : l'accueil prêt, une transition du logo à l'accueil (transition A, 29 novembre 2026)
 - [ ] Les teintes du logo et la palette sombre, sur le canvas
 - [ ] Toute l'app en sombre, puis le réglage « Apparence » : clair, sombre ou comme le téléphone ([backlog/theme-sombre.md](backlog/theme-sombre.md))
 
