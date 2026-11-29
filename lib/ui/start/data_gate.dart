@@ -185,7 +185,7 @@ class _DataGateState extends State<DataGate> {
           ),
         ),
         // The start screen covers the opening; this never shows for long.
-        null => const ColoredBox(color: KibuoColors.background),
+        null => ColoredBox(color: KibuoColors.background),
       },
     );
   }
@@ -234,10 +234,7 @@ class UnreadableScreen extends StatelessWidget {
                   color: KibuoColors.warningTint,
                   borderRadius: BorderRadius.circular(18),
                 ),
-                child: const Icon(
-                  KibuoIcons.lockKey,
-                  color: KibuoColors.warningInk,
-                ),
+                child: Icon(KibuoIcons.lockKey, color: KibuoColors.warningInk),
               ),
               const SizedBox(height: 24),
               Text(l.unreadableTitle, style: text.headlineMedium),
@@ -266,7 +263,7 @@ class UnreadableScreen extends StatelessWidget {
                         style: OutlinedButton.styleFrom(
                           foregroundColor: KibuoColors.ink,
                           backgroundColor: KibuoColors.surface,
-                          side: const BorderSide(color: KibuoColors.line),
+                          side: BorderSide(color: KibuoColors.line),
                         ),
                         child: Text(l.unreadableStartOver),
                       ),

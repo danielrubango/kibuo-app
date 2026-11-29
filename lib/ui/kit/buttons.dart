@@ -65,21 +65,21 @@ class KibuoButton extends StatelessWidget {
     };
     final (background, foreground, border) = switch (kind) {
       _ when !enabled => (KibuoColors.fill, KibuoColors.inkMuted, null),
-      ButtonKind.primary => (KibuoColors.mint, KibuoColors.ink, null),
+      ButtonKind.primary => (KibuoColors.mint, KibuoColors.onMint, null),
       ButtonKind.secondary => (KibuoColors.surface, KibuoColors.ink, null),
       ButtonKind.outline => (
         KibuoColors.surface,
         KibuoColors.ink,
-        const BorderSide(color: KibuoColors.lineStrong),
+        BorderSide(color: KibuoColors.lineStrong),
       ),
       ButtonKind.dark => (KibuoColors.ink, KibuoColors.surface, null),
       ButtonKind.danger => (
         KibuoColors.surface,
         KibuoColors.danger,
-        const BorderSide(color: KibuoColors.danger, width: 1.5),
+        BorderSide(color: KibuoColors.danger, width: 1.5),
       ),
       ButtonKind.create => (Colors.transparent, KibuoColors.accent, null),
-      ButtonKind.mint => (KibuoColors.mint, KibuoColors.ink, null),
+      ButtonKind.mint => (KibuoColors.mint, KibuoColors.onMint, null),
     };
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
@@ -138,13 +138,15 @@ class TextAction extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.color = KibuoColors.accent,
+    this._color,
     this.underline = false,
   });
 
   final String label;
   final VoidCallback? onPressed;
-  final Color color;
+  final Color? _color;
+
+  Color get color => _color ?? KibuoColors.accent;
 
   /// For a way out that is not the main path: « Code oublié ? ».
   final bool underline;
@@ -174,12 +176,14 @@ class ActionUnderCard extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.color = KibuoColors.inkSecondary,
+    this._color,
   });
 
   final String label;
   final VoidCallback? onPressed;
-  final Color color;
+  final Color? _color;
+
+  Color get color => _color ?? KibuoColors.inkSecondary;
 
   @override
   Widget build(BuildContext context) => Center(

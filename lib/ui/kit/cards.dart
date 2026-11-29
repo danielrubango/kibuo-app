@@ -100,13 +100,25 @@ class FeaturedCard extends StatelessWidget {
                       style: KibuoType.body.copyWith(
                         fontWeight: FontWeight.w500,
                         fontVariations: const [FontVariation.weight(500)],
+                        color: KibuoColors.onMint,
                       ),
                     ),
-                    Text(value, style: KibuoType.highlight),
+                    Text(
+                      value,
+                      style: KibuoType.highlight.copyWith(
+                        color: KibuoColors.onMint,
+                      ),
+                    ),
                   ],
                 ),
               ),
-              if (action != null) Text(action!, style: KibuoType.buttonSmall),
+              if (action != null)
+                Text(
+                  action!,
+                  style: KibuoType.buttonSmall.copyWith(
+                    color: KibuoColors.onMint,
+                  ),
+                ),
             ],
           ),
         ),
@@ -124,7 +136,7 @@ class ItemCard extends StatelessWidget {
     this.lines = const [],
     this.action,
     this.onTap,
-    this.actionColor = KibuoColors.accent,
+    this._actionColor,
     this.onAction,
     this.struck = false,
   });
@@ -135,7 +147,9 @@ class ItemCard extends StatelessWidget {
   final List<String> lines;
   final String? action;
   final VoidCallback? onTap;
-  final Color actionColor;
+  final Color? _actionColor;
+
+  Color get actionColor => _actionColor ?? KibuoColors.accent;
 
   /// Makes the action its own target, apart from [onTap].
   final VoidCallback? onAction;
@@ -209,7 +223,7 @@ class SettingsCard extends StatelessWidget {
         children: [
           for (var i = 0; i < children.length; i++) ...[
             if (i > 0)
-              const Divider(
+              Divider(
                 height: 1,
                 indent: 14,
                 endIndent: 14,
@@ -286,7 +300,7 @@ class SettingsRow extends StatelessWidget {
                   ),
                 ],
                 if (!danger)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(left: 6),
                     child: Icon(
                       KibuoIcons.caretRight,
@@ -436,7 +450,7 @@ class IconRow extends StatelessWidget {
             Expanded(child: Text(label, style: KibuoType.rowLabel)),
             if (value != null)
               Text(value!, style: KibuoType.caption.copyWith(fontSize: 13)),
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(left: 8),
               child: Icon(
                 KibuoIcons.caretRight,
@@ -489,7 +503,7 @@ class CheckChoice extends StatelessWidget {
                   ],
                 ),
               ),
-              if (on) const Icon(KibuoIcons.check, color: KibuoColors.accent),
+              if (on) Icon(KibuoIcons.check, color: KibuoColors.accent),
             ],
           ),
         ),
@@ -612,7 +626,7 @@ class RadioMark extends StatelessWidget {
         ? Container(
             width: 10,
             height: 10,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: KibuoColors.accent,
               shape: BoxShape.circle,
             ),

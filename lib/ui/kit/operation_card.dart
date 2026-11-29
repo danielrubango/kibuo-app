@@ -15,25 +15,33 @@ class OperationHero extends StatelessWidget {
     required this.status,
     required this.amount,
     required this.chip,
-    this.statusColor = KibuoColors.inkSecondary,
-    this.amountColor = KibuoColors.ink,
+    this._statusColor,
+    this._amountColor,
     this.struck = false,
-    this.background = KibuoColors.surface,
-    this.dash = KibuoColors.line,
+    this._background,
+    this._dash,
   });
 
   final Widget tile;
   final String title;
   final String status;
-  final Color statusColor;
+  final Color? _statusColor;
+
+  Color get statusColor => _statusColor ?? KibuoColors.inkSecondary;
   final String amount;
-  final Color amountColor;
+  final Color? _amountColor;
+
+  Color get amountColor => _amountColor ?? KibuoColors.ink;
 
   /// An ignored one: the amount struck through.
   final bool struck;
   final String chip;
-  final Color background;
-  final Color dash;
+  final Color? _background;
+
+  Color get background => _background ?? KibuoColors.surface;
+  final Color? _dash;
+
+  Color get dash => _dash ?? KibuoColors.line;
 
   @override
   Widget build(BuildContext context) {
@@ -114,8 +122,8 @@ class NoticeCard extends StatelessWidget {
     super.key,
     required this.icon,
     required this.text,
-    this.background = KibuoColors.surface,
-    this.ink = KibuoColors.inkSecondary,
+    this._background,
+    this._ink,
     this.tile,
     this.iconInk,
     this.bold,
@@ -126,8 +134,12 @@ class NoticeCard extends StatelessWidget {
 
   final IconData icon;
   final String text;
-  final Color background;
-  final Color ink;
+  final Color? _background;
+
+  Color get background => _background ?? KibuoColors.surface;
+  final Color? _ink;
+
+  Color get ink => _ink ?? KibuoColors.inkSecondary;
 
   /// The icon in a 40 square of this colour (canvas SauvW2): a reminder
   /// rather than a state.

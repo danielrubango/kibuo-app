@@ -40,7 +40,7 @@ class EmptyCard extends StatelessWidget {
             Container(
               width: 56,
               height: 56,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: KibuoColors.background,
                 shape: BoxShape.circle,
               ),

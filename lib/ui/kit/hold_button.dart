@@ -80,14 +80,14 @@ class _HoldToConfirmState extends State<HoldToConfirm>
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: KibuoColors.danger, width: 1.5),
                   gradient: LinearGradient(
-                    colors: const [KibuoColors.dangerTint, KibuoColors.surface],
+                    colors: [KibuoColors.dangerTint, KibuoColors.surface],
                     stops: [_hold.value, _hold.value],
                   ),
                 ),
                 alignment: Alignment.center,
                 child: Text(
                   text,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: KibuoColors.danger,
                     fontWeight: FontWeight.w600,
                   ),
@@ -106,7 +106,7 @@ class _HoldToConfirmState extends State<HoldToConfirm>
                   FractionallySizedBox(
                     widthFactor: _hold.value,
                     heightFactor: 1,
-                    child: const ColoredBox(color: KibuoColors.danger),
+                    child: ColoredBox(color: KibuoColors.danger),
                   ),
                   Center(
                     child: Text(

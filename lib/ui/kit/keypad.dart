@@ -134,7 +134,7 @@ class KeypadPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: KibuoColors.background,
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(KibuoTheme.radiusSheet),

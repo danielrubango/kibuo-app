@@ -1634,7 +1634,7 @@ class _FieldsCard extends StatelessWidget {
         children: [
           for (final (i, child) in children.indexed) ...[
             if (i > 0)
-              const Divider(
+              Divider(
                 height: 1,
                 indent: 56,
                 endIndent: 14,
@@ -1746,7 +1746,7 @@ class EntryField extends StatelessWidget {
             else if (trailing != null)
               Text(trailing!, style: KibuoType.caption.copyWith(fontSize: 13)),
             if (onTap != null)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.only(left: 8),
                 child: Icon(
                   KibuoIcons.caretRight,
@@ -1787,11 +1787,7 @@ class _NoteCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(
-                KibuoIcons.list,
-                size: 14,
-                color: KibuoColors.inkSecondary,
-              ),
+              Icon(KibuoIcons.list, size: 14, color: KibuoColors.inkSecondary),
               const SizedBox(width: 8),
               Text(label, style: KibuoType.caption),
             ],

@@ -194,7 +194,7 @@ class AttachmentsCard extends StatelessWidget {
             padding: const EdgeInsets.only(left: 8, right: 4),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   KibuoIcons.paperclip,
                   size: 14,
                   color: KibuoColors.inkSecondary,
@@ -234,7 +234,7 @@ class AttachmentsCard extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             KibuoIcons.plusBold,
                             size: 14,
                             color: KibuoColors.accent,
@@ -269,7 +269,7 @@ class AttachmentsCard extends StatelessWidget {
                         color: KibuoColors.accentTint,
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: const Icon(
+                      child: Icon(
                         KibuoIcons.plusBold,
                         color: KibuoColors.accent,
                       ),
@@ -391,9 +391,7 @@ class _Line extends StatelessWidget {
                                           fit: BoxFit.cover,
                                           cacheWidth: 156,
                                         )
-                                      : const ColoredBox(
-                                          color: KibuoColors.fill,
-                                        ),
+                                      : ColoredBox(color: KibuoColors.fill),
                                 )
                               : ColoredBox(
                                   color: KibuoColors.projectTint,
@@ -434,7 +432,7 @@ class _Line extends StatelessWidget {
                     const SizedBox.shrink()
                   else if (selected) ...[
                     const SizedBox(width: 12),
-                    const Icon(
+                    Icon(
                       KibuoIcons.checkCircleFill,
                       color: KibuoColors.accent,
                       size: 24,
@@ -491,7 +489,7 @@ class AttachmentSelectionBar extends StatelessWidget {
       decoration: BoxDecoration(
         color: KibuoColors.surface,
         borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
-        boxShadow: const [
+        boxShadow: [
           BoxShadow(
             color: KibuoColors.barShadow,
             blurRadius: 24,
@@ -504,7 +502,7 @@ class AttachmentSelectionBar extends StatelessWidget {
           IconButton(
             onPressed: onClear,
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            icon: const Icon(KibuoIcons.x, color: KibuoColors.inkSecondary),
+            icon: Icon(KibuoIcons.x, color: KibuoColors.inkSecondary),
           ),
           Expanded(
             child: Text(l.attachChosen(count), style: KibuoType.rowLabel),

@@ -77,7 +77,7 @@ class MonthSummaryCard extends StatelessWidget {
                 height: 28,
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       KibuoIcons.calendarBlank,
                       size: 16,
                       color: KibuoColors.accent,
@@ -90,7 +90,7 @@ class MonthSummaryCard extends StatelessWidget {
                           children: [
                             TextSpan(
                               text: ' · $detail',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.w500,
                                 fontVariations: [FontVariation.weight(500)],
                                 color: KibuoColors.inkSecondary,

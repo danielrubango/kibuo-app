@@ -508,51 +508,50 @@ class _HomeScreenState extends State<HomeScreen> {
 /// What the available amount says: mint above zero, white at zero, pink
 /// below (DIRECTION; boards Total_positif, Total_zero, Total_negatif).
 enum _Tone {
-  positive(
-    card: KibuoColors.mint,
-    strip: KibuoColors.accentTintStrong,
-    label: KibuoColors.accentDeep,
-    amount: KibuoColors.ink,
-    arrow: KibuoColors.accent,
-    stripInk: KibuoColors.accentStripInk,
-  ),
-  zero(
-    card: KibuoColors.surface,
-    strip: KibuoColors.background,
-    label: KibuoColors.inkSecondary,
-    amount: KibuoColors.ink,
-    arrow: KibuoColors.ink,
-    stripInk: KibuoColors.inkSecondary,
-    edge: KibuoColors.track,
-  ),
-  negative(
-    card: KibuoColors.dangerTint,
-    strip: KibuoColors.dangerSoft,
-    label: KibuoColors.dangerDeep,
-    amount: KibuoColors.danger,
-    arrow: KibuoColors.danger,
-    stripInk: KibuoColors.dangerDeep,
-  );
+  positive,
+  zero,
+  negative;
 
-  const _Tone({
-    required this.card,
-    required this.strip,
-    required this.label,
-    required this.amount,
-    required this.arrow,
-    required this.stripInk,
-    this.edge,
-  });
+  // Each colour read with the theme: on the mint card, the words stay ink
+  // in both (SYSTEM, la palette Nuit).
+  Color get card => switch (this) {
+    positive => KibuoColors.mint,
+    zero => KibuoColors.surface,
+    negative => KibuoColors.dangerTint,
+  };
 
-  final Color card;
-  final Color strip;
-  final Color label;
-  final Color amount;
-  final Color arrow;
-  final Color stripInk;
+  Color get strip => switch (this) {
+    positive => KibuoColors.accentTintStrong,
+    zero => KibuoColors.background,
+    negative => KibuoColors.dangerSoft,
+  };
+
+  Color get label => switch (this) {
+    positive => KibuoColors.accentDeep,
+    zero => KibuoColors.inkSecondary,
+    negative => KibuoColors.dangerDeep,
+  };
+
+  Color get amount => switch (this) {
+    positive => KibuoColors.onMint,
+    zero => KibuoColors.ink,
+    negative => KibuoColors.danger,
+  };
+
+  Color get arrow => switch (this) {
+    positive => KibuoColors.accentOnMint,
+    zero => KibuoColors.ink,
+    negative => KibuoColors.danger,
+  };
+
+  Color get stripInk => switch (this) {
+    positive => KibuoColors.accentStripInk,
+    zero => KibuoColors.inkSecondary,
+    negative => KibuoColors.dangerDeep,
+  };
 
   /// A thin grey line around the card and its strip, at zero.
-  final Color? edge;
+  Color? get edge => this == zero ? KibuoColors.track : null;
 
   static _Tone of(int minor) => minor > 0
       ? positive
@@ -688,7 +687,7 @@ class _ProjectsStrip extends StatelessWidget {
         TextSpan(text: '$label '),
         TextSpan(
           text: value,
-          style: const TextStyle(color: KibuoColors.ink).weight(700),
+          style: TextStyle(color: KibuoColors.ink).weight(700),
         ),
       ],
     );

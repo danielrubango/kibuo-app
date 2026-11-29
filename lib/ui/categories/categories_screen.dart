@@ -83,7 +83,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 children: [
                   for (final (i, c) in _list.indexed) ...[
                     if (i > 0 && _open != c.id && _open != _list[i - 1].id)
-                      const Divider(
+                      Divider(
                         height: 1,
                         indent: 14,
                         endIndent: 14,

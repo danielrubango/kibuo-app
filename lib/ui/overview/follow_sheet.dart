@@ -283,7 +283,7 @@ class _Family extends StatelessWidget {
           ),
         ),
         for (final r in rows) ...[
-          const Divider(height: 1, color: KibuoColors.background),
+          Divider(height: 1, color: KibuoColors.background),
           r,
         ],
       ],
@@ -326,11 +326,7 @@ class _SwitchLine extends StatelessWidget {
             Flexible(child: Text(help, style: KibuoType.caption)),
             if (onName != null) ...[
               const SizedBox(width: 2),
-              const Icon(
-                KibuoIcons.caretDown,
-                size: 14,
-                color: KibuoColors.accent,
-              ),
+              Icon(KibuoIcons.caretDown, size: 14, color: KibuoColors.accent),
             ],
           ],
         ),

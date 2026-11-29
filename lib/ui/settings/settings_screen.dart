@@ -1,15 +1,18 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:kibuo/data/account_repository.dart';
+import 'package:kibuo/data/appearance_store.dart';
 import 'package:kibuo/data/backup_service.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/export_source.dart';
 import 'package:kibuo/data/first_launch_store.dart';
+import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/data/long_amounts_store.dart';
 import 'package:kibuo/data/month_start_store.dart';
 import 'package:kibuo/data/recurring_repository.dart';
 import 'package:kibuo/data/reminder_store.dart';
+import 'package:kibuo/domain/appearance.dart';
 import 'package:kibuo/domain/money/long_amounts.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/accounts/account_types_screen.dart';
@@ -25,11 +28,13 @@ import 'package:kibuo/ui/month_start.dart';
 import 'package:kibuo/ui/recurrences/list_display.dart';
 import 'package:kibuo/ui/reminders/notifier.dart';
 import 'package:kibuo/ui/reminders/reminders_screen.dart';
+import 'package:kibuo/ui/settings/appearance_sheet.dart';
 import 'package:kibuo/ui/settings/currency_screens.dart';
 import 'package:kibuo/ui/settings/language_sheet.dart';
 import 'package:kibuo/ui/settings/long_amounts_sheet.dart';
 import 'package:kibuo/ui/settings/month_start_sheet.dart';
 import 'package:kibuo/ui/settings/security_screens.dart';
+import 'package:kibuo/ui/theme/theming.dart';
 
 /// Plus › Réglages (canvas Reglages, PRODUCT 25 November 2026): Général,
 /// Notifications, Sécurité, Données, one white card each.
@@ -42,9 +47,13 @@ class SettingsScreen extends StatefulWidget {
     this.onRemindersChanged,
     this.backups,
     this.restore,
+    this.appearance = const AppearanceStore(SecureKeyVault()),
   });
 
   final KibuoDatabase db;
+
+  /// Where « Apparence » is kept: this phone's vault.
+  final AppearanceStore appearance;
 
   /// The app lock, read where Plus shows: a pushed screen does not see it
   /// (STATE, pitfalls). No Sécurité section without it.
@@ -107,6 +116,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             label: l.settingsLanguage,
             value: language,
             onTap: () => showLanguageSheet(context, FirstLaunchStore(db)),
+          ),
+          // After « Langue » (PRODUCT: Thème sombre, 29 November 2026).
+          ValueListenableBuilder<Appearance>(
+            valueListenable: appearanceChoice,
+            builder: (context, choice, _) => SettingsRow(
+              label: l.settingsAppearance,
+              value: appearanceName(l, choice),
+              onTap: () => showAppearanceSheet(context, widget.appearance),
+            ),
           ),
           SettingsRow(
             label: l.typesTitle,

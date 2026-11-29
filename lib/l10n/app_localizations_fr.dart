@@ -4081,6 +4081,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsLanguage => 'Langue';
 
   @override
+  String get settingsAppearance => 'Apparence';
+
+  @override
+  String get appearanceLight => 'Clair';
+
+  @override
+  String get appearanceDark => 'Sombre';
+
+  @override
+  String get appearanceSystem => 'Système';
+
+  @override
   String get settingsBackup => 'Sauvegarde et restauration';
 
   @override

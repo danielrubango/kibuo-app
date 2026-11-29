@@ -122,7 +122,7 @@ class SheetHeader extends StatelessWidget {
             alignment: Alignment.centerRight,
             onPressed: () => Navigator.of(context).pop(),
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            icon: const Icon(KibuoIcons.x, color: KibuoColors.inkSecondary),
+            icon: Icon(KibuoIcons.x, color: KibuoColors.inkSecondary),
           ),
         ),
       ],

@@ -211,7 +211,7 @@ class DraftCard extends StatelessWidget {
                           onPressed: onValidate,
                           style: FilledButton.styleFrom(
                             backgroundColor: KibuoColors.mint,
-                            foregroundColor: KibuoColors.ink,
+                            foregroundColor: KibuoColors.onMint,
                             padding: const EdgeInsets.symmetric(horizontal: 14),
                             minimumSize: const Size(0, 40),
                             shape: RoundedRectangleBorder(
@@ -263,7 +263,7 @@ class _RowBody extends StatelessWidget {
     required this.subtitle,
     required this.amountMarked,
     required this.amountColor,
-    this.titleColor = KibuoColors.ink,
+    this._titleColor,
     this.tag,
     this.tagInk,
     this.tagTint,
@@ -287,7 +287,9 @@ class _RowBody extends StatelessWidget {
   final Marked subtitle;
   final bool amountMarked;
   final Color amountColor;
-  final Color titleColor;
+  final Color? _titleColor;
+
+  Color get titleColor => _titleColor ?? KibuoColors.ink;
   final String? tag;
   final bool muted;
 

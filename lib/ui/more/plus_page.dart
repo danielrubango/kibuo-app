@@ -237,7 +237,7 @@ class PlusCard extends StatelessWidget {
       children: [
         for (var i = 0; i < children.length; i++) ...[
           if (i > 0)
-            const Divider(
+            Divider(
               height: 1,
               thickness: 1,
               indent: 12,
@@ -260,8 +260,8 @@ class PlusRow extends StatelessWidget {
     required this.icon,
     required this.label,
     this.onTap,
-    this.tint = KibuoColors.background,
-    this.ink = KibuoColors.inkSecondary,
+    this._tint,
+    this._ink,
     this.value,
     this.detail,
     this.detailColor,
@@ -270,8 +270,12 @@ class PlusRow extends StatelessWidget {
   });
 
   final IconData icon;
-  final Color tint;
-  final Color ink;
+  final Color? _tint;
+
+  Color get tint => _tint ?? KibuoColors.background;
+  final Color? _ink;
+
+  Color get ink => _ink ?? KibuoColors.inkSecondary;
   final String label;
 
   /// At the right: a total, a number.
@@ -357,7 +361,7 @@ class PlusRow extends StatelessWidget {
               ],
               if (onTap != null) ...[
                 const SizedBox(width: 6),
-                const Icon(
+                Icon(
                   KibuoIcons.caretRight,
                   size: 18,
                   color: KibuoColors.lineStrong,

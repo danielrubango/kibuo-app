@@ -62,7 +62,7 @@ class PinBoxes extends StatelessWidget {
                 child: Container(
                   width: 12,
                   height: 12,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: KibuoColors.ink,
                     shape: BoxShape.circle,
                   ),

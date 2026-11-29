@@ -95,7 +95,7 @@ class _AttachmentViewerState extends State<AttachmentViewer> {
   PdfFirstPage? _page;
   bool _loaded = false;
 
-  static const _soft = KibuoColors.lineStrong;
+  static Color get _soft => KibuoColors.lineStrong;
 
   @override
   void initState() {

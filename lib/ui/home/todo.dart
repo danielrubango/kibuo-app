@@ -570,7 +570,7 @@ class TodoCard extends StatelessWidget {
         children: [
           for (final (i, item) in items.indexed) ...[
             if (i > 0)
-              const Divider(
+              Divider(
                 height: 1,
                 thickness: 1,
                 indent: 12,
@@ -805,7 +805,7 @@ class _SwipeToPutOffState extends State<SwipeToPutOff>
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Icon(
+                                Icon(
                                   KibuoIcons.clock,
                                   size: 20,
                                   color: KibuoColors.warningInk,
@@ -930,7 +930,7 @@ class SeeAll extends StatelessWidget {
         ),
       ),
       const SizedBox(width: 2),
-      const Icon(KibuoIcons.caretRight, size: 16, color: KibuoColors.accent),
+      Icon(KibuoIcons.caretRight, size: 16, color: KibuoColors.accent),
     ],
   );
 }

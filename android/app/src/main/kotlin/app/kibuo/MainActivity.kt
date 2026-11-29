@@ -1,6 +1,7 @@
 package app.kibuo
 
 import android.app.LocaleManager
+import android.app.UiModeManager
 import android.app.backup.BackupManager
 import android.content.res.Resources
 import android.os.Build
@@ -71,6 +72,22 @@ class MainActivity : FlutterFragmentActivity() {
                     if (Build.VERSION.SDK_INT >= 33) {
                         getSystemService(LocaleManager::class.java).applicationLocales =
                             LocaleList.forLanguageTags(call.arguments as String)
+                        return@setMethodCallHandler result.success(true)
+                    }
+                    return@setMethodCallHandler result.success(false)
+                }
+                // Réglages › Apparence: Android 12+ keeps kibuo's choice as
+                // kibuo's own, so its start screen opens in it too;
+                // « Système » gives kibuo back the phone's setting.
+                if (call.method == "appNightMode") {
+                    if (Build.VERSION.SDK_INT >= 31) {
+                        getSystemService(UiModeManager::class.java).setApplicationNightMode(
+                            when (call.arguments as String) {
+                                "light" -> UiModeManager.MODE_NIGHT_NO
+                                "dark" -> UiModeManager.MODE_NIGHT_YES
+                                else -> UiModeManager.MODE_NIGHT_AUTO
+                            },
+                        )
                         return@setMethodCallHandler result.success(true)
                     }
                     return@setMethodCallHandler result.success(false)

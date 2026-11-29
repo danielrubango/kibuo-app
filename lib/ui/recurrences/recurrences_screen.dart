@@ -818,7 +818,7 @@ class _PlannedScreenState extends State<PlannedScreen> {
                       color: KibuoColors.background,
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       KibuoIcons.arrowsLeftRight,
                       size: 22,
                       color: KibuoColors.inkMuted,

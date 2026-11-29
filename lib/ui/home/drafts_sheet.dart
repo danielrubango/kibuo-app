@@ -95,7 +95,7 @@ class _DraftsPickerState extends State<_DraftsPicker> {
             children: [
               for (final (i, (t, labels, why)) in widget.rows.indexed) ...[
                 if (i > 0)
-                  const Divider(
+                  Divider(
                     height: 1,
                     thickness: 1,
                     color: KibuoColors.background,
@@ -194,7 +194,7 @@ class _DraftLine extends StatelessWidget {
                         ),
                       ),
                       child: check
-                          ? const Icon(
+                          ? Icon(
                               KibuoIcons.checkBold,
                               size: 14,
                               color: KibuoColors.surface,
@@ -247,7 +247,7 @@ class _DraftLine extends StatelessWidget {
                             .copyWith(color: kindColors(t.kind).ink),
                       ),
                       const SizedBox(width: 4),
-                      const Icon(
+                      Icon(
                         KibuoIcons.caretRight,
                         size: 18,
                         color: KibuoColors.lineStrong,

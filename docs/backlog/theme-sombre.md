@@ -8,7 +8,7 @@ labels: [design]
 
 La V1 est conçue en thème clair. Le thème sombre sera ajouté ensuite, sur toutes les maquettes puis dans l'application, avec un choix clair, sombre ou réglage du système.
 
-Décidé le 29 novembre 2026 (PRODUCT, « Navigation et saisie ») : la palette se choisit sur quelques écrans plutôt que sur toutes les maquettes, puis toute l'app passe en sombre par des jetons ; réglage « Apparence » (Clair, Sombre, Comme le téléphone, ce dernier par défaut) ; les teintes du logo se revoient ; le démarrage est revu d'abord.
+Décidé le 29 novembre 2026 (PRODUCT, « Navigation et saisie ») : la palette se choisit sur quelques écrans plutôt que sur toutes les maquettes, puis toute l'app passe en sombre par des jetons ; réglage « Apparence » (Système, qui suit le téléphone, par défaut ; Clair ; Sombre) ; les teintes du logo se revoient ; le démarrage est revu d'abord.
 
 Palette de départ, issue des maquettes écartées pour l'instant :
 

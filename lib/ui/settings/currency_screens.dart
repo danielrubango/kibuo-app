@@ -151,8 +151,7 @@ class _CurrenciesScreenState extends State<CurrenciesScreen> {
         summary: Column(
           children: [
             for (final (i, (code, name)) in leaving.indexed) ...[
-              if (i > 0)
-                const Divider(height: 16, color: KibuoColors.background),
+              if (i > 0) Divider(height: 16, color: KibuoColors.background),
               Row(
                 children: [
                   Expanded(
@@ -519,7 +518,7 @@ class _CurrencyTile extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(KibuoTheme.radiusTile),
         side: chosen
-            ? const BorderSide(color: KibuoColors.accent, width: 2)
+            ? BorderSide(color: KibuoColors.accent, width: 2)
             : BorderSide.none,
       ),
       clipBehavior: Clip.antiAlias,

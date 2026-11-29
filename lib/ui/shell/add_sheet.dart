@@ -68,10 +68,7 @@ class _AddSheet extends StatelessWidget {
                 IconButton(
                   tooltip: AppLocalizations.of(context).close,
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(
-                    KibuoIcons.x,
-                    color: KibuoColors.inkSecondary,
-                  ),
+                  icon: Icon(KibuoIcons.x, color: KibuoColors.inkSecondary),
                 ),
               ],
             ),
@@ -161,7 +158,7 @@ class _ExpenseCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Row(
             children: [
-              const _IconTile(
+              _IconTile(
                 icon: KibuoIcons.arrowDown,
                 tint: KibuoColors.surface,
                 ink: KibuoColors.ink,
@@ -178,6 +175,7 @@ class _ExpenseCard extends StatelessWidget {
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         fontVariations: const [FontVariation.weight(700)],
+                        color: KibuoColors.onMint,
                       ),
                     ),
                     const SizedBox(height: 1),
@@ -190,7 +188,7 @@ class _ExpenseCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(KibuoIcons.caretRight, size: 20),
+              Icon(KibuoIcons.caretRight, size: 20, color: KibuoColors.onMint),
             ],
           ),
         ),

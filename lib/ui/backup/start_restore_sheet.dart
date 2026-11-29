@@ -189,7 +189,7 @@ class _StartSheetState extends State<_StartSheet> {
                   constraints: const BoxConstraints(minHeight: 64),
                   child: Row(
                     children: [
-                      const IconTile(
+                      IconTile(
                         icon: KibuoIcons.file,
                         tint: KibuoColors.projectTint,
                         ink: KibuoColors.projectInk,
@@ -221,7 +221,7 @@ class _StartSheetState extends State<_StartSheet> {
                         ),
                       ),
                       if (widget.envelope.encrypted)
-                        const Padding(
+                        Padding(
                           padding: EdgeInsets.only(left: 8),
                           child: Icon(
                             KibuoIcons.lockSimple,
@@ -232,7 +232,7 @@ class _StartSheetState extends State<_StartSheet> {
                     ],
                   ),
                 ),
-                const Divider(height: 1, color: KibuoColors.background),
+                Divider(height: 1, color: KibuoColors.background),
                 ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: 44),
                   child: Row(

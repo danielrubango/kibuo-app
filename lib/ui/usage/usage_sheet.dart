@@ -40,11 +40,7 @@ Future<void> askUsageConsent(BuildContext context, UsageMeasure measure) async {
                   title: l.usageSentTitle,
                   text: l.usageSentText,
                 ),
-                const Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: KibuoColors.background,
-                ),
+                Divider(height: 1, thickness: 1, color: KibuoColors.background),
                 _UsageLine(
                   icon: KibuoIcons.x,
                   tint: KibuoColors.dangerTint,

@@ -6313,6 +6313,30 @@ abstract class AppLocalizations {
   /// **'Langue'**
   String get settingsLanguage;
 
+  /// Réglages › Général, after Langue, and the title of its sheet (PRODUCT: Thème sombre).
+  ///
+  /// In fr, this message translates to:
+  /// **'Apparence'**
+  String get settingsAppearance;
+
+  /// Réglages › Apparence: kibuo always in its light palette.
+  ///
+  /// In fr, this message translates to:
+  /// **'Clair'**
+  String get appearanceLight;
+
+  /// Réglages › Apparence: kibuo always in its dark palette « Nuit ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Sombre'**
+  String get appearanceDark;
+
+  /// Réglages › Apparence, the default and the first choice: kibuo light or dark as the phone's own setting is.
+  ///
+  /// In fr, this message translates to:
+  /// **'Système'**
+  String get appearanceSystem;
+
   /// Plus and Réglages.
   ///
   /// In fr, this message translates to:

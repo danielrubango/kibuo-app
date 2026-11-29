@@ -76,6 +76,22 @@ Color categoryHue(CategoryColor c) => switch (c) {
   CategoryColor.grey => const Color(0xFFC9CFDB),
 };
 
+/// A category's tile in its own colour: the hue under an ink icon; at night,
+/// a dark shade of the hue under the hue, as the peach and green tiles turn
+/// (SYSTEM: la palette Nuit).
+({Color tint, Color ink}) categoryTileColors(CategoryColor c) {
+  final hue = categoryHue(c);
+  return KibuoColors.isNight
+      ? (
+          tint: Color.alphaBlend(
+            hue.withValues(alpha: 0.22),
+            KibuoColors.surface,
+          ),
+          ink: hue,
+        )
+      : (tint: hue, ink: KibuoColors.ink);
+}
+
 /// The tinted tile of a category's icon.
 class CategoryTile extends StatelessWidget {
   const CategoryTile({
@@ -101,7 +117,7 @@ class CategoryTile extends StatelessWidget {
     // A debt's operations take its colour, whichever way the money goes
     // (canvas OpDetteA4).
     final colors = colored
-        ? (tint: categoryHue(category.color), ink: KibuoColors.ink)
+        ? categoryTileColors(category.color)
         : switch (debtOweOf(category.key)) {
             true => categoryColors(CategoryKind.out),
             false => categoryColors(CategoryKind.into),

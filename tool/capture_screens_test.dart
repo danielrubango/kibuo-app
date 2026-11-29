@@ -3,7 +3,8 @@
 //
 //   flutter test --update-goldens tool/capture_screens_test.dart
 //
-// Images land in tool/screens_out/ (ignored by git).
+// Images land in tool/screens_out/ (ignored by git). With KIBUO_NUIT=1, the
+// screens are drawn in « Nuit », as nuit-<name>.png.
 import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
@@ -41,6 +42,7 @@ import 'package:kibuo/ui/settings/security_screens.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
 import 'package:kibuo/ui/start/first_launch.dart';
 import 'package:kibuo/ui/start/start_screen.dart';
+import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_icons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 import 'package:kibuo/ui/transactions/entry_screen.dart';
@@ -109,11 +111,15 @@ Future<void> _loadFonts() async {
   ]);
 }
 
+/// The screens in « Nuit » rather than in the light palette.
+final _night = Platform.environment['KIBUO_NUIT'] == '1';
+
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   setUpAll(_loadFonts);
 
   Future<void> show(WidgetTester tester, Widget home) async {
+    KibuoColors.current = _night ? KibuoPalette.night : KibuoPalette.day;
     tester.view.physicalSize = const Size(780, 1688);
     tester.view.devicePixelRatio = 2;
     // The phone's status bar and gesture bar (24 each), as on the device,
@@ -180,7 +186,7 @@ void main() {
     }
     await expectLater(
       find.byType(MaterialApp),
-      matchesGoldenFile('screens_out/$name.png'),
+      matchesGoldenFile('screens_out/${_night ? 'nuit-' : ''}$name.png'),
     );
   }
 

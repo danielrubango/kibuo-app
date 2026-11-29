@@ -480,7 +480,7 @@ class _Chips extends StatelessWidget {
                     style: KibuoType.caption.copyWith(
                       fontWeight: FontWeight.w600,
                       fontVariations: const [FontVariation.weight(600)],
-                      color: on ? KibuoColors.ink : KibuoColors.inkSecondary,
+                      color: on ? KibuoColors.onMint : KibuoColors.inkSecondary,
                     ),
                   ),
                 ),
@@ -776,7 +776,7 @@ class _AccountCard extends StatelessWidget {
                 // A thin line on the left ties them to their account.
                 Container(
                   padding: const EdgeInsets.only(left: 10),
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     border: Border(
                       left: BorderSide(color: KibuoColors.line, width: 2),
                     ),

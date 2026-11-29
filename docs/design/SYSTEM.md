@@ -83,6 +83,8 @@ Retenue par le propriétaire le 29 novembre 2026 (variante A, planches `SombreA-
 | `fill` | `#E4E8F0` | `#232C43` | vue |
 | `fillSoft` | `#F4F6FA` | `#1C2438` | dérivée |
 | `mint` | `#5EEAB5` | `#5EEAB5`, texte en `#0E1320` dessus | vue |
+| `onMint`, `accentOnMint` | `#0E1320`, `#0A7355` | les mêmes | vue |
+| `accentOnInk` | `#5EEAB5` | `#0A7355` | dérivée |
 | `coin` | `#FFC247` | `#FFC247` | vue |
 | `accent` | `#0A7355` | `#5EEAB5` | vue |
 | `accentTint` | `#E9F8F1` | `#15302A` | dérivée |
@@ -98,6 +100,13 @@ Retenue par le propriétaire le 29 novembre 2026 (variante A, planches `SombreA-
 | `barShadow`, `fanShadow` | encre à 18 %, noir à 25 % | noir à 45 % | dérivées |
 
 Les autres teintes (brouillons, bords, pointillés, graphiques, couleurs des catégories) suivent la même règle et se fixent en construisant, écran par écran. Le logo garde sa teinte actuelle dans les deux thèmes (variante A de `LogoTeinteA`) ; sur la nuit, l'encre du bord de la pièce et de la fente se fond dans le fond.
+
+Fixé en construisant, le 29 novembre 2026, en parcourant toute l'app sur l'émulateur :
+
+- **Sur le menthe**, texte et icônes en `onMint`, un mot vert en `accentOnMint`, dans les deux thèmes.
+- **L'élément choisi en encre** (onglet, puce, « Terminé », message en bas d'écran, astuce) passe en clair la nuit, comme sur les captures validées ; un vert posé dessus (coche et « Annuler » du message, « Compris » de l'astuce) est `accentOnInk`.
+- **Une tuile de catégorie dans sa couleur** prend, la nuit, sa couleur à 22 % sur `surface`, l'icône dans sa couleur (`categoryTileColors`), comme les tuiles pêche et vertes ; les barres et le nuancier gardent leurs couleurs, la coche du nuancier en `onMint`.
+- **Le logo** garde son encre `#0E1320` (bord de la pièce, fente) et son carré d'icône `#0E1320` (À propos, déverrouillage, premier lancement) : la nuit, le carré se fond dans le fond, comme au démarrage.
 
 ## Typographie
 

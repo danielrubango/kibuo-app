@@ -48,7 +48,7 @@ class TabPlaceholder extends StatelessWidget {
               Container(
                 width: 48,
                 height: 48,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: KibuoColors.fill,
                   shape: BoxShape.circle,
                 ),

@@ -115,7 +115,7 @@ class PlusFan extends StatelessWidget {
                       ),
                     ],
                   ),
-                  child: const Icon(
+                  child: Icon(
                     KibuoIcons.xBold,
                     size: 26,
                     color: KibuoColors.surface,
@@ -163,7 +163,7 @@ class _FanTile extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: highlighted ? KibuoColors.mint : KibuoColors.surface,
                   borderRadius: BorderRadius.circular(18),
-                  boxShadow: const [
+                  boxShadow: [
                     BoxShadow(
                       color: KibuoColors.fanShadow,
                       blurRadius: 16,
@@ -174,7 +174,7 @@ class _FanTile extends StatelessWidget {
                 child: Icon(
                   choice.icon,
                   size: 24,
-                  color: highlighted ? KibuoColors.ink : choice.ink,
+                  color: highlighted ? KibuoColors.onMint : choice.ink,
                 ),
               ),
             ),
@@ -185,7 +185,8 @@ class _FanTile extends StatelessWidget {
               style: text.labelLarge?.copyWith(
                 fontSize: 13,
                 height: 16 / 13,
-                color: KibuoColors.surface,
+                // White on the veil, in both themes.
+                color: const Color(0xFFFFFFFF),
               ),
             ),
           ],

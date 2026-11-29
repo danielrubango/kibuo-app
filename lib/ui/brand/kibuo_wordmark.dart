@@ -10,12 +10,14 @@ class KibuoWordmark extends StatelessWidget {
   const KibuoWordmark({
     super.key,
     this.size = 40,
-    this.color = KibuoColors.ink,
+    this._color,
     this.letterSpacing,
   });
 
   final double size;
-  final Color color;
+  final Color? _color;
+
+  Color get color => _color ?? KibuoColors.ink;
 
   /// Defaults to a slight tightening, as in the mock-ups.
   final double? letterSpacing;

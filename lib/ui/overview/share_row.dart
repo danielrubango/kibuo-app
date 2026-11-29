@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:kibuo/data/category_repository.dart';
 import 'package:kibuo/ui/categories/category_labels.dart';
 import 'package:kibuo/ui/kit/share_bar.dart';
-import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
 /// One share among others (canvas ApercuP2, CatB-page): a tile when there
@@ -130,13 +129,17 @@ class PlainLineTile extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: size,
-    height: size,
-    decoration: BoxDecoration(
-      color: color ?? categoryHue(CategoryColor.grey),
-      borderRadius: BorderRadius.circular(size * 0.32),
-    ),
-    child: Icon(icon, size: size * 0.6, color: KibuoColors.ink),
-  );
+  Widget build(BuildContext context) {
+    // As a category's tile, its night shade at night (categoryTileColors).
+    final grey = categoryTileColors(CategoryColor.grey);
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color ?? grey.tint,
+        borderRadius: BorderRadius.circular(size * 0.32),
+      ),
+      child: Icon(icon, size: size * 0.6, color: grey.ink),
+    );
+  }
 }

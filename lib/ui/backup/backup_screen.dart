@@ -182,10 +182,17 @@ class _BackupScreenState extends State<BackupScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(l.backupLast, style: KibuoType.body.weight(500)),
+                      Text(
+                        l.backupLast,
+                        style: KibuoType.body
+                            .weight(500)
+                            .copyWith(color: KibuoColors.onMint),
+                      ),
                       Text(
                         _lastText(l, state.last),
-                        style: KibuoType.enteredValue,
+                        style: KibuoType.enteredValue.copyWith(
+                          color: KibuoColors.onMint,
+                        ),
                       ),
                       const SizedBox(height: 10),
                       KibuoButton(
@@ -358,7 +365,7 @@ class _PasswordRow extends StatelessWidget {
       label: l.backupPassword,
       value: has ? l.backupPasswordKept : l.backupPasswordNone,
       onTap: onTap,
-      trailing: const Padding(
+      trailing: Padding(
         padding: EdgeInsets.only(left: 6),
         child: Icon(
           KibuoIcons.caretRight,
@@ -409,7 +416,7 @@ class _FolderRow extends StatelessWidget {
 
 /// The thin line between two lines of the backup card, 16 from its edges
 /// (MotDePasseRetenu A1, 25 November 2026).
-const _cardDivider = Divider(
+Divider get _cardDivider => Divider(
   height: 1,
   thickness: 1,
   indent: 16,

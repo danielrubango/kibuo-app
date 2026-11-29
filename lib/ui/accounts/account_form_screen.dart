@@ -510,7 +510,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
             }),
           ),
           if (_overdraft) ...[
-            const Divider(height: 1, color: KibuoColors.background),
+            Divider(height: 1, color: KibuoColors.background),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               child: ValueField(
@@ -974,7 +974,7 @@ class _AdjustSheetState extends State<_AdjustSheet> {
           child: Row(
             children: [
               side(l.adjustInKibuo, widget.before, muted: true),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(horizontal: 12),
                 child: Icon(
                   KibuoIcons.arrowRight,
@@ -1027,7 +1027,7 @@ class _AdjustSheetState extends State<_AdjustSheet> {
                   children: [
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           KibuoIcons.list,
                           size: 14,
                           color: KibuoColors.inkSecondary,

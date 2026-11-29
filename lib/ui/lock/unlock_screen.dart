@@ -146,7 +146,7 @@ class _UnlockScreenState extends State<UnlockScreen> {
                 width: 56,
                 height: 56,
                 decoration: BoxDecoration(
-                  color: KibuoColors.ink,
+                  color: KibuoPalette.night.background,
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: const CustomPaint(painter: KibuoMarkPainter()),

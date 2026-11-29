@@ -405,13 +405,13 @@ class _OptionsCard extends StatelessWidget {
               ],
             ),
           ),
-          const Divider(height: 1, thickness: 1, color: KibuoColors.background),
+          Divider(height: 1, thickness: 1, color: KibuoColors.background),
           if (remembered)
             ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 52),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     KibuoIcons.lockSimple,
                     size: 18,
                     color: KibuoColors.inkSecondary,
@@ -437,7 +437,7 @@ class _OptionsCard extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     KibuoIcons.lockSimple,
                     size: 18,
                     color: KibuoColors.inkSecondary,

@@ -224,7 +224,7 @@ class PrivacyScreen extends StatelessWidget {
                 children: [
                   TextSpan(
                     text: l.usagePolicyLink,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: KibuoColors.accent,
                       fontWeight: FontWeight.w600,
                     ),
@@ -296,10 +296,7 @@ Future<AutoLockDelay?> showDelaySheet(
                               ),
                             ),
                             if (delay == current)
-                              const Icon(
-                                KibuoIcons.check,
-                                color: KibuoColors.accent,
-                              ),
+                              Icon(KibuoIcons.check, color: KibuoColors.accent),
                           ],
                         ),
                       ),

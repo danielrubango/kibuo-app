@@ -206,6 +206,7 @@ Une ligne par écran livré : la planche retenue (dans [boards/](boards/), avec 
 | Sauvegarde manuelle | `Sauvegarde`, `SauvW2`, `SauvW2Premiere`, `PlusAncienne` ; chiffrement : planche P1 (non exportée) ; mot de passe retenu : `MotDePasseRetenu-variantes.html`, variante A (25 nov.) | 24 nov. | 24 nov. | Règles d'écran (sauvegarde) ; « Ligne de réglage » |
 | Restauration | `RestauC1`, `RestauC1Err`, `RestauC2`, `RestauC3`, `RestauNeuf` | 24 nov. | 24 nov. | Règles d'écran (restaurer) ; PRODUCT, Restauration |
 | Export CSV | `ExportCSV` ; le lien de `Sauvegarde` et la ligne de `Reglages` ; le reste décidé le 29 nov. sans planche | avant le 25 nov. ; le reste le 29 nov. | 29 nov. | Règles d'écran (Exporter en CSV) ; PRODUCT, Export CSV |
+| Thème sombre et Réglages › Apparence | `SombreA-accueil`, `SombreA-ajouter`, `LogoTeinteA` ; l'app en captures `CaptureNuit-*` (accueil, opérations, saisie, aperçu, plus) ; la feuille Apparence comme `ReglageLangue` | 29 nov. (palette, logo, cinq écrans en captures) ; 30 nov. (toute l'app, Apparence) | 30 nov. | SYSTEM, « la palette Nuit » ; PRODUCT, Thème sombre |
 
 Page de confidentialité du site (kibuo.app/fr/confidentialite et /en/privacy) : planche `SiteConfidentialite` (variante C1), validée le 26 novembre 2026 ; sommaire qui suit la lecture, planches `SiteSommaire-ordinateur` et `SiteSommaire-telephone` (variante A), validées le même jour.
 

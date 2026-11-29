@@ -351,7 +351,7 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
               ),
             ],
             const SizedBox(width: 4),
-            const Icon(
+            Icon(
               KibuoIcons.caretRight,
               size: 18,
               color: KibuoColors.lineStrong,
@@ -427,7 +427,7 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
                                   child: Container(
                                     width: 20,
                                     height: 20,
-                                    decoration: const BoxDecoration(
+                                    decoration: BoxDecoration(
                                       color: KibuoColors.surface,
                                       shape: BoxShape.circle,
                                       boxShadow: [
@@ -438,7 +438,7 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
                                         ),
                                       ],
                                     ),
-                                    child: const Icon(
+                                    child: Icon(
                                       KibuoIcons.caretDown,
                                       size: 12,
                                       color: KibuoColors.accent,
@@ -555,7 +555,7 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             KibuoIcons.info,
                             size: 16,
                             color: KibuoColors.projectInk,

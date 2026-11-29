@@ -137,9 +137,8 @@ class _Card extends StatelessWidget {
                             if (side.late > 0)
                               TextSpan(
                                 text: ' · ${l.debtsLateCount(side.late)}',
-                                style: const TextStyle(
-                                  color: KibuoColors.danger,
-                                ).weight(700),
+                                style: TextStyle(color: KibuoColors.danger)
+                                    .weight(700),
                               ),
                           ],
                         ),
@@ -204,7 +203,7 @@ class DebtComingRow extends StatelessWidget {
                         KibuoTheme.heightTouch * 0.3,
                       ),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       KibuoIcons.handCoins,
                       size: 22,
                       color: KibuoColors.inkMuted,
