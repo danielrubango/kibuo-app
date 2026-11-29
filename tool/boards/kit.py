@@ -18,14 +18,20 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 
-def _colors():
+def _palette(name):
+    """A palette of lib/ui/theme/kibuo_colors.dart (`day` or `night`), each
+    colour as #RRGGBB by its Dart name."""
     src = open(os.path.join(ROOT, 'lib/ui/theme/kibuo_colors.dart')).read()
-    return {name: '#' + argb[2:]
-            for name, argb in re.findall(r'static const (\w+) = Color\(0x([0-9A-Fa-f]{8})\)', src)}
+    start = src.index(f'static const {name} = KibuoPalette(')
+    block = src[start:src.index(');', start)]
+    return {key: '#' + argb[2:] for key, argb in re.findall(r'(\w+): Color\(0x([0-9A-Fa-f]{8})\)', block)}
 
 
 #: The app's colours by their Dart name: C['ink'], C['accent'], C['debtTint']…
-C = _colors()
+C = _palette('day')
+
+#: The same colours in « Nuit ».
+NIGHT = _palette('night')
 
 DISPLAY = "'Plus Jakarta Sans', sans-serif"
 

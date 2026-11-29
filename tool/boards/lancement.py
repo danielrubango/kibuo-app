@@ -1,0 +1,426 @@
+"""Premier lancement qui accompagne (PRODUCT, 30 November 2026): variants of
+the accounts step (several accounts, the rate on the spot), of the « Pour
+bien démarrer » card on Accueil, and of the end of the first launch.
+
+    python3 tool/boards/lancement.py <canvas project folder> <images folder>
+
+The images folder holds lancement_4.png, the fourth step drawn by
+tool/capture_screens_test.dart (780 × 1688), and home.png, the Accueil of
+variant DemarrerA rendered at twice its size (see the README of this folder).
+"""
+import base64
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit import C, DISPLAY, ICONS, place, svg, write  # noqa: E402
+
+W, H = 390, 844
+
+ICONS.update({
+    'bank': 'M4 10h16M6 10v7M10 10v7M14 10v7M18 10v7M3 20h18M12 4l8 5H4z',
+    'coins': 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M14.5 9.3c-.5-.8-1.4-1.3-2.5-1.3-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.4 5 4.1 0 1.1-1.1 1.9-2.5 1.9-1.1 0-2-.5-2.5-1.3M12 6.5v1.5M12 16v1.5',
+    'check': 'M5 12.5l4.5 4.5L19 7.5',
+    'x': 'M6 6l12 12M18 6L6 18',
+    'hand': 'M3 15h3l4 3h6l4-4-2-1-4 2h-3M6 15V9h3l4 2h3a1.5 1.5 0 0 1 0 3h-4',
+    'shield': 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z',
+    'target': 'M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 11.5h.01',
+})
+
+ACCENT, INK, INK2, MUTED = C['accent'], C['ink'], C['inkSecondary'], C['inkMuted']
+
+
+def screen(title, body, bottom='', nav=None, h=H, pad=24, top=32):
+    """A board without the kit's spacing: [body] as given, [bottom] pinned
+    at the foot (a step's button), and the bottom bar when [nav] is set."""
+    from kit import _nav
+    foot = (f'<div style="position: absolute; left: {pad}px; right: {pad}px; bottom: 24px; display: flex; '
+            f'flex-direction: column; gap: 4px">{bottom}</div>') if bottom else ''
+    return f'''<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap">
+<style>body{{margin:0}}</style>
+</helmet>
+<div style="width: {W}px; height: {h}px; position: relative; overflow: hidden; background: {C["background"]}; color: {INK}; font-family: Inter, sans-serif">
+<div style="box-sizing: border-box; padding: {top}px {pad}px 120px; display: flex; flex-direction: column">{body}</div>
+{foot}
+{_nav(nav) if nav else ''}
+</div>
+</x-dc>
+</body>
+</html>
+'''
+
+
+def gap(px):
+    return f'<div style="height: {px}px; flex: none"></div>'
+
+
+def step_head(n, title, text):
+    return (f'<span style="font-size: 13px; font-weight: 600; color: {ACCENT}">Étape {n} sur 4</span>'
+            f'<b style="font-family: {DISPLAY}; font-size: 28px; line-height: 34px; margin-top: 2px">{title}</b>'
+            f'<span style="font-size: 15px; line-height: 22px; color: {INK2}; margin-top: 8px">{text}</span>')
+
+
+def label(text):
+    return f'<span style="font-size: 13px; font-weight: 600; padding: 0 0 8px 4px">{text}</span>'
+
+
+def chips(chosen):
+    cells = ''
+    for name, icon in [('Espèces', 'cash'), ('Banque', 'bank'), ('Mobile money', 'phone'), ('Épargne', 'coins')]:
+        on = name == chosen
+        cells += (f'<span style="height: 44px; border-radius: 14px; background: {INK if on else C["surface"]}; '
+                  f'color: {C["surface"] if on else INK}; display: flex; align-items: center; gap: 8px; padding: 0 14px; '
+                  f'font-size: 15px; font-weight: 500">{svg(icon, 18)}{name}</span>')
+    return f'<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">{cells}</div>'
+
+
+def dashed(text, icon=None):
+    mark = svg(icon, 18, ACCENT, 2.2) if icon else ''
+    return (f'<span style="height: 44px; border-radius: 14px; border: 1.5px dashed {C["lineStrong"]}; display: flex; '
+            f'align-items: center; justify-content: center; gap: 6px; font-size: 15px; font-weight: 600; '
+            f'color: {ACCENT}">{mark}{text}</span>')
+
+
+def field(text):
+    return (f'<span style="height: 52px; border-radius: 16px; background: {C["surface"]}; display: flex; '
+            f'align-items: center; padding: 0 16px; font-size: 16px">{text}</span>')
+
+
+def amount(value, code, focused=False):
+    border = f'box-shadow: inset 0 0 0 2px {C["accent"]}' if focused else ''
+    return (f'<span style="height: 56px; border-radius: 16px; background: {C["surface"]}; display: flex; '
+            f'align-items: center; padding: 0 10px 0 16px; {border}">'
+            f'<b style="flex: 1; font-family: {DISPLAY}; font-size: 26px">{value}</b>'
+            f'<span style="height: 36px; border-radius: 12px; background: {C["fill"]}; display: flex; align-items: center; '
+            f'gap: 4px; padding: 0 10px; font-size: 15px; font-weight: 600">{code}{svg("down", 14)}</span></span>')
+
+
+def rate(one, value, main):
+    """The rate on the spot, as the field of « Taux du franc congolais »."""
+    return (f'<span style="height: 56px; border-radius: 16px; background: {C["surface"]}; display: flex; '
+            f'align-items: center; padding: 0 10px 0 16px; gap: 6px">'
+            f'<span style="font-size: 15px; color: {INK2}">{one} =</span>'
+            f'<b style="flex: 1; font-family: {DISPLAY}; font-size: 26px">{value}</b>'
+            f'<span style="height: 36px; border-radius: 12px; background: {C["fill"]}; display: flex; align-items: center; '
+            f'padding: 0 10px; font-size: 15px; font-weight: 600">{main}</span></span>')
+
+
+def help_text(text):
+    return f'<span style="font-size: 12px; line-height: 17px; color: {INK2}; padding: 6px 4px 0">{text}</span>'
+
+
+def overdraft():
+    return (f'<span style="border-radius: 18px; background: {C["surface"]}; display: flex; align-items: center; '
+            f'padding: 12px 16px; gap: 12px"><span style="flex: 1; display: flex; flex-direction: column">'
+            f'<span style="font-size: 15px; font-weight: 500">Autoriser le découvert</span>'
+            f'<span style="font-size: 12px; color: {INK2}">Le solde peut descendre sous zéro</span></span>'
+            f'<span style="width: 46px; height: 28px; border-radius: 14px; background: {C["lineStrong"]}; position: relative">'
+            f'<span style="position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; border-radius: 10px; '
+            f'background: {C["surface"]}"></span></span></span>')
+
+
+def button(text, kind='mint'):
+    bg = {'mint': C['mint'], 'plain': C['surface']}[kind]
+    return (f'<span style="height: 54px; border-radius: 18px; background: {bg}; display: flex; align-items: center; '
+            f'justify-content: center; font-size: 16px; font-weight: 600; color: {INK}">{text}</span>')
+
+
+def tile(icon, tint, ink, size=40):
+    return (f'<span style="flex: 0 0 {size}px; width: {size}px; height: {size}px; border-radius: {round(size * 0.32)}px; '
+            f'background: {tint}; color: {ink}; display: flex; align-items: center; justify-content: center">'
+            f'{svg(icon, round(size * 0.55))}</span>')
+
+
+def account_row(icon, name, sub, money, note=None):
+    extra = f'<span style="font-size: 12px; color: {INK2}">{note}</span>' if note else ''
+    return (f'<span style="display: flex; align-items: center; gap: 12px; padding: 12px 14px">'
+            f'{tile(icon, C["fill"], INK, 36)}<span style="flex: 1; display: flex; flex-direction: column">'
+            f'<span style="font-size: 15px; font-weight: 600">{name}</span>'
+            f'<span style="font-size: 12px; color: {INK2}">{sub}</span></span>'
+            f'<span style="display: flex; flex-direction: column; align-items: flex-end">'
+            f'<b style="font-family: {DISPLAY}; font-size: 16px">{money}</b>{extra}</span>'
+            f'<span style="color: {MUTED}; margin-right: -4px">{svg("caret", 16)}</span></span>')
+
+
+def white(*rows, divided=True):
+    sep = f'<span style="height: 1px; background: {C["track"]}; margin: 0 14px"></span>' if divided else ''
+    return (f'<div style="border-radius: 18px; background: {C["surface"]}; display: flex; flex-direction: column">'
+            + sep.join(rows) + '</div>')
+
+
+def group_title(text):
+    return f'<span style="font-size: 13px; font-weight: 600; color: {INK2}; padding: 0 4px 8px">{text}</span>'
+
+
+RATE_HELP = 'Pour compter M-Pesa dans vos totaux en francs. Facultatif : vous pourrez le donner plus tard.'
+
+
+# -- The accounts step --------------------------------------------------------
+
+def comptes_a():
+    """The account made folds into a line above; a new form opens under it."""
+    body = (step_head(3, 'Vos comptes', 'Chaque endroit où vous gardez de l’argent : espèces, mobile money, banque.')
+            + gap(20) + white(account_row('cash', 'Poche', 'Espèces · CDF', '150 000 FC'))
+            + gap(24) + group_title('Compte 2') + label('Type')
+            + chips('Mobile money') + gap(8) + dashed('Créer un autre type')
+            + gap(16) + label('Nom du compte') + field('M-Pesa')
+            + gap(16) + label('Solde de départ') + amount('120', 'USD')
+            + gap(16) + label('Taux du dollar') + rate('1 $', '2 850', 'FC') + help_text(RATE_HELP)
+            + gap(16) + overdraft() + gap(16) + dashed('Ajouter un autre compte', 'plus'))
+    return screen('Comptes · A', body, button('Continuer'), h=1010)
+
+
+def comptes_b():
+    """The first account as today; the others in a list, each made in its own
+    page."""
+    body = (step_head(3, 'Votre premier compte', 'Commencez par celui que vous utilisez le plus.')
+            + gap(20) + label('Type') + chips('Espèces') + gap(8) + dashed('Créer un autre type')
+            + gap(16) + label('Nom du compte') + field('Poche')
+            + gap(16) + label('Solde de départ') + amount('150 000', 'CDF')
+            + help_text('Franc congolais. Touchez CDF pour changer de devise.')
+            + gap(16) + overdraft()
+            + gap(24) + group_title('Autres comptes')
+            + white(account_row('phone', 'M-Pesa', 'Mobile money · USD', '120 $', '1 $ = 2 850 FC'))
+            + gap(12) + dashed('Ajouter un autre compte', 'plus'))
+    return screen('Comptes · B', body, button('Continuer'), h=900)
+
+
+def comptes_b_page():
+    """« Ajouter un autre compte » in B: the page of a new account, with the
+    rate under the balance."""
+    head = (f'<div style="display: flex; align-items: center; height: 44px; margin: 0 -8px 12px">'
+            f'<span style="font-size: 15px; font-weight: 600; color: {INK2}; width: 80px">Annuler</span>'
+            f'<b style="flex: 1; text-align: center; font-size: 17px">Nouveau compte</b><span style="width: 80px"></span></div>')
+    body = (head + label('Type') + chips('Mobile money') + gap(8) + dashed('Créer un autre type')
+            + gap(16) + label('Nom du compte') + field('M-Pesa')
+            + gap(16) + label('Solde de départ') + amount('120', 'USD')
+            + help_text('Dollar américain. Touchez USD pour changer de devise.')
+            + gap(16) + label('Taux du dollar') + rate('1 $', '2 850', 'FC') + help_text(RATE_HELP)
+            + gap(16) + overdraft())
+    return screen('Comptes · B, nouveau compte', body, button('Ajouter le compte'), h=H, pad=16, top=12)
+
+
+# -- « Pour bien démarrer » on Accueil ---------------------------------------
+
+def home(card):
+    """A new app's Accueil: two accounts, nothing spent yet, and [card]."""
+    head = (f'<b style="font-family: {DISPLAY}; font-size: 24px">Aujourd’hui</b>'
+            f'<span style="font-size: 13px; color: {INK2}; margin-top: 2px">Lundi 30 novembre</span>')
+    available = (f'<div style="border-radius: 20px; background: {C["mint"]}; padding: 16px; display: flex; align-items: center; '
+                 f'margin-top: 14px"><span style="flex: 1; display: flex; flex-direction: column">'
+                 f'<span style="font-size: 13px; font-weight: 500">Disponible</span>'
+                 f'<b style="font-family: {DISPLAY}; font-size: 34px; line-height: 42px">492 000 FC</b>'
+                 f'<span style="font-size: 13px">à dépenser librement</span></span>{svg("caret", 20)}</div>'
+                 f'<div style="border-radius: 14px; background: {C["accentTint"]}; margin-top: 6px; padding: 10px 14px; '
+                 f'display: flex; font-size: 13px; color: {C["accentStripInk"]}"><span style="flex: 1">Total <b>492 000 FC</b></span>'
+                 f'<b>+ Créer un projet ›</b></div>')
+    month = (f'<div style="border-radius: 18px; background: {C["surface"]}; padding: 14px 16px; margin-top: 12px; '
+             f'display: flex; flex-direction: column; gap: 6px"><span style="font-size: 14px"><b>Novembre</b>'
+             f'<span style="color: {INK2}"> · ce mois-ci</span></span>'
+             f'<b style="font-family: {DISPLAY}; font-size: 22px">0 FC <span style="font-family: Inter; font-size: 13px; '
+             f'font-weight: 500; color: {INK2}">restants</span></b>'
+             f'<span style="display: block; height: 8px; border-radius: 4px; background: {C["track"]}"></span></div>')
+    return head + available + card + month
+
+
+def check(done):
+    if done:
+        return (f'<span style="flex: 0 0 24px; width: 24px; height: 24px; border-radius: 12px; background: {ACCENT}; color: {C["surface"]}; '
+                f'display: flex; align-items: center; justify-content: center">{svg("check", 15, C["surface"], 2.6)}</span>')
+    return (f'<span style="flex: 0 0 24px; width: 24px; height: 24px; border-radius: 12px; '
+            f'box-shadow: inset 0 0 0 1.8px {C["lineStrong"]}"></span>')
+
+
+STEPS = [
+    ('receipt', 'Noter une première dépense', 'Le + en bas de l’écran', True),
+    ('calendar', 'Régler le début du mois', 'Si votre salaire tombe le 25, votre mois peut commencer le 25', False),
+    ('arrows', 'Noter une dette ou une créance', 'Ce que vous devez, ce qu’on vous doit', False),
+    ('target', 'Créer un premier budget', 'Un plafond pour une catégorie', False),
+    ('shield', 'Sauvegarder chaque semaine', 'Une copie de vos données, dans le dossier de votre choix', False),
+]
+
+
+def demarrer_a():
+    """The whole list, each step ticking itself once done."""
+    rows = ''
+    for i, (_, name, help_line, done) in enumerate(STEPS):
+        sep = f'border-top: 1px solid {C["track"]};' if i else ''
+        tail = '' if done else f'<span style="color: {MUTED}">{svg("caret", 16)}</span>'
+        rows += (f'<span style="display: flex; align-items: center; gap: 12px; padding: 11px 0; {sep}">{check(done)}'
+                 f'<span style="flex: 1; display: flex; flex-direction: column">'
+                 f'<span style="font-size: 15px; font-weight: 500; color: {INK2 if done else INK}">{name}</span>'
+                 + ('' if done else f'<span style="font-size: 12px; line-height: 16px; color: {INK2}">{help_line}</span>')
+                 + f'</span>{tail}</span>')
+    card = (f'<div style="border-radius: 18px; background: {C["surface"]}; padding: 14px 16px 6px; margin-top: 12px">'
+            f'<div style="display: flex; align-items: baseline"><b style="flex: 1; font-family: {DISPLAY}; font-size: 17px">'
+            f'Pour bien démarrer</b><span style="font-size: 13px; color: {INK2}">1 sur 5</span></div>'
+            f'<span style="display: block; height: 6px; border-radius: 3px; background: {C["track"]}; margin: 10px 0 4px">'
+            f'<span style="display: block; width: 20%; height: 6px; border-radius: 3px; background: {ACCENT}"></span></span>'
+            f'{rows}<span style="display: block; text-align: center; font-size: 14px; font-weight: 600; color: {INK2}; '
+            f'padding: 8px 0 6px">Masquer</span></div>')
+    return screen('Pour bien démarrer · A', home(card), nav='Accueil', pad=16, top=20)
+
+
+def demarrer_b():
+    """One step at a time: the next one, with its button."""
+    dots = ''.join(f'<span style="width: {16 if i == 1 else 6}px; height: 6px; border-radius: 3px; '
+                   f'background: {ACCENT if i <= 1 else C["track"]}"></span>' for i in range(5))
+    card = (f'<div style="border-radius: 18px; background: {C["surface"]}; padding: 14px 16px 16px; margin-top: 12px; '
+            f'display: flex; flex-direction: column; gap: 12px">'
+            f'<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-size: 13px; font-weight: 600; '
+            f'color: {INK2}">Pour bien démarrer · 2 sur 5</span><span style="display: flex; gap: 4px">{dots}</span>'
+            f'<span style="color: {MUTED}; margin-left: 6px">{svg("x", 18)}</span></div>'
+            f'<div style="display: flex; gap: 12px; align-items: flex-start">{tile("calendar", C["accentTint"], ACCENT, 44)}'
+            f'<span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">Régler le début du mois</b>'
+            f'<span style="font-size: 13px; line-height: 18px; color: {INK2}">Si votre salaire tombe le 25, votre mois peut '
+            f'commencer le 25 : vos budgets et vos totaux suivront.</span></span></div>'
+            f'<div style="display: flex; gap: 8px"><span style="flex: 1; height: 44px; border-radius: 14px; background: {C["mint"]}; '
+            f'display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600">Régler</span>'
+            f'<span style="flex: 1; height: 44px; border-radius: 14px; background: {C["fill"]}; display: flex; '
+            f'align-items: center; justify-content: center; font-size: 15px; font-weight: 600">Plus tard</span></div></div>')
+    return screen('Pour bien démarrer · B', home(card), nav='Accueil', pad=16, top=20)
+
+
+def demarrer_c():
+    """The steps as small cards side by side, the first ones done."""
+    cells = ''
+    for icon, name, _, done in STEPS:
+        short = {'Noter une première dépense': 'Une première dépense', 'Régler le début du mois': 'Le début du mois',
+                 'Noter une dette ou une créance': 'Une dette ou une créance', 'Créer un premier budget': 'Un premier budget',
+                 'Sauvegarder chaque semaine': 'Sauvegarder chaque semaine'}[name]
+        action = 'Fait' if done else {'receipt': 'Noter', 'calendar': 'Régler', 'arrows': 'Noter', 'target': 'Créer',
+                                       'shield': 'Allumer'}[icon]
+        top = check(True) if done else tile(icon, C['accentTint'], ACCENT, 32)
+        cells += (f'<span style="flex: 0 0 132px; height: 128px; box-sizing: border-box; border-radius: 18px; '
+                  f'background: {C["surface"]}; padding: 12px; display: flex; flex-direction: column; gap: 8px">{top}'
+                  f'<span style="flex: 1; font-size: 14px; font-weight: 600; line-height: 18px; '
+                  f'color: {INK2 if done else INK}">{short}</span>'
+                  f'<span style="font-size: 13px; font-weight: 600; color: {ACCENT}">{action}{"" if done else " ›"}</span></span>')
+    card = (f'<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">'
+            f'<div style="display: flex; align-items: center; padding: 0 4px"><span style="flex: 1; font-size: 13px; '
+            f'font-weight: 600; color: {INK2}">Pour bien démarrer · 1 sur 5</span>'
+            f'<span style="font-size: 13px; font-weight: 600; color: {INK2}">Masquer</span></div>'
+            f'<div style="display: flex; gap: 8px; margin-right: -16px; overflow: hidden">{cells}</div></div>')
+    return screen('Pour bien démarrer · C', home(card), nav='Accueil', pad=16, top=20)
+
+
+# -- The end of the first launch ----------------------------------------------
+
+BOX = 281.6 * W / 411.43  # the start screen's logo box, as in demarrage.py
+CX, CY = W / 2, H / 2
+BANDS = [(0, 92), (92, 250), (250, 640), (640, 760), (760, H)]
+
+
+def data(path, kind):
+    return f'data:image/{kind};base64,' + base64.b64encode(open(path, 'rb').read()).decode()
+
+
+def logo():
+    """The piggy bank with its coin, which drops into the slot (class coin)
+    while the body squashes a little (class body)."""
+    ink, coin, mint = C['ink'], C['coin'], C['mint']
+    return (f'<svg viewBox="0 0 96 96" width="{BOX:.1f}" height="{BOX:.1f}" style="position: absolute; '
+            f'left: {CX - BOX / 2:.1f}px; top: {CY - BOX / 2:.1f}px; overflow: visible">'
+            f'<circle class="body loop" cx="48" cy="48" r="25" fill="{mint}"/>'
+            f'<clipPath id="slot"><rect x="0" y="0" width="96" height="35"/></clipPath>'
+            f'<g clip-path="url(#slot)"><g class="coin loop"><circle cx="48" cy="27" r="10" fill="{coin}"/>'
+            f'<circle cx="48" cy="27" r="10" fill="none" stroke="{ink}" stroke-width="2.5"/>'
+            f'<line x1="45" y1="28.5" x2="51" y2="28.5" stroke="{ink}" stroke-opacity=".45" stroke-width="1.8" '
+            f'stroke-linecap="round"/></g></g>'
+            f'<rect x="37" y="35" width="22" height="5" rx="2.5" fill="{ink}"/></svg>')
+
+
+def fin(title, step4, home_png, words=None):
+    """Step 4, « Commencer » touched: its content goes, the coin drops into
+    the piggy bank, then Accueil's blocks rise (transition A). 5 s, looping."""
+    bands = ''.join(
+        f'<div class="rise loop" style="position: absolute; left: 0; top: {t}px; width: {W}px; height: {b - t}px; '
+        f'background-image: url({home_png}); background-size: {W}px {H}px; background-position: 0 -{t}px; '
+        f'animation-delay: {i * 80}ms"></div>' for i, (t, b) in enumerate(BANDS))
+    line = (f'<b class="words loop" style="position: absolute; left: 0; right: 0; top: {CY + 92:.0f}px; text-align: center; '
+            f'font-family: {DISPLAY}; font-size: 22px; color: {INK}">{words}</b>') if words else ''
+    css = ('.loop{animation-duration:5s;animation-iteration-count:infinite;animation-fill-mode:both}'
+           '@keyframes step{0%,16%{opacity:1}22%,94%{opacity:0}100%{opacity:1}}.step{animation-name:step}'
+           '@keyframes mark{0%,18%{opacity:0;transform:scale(.96)}24%,52%{opacity:1;transform:scale(1)}'
+           '58%,100%{opacity:0;transform:scale(.94)}}.mark{animation-name:mark}'
+           '@keyframes coin{0%,28%{transform:translateY(0)}40%,100%{transform:translateY(20px)}}'
+           '.coin{animation-name:coin;animation-timing-function:cubic-bezier(.5,0,.9,.6)}'
+           '@keyframes body{0%,39%{transform:scale(1,1)}42%{transform:scale(1.03,.96)}47%,100%{transform:scale(1,1)}}'
+           '.body{animation-name:body;transform-box:view-box;transform-origin:48px 73px}'
+           '@keyframes words{0%,40%{opacity:0;transform:translateY(6px)}45%,52%{opacity:1;transform:translateY(0)}'
+           '58%,100%{opacity:0}}.words{animation-name:words}'
+           '@keyframes rise{0%,55%{opacity:0;transform:translateY(18px)}62%,92%{opacity:1;transform:translateY(0)}'
+           '97%,100%{opacity:0}}.rise{animation-name:rise;animation-timing-function:cubic-bezier(.2,.8,.2,1)}')
+    return f'''<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700&amp;display=swap">
+<style>body{{margin:0}}{css}</style>
+</helmet>
+<div style="width: {W}px; height: {H}px; position: relative; overflow: hidden; background: {C["background"]}">
+<img class="step loop" src="{step4}" style="position: absolute; left: 0; top: 0; width: {W}px; height: {H}px">
+<div class="mark loop" style="position: absolute; inset: 0; transform-origin: {CX}px {CY}px">{logo()}</div>
+{line}
+{bands}
+</div>
+</x-dc>
+</body>
+</html>
+'''
+
+
+BOARDS = [
+    ('LancementComptesA', 'A · le compte fait se range en ligne au-dessus, un nouveau formulaire s’ouvre dessous ; '
+                          'le taux sous le solde quand la devise n’est pas la principale', 0),
+    ('LancementComptesB', 'B · le premier compte comme aujourd’hui ; les autres en lignes, chacun fait dans sa page', 470),
+    ('LancementComptesBPage', 'B · « Ajouter un autre compte » : la page du nouveau compte, le taux sous le solde', 900),
+    ('DemarrerA', 'A · toute la liste, chaque pas se coche seul ; « Masquer » en bas', 0),
+    ('DemarrerB', 'B · un pas à la fois, avec son bouton ; « Plus tard » passe au suivant, ✕ masque', 470),
+    ('DemarrerC', 'C · les pas en petites cartes côte à côte, qui défilent', 940),
+    ('LancementFinA', 'A · la pièce tombe dans la tirelire, puis les blocs de l’accueil montent', 0),
+    ('LancementFinB', 'B · la même chose, avec « Tout est prêt » quand la pièce est tombée', 470),
+]
+
+if __name__ == '__main__':
+    project, folder = sys.argv[1], sys.argv[2]
+    step4 = data(os.path.join(folder, 'lancement_4.png'), 'png')
+    home_png = data(os.path.join(folder, 'home.png'), 'png')
+    html = {
+        'LancementComptesA': comptes_a(), 'LancementComptesB': comptes_b(), 'LancementComptesBPage': comptes_b_page(),
+        'DemarrerA': demarrer_a(), 'DemarrerB': demarrer_b(), 'DemarrerC': demarrer_c(),
+        'LancementFinA': fin('Fin du premier lancement · A', step4, home_png),
+        'LancementFinB': fin('Fin du premier lancement · B', step4, home_png, 'Tout est prêt'),
+    }
+    for name, page in html.items():
+        write(project, name, page)
+    if os.path.exists(os.path.join(project, 'canvas.json')):
+        # The two long accounts boards show the whole step, scrolled.
+        heights = {'LancementComptesA': 1010, 'LancementComptesB': 900}
+        rows = [(BOARDS[0:3], 20000, ('titreLancementComptes',
+                                       'Premier lancement · plusieurs comptes et leur taux (étape 3)')),
+                (BOARDS[3:6], 21600, ('titreDemarrer',
+                                       'Accueil · « Pour bien démarrer », la carte des premiers pas')),
+                (BOARDS[6:8], 22900, ('titreLancementFin',
+                                       'Premier lancement · la fin, à « Commencer » (animées, en boucle toutes les 5 s)'))]
+        for boards, y, note in rows:
+            place(project, boards, y=y, note=note)
+            for name, title, x in boards:
+                if name in heights:
+                    place(project, [(name, title, x)], y=y, h=heights[name])
