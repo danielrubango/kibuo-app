@@ -153,7 +153,7 @@ Les captures PNG de la page « Revue de fidélité » (écran construit à côt�
 | [Devises](Devises.dc.html) | Devises | retenue | settings/currency_screens.dart |
 | [EditDevC](EditDevC.dc.html) | Devises › Modifier : « Retirer » à droite (validé) | validée (date à vérifier) | settings/currency_screens.dart |
 | [EditDevN](EditDevN.dc.html) | Devises : « Modifier » en haut à droite (validé) | validée (date à vérifier) | settings/currency_screens.dart |
-| [ExportCSV](ExportCSV.dc.html) | Exporter en CSV : période, comptes, brouillons et notes ; « Exporter » en bas | retenue | pas encore construit (prochaine étape) |
+| [ExportCSV](ExportCSV.dc.html) | Exporter en CSV : période, comptes, brouillons et notes ; « Exporter » en bas | retenue | construit le 29 novembre 2026 : `lib/ui/backup/export_screen.dart` |
 | [MontantsAutoA](MontantsAutoA.dc.html) | Automatique (d’office) | retenue | settings/long_amounts_sheet.dart |
 | [MontantsJamais](MontantsJamais.dc.html) | Jamais | retenue | settings/long_amounts_sheet.dart |
 | [MontantsReglage](MontantsReglage.dc.html) | Réglages › Montants longs (validé le 17 novembre) | validée le 17 novembre | settings/long_amounts_sheet.dart |

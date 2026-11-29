@@ -63,6 +63,22 @@ Les cas limites, ceux que les données réelles finissent par trouver. Chacun re
 | Un emprunt propose le compte où de l'argent est entré en dernier | `test/debts_screen_test.dart` « a borrowing proposes the account money last came into » |
 | Deux dettes envers la même personne, notées la même minute | à couvrir |
 
+## Export CSV
+
+Décidé le 29 novembre 2026 (PRODUCT, Export CSV). Les tests du fichier sont dans `test/domain/csv_export_test.dart`, sauf mention contraire.
+
+| Cas | Test |
+|---|---|
+| Tout exporter : les lignes de chaque compte retombent sur son solde (son départ, les frais, un transfert entre devises, une dette et son remboursement, une opération datée avant le départ, un compte archivé), sans opération ignorée ni supprimée | `test/data/export_source_test.dart` « everything exported: each account's lines add up to its balance » ; `test/export_screen_test.dart` |
+| Un transfert fait deux lignes, une par compte, et compte pour une opération ; un seul compte choisi garde sa ligne | « a transfer makes two lines, one per account, and one operation » ; « the chosen accounts only: a transfer keeps the chosen side's line, and still counts » |
+| Le départ d'un compte ouvre ses lignes quand il tombe dans la période ; un départ à zéro n'a pas de ligne, et un départ n'est pas une opération | « each account's start opens its lines in the period, unless it is zero; with everything, the lines add up to the balance » |
+| Une opération à minuit va au jour suivant ; la période s'arrête à aujourd'hui | « the period runs to midnight; an operation at midnight goes to the next day » |
+| « Ce mois-ci » et « Cette année » avec un début de mois autre que le 1er, à cheval sur l'année | « this month and this year follow the month start, across the year » |
+| Un brouillon qui attend son taux n'a pas encore de montant : ses deux montants restent vides | « drafts only when asked; a draft waiting for its rate has no amount » ; « drafts marked « Brouillon »; a draft waiting for its rate shows no amount » |
+| Un montant avec des centimes dans une devise affichée sans (le franc) : les centimes restent | « amounts: their cents when the currency shows them, or when they have some; never a space or a symbol » |
+| Pas de taux vers la devise principale : « Montant en CDF » vide | « in English: « , » and a decimal point; no rate, no main amount » |
+| Une note ou un nom qui commence par =, +, - ou @ prend une apostrophe, pour qu'un tableur ne le lise pas comme une formule ; un « ; », des guillemets ou un retour à la ligne restent dans leur case | « a text a spreadsheet would run gets an apostrophe; separators, quotes and new lines stay inside quotes » |
+
 ## Noms et notes
 
 | Cas | Test |

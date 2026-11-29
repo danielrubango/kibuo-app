@@ -579,28 +579,97 @@ class DisplayChoice extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                Container(
-                  width: 22,
-                  height: 22,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: on ? KibuoColors.accent : KibuoColors.line,
-                      width: 2,
-                    ),
+                RadioMark(on: on),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The round mark of a choice among several (canvas BudgetsAffichage,
+/// ExportCSV): a grey ring, green with a dot once chosen.
+class RadioMark extends StatelessWidget {
+  const RadioMark({super.key, required this.on});
+
+  final bool on;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 22,
+    height: 22,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      border: Border.all(
+        color: on ? KibuoColors.accent : KibuoColors.line,
+        width: 2,
+      ),
+    ),
+    alignment: Alignment.center,
+    child: on
+        ? Container(
+            width: 10,
+            height: 10,
+            decoration: const BoxDecoration(
+              color: KibuoColors.accent,
+              shape: BoxShape.circle,
+            ),
+          )
+        : null,
+  );
+}
+
+/// One choice of a card where only one can be (canvas ExportCSV): its
+/// name, an optional line under it, and [RadioMark] at the right; 56 high
+/// at least.
+class RadioRow extends StatelessWidget {
+  const RadioRow({
+    super.key,
+    required this.label,
+    required this.on,
+    required this.onTap,
+    this.help,
+  });
+
+  final String label;
+  final String? help;
+  final bool on;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final help = this.help;
+    return Semantics(
+      selected: on,
+      inMutuallyExclusiveGroup: true,
+      button: true,
+      child: InkWell(
+        onTap: () {
+          Haptics.tap();
+          onTap();
+        },
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 56),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label, style: KibuoType.rowLabel.weight(600)),
+                      if (help != null) ...[
+                        const SizedBox(height: 1),
+                        Text(help, style: KibuoType.caption),
+                      ],
+                    ],
                   ),
-                  alignment: Alignment.center,
-                  child: on
-                      ? Container(
-                          width: 10,
-                          height: 10,
-                          decoration: const BoxDecoration(
-                            color: KibuoColors.accent,
-                            shape: BoxShape.circle,
-                          ),
-                        )
-                      : null,
                 ),
+                const SizedBox(width: 12),
+                RadioMark(on: on),
               ],
             ),
           ),

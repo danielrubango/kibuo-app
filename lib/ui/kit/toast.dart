@@ -22,8 +22,21 @@ void showKibuoToast(
   String text, {
   String? action,
   VoidCallback? onAction,
+}) => showKibuoToastOn(
+  Overlay.of(context, rootOverlay: true),
+  text,
+  action: action,
+  onAction: onAction,
+);
+
+/// [showKibuoToast] on [overlay], kept from a screen that has closed since
+/// (the CSV export, once the app chosen lets kibuo come back).
+void showKibuoToastOn(
+  OverlayState overlay,
+  String text, {
+  String? action,
+  VoidCallback? onAction,
 }) {
-  final overlay = Overlay.of(context, rootOverlay: true);
   hideKibuoToast();
   late final OverlayEntry entry;
   final stay = action == null ? _toastFor : toastWithActionFor;

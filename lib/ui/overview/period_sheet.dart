@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:kibuo/domain/overview/overview_choice.dart';
 import 'package:kibuo/domain/overview/overview_period.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
@@ -238,12 +237,12 @@ class _PeriodSheetState extends State<PeriodSheet> {
                       children: [
                         SettingsRow(
                           label: l.overviewFrom,
-                          value: DateFormat.yMMMd(lang).format(custom.start),
+                          value: shortDay(custom.start, lang),
                           onTap: () => _pickFirst(custom),
                         ),
                         SettingsRow(
                           label: l.overviewTo,
-                          value: DateFormat.yMMMd(lang).format(custom.lastDay),
+                          value: shortDay(custom.lastDay, lang),
                           onTap: () => _pickLast(custom),
                         ),
                       ],

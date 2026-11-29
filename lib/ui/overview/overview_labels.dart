@@ -17,6 +17,11 @@ String withFirst(String text, DateTime day, String lang) =>
     ? text.replaceFirst(RegExp(r'(?<![0-9A-Za-z])1(?![0-9])'), '1er')
     : text;
 
+/// « 1er sept. 2026 »: a day of « Du » and « Au », in the Aperçu's
+/// custom period and the CSV export's.
+String shortDay(DateTime day, String lang) =>
+    withFirst(DateFormat.yMMMd(lang).format(day), day, lang);
+
 /// The period on an enlarged tile (canvas TuileDepenseA): a month of this
 /// year by its name alone, as said inside a line (« novembre »), else as
 /// in the header.
