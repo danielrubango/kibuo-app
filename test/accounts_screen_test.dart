@@ -201,6 +201,30 @@ void main() {
         'Solde corrigé : 120,00 \$ → 100,00 \$',
       );
     });
+
+    testWidgets('its note can be rewritten: the difference gets a name', (
+      tester,
+    ) async {
+      // PRODUCT, 29 November 2026: a quick way to note an expense known
+      // only by the balance it left.
+      await openMpesa(tester);
+      await typeBalance(tester, '100');
+      await tester.tap(find.text('Enregistrer'));
+      await tester.pumpAndSettle();
+      final note = find.byWidgetPredicate(
+        (w) =>
+            w is TextField &&
+            (w.controller?.text.startsWith('Solde corrigé') ?? false),
+      );
+      expect(note, findsOneWidget);
+      await tester.enterText(note, 'Courses au marché');
+      await tester.tap(find.text('Ajouter la régularisation'));
+      await tester.pumpAndSettle();
+
+      final t = (await TransactionRepository(db).all()).single;
+      expect(t.note, 'Courses au marché');
+      expect(t.total.total, const Money(2000, 'USD'));
+    });
   });
 
   testWidgets('with « Code pour les actions importantes », archiving asks it', (

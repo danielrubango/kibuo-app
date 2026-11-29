@@ -575,6 +575,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeAvailableHelp => 'free to spend';
 
   @override
+  String get homeAvailableZero => 'Add an income to start';
+
+  @override
+  String homeAvailableTaken(String amount) {
+    return '$amount taken from your projects’ money';
+  }
+
+  @override
+  String get homeAvailableBelow => 'Your accounts are below zero';
+
+  @override
   String get homeOpenAccounts => 'See my accounts';
 
   @override

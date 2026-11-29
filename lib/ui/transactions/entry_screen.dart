@@ -767,16 +767,40 @@ class _EntryScreenState extends State<EntryScreen> {
       lastDate: widget.ruleOnly || _canPlan ? DateTime(now.year + 5) : now,
     );
     if (day == null || !mounted) return;
+    // A new operation on another day starts from noon; one being changed
+    // keeps its time (PRODUCT, 29 November 2026).
+    final today = DateTime(now.year, now.month, now.day);
+    final proposed = !widget.editing && day != today
+        ? const TimeOfDay(hour: 12, minute: 0)
+        : TimeOfDay.fromDateTime(_date);
+    final time =
+        await showTimePicker(context: context, initialTime: proposed) ??
+        proposed;
+    if (!mounted) return;
+    var picked = DateTime(day.year, day.month, day.day, time.hour, time.minute);
+    // A saved operation never moves into the future.
+    if (!widget.ruleOnly && !_canPlan && picked.isAfter(now)) picked = now;
+    setState(() {
+      _date = picked;
+      _repeat = _repeat?.copyWith(start: picked);
+    });
+  }
+
+  /// The time alone, touched at the right of the date: the clock, without
+  /// the calendar (PRODUCT, 29 November 2026).
+  Future<void> _chooseTime() async {
     final time = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(_date),
     );
+    if (time == null || !mounted) return;
+    final now = _now();
     var picked = DateTime(
-      day.year,
-      day.month,
-      day.day,
-      time?.hour ?? _date.hour,
-      time?.minute ?? _date.minute,
+      _date.year,
+      _date.month,
+      _date.day,
+      time.hour,
+      time.minute,
     );
     // A saved operation never moves into the future.
     if (!widget.ruleOnly && !_canPlan && picked.isAfter(now)) picked = now;
@@ -1054,6 +1078,7 @@ class _EntryScreenState extends State<EntryScreen> {
         label: l.entryDate,
         value: _dateText(l),
         trailing: DateFormat.Hm(_lang).format(_date),
+        onTrailingTap: _chooseTime,
         onTap: _chooseDate,
       ),
       EntryField(
@@ -1283,6 +1308,7 @@ class _EntryScreenState extends State<EntryScreen> {
                                   : l.entryDate,
                               value: _dateText(l),
                               trailing: DateFormat.Hm(_lang).format(_date),
+                              onTrailingTap: _chooseTime,
                               onTap: _chooseDate,
                             ),
                             EntryField(
@@ -1639,10 +1665,14 @@ class EntryField extends StatelessWidget {
     this.leading,
     this.onTap,
     this.valueColor,
+    this.onTrailingTap,
   });
 
   final IconData icon;
   final Widget? leading;
+
+  /// [trailing] touched on its own (the time of « Date »).
+  final VoidCallback? onTrailingTap;
 
   /// The value's colour once set (« Répéter » in green).
   final Color? valueColor;
@@ -1691,7 +1721,33 @@ class EntryField extends StatelessWidget {
                 ],
               ),
             ),
-            if (trailing != null)
+            if (trailing != null && onTrailingTap != null)
+              // Its own touch zone, as tall as the line.
+              Semantics(
+                button: true,
+                child: InkWell(
+                  onTap: onTrailingTap,
+                  borderRadius: BorderRadius.circular(10),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: KibuoTheme.heightTouch,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Center(
+                        widthFactor: 1,
+                        child: Text(
+                          trailing!,
+                          style: KibuoType.caption
+                              .copyWith(fontSize: 13, color: KibuoColors.ink)
+                              .weight(600),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              )
+            else if (trailing != null)
               Text(trailing!, style: KibuoType.caption.copyWith(fontSize: 13)),
             if (onTap != null)
               const Padding(

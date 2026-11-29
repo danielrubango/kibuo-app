@@ -1016,6 +1016,24 @@ abstract class AppLocalizations {
   /// **'à dépenser librement'**
   String get homeAvailableHelp;
 
+  /// Home: under the available amount at zero (board Total_zero).
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez un revenu pour commencer'**
+  String get homeAvailableZero;
+
+  /// Home: under a negative available amount, the accounts being above zero (board Total_negatif).
+  ///
+  /// In fr, this message translates to:
+  /// **'{amount} pris sur l’argent des projets'**
+  String homeAvailableTaken(String amount);
+
+  /// Home: under a negative available amount, the accounts themselves below zero (owner, 29 November 2026; no board).
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos comptes sont sous zéro'**
+  String get homeAvailableBelow;
+
   /// Home: what touching the available amount does, for screen readers.
   ///
   /// In fr, this message translates to:

@@ -396,6 +396,10 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
 
   CategoryInfo? _adjustCategory;
 
+  /// The regularisation's note as rewritten in its sheet; none kept, the
+  /// proposed « Solde corrigé : … » (PRODUCT, 29 November 2026).
+  String? _adjustNote;
+
   Future<bool> _confirmAdjustment(int difference) async {
     final kind = difference < 0 ? CategoryKind.out : CategoryKind.into;
     final categories = await widget.categories!.categories(kind);
@@ -406,6 +410,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         formatMoney(Money(minor, currency.code), currency, _lang);
     final id = adjustmentCategoryId(kind);
     _adjustCategory = categories.where((c) => c.id == id).firstOrNull;
+    _adjustNote = null;
     final go = await showKibuoSheet<bool>(
       context,
       title: AppLocalizations.of(context).adjustTitle(account.name),
@@ -417,6 +422,10 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         categories: categories,
         initial: _adjustCategory,
         onCategory: (c) => _adjustCategory = c,
+        note: AppLocalizations.of(
+          context,
+        ).adjustNote(money(account.balance.minor), money(_currentTyped!.minor)),
+        onNote: (n) => _adjustNote = n,
       ),
     );
     return (go ?? false) && _adjustCategory != null;
@@ -434,9 +443,12 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
       paid: Money(difference.abs(), currency.code),
       fees: 0,
       date: DateTime.now(),
-      note: AppLocalizations.of(
-        context,
-      ).adjustNote(money(account.balance.minor), money(_currentTyped!.minor)),
+      note: _adjustNote?.trim().isNotEmpty ?? false
+          ? _adjustNote!.trim()
+          : AppLocalizations.of(context).adjustNote(
+              money(account.balance.minor),
+              money(_currentTyped!.minor),
+            ),
     );
   }
 
@@ -867,7 +879,13 @@ class _AdjustSheet extends StatefulWidget {
     required this.categories,
     required this.initial,
     required this.onCategory,
+    required this.note,
+    required this.onNote,
   });
+
+  /// Proposed: « Solde corrigé : 45,00 $ → 50,00 $ ».
+  final String note;
+  final ValueChanged<String> onNote;
 
   final String before;
   final String after;
@@ -883,6 +901,32 @@ class _AdjustSheet extends StatefulWidget {
 
 class _AdjustSheetState extends State<_AdjustSheet> {
   late CategoryInfo? _category = widget.initial;
+  late final _note = TextEditingController(text: widget.note);
+  final _noteFocus = FocusNode();
+  bool _noteTouched = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Touched the first time, the proposed note is selected: what is typed
+    // replaces it.
+    _noteFocus.addListener(() {
+      if (!_noteFocus.hasFocus || _noteTouched) return;
+      _noteTouched = true;
+      _note.selection = TextSelection(
+        baseOffset: 0,
+        extentOffset: _note.text.length,
+      );
+    });
+    _note.addListener(() => widget.onNote(_note.text));
+  }
+
+  @override
+  void dispose() {
+    _note.dispose();
+    _noteFocus.dispose();
+    super.dispose();
+  }
 
   Future<void> _choose() async {
     final picked = await pickCategory(
@@ -974,10 +1018,43 @@ class _AdjustSheetState extends State<_AdjustSheet> {
                 placeholder: l.entryChoose,
                 onTap: _choose,
               ),
-              EntryField(
-                icon: KibuoIcons.list,
-                label: l.entryNote,
-                value: l.adjustNote(widget.before, widget.after),
+              // The note, rewritten at will: its first line names the
+              // operation (PRODUCT, 29 November 2026).
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(
+                          KibuoIcons.list,
+                          size: 14,
+                          color: KibuoColors.inkSecondary,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(l.entryNote, style: KibuoType.caption),
+                      ],
+                    ),
+                    TextField(
+                      controller: _note,
+                      focusNode: _noteFocus,
+                      minLines: 1,
+                      maxLines: 3,
+                      style: KibuoType.body.copyWith(fontSize: 15),
+                      decoration: InputDecoration(
+                        hintText: l.entryNoteHint,
+                        hintStyle: KibuoType.body.copyWith(
+                          fontSize: 15,
+                          color: KibuoColors.inkMuted,
+                        ),
+                        border: InputBorder.none,
+                        isDense: true,
+                        contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
