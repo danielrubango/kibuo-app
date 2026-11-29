@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:kibuo/data/backup_service.dart';
 import 'package:kibuo/domain/backup/backup_rules.dart';
@@ -6,6 +8,7 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
 import 'package:kibuo/ui/backup/backup_password_fields.dart';
 import 'package:kibuo/ui/backup/password_sheet.dart';
+import 'package:kibuo/ui/backup/share_file.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/confirm_sheet.dart';
@@ -18,23 +21,38 @@ import 'package:kibuo/ui/theme/kibuo_theme.dart';
 import 'package:kibuo/ui/transactions/entry_flow.dart' show operationWhen;
 import 'package:kibuo/ui/usage/usage_measure.dart';
 
-/// A backup that reached its folder.
+/// A backup that reached its folder, and kibuo's own copy of it, kept for
+/// « Envoyer une copie » until « Sauvegarde faite » closes.
 class _Done {
-  const _Done(this.name, this.folder, this.at, {required this.encrypted});
+  const _Done(
+    this.name,
+    this.folder,
+    this.at, {
+    required this.encrypted,
+    required this.file,
+  });
 
   final String name;
   final BackupFolder folder;
   final DateTime at;
   final bool encrypted;
+  final File file;
+}
+
+/// Deletes kibuo's temporary copy of a backup, and its folder.
+void _forget(File file) {
+  if (file.parent.existsSync()) file.parent.deleteSync(recursive: true);
 }
 
 /// « Sauvegarder maintenant ? » (canvas SauvW2, planche sauvegarde P1, R1):
-/// the sheet, then « Sauvegarde faite ». True when a backup was made.
+/// the sheet, then « Sauvegarde faite », with « Envoyer une copie » (canvas
+/// CopieB; PRODUCT, 29 November 2026). True when a backup was made.
 Future<bool> runBackup(
   BuildContext context,
   BackupService service, {
   BackupFolders folders = const DeviceBackupFolders(),
   DateTime Function() now = DateTime.now,
+  ShareFile share = shareFile,
 }) async {
   final state = await service.state();
   final folder = state.folder;
@@ -52,9 +70,13 @@ Future<bool> runBackup(
       now: now,
     ),
   );
-  if (done == null || !context.mounted) return false;
+  if (done == null) return false;
+  if (!context.mounted) {
+    _forget(done.file);
+    return false;
+  }
   final l = AppLocalizations.of(context);
-  await showConfirmSheet<void>(
+  final send = await showConfirmSheet<bool>(
     context,
     title: l.backupDone,
     card: SavedLine(
@@ -71,7 +93,21 @@ Future<bool> runBackup(
             )
           : null,
     ),
+    // Without a password, whoever gets the copy can read it (PRODUCT).
+    note: done.encrypted ? null : BackupWarning(l.backupCopyWarning),
+    actions: [ConfirmAction(l.backupSendCopy, true, main: true)],
   );
+  try {
+    // The same file as in the folder: encrypted when the backup is.
+    if (send == true &&
+        await share(done.file, type: 'application/octet-stream')) {
+      usage.track(UsageEvent.backupShared);
+    }
+  } on Object {
+    if (context.mounted) showKibuoToast(context, l.backupCopyFailed);
+  } finally {
+    _forget(done.file);
+  }
   return true;
 }
 
@@ -163,18 +199,22 @@ class _BackupSheetState extends State<_BackupSheet> {
         language: Localizations.localeOf(context).languageCode,
       );
       final name = file.uri.pathSegments.last;
-      final bool ok;
+      // The temporary copy never stays: kept only for « Envoyer une
+      // copie », until « Sauvegarde faite » closes (runBackup).
+      var kept = false;
       try {
-        ok = await widget.folders.write(folder, name, file);
+        if (!await widget.folders.write(folder, name, file)) {
+          throw StateError('not written');
+        }
+        await widget.service.done(at);
+        usage.track(UsageEvent.backup(automatic: false, done: true));
+        if (!mounted) return;
+        kept = true;
+        Navigator.of(context)
+            .pop(_Done(name, folder, at, encrypted: _encrypted, file: file));
       } finally {
-        // The temporary copy never stays, written or not.
-        if (file.parent.existsSync()) file.parent.deleteSync(recursive: true);
+        if (!kept) _forget(file);
       }
-      if (!ok) throw StateError('not written');
-      await widget.service.done(at);
-      usage.track(UsageEvent.backup(automatic: false, done: true));
-      if (!mounted) return;
-      Navigator.of(context).pop(_Done(name, folder, at, encrypted: _encrypted));
     } on Object {
       usage.track(UsageEvent.backup(automatic: false, done: false));
       if (!mounted) return;

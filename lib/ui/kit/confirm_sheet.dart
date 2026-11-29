@@ -19,12 +19,15 @@ class ConfirmAction<T> {
 }
 
 /// « Dette enregistrée », « Remboursement enregistré » (canvas ConfirmA):
-/// the title with ✕, a white card with what was saved, its actions, then
-/// the bar that empties; it closes by itself, or at once with ✕.
+/// the title with ✕, a white card with what was saved, an optional [note]
+/// under it (the amber sentence of a backup's copy, canvas CopieB), its
+/// actions, then the bar that empties; it closes by itself, or at once
+/// with ✕.
 Future<T?> showConfirmSheet<T>(
   BuildContext context, {
   required String title,
   required Widget card,
+  Widget? note,
   List<ConfirmAction<T>> actions = const [],
 }) => showModalBottomSheet<T>(
   context: context,
@@ -48,6 +51,7 @@ Future<T?> showConfirmSheet<T>(
               ),
               child: card,
             ),
+            if (note != null) ...[const SizedBox(height: 12), note],
             if (actions.isNotEmpty) ...[
               const SizedBox(height: 12),
               Row(

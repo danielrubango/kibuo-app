@@ -8,6 +8,7 @@ import 'package:kibuo/domain/export/csv_export.dart';
 import 'package:kibuo/domain/transactions/budget_period.dart';
 import 'package:kibuo/domain/usage/usage_event.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/ui/backup/share_file.dart';
 import 'package:kibuo/ui/categories/category_labels.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
@@ -23,7 +24,6 @@ import 'package:kibuo/ui/theme/kibuo_icons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 import 'package:kibuo/ui/usage/usage_measure.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 /// Hands the file [name], holding [text], to the phone's share menu; true
 /// once an app was chosen.
@@ -37,10 +37,7 @@ Future<bool> shareExport(String name, String text) async {
   try {
     final file = File('${folder.path}/$name');
     await file.writeAsBytes(utf8.encode(text));
-    final result = await SharePlus.instance.share(
-      ShareParams(files: [XFile(file.path, mimeType: 'text/csv')]),
-    );
-    return result.status == ShareResultStatus.success;
+    return await shareFile(file, type: 'text/csv');
   } finally {
     if (folder.existsSync()) folder.deleteSync(recursive: true);
   }

@@ -1389,5 +1389,8 @@
   "csvIncome": "Income",
   "csvTransfer": "Transfer",
   "csvOpening": "Opening balance",
-  "csvDraft": "Draft"
+  "csvDraft": "Draft",
+  "backupSendCopy": "Send a copy",
+  "backupCopyWarning": "Without a password, anyone who receives this file can read it.",
+  "backupCopyFailed": "The copy could not be sent."
 }
