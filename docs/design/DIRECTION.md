@@ -1,6 +1,6 @@
 # Direction visuelle
 
-Direction retenue : **variante Blocs, thème clair**. Le thème sombre viendra plus tard ([backlog](../backlog/theme-sombre.md)).
+Direction retenue : **variante Blocs, thème clair**. Thème sombre : palette **Nuit** (fond bleu nuit, cartes `#181F31`, menthe gardé pour la carte « Disponible », le + et les actions principales, texte en encre dessus), retenue le 29 novembre 2026 (planches `SombreA-accueil`, `SombreA-ajouter` ; valeurs dans SYSTEM) ; le logo garde sa teinte actuelle dans les deux thèmes (`LogoTeinteA`). Le reste de l'app passe en sombre par ses jetons ([backlog](../backlog/theme-sombre.md)).
 
 Ce document garde les **règles et décisions** visuelles, avec leur date. Les **valeurs** (couleurs, styles de texte, espaces, rayons, hauteurs, icônes, composants du kit) sont dans [SYSTEM.md](SYSTEM.md). Les planches du canvas sont copiées dans [boards/](boards/), avec leur état et le code qui les implémente ; le canvas lui-même est un artifact privé de claude.ai.
 
@@ -227,6 +227,7 @@ La raison est donnée quand elle est écrite dans ce document ou dans PRODUCT ; 
 
 | Écartées | Retenue | Pourquoi |
 |---|---|---|
+| Thème sombre : palettes B Graphite (`SombreB-*`) et C Nuit profonde (`SombreC-*`) ; logo en vert foncé (`LogoTeinteB`), blanc (`LogoTeinteC`), en contour menthe (`LogoTeinteD`) | Palette A Nuit (`SombreA-accueil`, `SombreA-ajouter`) ; logo actuel pour les deux thèmes (`LogoTeinteA`) | Choisis par le propriétaire le 29 novembre 2026, comme recommandé : la Nuit garde l'identité de kibuo et le menthe y ressort sans éblouir ; le Graphite est banal ; la Nuit profonde rapproche trop les cartes du fond. B se perd sur la nuit, C sur le clair. |
 | Démarrage, du logo à l'accueil : `DemarrageTB` (le logo part vers le haut, l'accueil glisse du bas), `DemarrageTC` (la tirelire devient la carte « Disponible ») | `DemarrageTA` (le logo s'efface, les blocs de l'accueil montent) | Choisie par le propriétaire le 29 novembre 2026 ; raison non écrite. Recommandation donnée : C, pour relier la tirelire au disponible, A étant « la valeur sûre ». |
 | « Sauvegarde faite », envoyer une copie : `CopieA` (bouton blanc sous la carte), `CopieC` (lien vert en fin de carte) | `CopieB` (bouton menthe), avec `CopieB-mdp` | Choisie par le propriétaire le 29 novembre 2026 ; raison non écrite. Recommandation donnée : A, pour qu'envoyer une copie reste un choix et non une suite attendue. |
 | Image de présentation Google Play : A (nuit, logo et slogan au centre), C (menthe, logo et mots-clés) | B (nuit, texte à gauche, accueil à droite, badges menthe) | Choisie par le propriétaire le 26 novembre 2026 ; raison non écrite. Recommandation donnée : on voit l'appli et ce qu'elle suit, et le fond nuit suit les captures. |
