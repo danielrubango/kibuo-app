@@ -27,7 +27,7 @@ Les cas limites, ceux que les données réelles finissent par trouver. Chacun re
 | Un emprunt noté juste après minuit, puis dépensé : le plancher voit les deux | `test/data/account_repository_test.dart` « borrowed just after midnight, then spent: the floor sees both » |
 | Une sortie passe exactement quand le solde reste à zéro ou au-dessus | `test/data/balance_scenarios_test.dart` |
 | Une récurrence qui passerait sous le plancher devient un brouillon | `test/data/recurring_repository_test.dart` « an expense that would go below the floor becomes a draft » |
-| La sortie de −510 $ passée sur le téléphone du propriétaire malgré le découvert fermé (29 novembre 2026) : rejouée, elle aurait été refusée | à éclaircir |
+| La sortie de −510 $ passée sur le téléphone du propriétaire malgré le découvert fermé (29 novembre 2026) : rejouée, elle aurait été refusée ; pas de compte « Poche » archivé, une saisie ordinaire (« Achat billets FBM-FIH ») | à éclaircir ; ne peut plus se produire par ce chemin depuis que tout compte (`test/data/balance_scenarios_test.dart`) |
 
 ## Dates et heures
 
