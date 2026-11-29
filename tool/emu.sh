@@ -2,15 +2,21 @@
 # Drives kibuo on an Android device by what the screen says, not by
 # coordinates: Flutter hands its labels to Android, and uiautomator reads them.
 #
-#   tool/emu.sh start                  open kibuo (already installed)
+#   tool/emu.sh start                  open kibuo, until its window has the focus
 #   tool/emu.sh texts                  the labels on screen, one per line
-#   tool/emu.sh wait <text> [seconds]  until a label contains <text> (default 60 s)
+#   tool/emu.sh wait <text> [seconds]  until a label contains <text> (default 90 s)
 #   tool/emu.sh tap <text>             touch the element whose label contains <text>
+#   tool/emu.sh type <text>            type into the focused field, a letter at a time
 #   tool/emu.sh back                   the Android back key
 #   tool/emu.sh scroll [up|down]       one screen's swipe
 #   tool/emu.sh shot <file.png>        a capture, cut to 900 high to read cheaply
 #
-# Another device: DEVICE=abe5999d tool/emu.sh texts
+# kibuo takes up to a minute to start on the emulator. Reading the screen
+# over and over slows it, and a touch sent before its window has the focus
+# freezes it (« isn't responding »): wait reads every 4 s, only once a
+# window has the focus, and tap refuses while that window is up, except
+# to touch its own buttons. Another device: DEVICE=abe5999d tool/emu.sh
+# texts
 set -e
 adb="adb -s ${DEVICE:-emulator-5554}"
 
@@ -32,6 +38,12 @@ for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
 '
 }
 
+# Which window has the focus: « app.kibuo/… », « Application Not
+# Responding: … », or « null » while none has it yet.
+focus() {
+  $adb shell dumpsys window 2>/dev/null | grep -m1 mCurrentFocus || true
+}
+
 # Where to touch for <text>: an element labelled exactly <text> (« 0 », not
 # « 000 »), else the smallest touchable element whose label holds it, else
 # the smallest element at all.
@@ -45,21 +57,52 @@ spot() {
 
 case "$1" in
   start)
-    $adb shell am start -n app.kibuo/.MainActivity >/dev/null ;;
+    $adb shell am start -n app.kibuo/.MainActivity >/dev/null 2>&1
+    end=$(( $(date +%s) + 90 ))
+    while [ "$(date +%s)" -lt "$end" ]; do
+      case "$(focus)" in
+        *"Not Responding"*) echo "kibuo is not responding: tool/emu.sh tap Wait" >&2; exit 2 ;;
+        *app.kibuo*) echo "kibuo has the focus"; exit 0 ;;
+      esac
+      sleep 2
+    done
+    echo "kibuo never got the focus" >&2; exit 1 ;;
   texts)
     elements | cut -f 5 ;;
   wait)
-    end=$(( $(date +%s) + ${3:-60} ))
+    end=$(( $(date +%s) + ${3:-90} ))
     while [ "$(date +%s)" -lt "$end" ]; do
+      case "$(focus)" in
+        *"Not Responding"*) echo "kibuo is not responding: tool/emu.sh tap Wait" >&2; exit 2 ;;
+        *"=null"*) sleep 4; continue ;;
+      esac
       if [ -n "$(spot "$2")" ]; then echo "seen: $2"; exit 0; fi
-      sleep 2
+      sleep 4
     done
-    echo "not seen after ${3:-60} s: $2" >&2; exit 1 ;;
+    echo "not seen after ${3:-90} s: $2" >&2; exit 1 ;;
   tap)
+    case "$(focus)" in
+      *"Not Responding"*)
+        case "$2" in
+          Wait|"Close app"|Attendre|"Fermer l’application") ;;
+          *) echo "kibuo is not responding: touch « Wait » first (tool/emu.sh tap Wait)" >&2; exit 3 ;;
+        esac ;;
+    esac
     xy=$(spot "$2")
     if [ -z "$xy" ]; then echo "nothing says: $2" >&2; exit 1; fi
     $adb shell input tap $xy
     sleep 1 ;;
+  type)
+    # One letter at a time: typed fast, letters get lost or doubled. Android
+    # types plain ASCII only: no accents.
+    python3 -c '
+import subprocess, sys, time
+device, text = sys.argv[1], sys.argv[2]
+for ch in text:
+    arg = "%s" if ch == " " else ("\\" + ch if ch in "\x27\"\\`$&|;<>()*~" else ch)
+    subprocess.run(["adb", "-s", device, "shell", "input", "text", arg], check=True)
+    time.sleep(0.25)
+' "${DEVICE:-emulator-5554}" "$2" ;;
   back)
     $adb shell input keyevent KEYCODE_BACK
     sleep 1 ;;
@@ -77,5 +120,5 @@ case "$1" in
     sips -Z 900 "$2" >/dev/null
     echo "$2" ;;
   *)
-    sed -n '2,13p' "$0"; exit 1 ;;
+    sed -n '2,21p' "$0"; exit 1 ;;
 esac
