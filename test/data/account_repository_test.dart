@@ -4,8 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/account_repository.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
+import 'package:kibuo/data/debt_repository.dart';
 import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/money.dart';
+import 'package:kibuo/ui/transactions/overdraft_check.dart';
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -61,8 +63,13 @@ void main() {
       fees: 200,
       date: day.add(const Duration(days: 3)),
     );
-    // Before Poche opened, set aside, deleted: none of them counts.
-    await expense(cash, 999, day.subtract(const Duration(hours: 1)));
+    // Before Poche's start: it counts, and the start moves back to it
+    // (PRODUCT, 29 November 2026). Set aside or deleted: nothing.
+    final early = await expense(
+      cash,
+      999,
+      day.subtract(const Duration(hours: 1)),
+    );
     await ops.ignore(
       await expense(cash, 888, day.add(const Duration(days: 4))),
     );
@@ -79,17 +86,100 @@ void main() {
     }
     final balances = {for (final a in await repo.accounts()) a.id: a.balance};
     expect(balances[bank], const Money(216500, 'USD'));
-    expect(balances[cash], const Money(6000, 'USD'));
+    expect(balances[cash], const Money(5001, 'USD'));
+    final poche = (await repo.accounts()).firstWhere((a) => a.id == cash);
+    expect(poche.openingDate, day.subtract(const Duration(hours: 1)));
     expect(
       {for (final m in moves) (m.transaction, m.account): m.change},
       {
         (salary, bank): 119700,
         (taxi, cash): -2000,
+        (early, cash): -999,
         (transfer, bank): -3200,
         (transfer, cash): 3000,
       },
     );
   });
+
+  test(
+    'noted just after midnight, the day an account opens: it counts',
+    () async {
+      // The owner's phone, 29 November 2026: Poche created at 01:00 in
+      // Lubumbashi, its start set to that day's midnight in universal time,
+      // two borrowings noted at 01:06. They were left out of its balance.
+      final now = DateTime.now();
+      final start = DateTime.utc(now.year, now.month, now.day);
+      final poche = await repo.create(
+        name: 'Poche',
+        type: AccountType.cash,
+        opening: const Money(0, 'USD'),
+        openingDate: start,
+      );
+      await TransactionRepository(db).create(
+        kind: EntryKind.income,
+        accountId: poche,
+        categoryId: 'default-salary',
+        paid: const Money(25500, 'USD'),
+        fees: 0,
+        // Before that universal midnight, whatever the Mac's time zone.
+        date: start.subtract(const Duration(hours: 1)),
+      );
+      final account = (await repo.accounts()).single;
+      expect(account.balance, const Money(25500, 'USD'));
+    },
+  );
+
+  test(
+    'borrowed just after midnight, then spent: the floor sees both',
+    () async {
+      // The owner's phone, 29 November 2026: two borrowings of 255 $ on
+      // Poche at 01:06, then a Transport of 510 $; no overdraft. The check
+      // and the balance count the same operations, so they agree.
+      final now = DateTime.now();
+      final start = DateTime.utc(now.year, now.month, now.day);
+      final poche = await repo.create(
+        name: 'Poche',
+        type: AccountType.cash,
+        opening: const Money(0, 'USD'),
+        openingDate: start,
+      );
+      final debts = DebtRepository(db);
+      for (var i = 0; i < 2; i++) {
+        await debts.create(
+          direction: DebtDirection.owe,
+          person: 'Olinde',
+          amount: const Money(25500, 'USD'),
+          openedOn: start.subtract(const Duration(hours: 1)),
+          accountId: poche,
+        );
+      }
+      final spend = {poche: -51000};
+      expect(
+        checkOverdraft(
+          accounts: await repo.accounts(),
+          after: spend,
+          date: now,
+        ),
+        isNull,
+        reason: 'the 510 \$ borrowed are there',
+      );
+      await TransactionRepository(db).create(
+        kind: EntryKind.expense,
+        accountId: poche,
+        categoryId: 'default-taxi',
+        paid: const Money(51000, 'USD'),
+        fees: 0,
+        date: now,
+      );
+      final accounts = await repo.accounts();
+      expect(accounts.single.balance, const Money(0, 'USD'));
+      expect(
+        checkOverdraft(accounts: accounts, after: {poche: -100}, date: now),
+        isNotNull,
+        reason: 'at zero, without overdraft, nothing more goes out',
+      );
+    },
+  );
 
   test('a new account keeps its starting balance as its balance', () async {
     final id = await repo.create(

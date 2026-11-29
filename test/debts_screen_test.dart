@@ -78,6 +78,54 @@ void main() {
     await settle(tester);
   }
 
+  testWidgets('a borrowing proposes the account money last came into', (
+    tester,
+  ) async {
+    // PRODUCT, 29 November 2026: not the first account created.
+    final poche = await data.accounts.create(
+      name: 'Poche',
+      type: AccountType.cash,
+      opening: const Money(0, 'USD'),
+      openingDate: DateTime.utc(2026),
+    );
+    await data.transactions.create(
+      kind: EntryKind.income,
+      accountId: poche,
+      categoryId: 'default-salary',
+      paid: const Money(5000, 'USD'),
+      fees: 0,
+      date: now.subtract(const Duration(days: 1)),
+    );
+    await show(tester);
+    await tester.tap(find.text('Nouvelle dette'));
+    await settle(tester);
+    await tester.enterText(find.byType(TextField), 'Olinde');
+    await tester.tap(find.text('Montant'));
+    await settle(tester);
+    for (final k in ['2', '5', '5']) {
+      await tester.tap(find.text(k).last);
+      await tester.pump();
+    }
+    await tester.tap(find.text('Terminé'));
+    await settle(tester);
+    expect(find.text('Poche, le solde sera mis à jour'), findsOneWidget);
+    await tester.tap(find.text('Enregistrer'));
+    for (var i = 0; i < 6; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await tester.pump(const Duration(seconds: 7));
+    await settle(tester);
+    final balances = {
+      for (final a in await data.accounts.accounts()) a.name: a.balance,
+    };
+    expect(balances['Poche'], const Money(30500, 'USD'));
+    expect(balances['M-Pesa'], const Money(10000, 'USD'));
+    await tester.pump(const Duration(seconds: 3));
+  });
+
   testWidgets('a new debt, borrowed on M-Pesa, joins its month', (
     tester,
   ) async {

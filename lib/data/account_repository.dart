@@ -37,7 +37,8 @@ class AccountInfo {
   final String name;
   final AccountType type;
 
-  /// The starting balance, on [openingDate].
+  /// The starting balance, on [openingDate]: the day chosen, or the first
+  /// operation dated before it (PRODUCT, 29 November 2026).
   final Money opening;
   final DateTime openingDate;
 
@@ -159,6 +160,13 @@ class AccountRepository {
               ..orderBy([(a) => OrderingTerm.asc(a.position)]))
             .get();
     final changes = await _balanceChanges();
+    // The start moves back to the first operation dated before it.
+    DateTime startOf(AccountRow r) {
+      final first = changes[r.id]?.first.toUtc();
+      final start = r.openingDate.toUtc();
+      return first != null && first.isBefore(start) ? first : start;
+    }
+
     return [
       for (final r in rows)
         AccountInfo(
@@ -166,8 +174,11 @@ class AccountRepository {
           name: r.name,
           type: AccountType.fromKey(r.type),
           opening: Money(r.openingBalance, r.currency),
-          openingDate: r.openingDate.toUtc(),
-          balance: Money(r.openingBalance + (changes[r.id] ?? 0), r.currency),
+          openingDate: startOf(r),
+          balance: Money(
+            r.openingBalance + (changes[r.id]?.change ?? 0),
+            r.currency,
+          ),
           archived: r.archived,
           overdraft: Overdraft(
             allowed: r.overdraftAllowed,
@@ -177,25 +188,25 @@ class AccountRepository {
     ];
   }
 
-  /// What each saved operation changed in each account, from the
-  /// account's starting date on (drafts, ignored and deleted ones aside):
-  /// income less fees, expenses plus fees, a transfer's amount plus fees
-  /// from the sending account and what arrived to the other. The one rule
-  /// of what counts in an account: its balance is the sum of these, and
-  /// the Aperçu reads them (28 November 2026).
+  /// What each saved operation changed in each account, whatever its date
+  /// (drafts, ignored and deleted ones aside): income less fees, expenses
+  /// plus fees, a transfer's amount plus fees from the sending account and
+  /// what arrived to the other. The one rule of what counts in an account:
+  /// its balance is the sum of these, and the Aperçu reads them. An
+  /// operation dated before the account's start counts too, and moves the
+  /// start back to it (PRODUCT, 29 November 2026).
   static const _movesSql =
       'SELECT t.id AS tx, t.account_id AS account, t.date AS date, '
       't.debt_id IS NOT NULL AS debt, CASE '
       'WHEN t.kind = \'in\' THEN t.converted - t.fees '
       'WHEN t.kind = \'move\' THEN -(t.amount + t.fees) '
       'ELSE -(t.converted + t.fees) END AS change '
-      'FROM transactions t JOIN accounts a ON a.id = t.account_id '
-      'WHERE t.deleted = 0 AND t.status = \'done\' AND t.date >= a.opening_date '
+      'FROM transactions t '
+      'WHERE t.deleted = 0 AND t.status = \'done\' '
       'UNION ALL '
       'SELECT t.id, t.to_account_id, t.date, 0, t.converted '
-      'FROM transactions t JOIN accounts a ON a.id = t.to_account_id '
-      'WHERE t.deleted = 0 AND t.status = \'done\' AND t.kind = \'move\' '
-      'AND t.date >= a.opening_date';
+      'FROM transactions t '
+      'WHERE t.deleted = 0 AND t.status = \'done\' AND t.kind = \'move\'';
 
   /// Every move that counts in an account, in its currency.
   Future<List<AccountMove>> moves() async {
@@ -214,17 +225,21 @@ class AccountRepository {
     ];
   }
 
-  /// The sum of each account's [moves].
-  Future<Map<String, int>> _balanceChanges() async {
+  /// The sum of each account's [moves], and the date of its first one.
+  Future<Map<String, ({int change, DateTime first})>> _balanceChanges() async {
     final rows = await _db
         .customSelect(
-          'SELECT account, SUM(change) AS change FROM ($_movesSql) '
-          'GROUP BY account',
+          'SELECT account, SUM(change) AS change, MIN(date) AS first '
+          'FROM ($_movesSql) GROUP BY account',
           readsFrom: {_db.transactions, _db.accounts},
         )
         .get();
     return {
-      for (final r in rows) r.read<String>('account'): r.read<int>('change'),
+      for (final r in rows)
+        r.read<String>('account'): (
+          change: r.read<int>('change'),
+          first: r.read<DateTime>('first'),
+        ),
     };
   }
 

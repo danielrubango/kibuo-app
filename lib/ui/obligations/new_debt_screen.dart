@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:kibuo/data/account_repository.dart';
 import 'package:kibuo/data/debt_repository.dart';
+import 'package:kibuo/domain/accounts/account_use.dart';
 import 'package:kibuo/domain/money/currency.dart';
 import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
+import 'package:kibuo/domain/transactions/entry_total.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
@@ -66,6 +68,11 @@ class _NewDebtScreenState extends State<NewDebtScreen> {
   String? _currency;
   AccountInfo? _account;
   bool _link = true;
+
+  /// The saved operations, for the account proposed (PRODUCT, 29 November
+  /// 2026); and whether one was chosen by hand since.
+  List<AccountUse> _uses = const [];
+  bool _accountChosen = false;
   DateTime? _due;
 
   /// Today's rate between the debt's and the account's currencies, and
@@ -88,7 +95,23 @@ class _NewDebtScreenState extends State<NewDebtScreen> {
   }
 
   Future<void> _load() async {
-    final accounts = await widget.data.accounts.accounts();
+    _uses = [
+      for (final t in await widget.data.transactions.all())
+        (
+          account: t.accountId,
+          to: t.toAccountId,
+          kind: t.kind,
+          at: t.date.toLocal(),
+        ),
+    ];
+    final now = widget.now();
+    final all = await widget.data.accounts.accounts();
+    final byId = {for (final a in all) a.id: a};
+    // The most used first, as in the entry.
+    final accounts = [
+      for (final id in orderByUse([for (final a in all) a.id], _uses, now))
+        byId[id]!,
+    ];
     final codes = await widget.data.currencies.currencyCodes();
     final primary = await widget.data.currencies.primaryCurrency();
     final people = await widget.debts.people();
@@ -97,7 +120,7 @@ class _NewDebtScreenState extends State<NewDebtScreen> {
       _accounts = accounts;
       _codes = codes;
       _people = people;
-      _account = accounts.isEmpty ? null : accounts.first;
+      _account = _proposed(accounts);
       _link = accounts.isNotEmpty;
       _currency = _account?.currency ?? primary ?? codes.firstOrNull;
     });
@@ -105,6 +128,19 @@ class _NewDebtScreenState extends State<NewDebtScreen> {
   }
 
   String get _lang => Localizations.localeOf(context).languageCode;
+
+  /// The account money last came into for a borrowing, or went out of for
+  /// a loan; else the most used (PRODUCT, 29 November 2026).
+  AccountInfo? _proposed(List<AccountInfo> accounts) {
+    final id = lastUsed(
+      _direction == DebtDirection.owe ? EntryKind.income : EntryKind.expense,
+      [for (final a in accounts) a.id],
+      _uses,
+      widget.now(),
+    );
+    return accounts.where((a) => a.id == id).firstOrNull ??
+        accounts.firstOrNull;
+  }
 
   bool get _owe => _direction == DebtDirection.owe;
 
@@ -217,7 +253,10 @@ class _NewDebtScreenState extends State<NewDebtScreen> {
     );
     _nameFocus.unfocus();
     if (picked == null) return;
-    setState(() => _account = picked);
+    setState(() {
+      _account = picked;
+      _accountChosen = true;
+    });
     await _loadToday();
   }
 
@@ -345,7 +384,15 @@ class _NewDebtScreenState extends State<NewDebtScreen> {
                       (DebtDirection.owed, l.debtsOwed),
                     ],
                     value: _direction,
-                    onPick: (d) => setState(() => _direction = d),
+                    onPick: (d) => setState(() {
+                      _direction = d;
+                      // Borrowing or lending: its own account, unless one
+                      // was chosen or an amount typed in its currency.
+                      if (!_accountChosen && _typed.isEmpty) {
+                        _account = _proposed(_accounts);
+                        _currency = _account?.currency ?? _currency;
+                      }
+                    }),
                   ),
                   const SizedBox(height: 16),
                   KibuoTextField(
