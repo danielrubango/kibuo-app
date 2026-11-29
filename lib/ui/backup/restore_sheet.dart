@@ -302,7 +302,7 @@ class _RestoreSheetState extends State<_RestoreSheet> {
             ),
             child: Row(
               children: [
-                const IconTile(
+                IconTile(
                   icon: KibuoIcons.file,
                   tint: KibuoColors.projectTint,
                   ink: KibuoColors.projectInk,
@@ -331,7 +331,7 @@ class _RestoreSheetState extends State<_RestoreSheet> {
                   ),
                 ),
                 if (widget.envelope.encrypted)
-                  const Padding(
+                  Padding(
                     padding: EdgeInsets.only(left: 8),
                     child: Icon(
                       KibuoIcons.lockSimple,
@@ -490,7 +490,7 @@ class _RestoreSheetState extends State<_RestoreSheet> {
               padding: const EdgeInsets.symmetric(horizontal: 4),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     KibuoIcons.lockKey,
                     size: 14,
                     color: KibuoColors.inkSecondary,
@@ -601,7 +601,7 @@ class _DoneSheet extends StatelessWidget {
           const SheetHandle(),
           Text(l.restoreDoneTitle, style: KibuoType.sheetTitle),
           const SizedBox(height: 12),
-          const Center(
+          Center(
             child: IconTile(
               icon: KibuoIcons.checkBold,
               tint: KibuoColors.accentSoft,
@@ -618,7 +618,7 @@ class _DoneSheet extends StatelessWidget {
               children: [
                 TextSpan(
                   text: DateFormat.MMMMd(lang).format(m.createdAt),
-                  style: const TextStyle(color: KibuoColors.ink).weight(700),
+                  style: TextStyle(color: KibuoColors.ink).weight(700),
                 ),
                 TextSpan(text: l.restoreDoneAfter),
               ],
@@ -647,7 +647,7 @@ class _DoneSheet extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     KibuoIcons.lockKey,
                     size: 18,
                     color: KibuoColors.inkSecondary,

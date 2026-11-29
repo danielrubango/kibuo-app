@@ -162,11 +162,7 @@ class _OperationDetailScreenState extends State<OperationDetailScreen> {
             // Canvas DecouvertSuppressionA: one red line, then the way out.
             Row(
               children: [
-                const Icon(
-                  KibuoIcons.warning,
-                  size: 18,
-                  color: KibuoColors.danger,
-                ),
+                Icon(KibuoIcons.warning, size: 18, color: KibuoColors.danger),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -542,7 +538,7 @@ class _TransferRoute extends StatelessWidget {
       child: Row(
         children: [
           side(l.transferDepuis, from),
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: 8),
             child: Icon(
               KibuoIcons.arrowRight,

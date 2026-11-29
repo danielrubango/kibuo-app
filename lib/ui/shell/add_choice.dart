@@ -6,37 +6,31 @@ import 'package:kibuo/ui/theme/kibuo_icons.dart';
 
 /// What the + button can create, in the order of the « Ajouter » sheet.
 enum AddChoice {
-  expense(
-    icon: KibuoIcons.arrowDown,
-    tint: KibuoColors.debtTint,
-    ink: KibuoColors.debtInk,
-  ),
-  income(
-    icon: KibuoIcons.arrowUp,
-    tint: KibuoColors.accentTintStrong,
-    ink: KibuoColors.accent,
-  ),
-  transfer(
-    icon: KibuoIcons.arrowsLeftRight,
-    tint: KibuoColors.background,
-    ink: KibuoColors.inkSecondary,
-  ),
-  debt(
-    icon: KibuoIcons.handCoins,
-    tint: KibuoColors.debtTint,
-    ink: KibuoColors.debtInk,
-  ),
-  project(
-    icon: KibuoIcons.target,
-    tint: KibuoColors.projectTint,
-    ink: KibuoColors.projectInk,
-  );
+  expense(icon: KibuoIcons.arrowDown),
+  income(icon: KibuoIcons.arrowUp),
+  transfer(icon: KibuoIcons.arrowsLeftRight),
+  debt(icon: KibuoIcons.handCoins),
+  project(icon: KibuoIcons.target);
 
-  const AddChoice({required this.icon, required this.tint, required this.ink});
+  const AddChoice({required this.icon});
 
   final IconData icon;
-  final Color tint;
-  final Color ink;
+
+  /// Its tile's tint, in the theme's colours.
+  Color get tint => switch (this) {
+    expense || debt => KibuoColors.debtTint,
+    income => KibuoColors.accentTintStrong,
+    transfer => KibuoColors.background,
+    project => KibuoColors.projectTint,
+  };
+
+  /// Its icon's ink on that tint.
+  Color get ink => switch (this) {
+    expense || debt => KibuoColors.debtInk,
+    income => KibuoColors.accent,
+    transfer => KibuoColors.inkSecondary,
+    project => KibuoColors.projectInk,
+  };
 
   /// Name on the sheet's tile.
   String label(AppLocalizations l) => switch (this) {

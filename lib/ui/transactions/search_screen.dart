@@ -295,10 +295,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   padding: EdgeInsets.zero,
                   tooltip: l.searchClose,
                   onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(
-                    KibuoIcons.arrowLeft,
-                    color: KibuoColors.ink,
-                  ),
+                  icon: Icon(KibuoIcons.arrowLeft, color: KibuoColors.ink),
                 ),
               ),
             ),
@@ -315,7 +312,7 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     KibuoIcons.magnifyingGlass,
                     size: 20,
                     color: KibuoColors.inkSecondary,
@@ -347,11 +344,11 @@ class _SearchScreenState extends State<SearchScreen> {
                         icon: Container(
                           width: 22,
                           height: 22,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             color: KibuoColors.track,
                             shape: BoxShape.circle,
                           ),
-                          child: const Icon(
+                          child: Icon(
                             KibuoIcons.x,
                             size: 14,
                             color: KibuoColors.ink,
@@ -418,9 +415,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 decoration: BoxDecoration(
                   border: i == 0
                       ? null
-                      : const Border(
-                          top: BorderSide(color: KibuoColors.background),
-                        ),
+                      : Border(top: BorderSide(color: KibuoColors.background)),
                 ),
                 child: InkWell(
                   onTap: () => _search(r),
@@ -428,7 +423,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     height: 52,
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           KibuoIcons.clockCounterClockwise,
                           size: 20,
                           color: KibuoColors.inkMuted,
@@ -442,7 +437,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             style: KibuoType.rowLabel,
                           ),
                         ),
-                        const Icon(
+                        Icon(
                           KibuoIcons.arrowUpLeft,
                           size: 18,
                           color: KibuoColors.lineStrong,
@@ -627,7 +622,7 @@ class _OthersCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   KibuoIcons.clockCounterClockwise,
                   size: 20,
                   color: KibuoColors.inkSecondary,
@@ -642,11 +637,7 @@ class _OthersCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Icon(
-                  KibuoIcons.caretDown,
-                  size: 18,
-                  color: KibuoColors.accent,
-                ),
+                Icon(KibuoIcons.caretDown, size: 18, color: KibuoColors.accent),
               ],
             ),
           ),
@@ -705,11 +696,7 @@ class _FoldLine extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 4),
-                  const Icon(
-                    KibuoIcons.caretUp,
-                    size: 16,
-                    color: KibuoColors.accent,
-                  ),
+                  Icon(KibuoIcons.caretUp, size: 16, color: KibuoColors.accent),
                 ],
               ),
             ),

@@ -97,7 +97,7 @@ class RadioLine extends StatelessWidget {
                         child: Container(
                           width: 10,
                           height: 10,
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: KibuoColors.accent,
                           ),
@@ -138,7 +138,7 @@ Widget _choiceCard(List<Widget> lines) => Material(
     children: [
       for (final (i, line) in lines.indexed) ...[
         if (i > 0)
-          const Divider(
+          Divider(
             height: 1,
             indent: 14,
             endIndent: 14,
@@ -632,7 +632,7 @@ class _Radio extends StatelessWidget {
         ),
       ),
       child: on
-          ? const Icon(KibuoIcons.check, size: 14, color: KibuoColors.accent)
+          ? Icon(KibuoIcons.check, size: 14, color: KibuoColors.accent)
           : null,
     );
   }

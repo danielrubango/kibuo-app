@@ -100,7 +100,7 @@ class _ClaimSheetState extends State<_ClaimSheet> {
                 width: 40,
                 height: 40,
                 alignment: Alignment.center,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: KibuoColors.accentTintStrong,
                   shape: BoxShape.circle,
                 ),

@@ -34,7 +34,7 @@ class FilterChipButton extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(KibuoTheme.radiusTile),
         side: open
-            ? const BorderSide(color: KibuoColors.accent, width: 1.5)
+            ? BorderSide(color: KibuoColors.accent, width: 1.5)
             : BorderSide.none,
       ),
       child: InkWell(
@@ -170,7 +170,7 @@ class ChoiceRow extends StatelessWidget {
                   dimension: 18,
                   child: Center(
                     child: selected
-                        ? const Icon(
+                        ? Icon(
                             KibuoIcons.check,
                             size: 16,
                             color: KibuoColors.accent,
@@ -178,7 +178,7 @@ class ChoiceRow extends StatelessWidget {
                         : Container(
                             width: 6,
                             height: 6,
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               color: KibuoColors.line,
                               shape: BoxShape.circle,
                             ),
@@ -265,7 +265,7 @@ class _Divided extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(top: BorderSide(color: KibuoColors.background)),
       ),
       child: child,

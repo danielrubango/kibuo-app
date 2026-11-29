@@ -493,7 +493,7 @@ class _OperationsScreenState extends State<OperationsScreen> {
                 _picker = false;
                 _menu = null;
               }),
-              child: const ColoredBox(color: KibuoColors.veil),
+              child: ColoredBox(color: KibuoColors.veil),
             ),
           ),
         if (_picker)
@@ -602,13 +602,13 @@ class _OperationsScreenState extends State<OperationsScreen> {
               TextSpan(text: name),
               TextSpan(
                 text: ' ${month.year} ',
-                style: const TextStyle(
+                style: TextStyle(
                   color: KibuoColors.inkSecondary,
                   fontWeight: FontWeight.w500,
                   fontVariations: [FontVariation.weight(500)],
                 ),
               ),
-              const WidgetSpan(
+              WidgetSpan(
                 alignment: PlaceholderAlignment.middle,
                 child: Icon(
                   KibuoIcons.caretDown,
@@ -646,7 +646,7 @@ class _OperationsScreenState extends State<OperationsScreen> {
                         );
                         await _load();
                       },
-                      icon: const Icon(
+                      icon: Icon(
                         KibuoIcons.slidersHorizontal,
                         color: KibuoColors.accent,
                       ),
@@ -658,7 +658,7 @@ class _OperationsScreenState extends State<OperationsScreen> {
                     padding: EdgeInsets.zero,
                     tooltip: l.listSearch,
                     onPressed: () => _openSearch(month),
-                    icon: const Icon(
+                    icon: Icon(
                       KibuoIcons.magnifyingGlass,
                       color: KibuoColors.ink,
                     ),

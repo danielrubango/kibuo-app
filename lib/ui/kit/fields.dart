@@ -207,14 +207,18 @@ class CurrencyPill extends StatelessWidget {
     super.key,
     required this.text,
     this.onTap,
-    this.background = KibuoColors.background,
-    this.foreground = KibuoColors.inkSecondary,
+    this._background,
+    this._foreground,
   });
 
   final String text;
   final VoidCallback? onTap;
-  final Color background;
-  final Color foreground;
+  final Color? _background;
+
+  Color get background => _background ?? KibuoColors.background;
+  final Color? _foreground;
+
+  Color get foreground => _foreground ?? KibuoColors.inkSecondary;
 
   @override
   Widget build(BuildContext context) {
@@ -267,7 +271,7 @@ class ValueField extends StatelessWidget {
     this.onTap,
     this.error,
     this.note,
-    this.fill = KibuoColors.surface,
+    this._fill,
     this.missing = false,
     this.selected = false,
     this.onSelect,
@@ -288,7 +292,9 @@ class ValueField extends StatelessWidget {
   final String? prefix;
 
   /// The field's background: grey inside a white card.
-  final Color fill;
+  final Color? _fill;
+
+  Color get fill => _fill ?? KibuoColors.surface;
   final String placeholder;
   final String? unit;
   final VoidCallback? onUnitTap;
@@ -642,7 +648,7 @@ class RefusalLine extends StatelessWidget {
         padding: const EdgeInsets.only(left: 16),
         child: Row(
           children: [
-            const Icon(KibuoIcons.warning, size: 18, color: KibuoColors.danger),
+            Icon(KibuoIcons.warning, size: 18, color: KibuoColors.danger),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -685,7 +691,7 @@ class DateField extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                const Icon(
+                Icon(
                   KibuoIcons.calendarBlank,
                   size: 20,
                   color: KibuoColors.inkSecondary,
@@ -697,7 +703,7 @@ class DateField extends StatelessWidget {
                     style: KibuoType.body.copyWith(fontSize: 16),
                   ),
                 ),
-                const Icon(
+                Icon(
                   KibuoIcons.caretRight,
                   size: 16,
                   color: KibuoColors.inkMuted,

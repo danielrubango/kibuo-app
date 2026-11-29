@@ -70,7 +70,7 @@ class _ForgotSheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
                 child: ListTile(
                   title: Text(l.lockUseFingerprint),
-                  trailing: const Icon(
+                  trailing: Icon(
                     KibuoIcons.caretRight,
                     size: 16,
                     color: KibuoColors.inkMuted,
@@ -94,7 +94,7 @@ class _ForgotSheet extends StatelessWidget {
                 borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
                 child: ListTile(
                   title: Text(l.recoveryUse),
-                  trailing: const Icon(
+                  trailing: Icon(
                     KibuoIcons.caretRight,
                     size: 16,
                     color: KibuoColors.inkMuted,

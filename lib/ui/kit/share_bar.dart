@@ -12,7 +12,7 @@ class ShareBar extends StatelessWidget {
     required this.share,
     required this.color,
     this.height = 6,
-    this.track = KibuoColors.background,
+    this._track,
     this.mark,
     this.markLabel,
   });
@@ -20,7 +20,9 @@ class ShareBar extends StatelessWidget {
   final double share;
   final Color color;
   final double height;
-  final Color track;
+  final Color? _track;
+
+  Color get track => _track ?? KibuoColors.background;
   final double? mark;
   final String? markLabel;
 

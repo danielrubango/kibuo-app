@@ -38,11 +38,15 @@ abstract final class KibuoTheme {
   /// (owner, 23 November).
   static const belowTabBar = 160.0;
 
+  /// Material's theme, in the palette in use ([KibuoColors.current]): the
+  /// light one, or « Nuit » at night.
   static ThemeData light() {
-    const scheme = ColorScheme(
-      brightness: Brightness.light,
+    final scheme = ColorScheme(
+      brightness: KibuoColors.current == KibuoPalette.night
+          ? Brightness.dark
+          : Brightness.light,
       primary: KibuoColors.mint,
-      onPrimary: KibuoColors.ink,
+      onPrimary: KibuoColors.onMint,
       secondary: KibuoColors.accent,
       onSecondary: KibuoColors.surface,
       tertiary: KibuoColors.projectInk,
@@ -78,7 +82,7 @@ abstract final class KibuoTheme {
         backButtonIconBuilder: (_) => const Icon(KibuoIcons.caretLeft),
         closeButtonIconBuilder: (_) => const Icon(KibuoIcons.x),
       ),
-      cardTheme: const CardThemeData(
+      cardTheme: CardThemeData(
         color: KibuoColors.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
@@ -90,7 +94,7 @@ abstract final class KibuoTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: KibuoColors.mint,
-          foregroundColor: KibuoColors.ink,
+          foregroundColor: KibuoColors.onMint,
           disabledBackgroundColor: KibuoColors.fill,
           disabledForegroundColor: KibuoColors.inkMuted,
           minimumSize: const Size.fromHeight(heightPrimary),
@@ -106,7 +110,7 @@ abstract final class KibuoTheme {
           textStyle: KibuoType.buttonSmall,
         ),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
+      bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: KibuoColors.background,
         surfaceTintColor: Colors.transparent,
         modalBarrierColor: KibuoColors.scrim,
@@ -127,16 +131,16 @@ abstract final class KibuoTheme {
         ),
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),
-      textSelectionTheme: const TextSelectionThemeData(
+      textSelectionTheme: TextSelectionThemeData(
         cursorColor: KibuoColors.accent,
         selectionColor: KibuoColors.accentTintStrong,
         selectionHandleColor: KibuoColors.accent,
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
+      progressIndicatorTheme: ProgressIndicatorThemeData(
         color: KibuoColors.accent,
         linearTrackColor: KibuoColors.track,
       ),
-      dividerTheme: const DividerThemeData(
+      dividerTheme: DividerThemeData(
         color: KibuoColors.track,
         thickness: 1,
         space: 1,
@@ -168,28 +172,26 @@ abstract final class KibuoTheme {
 
 /// One text style per role of the design system, and no other.
 abstract final class KibuoType {
-  static final tabTitle = _display(24);
-  static final screenTitle = _display(22);
-  static final sheetTitle = _display(20);
-  static final bigAmount = _display(34);
-  static final highlight = _display(28);
-  static final enteredValue = _display(26);
-  static final cardTitle = _display(17);
-  static final key = _display(22, weight: 500);
+  static TextStyle get tabTitle => _display(24);
+  static TextStyle get screenTitle => _display(22);
+  static TextStyle get sheetTitle => _display(20);
+  static TextStyle get bigAmount => _display(34);
+  static TextStyle get highlight => _display(28);
+  static TextStyle get enteredValue => _display(26);
+  static TextStyle get cardTitle => _display(17);
+  static TextStyle get key => _display(22, weight: 500);
 
-  static final itemName = _text(16, 600);
-  static final rowLabel = _text(15, 500);
-  static final body = _text(14, 400);
-  static final sectionTitle = _text(13, 600, color: KibuoColors.inkSecondary);
-  static final help = _text(
-    13,
-    400,
-    color: KibuoColors.inkSecondary,
-    height: 18 / 13,
-  );
-  static final caption = _text(12, 400, color: KibuoColors.inkSecondary);
-  static final button = _text(16, 600);
-  static final buttonSmall = _text(15, 600);
+  static TextStyle get itemName => _text(16, 600);
+  static TextStyle get rowLabel => _text(15, 500);
+  static TextStyle get body => _text(14, 400);
+  static TextStyle get sectionTitle =>
+      _text(13, 600, color: KibuoColors.inkSecondary);
+  static TextStyle get help =>
+      _text(13, 400, color: KibuoColors.inkSecondary, height: 18 / 13);
+  static TextStyle get caption =>
+      _text(12, 400, color: KibuoColors.inkSecondary);
+  static TextStyle get button => _text(16, 600);
+  static TextStyle get buttonSmall => _text(15, 600);
 
   // Both fonts are variable: the weight axis is set explicitly.
   static TextStyle _display(double size, {int weight = 700}) => TextStyle(
@@ -205,7 +207,7 @@ abstract final class KibuoType {
   static TextStyle _text(
     double size,
     int weight, {
-    Color color = KibuoColors.ink,
+    Color? color,
     double? height,
   }) => TextStyle(
     fontFamily: KibuoTheme.textFont,
@@ -215,7 +217,7 @@ abstract final class KibuoType {
       FontVariation.weight(weight.toDouble()),
       FontVariation('opsz', size.clamp(14, 32).toDouble()),
     ],
-    color: color,
+    color: color ?? KibuoColors.ink,
     height: height,
   );
 }

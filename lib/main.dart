@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:kibuo/data/backup_file.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/key_vault.dart';
@@ -18,7 +19,9 @@ import 'package:kibuo/ui/shell/app_shell.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
 import 'package:kibuo/ui/start/first_launch.dart';
 import 'package:kibuo/ui/start/start_screen.dart';
+import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
+import 'package:kibuo/ui/theme/theming.dart';
 import 'package:kibuo/ui/usage/posthog_sender.dart';
 import 'package:kibuo/ui/usage/usage_measure.dart';
 import 'package:path_provider/path_provider.dart';
@@ -61,28 +64,31 @@ void main() {
   });
   final lockLoading = lock.load();
   runApp(
-    KibuoApp(
-      opening: opening,
-      lock: lock,
-      ready: Future.wait([opening, lockLoading]),
-      eraseAndStartOver: () async {
-        final result = await eraseAndStartOver(folder: await folder);
-        await lock.load();
-        return result;
-      },
-      replaceWithBackup: (contents) async =>
-          replaceWithBackup(folder: await folder, contents: contents),
-      reopen: () async => openKibuoDatabase(folder: await folder),
-      // A new phone: the code and settings stayed on the old one.
-      onRecovered: () async {
-        await lock.load();
-        if (lock.hasPin) return;
-        await navigator.currentState?.push<bool>(
-          MaterialPageRoute(
-            builder: (_) => CreatePinScreen(controller: lock, allowLater: true),
-          ),
-        );
-      },
+    KibuoTheming(
+      child: KibuoApp(
+        opening: opening,
+        lock: lock,
+        ready: Future.wait([opening, lockLoading]),
+        eraseAndStartOver: () async {
+          final result = await eraseAndStartOver(folder: await folder);
+          await lock.load();
+          return result;
+        },
+        replaceWithBackup: (contents) async =>
+            replaceWithBackup(folder: await folder, contents: contents),
+        reopen: () async => openKibuoDatabase(folder: await folder),
+        // A new phone: the code and settings stayed on the old one.
+        onRecovered: () async {
+          await lock.load();
+          if (lock.hasPin) return;
+          await navigator.currentState?.push<bool>(
+            MaterialPageRoute(
+              builder: (_) =>
+                  CreatePinScreen(controller: lock, allowLater: true),
+            ),
+          );
+        },
+      ),
     ),
   );
 }
@@ -147,9 +153,17 @@ class KibuoApp extends StatelessWidget {
         navigatorKey: navigator,
         // The lock above every screen and sheet, once Accueil hands it over
         // (lib/ui/lock/lock_gate.dart).
-        builder: (context, child) => LockLayer(child: child!),
+        builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          // The status bar's icons: dark on the light theme, light at night.
+          value: KibuoColors.current == KibuoPalette.night
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: LockLayer(child: child!),
+        ),
         debugShowCheckedModeBanner: false,
         theme: KibuoTheme.light(),
+        // The palette changes at once, everywhere (KibuoTheming).
+        themeAnimationDuration: Duration.zero,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: appLanguages,
         localeListResolutionCallback: (phone, _) => resolveAppLanguage(phone),

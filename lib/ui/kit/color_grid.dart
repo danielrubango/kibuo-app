@@ -40,7 +40,7 @@ class ColorGrid<T> extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(KibuoTheme.radiusTile),
                 boxShadow: c.value == chosen
-                    ? const [
+                    ? [
                         BoxShadow(
                           color: KibuoColors.background,
                           spreadRadius: 2.5,
@@ -56,7 +56,7 @@ class ColorGrid<T> extends StatelessWidget {
                 child: InkWell(
                   onTap: () => onPick(c.value),
                   child: c.value == chosen
-                      ? const Center(
+                      ? Center(
                           child: Icon(
                             KibuoIcons.checkBold,
                             size: 18,

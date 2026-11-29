@@ -44,19 +44,23 @@ class FollowedTile extends StatelessWidget {
     required this.name,
     required this.value,
     required this.detail,
-    this.valueColor = KibuoColors.ink,
+    this._valueColor,
     this.visual,
-    this.detailColor = KibuoColors.inkSecondary,
+    this._detailColor,
     this.arrowUp,
     this.onTap,
   });
 
   final String name;
   final String value;
-  final Color valueColor;
+  final Color? _valueColor;
+
+  Color get valueColor => _valueColor ?? KibuoColors.ink;
   final TileVisual? visual;
   final String detail;
-  final Color detailColor;
+  final Color? _detailColor;
+
+  Color get detailColor => _detailColor ?? KibuoColors.inkSecondary;
 
   /// An arrow before the detail, leaning up or down; none when null.
   final bool? arrowUp;

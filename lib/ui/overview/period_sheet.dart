@@ -196,7 +196,7 @@ class _PeriodSheetState extends State<PeriodSheet> {
                             onPressed: () => Navigator.of(context).pop(),
                             tooltip: MaterialLocalizations.of(context)
                                 .closeButtonTooltip,
-                            icon: const Icon(
+                            icon: Icon(
                               KibuoIcons.x,
                               size: 22,
                               color: KibuoColors.inkSecondary,

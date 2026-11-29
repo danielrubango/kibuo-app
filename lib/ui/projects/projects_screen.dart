@@ -277,8 +277,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                   children: [
                     TextSpan(
                       text: '${(share * 100).round()} %',
-                      style: const TextStyle(color: KibuoColors.ink)
-                          .weight(700),
+                      style: TextStyle(color: KibuoColors.ink).weight(700),
                     ),
                     TextSpan(text: ' ${l.projectsOfTotal}'),
                   ],

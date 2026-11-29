@@ -183,7 +183,7 @@ class FingerprintOfferScreen extends StatelessWidget {
                   color: KibuoColors.accentTintStrong,
                   borderRadius: BorderRadius.circular(24),
                 ),
-                child: const Icon(
+                child: Icon(
                   KibuoIcons.fingerprint,
                   size: 36,
                   color: KibuoColors.accent,

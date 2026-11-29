@@ -505,11 +505,7 @@ class _AccountsRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 12),
-            const Icon(
-              KibuoIcons.caretRight,
-              size: 16,
-              color: KibuoColors.inkMuted,
-            ),
+            Icon(KibuoIcons.caretRight, size: 16, color: KibuoColors.inkMuted),
           ],
         ),
       ),

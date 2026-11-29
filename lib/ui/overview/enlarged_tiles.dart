@@ -1004,11 +1004,12 @@ class EnlargedTiles {
       elapsed: elapsed,
     );
     final daysLeft = running ? days - reached + 1 : 0;
-    final tint = switch (level.bar) {
-      KibuoColors.warning => KibuoColors.warningTint,
-      KibuoColors.debtInk => KibuoColors.debtTint,
-      _ => KibuoColors.fillSoft,
-    };
+    final bar = level.bar;
+    final tint = bar == KibuoColors.warning
+        ? KibuoColors.warningTint
+        : bar == KibuoColors.debtInk
+        ? KibuoColors.debtTint
+        : KibuoColors.fillSoft;
     final name = categoryName(l, line.category);
     // Calm, the bar is grey like the regular pace: the curve takes the ink
     // so the two lines stay apart.
@@ -1305,7 +1306,7 @@ class EnlargedTiles {
   ).first;
 
   Widget _accounts() {
-    const shades = [
+    final shades = [
       KibuoColors.accent,
       KibuoColors.chartIn,
       KibuoColors.mint,

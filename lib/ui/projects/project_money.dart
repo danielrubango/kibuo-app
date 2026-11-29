@@ -564,7 +564,7 @@ Future<bool> reachedFlow(
                 color: KibuoColors.accentSoft,
                 borderRadius: BorderRadius.circular(22),
               ),
-              child: const Icon(
+              child: Icon(
                 KibuoIcons.checkBold,
                 size: 32,
                 color: KibuoColors.accent,
@@ -734,11 +734,7 @@ class _EndRow extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          const Icon(
-            KibuoIcons.caretRight,
-            size: 18,
-            color: KibuoColors.lineStrong,
-          ),
+          Icon(KibuoIcons.caretRight, size: 18, color: KibuoColors.lineStrong),
         ],
       ),
     ),

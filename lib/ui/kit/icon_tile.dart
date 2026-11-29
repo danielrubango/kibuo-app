@@ -8,16 +8,20 @@ class IconTile extends StatelessWidget {
   const IconTile({
     super.key,
     required this.icon,
-    this.tint = KibuoColors.background,
-    this.ink = KibuoColors.inkSecondary,
+    this._tint,
+    this._ink,
     this.size = 36,
     this.iconSize = 18,
     this.radius = KibuoTheme.radiusPill,
   });
 
   final IconData icon;
-  final Color tint;
-  final Color? ink;
+  final Color? _tint;
+
+  Color get tint => _tint ?? KibuoColors.background;
+  final Color? _ink;
+
+  Color get ink => _ink ?? KibuoColors.inkSecondary;
   final double size;
   final double iconSize;
   final double radius;

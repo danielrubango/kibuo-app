@@ -100,7 +100,7 @@ class SavedLine extends StatelessWidget {
       IconTile(
         icon: KibuoIcons.check,
         tint: KibuoColors.mint,
-        ink: null,
+        ink: KibuoColors.onMint,
         iconSize: 20,
         radius: 11,
       ),

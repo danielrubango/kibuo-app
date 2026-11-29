@@ -68,7 +68,7 @@ class _KibuoTabIconState extends State<KibuoTabIcon>
                 child: Icon(
                   _icon(widget.glyph, filled: active),
                   size: 24,
-                  color: active ? KibuoColors.ink : KibuoColors.inkSecondary,
+                  color: active ? KibuoColors.onMint : KibuoColors.inkSecondary,
                 ),
               ),
             ),

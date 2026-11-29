@@ -10,7 +10,11 @@ import 'package:kibuo/ui/theme/kibuo_theme.dart';
 // The parts of an enlarged tile (canvas « Tuiles agrandies », 27 November
 // 2026): a white card, its landmarks, and the pictures the tiles share.
 
-const _tints = [KibuoColors.debtLine, Color(0xFFF2C9A8), Color(0xFFF8DDC8)];
+List<Color> get _tints => [
+  KibuoColors.debtLine,
+  const Color(0xFFF2C9A8),
+  const Color(0xFFF8DDC8),
+];
 
 /// The card: name and period, the figure, a line under it, what the tile
 /// shows, then its action (canvas ApercuTuile).
@@ -23,14 +27,16 @@ class EnlargedCard extends StatelessWidget {
     required this.action,
     required this.onAction,
     required this.onClose,
-    this.figureColor = KibuoColors.ink,
+    this._figureColor,
     this.line,
     this.badge,
   });
 
   final String title;
   final String figure;
-  final Color figureColor;
+  final Color? _figureColor;
+
+  Color get figureColor => _figureColor ?? KibuoColors.ink;
 
   /// Beside the figure (Épargne's « 27 % gardés »).
   final Widget? badge;
@@ -128,7 +134,7 @@ class EnlargedCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(width: 6),
-                          const Icon(
+                          Icon(
                             KibuoIcons.caretRight,
                             size: 16,
                             color: KibuoColors.accent,
@@ -149,7 +155,7 @@ class EnlargedCard extends StatelessWidget {
                     onPressed: onClose,
                     tooltip: MaterialLocalizations.of(context)
                         .closeButtonTooltip,
-                    icon: const Icon(
+                    icon: Icon(
                       KibuoIcons.x,
                       size: 22,
                       color: KibuoColors.inkSecondary,
@@ -167,10 +173,12 @@ class EnlargedCard extends StatelessWidget {
 
 /// A plain line under the figure.
 class CardNote extends StatelessWidget {
-  const CardNote(this.text, {super.key, this.color = KibuoColors.inkSecondary});
+  const CardNote(this.text, {super.key, this._color});
 
   final String text;
-  final Color color;
+  final Color? _color;
+
+  Color get color => _color ?? KibuoColors.inkSecondary;
 
   @override
   Widget build(BuildContext context) => Text(
@@ -256,7 +264,7 @@ class LandmarkRows extends StatelessWidget {
           Container(
             constraints: const BoxConstraints(minHeight: 48),
             padding: const EdgeInsets.symmetric(vertical: 4),
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               border: Border(top: BorderSide(color: KibuoColors.background)),
             ),
             child: Row(
@@ -746,7 +754,7 @@ class RankedBars extends StatelessWidget {
       for (final (i, item) in items.indexed)
         Container(
           padding: const EdgeInsets.symmetric(vertical: 9),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             border: Border(top: BorderSide(color: KibuoColors.background)),
           ),
           child: Column(
@@ -1028,7 +1036,7 @@ class DatedList extends StatelessWidget {
       for (final it in items)
         Container(
           constraints: const BoxConstraints(minHeight: 54),
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             border: Border(top: BorderSide(color: KibuoColors.background)),
           ),
           child: Row(

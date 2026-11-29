@@ -268,7 +268,7 @@ class _DebtScreenState extends State<DebtScreen> {
                   ),
                 ],
                 const SizedBox(height: 14),
-                const Divider(height: 1, color: KibuoColors.background),
+                Divider(height: 1, color: KibuoColors.background),
                 const SizedBox(height: 12),
                 Row(
                   children: [

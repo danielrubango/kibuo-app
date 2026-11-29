@@ -233,7 +233,7 @@ class _BudgetFormScreenState extends State<BudgetFormScreen> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
+                          Icon(
                             KibuoIcons.chartBar,
                             size: 16,
                             color: KibuoColors.accent,
@@ -380,7 +380,7 @@ class _PickRow extends StatelessWidget {
               ],
               if (onTap != null) ...[
                 const SizedBox(width: 8),
-                const Icon(
+                Icon(
                   KibuoIcons.caretRight,
                   size: 16,
                   color: KibuoColors.lineStrong,

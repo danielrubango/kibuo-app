@@ -155,7 +155,7 @@ class GuideCard extends StatelessWidget {
                     onPressed: onAction,
                     style: FilledButton.styleFrom(
                       backgroundColor: KibuoColors.mint,
-                      foregroundColor: KibuoColors.ink,
+                      foregroundColor: KibuoColors.onMint,
                       minimumSize: const Size(0, KibuoTheme.heightTouch),
                       padding: const EdgeInsets.symmetric(horizontal: 18),
                       shape: RoundedRectangleBorder(

@@ -152,7 +152,7 @@ class _RepeatScreenState extends State<RepeatScreen> {
     Widget line(String label, Widget value, {bool top = false}) => Container(
       constraints: const BoxConstraints(minHeight: 44),
       decoration: top
-          ? const BoxDecoration(
+          ? BoxDecoration(
               border: Border(top: BorderSide(color: KibuoColors.background)),
             )
           : null,
@@ -190,7 +190,7 @@ class _RepeatScreenState extends State<RepeatScreen> {
                           constraints: const BoxConstraints(minHeight: 48),
                           decoration: i == 0
                               ? null
-                              : const BoxDecoration(
+                              : BoxDecoration(
                                   border: Border(
                                     top: BorderSide(
                                       color: KibuoColors.background,
@@ -344,6 +344,7 @@ class _RepeatScreenState extends State<RepeatScreen> {
                         Text(
                           rhythmText(l, _lang, s),
                           style: KibuoType.rowLabel.copyWith(
+                            color: KibuoColors.onMint,
                             fontWeight: FontWeight.w600,
                             fontVariations: const [FontVariation.weight(600)],
                           ),

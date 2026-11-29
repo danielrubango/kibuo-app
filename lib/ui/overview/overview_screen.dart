@@ -739,7 +739,7 @@ class _Header extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                const Icon(
+                                Icon(
                                   KibuoIcons.caretDown,
                                   size: 16,
                                   color: KibuoColors.accent,

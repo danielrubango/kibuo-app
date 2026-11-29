@@ -135,7 +135,7 @@ class _MonthStartPickerState extends State<_MonthStartPicker> {
                 ),
               ),
               // Fading at the top and the bottom.
-              const Positioned(
+              Positioned(
                 left: 0,
                 right: 0,
                 top: 0,
@@ -146,13 +146,16 @@ class _MonthStartPickerState extends State<_MonthStartPicker> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [KibuoColors.surface, Color(0x00FFFFFF)],
+                        colors: [
+                          KibuoColors.surface,
+                          KibuoColors.surface.withValues(alpha: 0),
+                        ],
                       ),
                     ),
                   ),
                 ),
               ),
-              const Positioned(
+              Positioned(
                 left: 0,
                 right: 0,
                 bottom: 0,
@@ -163,7 +166,10 @@ class _MonthStartPickerState extends State<_MonthStartPicker> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [Color(0x00FFFFFF), KibuoColors.surface],
+                        colors: [
+                          KibuoColors.surface.withValues(alpha: 0),
+                          KibuoColors.surface,
+                        ],
                       ),
                     ),
                   ),
@@ -181,7 +187,7 @@ class _MonthStartPickerState extends State<_MonthStartPicker> {
           ),
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 KibuoIcons.calendarBlank,
                 size: 20,
                 color: KibuoColors.projectInk,

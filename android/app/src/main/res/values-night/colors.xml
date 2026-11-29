@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The phone in dark mode: Android's start screen on the night
+         background, as kibuo's own (palette « Nuit », 29 November 2026). -->
+    <color name="kibuo_background">#0E1320</color>
+</resources>

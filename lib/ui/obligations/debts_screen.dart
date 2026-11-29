@@ -377,10 +377,7 @@ class _DebtsScreenState extends State<DebtsScreen> {
           IconButton(
             tooltip: l.listDisplay,
             onPressed: _display,
-            icon: const Icon(
-              KibuoIcons.slidersHorizontal,
-              color: KibuoColors.accent,
-            ),
+            icon: Icon(KibuoIcons.slidersHorizontal, color: KibuoColors.accent),
           ),
           const SizedBox(width: 4),
         ],
@@ -795,35 +792,35 @@ class _Look {
   final Color track;
 
   static _Look of(DebtState state) => switch (state) {
-    DebtState.late => const _Look(
+    DebtState.late => _Look(
       KibuoColors.dangerSoft,
       KibuoColors.dangerDeep,
       KibuoColors.danger,
       KibuoColors.danger,
       KibuoColors.dangerTrack,
     ),
-    DebtState.today || DebtState.soon => const _Look(
+    DebtState.today || DebtState.soon => _Look(
       KibuoColors.warningSoft,
       KibuoColors.warningSoftInk,
       KibuoColors.warning,
       KibuoColors.warningInk,
       KibuoColors.warningTrack,
     ),
-    DebtState.normal => const _Look(
+    DebtState.normal => _Look(
       KibuoColors.accentSoft,
       KibuoColors.ink,
       KibuoColors.accent,
       KibuoColors.inkSecondary,
       KibuoColors.accentTintOpen,
     ),
-    DebtState.none => const _Look(
+    DebtState.none => _Look(
       KibuoColors.fillSoft,
       KibuoColors.inkSecondary,
       KibuoColors.inkMuted,
       KibuoColors.inkSecondary,
       KibuoColors.track,
     ),
-    DebtState.paid => const _Look(
+    DebtState.paid => _Look(
       KibuoColors.accentDone,
       KibuoColors.accent,
       KibuoColors.accent,
@@ -1108,7 +1105,7 @@ class _LateDot extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: 8,
     height: 8,
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       color: KibuoColors.danger,
       shape: BoxShape.circle,
     ),
@@ -1140,11 +1137,7 @@ class _PaidToggle extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14),
           child: Row(
             children: [
-              const Icon(
-                KibuoIcons.checkBold,
-                size: 20,
-                color: KibuoColors.accent,
-              ),
+              Icon(KibuoIcons.checkBold, size: 20, color: KibuoColors.accent),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -1202,11 +1195,7 @@ class _BoxButton extends StatelessWidget {
             ),
             if (chevron) ...[
               const SizedBox(width: 8),
-              const Icon(
-                KibuoIcons.caretRight,
-                size: 16,
-                color: KibuoColors.ink,
-              ),
+              Icon(KibuoIcons.caretRight, size: 16, color: KibuoColors.ink),
             ],
           ],
         ),

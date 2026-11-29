@@ -103,7 +103,7 @@ class _FirstLaunchGateState extends State<FirstLaunchGate> {
     final db = _db;
     if (db == null) return widget.child;
     return switch (_needed) {
-      null => const ColoredBox(color: KibuoColors.background),
+      null => ColoredBox(color: KibuoColors.background),
       false => widget.child,
       true => FirstLaunchFlow(
         db: db,

@@ -119,13 +119,13 @@ class EvolutionChart extends StatelessWidget {
             if (compared != null && comparedName != null) ...[
               const SizedBox(width: 14),
               sticks
-                  ? const _Swatch(
+                  ? _Swatch(
                       width: 10,
                       height: 10,
                       radius: 3,
                       color: KibuoColors.track,
                     )
-                  : const _Swatch(
+                  : _Swatch(
                       width: 14,
                       height: 2,
                       radius: 1,

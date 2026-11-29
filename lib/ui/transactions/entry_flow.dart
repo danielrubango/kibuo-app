@@ -534,7 +534,7 @@ class _SavedSheet extends StatelessWidget {
                           children: [
                             Expanded(child: Text(label, style: KibuoType.body)),
                             if (locked)
-                              const Padding(
+                              Padding(
                                 padding: EdgeInsets.only(right: 4),
                                 child: Icon(
                                   KibuoIcons.lockSimple,

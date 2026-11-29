@@ -162,7 +162,7 @@ class _Group extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: KibuoTheme.displayFont,
           fontVariations: [FontVariation.weight(600)],
           fontSize: 24,
@@ -294,10 +294,7 @@ class _GroupPlaceholder extends StatelessWidget {
         color: KibuoColors.fill,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: const Text(
-        '····',
-        style: TextStyle(color: KibuoColors.lineStrong),
-      ),
+      child: Text('····', style: TextStyle(color: KibuoColors.lineStrong)),
     );
   }
 }
@@ -344,7 +341,7 @@ class _GroupField extends StatelessWidget {
           FilteringTextInputFormatter.allow(RegExp('[A-Z0-9]')),
           LengthLimitingTextInputFormatter(maxLength),
         ],
-        style: const TextStyle(
+        style: TextStyle(
           fontFamily: KibuoTheme.displayFont,
           fontVariations: [FontVariation.weight(600)],
           fontSize: 18,
@@ -446,7 +443,7 @@ class _RecoveryEntryScreenState extends State<RecoveryEntryScreen> {
                   color: KibuoColors.accentTintStrong,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Icon(KibuoIcons.key, color: KibuoColors.accent),
+                child: Icon(KibuoIcons.key, color: KibuoColors.accent),
               ),
               const SizedBox(height: 12),
               Text(
@@ -562,10 +559,7 @@ class RecoverySettingsScreen extends StatelessWidget {
                         color: KibuoColors.accentTintStrong,
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(
-                        KibuoIcons.key,
-                        color: KibuoColors.accent,
-                      ),
+                      child: Icon(KibuoIcons.key, color: KibuoColors.accent),
                     ),
                     const SizedBox(width: 12),
                     Expanded(

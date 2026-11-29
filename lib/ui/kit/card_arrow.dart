@@ -7,12 +7,14 @@ import 'package:kibuo/ui/theme/kibuo_icons.dart';
 /// the arrow sits 2 closer to the right edge, at 12, so it looks as far
 /// from it as the words do from the left.
 class CardArrow extends StatelessWidget {
-  const CardArrow({super.key, this.color = KibuoColors.inkMuted});
+  const CardArrow({super.key, this._color});
 
   /// Every home card's inner margin, left and right.
   static const edge = 14.0;
 
-  final Color color;
+  final Color? _color;
+
+  Color get color => _color ?? KibuoColors.inkMuted;
 
   @override
   Widget build(BuildContext context) => Transform.translate(

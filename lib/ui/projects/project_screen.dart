@@ -416,9 +416,8 @@ class _Hero extends StatelessWidget {
                         if (side != null)
                           TextSpan(
                             text: ' · $side',
-                            style: const TextStyle(
-                              color: KibuoColors.inkSecondary,
-                            ).weight(500),
+                            style: TextStyle(color: KibuoColors.inkSecondary)
+                                .weight(500),
                           ),
                       ],
                     ),
@@ -468,12 +467,12 @@ class _Hero extends StatelessWidget {
                       child: Text.rich(
                         TextSpan(
                           text: l.projectsReached,
-                          style: const TextStyle(color: KibuoColors.accent)
+                          style: TextStyle(color: KibuoColors.accent)
                               .weight(700),
                           children: [
                             TextSpan(
                               text: ' · ${l.projectWhatNow}',
-                              style: const TextStyle(color: KibuoColors.ink)
+                              style: TextStyle(color: KibuoColors.ink)
                                   .weight(600),
                             ),
                           ],
@@ -582,7 +581,7 @@ class _Plan extends StatelessWidget {
                     children: [
                       TextSpan(
                         text: ' · $per',
-                        style: const TextStyle(color: KibuoColors.inkSecondary)
+                        style: TextStyle(color: KibuoColors.inkSecondary)
                             .weight(500),
                       ),
                     ],
@@ -686,7 +685,7 @@ class _Plan extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          const Divider(height: 1, color: KibuoColors.background),
+          Divider(height: 1, color: KibuoColors.background),
           Padding(padding: const EdgeInsets.only(top: 4), child: remind),
         ],
       ),
@@ -746,7 +745,7 @@ class _Payments extends StatelessWidget {
       child: Column(
         children: [
           for (final (i, c) in lines.indexed) ...[
-            if (i > 0) const Divider(height: 1, color: KibuoColors.background),
+            if (i > 0) Divider(height: 1, color: KibuoColors.background),
             ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 52),
               child: Row(

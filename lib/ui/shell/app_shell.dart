@@ -991,14 +991,17 @@ class _BottomFade extends StatelessWidget {
       right: 0,
       bottom: 0,
       height: 132 + bottom,
-      child: const IgnorePointer(
+      child: IgnorePointer(
         child: DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               stops: [0, 0.62],
-              colors: [Color(0x00EEF1F7), KibuoColors.background],
+              colors: [
+                KibuoColors.background.withValues(alpha: 0),
+                KibuoColors.background,
+              ],
             ),
           ),
         ),
@@ -1048,12 +1051,12 @@ class _BottomBar extends StatelessWidget {
         order: 5,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: KibuoColors.surface,
+            color: KibuoColors.bar,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: KibuoColors.track),
+            border: Border.all(color: KibuoColors.barEdge),
             boxShadow: [
               BoxShadow(
-                color: KibuoColors.ink.withValues(alpha: 0.16),
+                color: KibuoColors.bottomBarShadow,
                 blurRadius: 30,
                 offset: const Offset(0, 10),
               ),
@@ -1220,14 +1223,14 @@ class _PlusButtonState extends State<_PlusButton>
               color: KibuoColors.mint,
               borderRadius: BorderRadius.circular(20),
               // The ring of page colour that makes the button stand out.
-              boxShadow: const [
+              boxShadow: [
                 BoxShadow(color: KibuoColors.background, spreadRadius: 5),
               ],
             ),
-            child: const Icon(
+            child: Icon(
               KibuoIcons.plusBold,
               size: 28,
-              color: KibuoColors.ink,
+              color: KibuoColors.onMint,
             ),
           ),
         ),

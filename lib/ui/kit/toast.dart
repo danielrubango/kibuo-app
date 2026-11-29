@@ -115,7 +115,7 @@ class _Toast extends StatelessWidget {
           padding: EdgeInsets.only(bottom: action == null ? 12 : 0),
           child: Row(
             children: [
-              const Icon(KibuoIcons.check, size: 20, color: KibuoColors.mint),
+              Icon(KibuoIcons.check, size: 20, color: KibuoColors.mint),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(

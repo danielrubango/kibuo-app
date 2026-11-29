@@ -60,7 +60,7 @@ class _DesignSystemScreenState extends State<DesignSystemScreen> {
   );
 
   List<Widget> _colors() {
-    const colors = [
+    final colors = [
       ('Fond', KibuoColors.background),
       ('Surface', KibuoColors.surface),
       ('Encre', KibuoColors.ink),
