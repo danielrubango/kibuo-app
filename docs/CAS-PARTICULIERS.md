@@ -1,0 +1,66 @@
+# Cas particuliers
+
+Les cas limites, ceux que les données réelles finissent par trouver. Chacun renvoie au test qui le couvre, ou porte « à couvrir ». La liste vient de la demande du propriétaire du 29 novembre 2026 : « tester les cas particuliers, afin de s'assurer que tout est dans la logique des choses » (rétro [2026-11-29-cas-particuliers](retros/2026-11-29-cas-particuliers.md)).
+
+**À chaque étape**, dire quels cas elle touche, et les couvrir par un test écrit d'abord. Un cas trouvé en route, sur l'émulateur ou sur le téléphone du propriétaire, s'ajoute ici avec son test.
+
+**Fuseaux horaires** : `tool/check.sh` lance toute la suite à l'heure de Lubumbashi (UTC+2, celle des utilisateurs), puis `test/domain` et `test/data` à l'heure de New York (UTC−5), de l'autre côté du temps universel. Le Mac et l'émulateur sont, eux, à l'heure de Dubaï (UTC+4).
+
+## Comptes et soldes
+
+| Cas | Test |
+|---|---|
+| Un compte créé juste après minuit : son départ tombait à minuit en temps universel (02:00 à Lubumbashi), et ce qui était noté avant n'y comptait pas | `test/data/account_repository_test.dart` « noted just after midnight, the day an account opens: it counts » |
+| Une opération datée avant le départ du compte : elle compte, le départ recule jusqu'à elle | `test/data/account_repository_test.dart` « an account's moves add up to its balance » ; `test/data/transaction_repository_test.dart` « the account’s balance follows all its operations » |
+| Un transfert daté avant le départ du compte qui le reçoit | `test/data/transaction_repository_test.dart` « before the receiving account’s start, it reaches it all the same » |
+| Un brouillon, une opération ignorée ou supprimée : hors du solde | `test/data/account_repository_test.dart` « an account's moves add up to its balance » |
+| Des suites d'opérations tirées au hasard, autour de minuit et du départ des comptes : le solde est le départ plus chaque opération | `test/data/balance_scenarios_test.dart` |
+| Le solde d'un compte, ses mouvements dans l'Aperçu et sa page : une seule règle | `test/data/account_repository_test.dart` « an account's moves add up to its balance » ; `test/overview_screen_test.dart` « I open Patrimoine… » |
+
+## Découvert
+
+| Cas | Test |
+|---|---|
+| Sans découvert, le solde s'arrête à zéro | `test/domain/overdraft_test.dart` « without overdraft, the balance stops at zero » |
+| Découvert permis sans limite, ou limite à 0 | `test/domain/overdraft_test.dart` « allowed with no limit, or a limit of 0: no floor » |
+| Une opération datée avant le départ du compte compte aussi pour le plancher | `test/overdraft_check_test.dart` « before the account’s start, an operation counts like any other » |
+| Un emprunt noté juste après minuit, puis dépensé : le plancher voit les deux | `test/data/account_repository_test.dart` « borrowed just after midnight, then spent: the floor sees both » |
+| Une sortie passe exactement quand le solde reste à zéro ou au-dessus | `test/data/balance_scenarios_test.dart` |
+| Une récurrence qui passerait sous le plancher devient un brouillon | `test/data/recurring_repository_test.dart` « an expense that would go below the floor becomes a draft » |
+| La sortie de −510 $ passée sur le téléphone du propriétaire malgré le découvert fermé (29 novembre 2026) : rejouée, elle aurait été refusée | à éclaircir |
+
+## Dates et heures
+
+| Cas | Test |
+|---|---|
+| « Aujourd'hui » dure jusqu'à minuit ; une opération à minuit va au jour suivant | `test/domain/overview_period_test.dart` « Aujourd’hui is today until midnight; back is the day before » ; `test/domain/overview_totals_test.dart` « an operation at midnight goes to the new day » |
+| Un début de mois autre que le 1er, y compris à cheval sur l'année | `test/domain/overview_period_test.dart` « 1 mois is the budget month, from the month start day » ; `test/domain/budget_period_test.dart` « January from the 25th starts in December of the year before » |
+| Le 31 dans un mois plus court, pour une récurrence | `test/domain/schedule_test.dart` « the 31st falls on the last day of shorter months, then comes back » |
+| Une opération datée plus tard devient prévue ; une opération enregistrée ne passe pas dans le futur | `test/future_entry_test.dart` « dated later: planned, not saved, never refused » |
+| Un autre jour propose 12:00 ; l'heure se change seule | `test/entry_screen_test.dart` « the time is touched on its own; another day starts at noon » |
+| Des jours comptés sur le calendrier, pas en heures | `test/domain/backup_rules_test.dart` « counts days on the calendar, not hours » |
+| Une saisie à cheval sur un changement d'heure (il n'y en a pas en RD Congo, mais à New York) | à couvrir |
+
+## Devises et montants
+
+| Cas | Test |
+|---|---|
+| Une devise sans centimes : 12,50 $ devient 12 FC | `test/keypad_typing_test.dart` « another currency keeps the digits, cut to its decimals » ; `test/entry_screen_test.dart` « another currency keeps the digits, without its cents » |
+| Pas encore de taux : « Enregistrer » déplie le décompte sur le taux | `test/entry_screen_test.dart` « no rate yet: saving opens the details on the rate » |
+| Changer de compte garde le montant et sa devise | `test/entry_screen_test.dart` « another account keeps the amount and its currency » |
+| Un montant sans taux reste hors des totaux, et le total le dit | `test/domain/overview_totals_test.dart` « an amount without a rate is left out, and the total says so » |
+
+## Dettes
+
+| Cas | Test |
+|---|---|
+| Une dette ancienne, sans compte : aucune opération | `test/data/debt_repository_test.dart` « an old debt, without an account: no operation » |
+| Un emprunt propose le compte où de l'argent est entré en dernier | `test/debts_screen_test.dart` « a borrowing proposes the account money last came into » |
+| Deux dettes envers la même personne, notées la même minute | à couvrir |
+
+## Noms et notes
+
+| Cas | Test |
+|---|---|
+| La première ligne de la note nomme l'opération ; sans note, la catégorie | `test/operations_list_test.dart` « a note names its operation: its first line is the title » |
+| Une note qui redit la catégorie ne nomme rien | couvert en passant par `test/drafts_list_test.dart` « a draft: its card, out of the month’s totals » ; à couvrir pour lui-même |
