@@ -621,10 +621,10 @@ BOARDS = [
     ('DemarrerC', 'C · les pas en petites cartes côte à côte, qui défilent (non retenue)', 940),
     ('LancementFinA', 'A · la pièce tombe dans la tirelire, puis les blocs de l’accueil montent (non retenue)', 0),
     ('LancementFinB', 'B · avec « Tout est prêt » quand la pièce est tombée (retenue) ; chute étirée : la pièce finit '
-                      'en ellipse, à revoir', 470),
+                      'en ellipse (écartée, remplacée par C1)', 470),
     ('LancementFinB1', 'C1 · la pièce garde sa forme et sa taille ; la fente s’ouvre pour la laisser entrer, '
-                       'puis se referme', 0),
-    ('LancementFinB2', 'C2 · la pièce reste ronde et rapetisse en s’enfonçant', 470),
+                       'puis se referme (retenue)', 0),
+    ('LancementFinB2', 'C2 · la pièce reste ronde et rapetisse en s’enfonçant (non retenue)', 470),
 ]
 
 if __name__ == '__main__':
@@ -661,7 +661,7 @@ if __name__ == '__main__':
                                        '(animées, en boucle toutes les 5 s)')),
                 (BOARDS[8:10], 24100, ('titreLancementChute',
                                         'Premier lancement · la chute, la pièce toujours ronde : '
-                                        'C1 la fente s’ouvre, C2 la pièce rapetisse'))]
+                                        'C1 la fente s’ouvre, C2 la pièce rapetisse · C1 retenue'))]
         for boards, y, note in rows:
             place(project, boards, y=y, note=note)
             for name, title, x in boards:
@@ -669,6 +669,6 @@ if __name__ == '__main__':
                     place(project, [(name, title, x)], y=y, h=heights[name])
         for name, title, x, y in [
                 ('LancementChute', 'Chute étirée, image par image : la pièce finit en ellipse (écartée)', 940, 22900),
-                ('LancementChuteC1', 'C1 · la fente s’ouvre, image par image', 940, 24100),
-                ('LancementChuteC2', 'C2 · la pièce rapetisse, image par image', 940, 24500)]:
+                ('LancementChuteC1', 'C1 · la fente s’ouvre, image par image (retenue)', 940, 24100),
+                ('LancementChuteC2', 'C2 · la pièce rapetisse, image par image (non retenue)', 940, 24500)]:
             place(project, [(name, title, x)], y=y, w=strips[name][1], h=STRIP_H)
