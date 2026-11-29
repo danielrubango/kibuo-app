@@ -347,12 +347,40 @@ def coin_y(t):
     return COIN_Y + 22
 
 
-def chord(cy):
+def stretch(t):
+    """The coin narrows and lengthens as it gains speed (squash and
+    stretch): half as wide once in, so that, edge included, it always meets
+    the slot within the slot's flat top, never over its round corners
+    (owner, 30 November 2026: no gap, no notch)."""
+    x = min(max((t - 1.55) / .30, 0.0), 1.0)
+    return 1 - .5 * x, 1 + .2 * x
+
+
+def chord(t):
     """The coin's width along the top of the slot, where the app draws its
     edge (KibuoMarkPainter, « the coin's edge along the slot »): the slot's
     lip follows the coin, which goes in under it."""
-    dy = SLOT_TOP - cy
-    return 2 * math.sqrt(COIN_R ** 2 - dy ** 2) if abs(dy) < COIN_R else 0.0
+    sx, sy = stretch(t)
+    dy = SLOT_TOP - coin_y(t)
+    if abs(dy) >= COIN_R * sy:
+        return 0.0
+    return 2 * COIN_R * sx * math.sqrt(1 - (dy / (COIN_R * sy)) ** 2)
+
+
+def widest_in_slot():
+    """How far the coin, edge included, reaches from the middle where it
+    meets the slot (y 35 to 36, under the slot's top): it must stay within
+    the flat top, 8.5 each side."""
+    widest, t = 0.0, 1.30
+    while t <= 1.86:
+        sx, sy = stretch(t)
+        cy, rx, ry = coin_y(t), COIN_R * sx + 1.25, COIN_R * sy + 1.25
+        for k in range(11):
+            dy = SLOT_TOP + k / 10 - cy
+            if abs(dy) < ry:
+                widest = max(widest, rx * math.sqrt(1 - (dy / ry) ** 2))
+        t += .002
+    return widest
 
 
 def squash(t):
@@ -380,20 +408,26 @@ def mark_svg(t=None, size=BOX, view='0 0 96 96', style=None):
     if t is None:
         body, move, lip = 'class="body loop"', 'class="coin loop"', 'class="lip loop"'
     else:
-        s = squash(t)
-        body = (f'transform="translate(48 73) scale({1 + .03 * s:.4f} {1 - .04 * s:.4f}) translate(-48 -73)"')
-        move = f'transform="translate(0 {coin_y(t) - COIN_Y:.3f})"'
-        lip = f'transform="translate(48 0) scale({chord(coin_y(t)) / 20:.4f} 1) translate(-48 0)"'
+        s, (sx, sy) = squash(t), stretch(t)
+        body = f'transform="translate(48 73) scale({1 + .03 * s:.4f} {1 - .04 * s:.4f}) translate(-48 -73)"'
+        move = (f'transform="translate(0 {coin_y(t) - COIN_Y:.3f}) translate(48 {COIN_Y:g}) '
+                f'scale({sx:.4f} {sy:.4f}) translate(-48 -{COIN_Y:g})"')
+        lip = f'transform="translate(48 0) scale({chord(t) / 20:.4f} 1) translate(-48 0)"'
+    # The strokes keep their width when the coin stretches: given in pixels.
+    unit = size / float(view.split()[2])
+    edge = f'stroke-width="{2.5 * unit:.2f}" vector-effect="non-scaling-stroke"'
+    dash = f'stroke-width="{1.8 * unit:.2f}" vector-effect="non-scaling-stroke"'
     place_at = style or (f'position: absolute; left: {CX - BOX / 2:.1f}px; top: {CY - BOX / 2:.1f}px; overflow: visible')
     clip = f'slot{"" if t is None else str(round(t * 1000))}'
     return (f'<svg viewBox="{view}" width="{size:.1f}" height="{size:.1f}" style="{place_at}">'
             f'<circle {body} cx="48" cy="48" r="25" fill="{mint}"/>'
-            f'<clipPath id="{clip}"><rect x="0" y="0" width="96" height="{SLOT_TOP:g}"/></clipPath>'
+            # One unit under the slot's top, which covers it: no seam.
+            f'<clipPath id="{clip}"><rect x="0" y="0" width="96" height="{SLOT_TOP + 1:g}"/></clipPath>'
             f'<g clip-path="url(#{clip})"><g {move}>'
             f'<circle cx="48" cy="{COIN_Y:g}" r="{COIN_R:g}" fill="{coin}"/>'
-            f'<circle cx="48" cy="{COIN_Y:g}" r="{COIN_R:g}" fill="none" stroke="{ink}" stroke-width="2.5"/>'
+            f'<circle cx="48" cy="{COIN_Y:g}" r="{COIN_R:g}" fill="none" stroke="{ink}" {edge}/>'
             f'<line x1="45" y1="{COIN_Y + 1.5:g}" x2="51" y2="{COIN_Y + 1.5:g}" stroke="{ink}" stroke-opacity=".45" '
-            f'stroke-width="1.8" stroke-linecap="round"/></g>'
+            f'{dash} stroke-linecap="round"/></g>'
             f'<rect {lip} x="38" y="{SLOT_TOP - 1.25:g}" width="20" height="2.5" fill="{ink}"/></g>'
             f'<rect x="37" y="{SLOT_TOP:g}" width="22" height="5" rx="2.5" fill="{ink}"/></svg>')
 
@@ -412,9 +446,11 @@ def fin(title, step4, home_png, words=None):
            '@keyframes step{0%,16%{opacity:1}22%,94%{opacity:0}100%{opacity:1}}.step{animation-name:step}'
            '@keyframes mark{0%,18%{opacity:0;transform:scale(.96)}24%,52%{opacity:1;transform:scale(1)}'
            '58%,100%{opacity:0;transform:scale(.94)}}.mark{animation-name:mark}'
-           + keyframes('coin', lambda t: f'translateY({coin_y(t) - COIN_Y:.3f}px)')
-           + '.coin{animation-name:coin;animation-timing-function:linear}'
-           + keyframes('lip', lambda t: f'scaleX({chord(coin_y(t)) / 20:.4f})')
+           + keyframes('coin', lambda t: f'translate(0px,{coin_y(t) - COIN_Y:.3f}px) '
+                                         f'scale({stretch(t)[0]:.4f},{stretch(t)[1]:.4f})')
+           + '.coin{animation-name:coin;animation-timing-function:linear;transform-box:view-box;'
+             'transform-origin:48px 27px}'
+           + keyframes('lip', lambda t: f'scaleX({chord(t) / 20:.4f})')
            + '.lip{animation-name:lip;animation-timing-function:linear;transform-box:view-box;transform-origin:48px 35px}'
            + keyframes('body', lambda t: f'scale({1 + .03 * squash(t):.4f},{1 - .04 * squash(t):.4f})')
            + '.body{animation-name:body;animation-timing-function:linear;transform-box:view-box;transform-origin:48px 73px}'
@@ -447,8 +483,8 @@ def fin(title, step4, home_png, words=None):
 '''
 
 
-FRAMES = [(1.30, 'au repos, comme le logo'), (1.47, 'elle se soulève'), (1.64, 'elle tombe'),
-          (1.73, 'elle passe sous le bord de la fente'), (1.80, 'presque dedans'),
+FRAMES = [(1.30, 'au repos, comme le logo'), (1.47, 'elle se soulève'), (1.64, 'elle tombe et s’affine'),
+          (1.71, 'elle touche la fente'), (1.76, 'elle entre sous son bord'), (1.81, 'presque dedans'),
           (1.90, 'dedans : la tirelire s’aplatit'), (2.08, 'ronde à nouveau')]
 FRAME_W, STRIP_H = 150, 270
 
@@ -501,6 +537,7 @@ if __name__ == '__main__':
     project, folder = sys.argv[1], sys.argv[2]
     step4 = data(os.path.join(folder, 'lancement_4.png'))
     home_png = data(os.path.join(folder, 'home.png'))
+    assert widest_in_slot() <= 8.0, 'the coin would overhang the slot’s round corners'
     strip, strip_w = chute()
     html = {
         'LancementComptesA': comptes_a(), 'LancementComptesB': comptes_b(), 'LancementComptesBPage': comptes_b_page(),
