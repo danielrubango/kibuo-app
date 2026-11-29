@@ -28,6 +28,7 @@ import 'package:kibuo/ui/accounts/accounts_screen.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/budgets/budget_book.dart';
 import 'package:kibuo/ui/categories/categories_screen.dart';
+import 'package:kibuo/ui/home/home_screen.dart';
 import 'package:kibuo/ui/kit/design_system_screen.dart';
 import 'package:kibuo/ui/lock/create_pin_screen.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
@@ -472,6 +473,38 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('screens_out/demarrage_$ms.png'),
       );
+    }
+  });
+
+  testWidgets('Accueil, Disponible sous zéro et à zéro', (tester) async {
+    // DIRECTION, boards Total_negatif and Total_zero (29 November 2026).
+    for (final (name, opening) in [
+      ('Accueil_negatif', -51000),
+      ('Accueil_zero', 0),
+    ]) {
+      final db = KibuoDatabase(NativeDatabase.memory(), deviceId: name);
+      final data = EntryData(
+        accounts: AccountRepository(db),
+        categories: CategoryRepository(db),
+        currencies: CurrencyRepository(db),
+        transactions: TransactionRepository(db),
+        attachments: AttachmentRepository.withFiles(db, MemoryFiles()),
+        debts: DebtRepository(db),
+        projects: ProjectRepository(db),
+      );
+      await data.currencies.ensurePrimaryCurrency('US');
+      await data.accounts.create(
+        name: 'Poche',
+        type: AccountType.cash,
+        opening: Money(opening, 'USD'),
+        openingDate: DateTime.utc(2026, 11, 1),
+      );
+      await show(
+        tester,
+        HomeScreen(data: data, onOpenProjects: () {}, onNewProject: () {}),
+      );
+      await snap(tester, name);
+      await db.close();
     }
   });
 
