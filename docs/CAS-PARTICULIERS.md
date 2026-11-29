@@ -27,7 +27,8 @@ Les cas limites, ceux que les données réelles finissent par trouver. Chacun re
 | Un emprunt noté juste après minuit, puis dépensé : le plancher voit les deux | `test/data/account_repository_test.dart` « borrowed just after midnight, then spent: the floor sees both » |
 | Une sortie passe exactement quand le solde reste à zéro ou au-dessus | `test/data/balance_scenarios_test.dart` |
 | Une récurrence qui passerait sous le plancher devient un brouillon | `test/data/recurring_repository_test.dart` « an expense that would go below the floor becomes a draft » |
-| La sortie de −510 $ passée sur le téléphone du propriétaire malgré le découvert fermé (29 novembre 2026) : rejouée, elle aurait été refusée ; pas de compte « Poche » archivé, une saisie ordinaire (« Achat billets FBM-FIH ») | à éclaircir ; ne peut plus se produire par ce chemin depuis que tout compte (`test/data/balance_scenarios_test.dart`) |
+| La sortie de −510 $ du téléphone du propriétaire (29 novembre 2026) : notée à 01:07 le 28, avant le départ de Poche (02:00), elle ne comptait ni n'était vérifiée ; sa date changée au 29, l'ancienne règle la refusait (« 0,00 $ disponibles sur Poche », les emprunts ne comptant pas) et ne passait qu'avec le découvert autorisé par « Autoriser » | `test/data/account_repository_test.dart` « a date changed, on either side of the start: the balance stays » |
+| Une opération dont on change la date, de part et d'autre du départ d'un compte : le solde ne bouge pas, le plancher ne refuse rien de plus, et avant le départ, le départ recule | `test/data/account_repository_test.dart` « a date changed, on either side of the start: the balance stays » |
 
 ## Dates et heures
 
