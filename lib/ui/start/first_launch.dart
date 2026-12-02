@@ -5,6 +5,7 @@ import 'package:kibuo/data/category_repository.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/first_launch_store.dart';
+import 'package:kibuo/data/first_steps_store.dart';
 import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/currency.dart';
 import 'package:kibuo/domain/money/exchange_rate.dart';
@@ -172,6 +173,10 @@ class _FirstLaunchFlowState extends State<FirstLaunchFlow> {
   }
 
   Future<void> _finish() async {
+    // « Pour bien démarrer » on Accueil (PRODUCT, 2 December 2026): its
+    // steps fixed now, the backup's only if it was left off.
+    final backup = await widget.backups.serviceFor(widget.db).state();
+    await FirstStepsStore(widget.db).start(backupOn: backup.auto);
     await _store.finish();
     widget.onDone();
   }

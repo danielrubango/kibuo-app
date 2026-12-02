@@ -13,6 +13,8 @@ import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
 /// « Début du mois » (canvas ReglageDebutMois): a wheel of days 1 to 28,
 /// the period it makes, and « Enregistrer ». Closing changes nothing.
+/// « Enregistrer » saves the day even unchanged: it was chosen, which ticks
+/// « Régler le début du mois » (PRODUCT, 2 December 2026).
 Future<void> showMonthStartSheet(
   BuildContext context,
   MonthStartStore store,
@@ -23,9 +25,9 @@ Future<void> showMonthStartSheet(
     title: l.monthStart,
     builder: (context) => _MonthStartPicker(start: monthStartChoice.value),
   );
-  if (picked == null || picked == monthStartChoice.value) return;
-  monthStartChoice.value = picked;
+  if (picked == null) return;
   await store.write(picked);
+  monthStartChoice.value = picked;
 }
 
 class _MonthStartPicker extends StatefulWidget {

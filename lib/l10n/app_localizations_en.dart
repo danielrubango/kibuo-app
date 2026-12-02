@@ -1136,6 +1136,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstAddAccountButton => 'Add the account';
 
   @override
+  String get firstStepsTitle => 'Getting started';
+
+  @override
+  String firstStepsCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get firstStepExpense => 'Record a first expense';
+
+  @override
+  String get firstStepExpenseHelp => 'The + at the bottom of the screen';
+
+  @override
+  String get firstStepMonthStart => 'Set the start of your month';
+
+  @override
+  String get firstStepMonthStartHelp =>
+      'If your pay comes on the 25th, your month can start on the 25th';
+
+  @override
+  String get firstStepDebt => 'Record a debt or money owed';
+
+  @override
+  String get firstStepDebtHelp => 'What you owe, what you’re owed';
+
+  @override
+  String get firstStepBudget => 'Create a first budget';
+
+  @override
+  String get firstStepBudgetHelp => 'A monthly limit for a category';
+
+  @override
+  String get firstStepBackup => 'Back up every week';
+
+  @override
+  String get firstStepBackupHelp =>
+      'A copy of your data, in the folder of your choice';
+
+  @override
+  String get firstStepsHide => 'Hide';
+
+  @override
+  String get firstStepsHidden => 'Card hidden';
+
+  @override
   String get accountSave => 'Save';
 
   @override

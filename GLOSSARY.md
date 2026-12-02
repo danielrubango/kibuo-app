@@ -155,6 +155,10 @@ Réglage de kibuo : Système (par défaut, qui suit le réglage du téléphone),
 **Nuit** (`KibuoPalette.night`) :
 La palette sombre de kibuo, sur fond bleu nuit ; l'autre est la palette claire (`KibuoPalette.day`).
 
+**Pour bien démarrer** (`FirstSteps`) :
+Carte des premiers pas sur l'accueil d'une app neuve. Chaque pas (`FirstStep`) se coche seul une fois fait, et le reste ; la carte part quand on la masque, ou quand on rouvre kibuo après l'avoir vue toute cochée.
+_Avoid_ : tutoriel, visite guidée
+
 **Appareil** (`Device`) :
 Téléphone ou autre terminal où l'application contient les données de l'utilisateur.
 

@@ -95,6 +95,18 @@ Décidé le 29 novembre 2026 (PRODUCT, Export CSV). Les tests du fichier sont da
 | Un premier écran qui ne dirait jamais qu'il est prêt ne garde pas le logo plus de 8 s | `test/start_gate_test.dart` « a first screen that never says it is ready holds the logo 8 s at most » |
 | La fin de la transition ne reconstruit pas l'accueil (vu sur l'émulateur : un écran vide, puis l'accueil sans cartes) | à l'œil sur l'émulateur, 29 novembre 2026 |
 
+## Pour bien démarrer
+
+| Cas | Test |
+|---|---|
+| Une correction de solde (« Solde actuel ») ou l'argent prêté, emprunté ou remboursé ne coche pas « Noter une première dépense » | `test/first_steps_test.dart` « each step ticks itself once done, and stays ticked » |
+| Un pas reste coché quand on supprime la dépense, la dette ou le budget, ou qu'on éteint la sauvegarde | `test/first_steps_test.dart` « each step ticks itself once done, and stays ticked » |
+| « Enregistrer » sur le 1er, le jour déjà réglé, coche « Régler le début du mois » | `test/first_steps_test.dart` « a step touched leads to its place; the month's day saved, even the 1st as it was, ticks its step » |
+| La liste se fixe à « Commencer » : quatre pas si la sauvegarde automatique a été allumée à l'étape 4 | `test/first_launch_test.dart` « a folder chosen: on, kept at « Commencer » » |
+| Une app restaurée n'a jamais la carte, même si la sauvegarde l'avait | `test/data/restore_test.dart` « a restored app is one already in use: no « Pour bien démarrer » » |
+| Toute cochée, la carte reste tant que kibuo est ouvert, puis part quand on le rouvre ; trouvée toute cochée au démarrage, elle part aussitôt | `test/first_steps_test.dart` « every step ticked: … » et « found fully ticked as kibuo starts: it leaves at once » |
+| Revenir du sélecteur de dossier d'Android compte comme rouvrir kibuo : la carte que ce retour complète se montre d'abord toute cochée | `test/first_steps_test.dart` « back from Android's folder picker with the last step done: the card is seen fully ticked before it leaves » |
+
 ## Noms et notes
 
 | Cas | Test |
