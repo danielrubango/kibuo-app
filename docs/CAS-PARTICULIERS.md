@@ -86,6 +86,9 @@ Décidé le 29 novembre 2026 (PRODUCT, Export CSV). Les tests du fichier sont da
 | Cas | Test |
 |---|---|
 | « Envoyer une copie » remet au menu de partage le fichier même que le dossier a reçu (chiffré quand la sauvegarde l'est), puis kibuo efface sa copie | `test/backup_sheet_test.dart` « a copy sent: the share menu gets the file the folder got, then kibuo keeps none » |
+| Sauvegarde automatique allumée sans dossier : au retour du sélecteur d'Android, kibuo et l'écran Sauvegarde en demandent chacun une ; une seule se fait, et aucun échec n'est dit ni gardé (vu sur l'émulateur le 2 décembre 2026) | `test/auto_backup_test.dart` « two asked at once: one backup, and no failure said or kept » |
+| Une sauvegarde manuelle, ou la copie d'avant restauration, faite pendant une automatique : les deux fichiers sont entiers | `test/data/backup_file_test.dart` « two backups written at once both come out whole » |
+| L'interrupteur lance aussitôt la vérification de fond d'Android : kibuo à l'écran, elle ne fait rien | à l'œil sur l'émulateur, dans `adb logcat`, 2 décembre 2026 |
 
 ## Démarrage
 
