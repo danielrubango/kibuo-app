@@ -25,6 +25,10 @@ class AutoBackupWorker(context: Context, params: WorkerParameters) :
     CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
+        // kibuo on screen backs up by itself. Turning the switch on starts
+        // this check at once, while kibuo makes its own backup: two at once
+        // wrote the same file, and one said a failure (2 December 2026).
+        if (MainActivity.visible) return Result.success()
         val finished = CompletableDeferred<Unit>()
         val engine = withContext(Dispatchers.Main) {
             val loader = FlutterInjector.instance().flutterLoader()

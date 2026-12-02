@@ -45,6 +45,25 @@ class MainActivity : FlutterFragmentActivity() {
         backupFiles.onIntent(intent)
     }
 
+    override fun onStart() {
+        super.onStart()
+        visible = true
+    }
+
+    override fun onStop() {
+        visible = false
+        super.onStop()
+    }
+
+    companion object {
+        /// kibuo on screen: it backs up by itself, at its opening and
+        /// return, and the daily check stays out of its way
+        /// (AutoBackupWorker).
+        @Volatile
+        var visible = false
+            private set
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Sauvegarde: the folder chosen in Android's picker.
