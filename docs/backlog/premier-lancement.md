@@ -17,3 +17,5 @@ Aujourd'hui (voir PRODUCT, « Navigation et saisie ») : quatre étapes (langue,
 - le ton et les illustrations des moments forts (DIRECTION, « Icônes et animations »).
 
 Moment (décidé le 24 novembre 2026) : phase 7, avant de donner l'APK aux testeurs, pour que leur première impression compte et que leurs retours jugent le résultat.
+
+Décidé le 30 novembre 2026 (PRODUCT, « Premier lancement qui accompagne ») : plusieurs comptes et leur taux à l'étape 3, la carte « Pour bien démarrer » sur l'accueil, pas de visite guidée, la pièce qui tombe à « Commencer » ; variantes sur le canvas avant de coder.
