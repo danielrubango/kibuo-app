@@ -196,7 +196,7 @@ Une ligne par écran livré : la planche retenue (dans [boards/](boards/), avec 
 | Fiche d'une opération | `OperationDetailBas`, `OperationCarteRevenu`, `OperationCarteTransfert`, `OperationEdition`, `OperationCopieSaisie`, `DelConfirm` | à vérifier | 15 au 16 nov. | PRODUCT |
 | Liste des opérations, mois, filtres | `ListeOperations`, `ListeOnboard`, `ListeMoisOuvert`, `ListeAnneePrec`, `ListeMoisPasse`, `ListePetit`, `ListeFiltreOuvert`, `FiltreMenuC`, `JoursRepliables`, `EtatBarre`, `VideSobre` | 17 nov. (`FiltreMenuC`) | 17 nov. | Règles d'écran (filtres, liste vide, mois) |
 | Recherche | `RechercheR2` | à vérifier | 17 nov. | Règles d'écran (recherche) |
-| Premier lancement | `Lancement1` à `Lancement4`, `Lancement3Decouvert`, `VideB` | à vérifier | 17 nov. | PRODUCT, Au départ |
+| Premier lancement | `Lancement1` à `Lancement4`, `Lancement3Decouvert`, `VideB` ; à l'étape 3, les autres comptes et leur taux : `LancementComptesB`, `LancementComptesBPage` | à vérifier ; 30 nov. | 17 nov. ; 2 déc. | PRODUCT, Au départ ; « Premier lancement qui accompagne » |
 | Accueil | `Aujourdhui`, `Total_*`, `TraiterEtat*`, `TraiterListe`, `BrouS1`, `BrouS1Un` | à vérifier ; marges unifiées le 24 nov. | 17 nov. | Règles d'écran (accueil, À traiter) ; « Flèche d'une carte » |
 | Montants longs | `MontantsReglage`, `MontantsAutoA`, `MontantsJamais`, `MontantsToujoursA` | 17 nov. | 17 nov. | PRODUCT |
 | Budgets | `Budgets`, `BudgetsListe`, `BudgetsAffichage`, `BudgetDetail`, `BudgetRythme`, `BudgetJourReplie`, `BudgetNouveau` | à vérifier | 17 et 18 nov. | Règles d'écran (Budgets, détail) |

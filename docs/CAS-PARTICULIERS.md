@@ -54,6 +54,8 @@ Les cas limites, ceux que les données réelles finissent par trouver. Chacun re
 | Pas encore de taux : « Enregistrer » déplie le décompte sur le taux | `test/entry_screen_test.dart` « no rate yet: saving opens the details on the rate » |
 | Changer de compte garde le montant et sa devise | `test/entry_screen_test.dart` « another account keeps the amount and its currency » |
 | Un montant sans taux reste hors des totaux, et le total le dit | `test/domain/overview_totals_test.dart` « an amount without a rate is left out, and the total says so » |
+| Un compte créé dans une autre devise avec son taux compte dans « Disponible » (150 000 FC et 120 $ à 2 850 FC font 492 000 FC), et ce taux devient celui de la devise | `test/first_launch_test.dart` « step 3: other accounts, each with its rate, all count in Disponible » |
+| Un compte dans la devise principale ne demande pas de taux ; un autre compte dans une devise qui en a déjà un le montre rempli, et le laisser tel quel n'en enregistre pas de nouveau ; laissé vide, le compte reste hors des totaux (« Pas de taux ») | vu sur l'émulateur le 2 décembre 2026 (livraison 1 du premier lancement) |
 
 ## Dettes
 
