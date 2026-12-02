@@ -187,18 +187,24 @@ Future<BackupContents> openBackup(
   );
 }
 
+/// How many copies were attached so far, to give each its own name.
+var _copies = 0;
+
 /// A copy of the database at [path], decrypted: SQLite3 Multiple Ciphers
 /// copies it with the phone's key, then the attached copy is rekeyed to
 /// nothing. The phone's own file is never touched.
 Future<void> _copyInClear(KibuoDatabase db, String path) async {
   String quoted(String s) => "'${s.replaceAll("'", "''")}'";
+  // Its own name: two copies at once (an automatic backup and a manual one)
+  // shared one, and the second failed (2 December 2026).
+  final copy = 'backup_copy_${_copies++}';
   await db.customStatement('VACUUM INTO ${quoted(path)}');
   // Without KEY, the attached file takes the main database's key.
-  await db.customStatement('ATTACH DATABASE ${quoted(path)} AS backup_copy');
+  await db.customStatement('ATTACH DATABASE ${quoted(path)} AS $copy');
   try {
-    await db.customStatement("PRAGMA backup_copy.rekey = ''");
+    await db.customStatement("PRAGMA $copy.rekey = ''");
   } finally {
-    await db.customStatement('DETACH DATABASE backup_copy');
+    await db.customStatement('DETACH DATABASE $copy');
   }
 }
 

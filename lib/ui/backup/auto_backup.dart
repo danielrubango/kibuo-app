@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:kibuo/data/backup_service.dart';
 import 'package:kibuo/domain/backup/backup_rules.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
@@ -28,9 +30,31 @@ class AutoBackup {
   final BackupService service;
   final BackupFolders folders;
 
+  /// Done once the last run asked in kibuo is: they go one at a time,
+  /// whoever asks. Back from Android's folder picker, kibuo's return and
+  /// the Sauvegarde screen each started one; they collided, and a failure
+  /// was said although the backup was made (2 December 2026).
+  static Future<void> _last = Future<void>.value();
+
   /// Makes the backup if one is due. [language] is kibuo's, when kibuo is
-  /// open; closed, the last one it remembered.
+  /// open; closed, the last one it remembered. Asked while another runs,
+  /// it waits for it, then sees what it did: a backup just made is not due.
   Future<AutoBackupOutcome> run({
+    required DateTime now,
+    String? language,
+  }) async {
+    final before = _last;
+    final mine = Completer<void>();
+    _last = mine.future;
+    try {
+      await before;
+      return await _run(now: now, language: language);
+    } finally {
+      mine.complete();
+    }
+  }
+
+  Future<AutoBackupOutcome> _run({
     required DateTime now,
     String? language,
   }) async {

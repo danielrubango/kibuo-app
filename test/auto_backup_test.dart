@@ -43,6 +43,7 @@ class _Folders implements BackupFolders {
   bool reach = true;
   bool ok = true;
   String? picked;
+  int writes = 0;
 
   @override
   Future<BackupFolder?> pick() async => picked == null
@@ -54,6 +55,7 @@ class _Folders implements BackupFolders {
 
   @override
   Future<bool> write(BackupFolder folder, String name, File file) async {
+    writes++;
     if (!ok) return false;
     names
       ..remove(name)
@@ -229,5 +231,45 @@ void main() {
     await service.rememberPassword('secret-123');
     expect(await auto.run(now: DateTime(2026, 12, 1)), AutoBackupOutcome.done);
     expect(service.password, 'secret-123');
+  });
+
+  // Seen on the emulator on 2 December 2026: back from Android's folder
+  // picker, kibuo started its own backup while the Sauvegarde screen
+  // started one; one failed, and « n'a pas pu se faire » showed although
+  // the backup was made.
+  test('two asked at once: one backup, and no failure said or kept', () async {
+    // The real copy of the database, in the background as on the phone:
+    // where the two collided.
+    final app = await Directory.systemTemp.createTemp('kibuo-app-');
+    addTearDown(() => app.delete(recursive: true));
+    final phone = KibuoDatabase(
+      NativeDatabase.createInBackground(File('${app.path}/kibuo.db')),
+      deviceId: 'p',
+    );
+    addTearDown(phone.close);
+    final real = BackupService(
+      db: phone,
+      appFolder: () async => app,
+      vault: vault,
+      rounds: 1000,
+    );
+    await real.setAuto(on: true);
+    // The shell's and the screen's, each its own.
+    final shell = AutoBackup(service: real, folders: folders);
+    final screen = AutoBackup(service: real, folders: folders);
+
+    final outcomes = await Future.wait([
+      shell.run(now: now, language: 'fr'),
+      screen.run(now: now, language: 'fr'),
+    ]);
+
+    // The second waits for the first, then finds the backup made.
+    expect(outcomes, [AutoBackupOutcome.done, AutoBackupOutcome.notDue]);
+    expect(folders.writes, 1);
+    expect(folders.names, ['kibuo-auto-2026-11-24.kibuo']);
+    final state = await real.state();
+    expect(state.last, now);
+    // No failure is kept after the backup made.
+    expect(state.autoFailedAt, isNull);
   });
 }
