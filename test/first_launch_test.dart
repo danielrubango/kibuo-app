@@ -11,10 +11,13 @@ import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/first_launch_store.dart';
 import 'package:kibuo/data/key_vault.dart';
+import 'package:kibuo/domain/accounts/account_total.dart';
+import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
+import 'package:kibuo/ui/kit/fields.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
 import 'package:kibuo/ui/start/first_launch.dart';
@@ -85,6 +88,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Lets the database answer what a touch asked of it, then settles.
+  Future<void> settle(WidgetTester tester) async {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pumpAndSettle();
+  }
+
   Future<void> name(WidgetTester tester, String name) async {
     await tester.enterText(find.byType(TextField).first, name);
     await tester.pumpAndSettle();
@@ -128,6 +139,82 @@ void main() {
     await next(tester, 'Commencer');
     expect(find.text('Accueil'), findsOneWidget);
     expect(await FirstLaunchStore(db).needed(), isFalse);
+  });
+
+  testWidgets('step 3: other accounts, each with its rate, all count in '
+      'Disponible', (tester) async {
+    await start(tester);
+    await next(tester);
+    await tester.enterText(find.byType(TextField), 'congo');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Franc congolais'));
+    await tester.pumpAndSettle();
+    await next(tester);
+    expect(find.text('Étape 3 sur 4'), findsOneWidget);
+
+    Future<void> keys(List<String> keys) async {
+      for (final key in keys) {
+        await tester.tap(find.text(key).last);
+        await tester.pump();
+      }
+    }
+
+    // The first account, as before: cash, 150 000 FC.
+    await tester.tap(find.text('Espèces'));
+    await name(tester, 'Poche');
+    await tester.tap(find.byType(ValueField).first);
+    await tester.pumpAndSettle();
+    await keys(['1', '5', '0', '000']);
+    await next(tester, 'Terminé');
+
+    // Another one, in dollars, made in its own page with its rate.
+    await tester.ensureVisible(find.text('Ajouter un autre compte'));
+    await next(tester, 'Ajouter un autre compte');
+    await name(tester, 'M-Pesa');
+    await tester.tap(find.text('CDF'));
+    await settle(tester);
+    // Only the franc is ours yet: the dollar is in the whole list.
+    await tester.tap(find.text('Autre devise…'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'dollar am');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dollar américain'));
+    await settle(tester);
+    await tester.tap(find.byType(ValueField).first);
+    await tester.pumpAndSettle();
+    await keys(['1', '2', '0']);
+    await next(tester, 'Terminé');
+    expect(find.text('Taux du dollar américain'), findsOneWidget);
+    await tester.ensureVisible(find.byType(ValueField).at(1));
+    await tester.tap(find.byType(ValueField).at(1));
+    await tester.pumpAndSettle();
+    await keys(['2', '8', '5', '0']);
+    await next(tester, 'Terminé');
+    await next(tester, 'Ajouter le compte');
+
+    // Back on step 3, made already: in « Autres comptes ».
+    expect(find.text('Étape 3 sur 4'), findsOneWidget);
+    expect(find.text('M-Pesa'), findsOneWidget);
+    await next(tester);
+    expect(find.text('Étape 4 sur 4'), findsOneWidget);
+
+    final accounts = await AccountRepository(db).accounts();
+    expect(
+      {for (final a in accounts) a.name: a.currency},
+      {'Poche': 'CDF', 'M-Pesa': 'USD'},
+    );
+    // The rate is the dollar's in Devises, as if typed there.
+    final currencies = CurrencyRepository(db);
+    final rate = await currencies.latestRate('CDF', 'USD');
+    expect(rate!.rate.per('USD', 'CDF').toString(), '2850');
+    // Accueil's « Disponible »: 150 000 FC and 120 $ at 2 850 FC.
+    final cdf = await currencies.currency('CDF');
+    final rates = {'USD': rate.rate};
+    final available = totalIn(cdf, [
+      for (final a in accounts) a.balance,
+    ], (code) => rates[code]);
+    expect(available.withoutRate, isEmpty);
+    expect(available.amount, Money.fromMajor('492000', cdf));
   });
 
   group('step 4, left while the code was being made', () {

@@ -1994,6 +1994,36 @@ abstract class AppLocalizations {
   /// **'Créer le compte'**
   String get accountCreate;
 
+  /// Under the rate of a new account in another currency than the main one (PRODUCT: Premier lancement qui accompagne).
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour compter {name} dans vos totaux en {code}. Facultatif : vous pourrez le donner plus tard.'**
+  String accountRateNote(String name, String code);
+
+  /// accountRateNote while the account has no name yet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour compter ce compte dans vos totaux en {code}. Facultatif : vous pourrez le donner plus tard.'**
+  String accountRateNoteUnnamed(String code);
+
+  /// First launch, step 3: the accounts added besides the first one (canvas LancementComptesB).
+  ///
+  /// In fr, this message translates to:
+  /// **'Autres comptes'**
+  String get firstOtherAccounts;
+
+  /// First launch, step 3: opens the page of a new account.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un autre compte'**
+  String get firstAddAccount;
+
+  /// First launch: the button of the page « Nouveau compte » opened from step 3 (canvas LancementComptesBPage).
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter le compte'**
+  String get firstAddAccountButton;
+
   /// Accounts: accountSave
   ///
   /// In fr, this message translates to:

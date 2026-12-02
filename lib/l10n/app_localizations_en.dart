@@ -1117,6 +1117,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountCreate => 'Create the account';
 
   @override
+  String accountRateNote(String name, String code) {
+    return 'To count $name in your totals in $code. Optional: you can give it later.';
+  }
+
+  @override
+  String accountRateNoteUnnamed(String code) {
+    return 'To count this account in your totals in $code. Optional: you can give it later.';
+  }
+
+  @override
+  String get firstOtherAccounts => 'Other accounts';
+
+  @override
+  String get firstAddAccount => 'Add another account';
+
+  @override
+  String get firstAddAccountButton => 'Add the account';
+
+  @override
   String get accountSave => 'Save';
 
   @override

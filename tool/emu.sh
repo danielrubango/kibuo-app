@@ -24,8 +24,8 @@ adb="adb -s ${DEVICE:-emulator-5554}"
 # The screen's elements as « clickable<TAB>x<TAB>y<TAB>area<TAB>label »,
 # their label flattened to one line.
 elements() {
-  $adb shell uiautomator dump /sdcard/kibuo-ui.xml >/dev/null 2>&1 || true
-  $adb shell cat /sdcard/kibuo-ui.xml 2>/dev/null | python3 -c '
+  $adb shell uiautomator dump /data/local/tmp/kibuo-ui.xml >/dev/null 2>&1 || true
+  $adb shell cat /data/local/tmp/kibuo-ui.xml 2>/dev/null | python3 -c '
 import html, re, sys
 for node in re.findall(r"<node [^>]*>", sys.stdin.read()):
     label = " ".join(v for v in re.findall(r"(?:text|content-desc|hint)=\"([^\"]*)\"", node) if v)

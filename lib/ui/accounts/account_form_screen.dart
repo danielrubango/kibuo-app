@@ -5,8 +5,10 @@ import 'package:kibuo/data/category_repository.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/currency.dart';
+import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/currency_name_phrase.dart';
 import 'package:kibuo/ui/accounts/account_type_screen.dart';
 import 'package:kibuo/ui/accounts/account_types.dart';
 import 'package:kibuo/ui/accounts/account_types_screen.dart';
@@ -44,6 +46,8 @@ class AccountFormScreen extends StatefulWidget {
     this.intro,
     this.action,
     this.onCreated,
+    this.below,
+    this.setup = false,
   });
 
   /// The first launch's step 3 (canvas Lancement3, Lancement3Decouvert):
@@ -53,7 +57,19 @@ class AccountFormScreen extends StatefulWidget {
   final String? action;
   final ValueChanged<String>? onCreated;
 
+  /// Under the form, before its button: the first launch's « Autres
+  /// comptes » (canvas LancementComptesB).
+  final Widget? below;
+
+  /// An account made during the first launch, in its own page (canvas
+  /// LancementComptesBPage): as at step 3, no balance date, it starts today,
+  /// and no « Gérer ».
+  final bool setup;
+
   bool get _firstLaunch => intro != null;
+
+  /// No balance date nor « Gérer »: step 3 and the accounts made with it.
+  bool get _startsToday => _firstLaunch || setup;
 
   final AccountRepository accounts;
   final CurrencyRepository currencies;
@@ -96,6 +112,17 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
   String _current = '';
   bool _currentNegative = false;
   final _currentKey = GlobalKey();
+
+  // The rate under the balance, for a currency other than the main one
+  // (PRODUCT: Premier lancement qui accompagne, 30 November and 2 December
+  // 2026): « 1 $ = … FC », kept as the currency's rate when the account is
+  // made; the latest one already there, which a key replaces.
+  CurrencyInfo? _main;
+  String _rate = '';
+  String _rateGiven = '';
+  (String, String)? _rateWay;
+  final _rateKey = GlobalKey();
+
   final _nameKey = GlobalKey();
   final _limitKey = GlobalKey();
   bool _named = true;
@@ -128,11 +155,16 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         await widget.currencies.primaryCurrency() ??
         defaultPrimaryCurrency(await deviceCountry());
     final currency = await widget.currencies.currency(code);
+    final mainCode = await widget.currencies.primaryCurrency();
+    final main = mainCode == null
+        ? null
+        : await widget.currencies.currency(mainCode);
     if (!mounted) return;
     final limit = account?.overdraft.limit;
     setState(() {
       _custom = custom;
       _currency = currency;
+      _main = main;
       if (account != null) {
         _current = typedFrom(account.balance, currency);
         _currentNegative = account.balance.minor < 0;
@@ -141,6 +173,59 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         _limit = typedFrom(Money(limit, currency.code), currency);
       }
     });
+    await _loadRate();
+  }
+
+  /// Whether the balance's currency asks for its rate: a new account in a
+  /// currency other than the main one.
+  bool get _asksRate =>
+      !_editing &&
+      _main != null &&
+      _currency != null &&
+      _currency!.code != _main!.code;
+
+  /// The way « 1 $ = … FC » is typed for this currency, and its latest rate
+  /// already given, typed as the keypad would.
+  Future<void> _loadRate() async {
+    final main = _main;
+    final currency = _currency;
+    if (!_asksRate || main == null || currency == null) {
+      setState(() {
+        _rateWay = null;
+        _rate = _rateGiven = '';
+      });
+      return;
+    }
+    final (base, quote) = rateDirection(main: main, other: currency);
+    final latest = await widget.currencies.latestRate(base, quote);
+    final given = latest == null
+        ? ''
+        : latest.rate.toward(base, quote).value.toString().replaceAll('.', ',');
+    if (!mounted) return;
+    setState(() {
+      _rateWay = (base, quote);
+      _rate = _rateGiven = given;
+    });
+  }
+
+  /// The rate typed under the balance, kept as the currency's from now on,
+  /// as in Réglages › Devises; nothing when left empty or as it was.
+  Future<void> _saveRate() async {
+    final way = _rateWay;
+    if (!_asksRate || way == null || _rate == _rateGiven) return;
+    final value = RateValue.tryParse(_rate);
+    if (value == null || value.units == BigInt.zero) return;
+    await widget.currencies.setRate(way.$1, way.$2, value);
+  }
+
+  /// A rate typed on the keypad, as in the rate sheet: one comma, twelve
+  /// digits at most.
+  static String _typeRate(String was, String k) {
+    if (k == ',') {
+      return was.contains(',') ? was : (was.isEmpty ? '0,' : '$was,');
+    }
+    if (was.replaceAll(',', '').length >= 12) return was;
+    return was == '0' ? k : '$was$k';
   }
 
   String get _lang => Localizations.localeOf(context).languageCode;
@@ -159,6 +244,8 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         _limit = typed(_limit);
       case _Typing.current:
         _current = typed(_current);
+      case _Typing.rate:
+        _rate = _typeRate(_selected ? '' : _rate, k);
     }
     _selected = false;
   });
@@ -171,6 +258,8 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         _limit = eraseKey(_limit, selected: _selected);
       case _Typing.current:
         _current = eraseKey(_current, selected: _selected);
+      case _Typing.rate:
+        _rate = eraseKey(_rate, selected: _selected);
     }
     _selected = false;
   });
@@ -184,6 +273,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         _Typing.opening => _typed,
         _Typing.limit => _limit,
         _Typing.current => _current,
+        _Typing.rate => _rate,
       }.isNotEmpty;
     });
   }
@@ -204,12 +294,14 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         _Typing.opening => _typed,
         _Typing.limit => _limit,
         _Typing.current => _current,
+        _Typing.rate => _rate,
       }.isNotEmpty;
     });
     revealAboveKeypad(switch (typing) {
       _Typing.opening => _openingKey,
       _Typing.limit => _limitKey,
       _Typing.current => _currentKey,
+      _Typing.rate => _rateKey,
     });
   }
 
@@ -289,6 +381,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         _currency = currency;
         _typed = '';
       });
+      await _loadRate();
     }
   }
 
@@ -355,6 +448,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
         openingDate: _date,
         overdraft: _overdraftChoice,
       );
+      await _saveRate();
       if (widget.onCreated case final created?) {
         created(id);
         return;
@@ -589,7 +683,7 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                   // first launch, before there is anything to manage.
                   FieldLabel(
                     l.accountTypeLabel,
-                    action: widget._firstLaunch ? null : l.typesManage,
+                    action: widget._startsToday ? null : l.typesManage,
                     onAction: _manageTypes,
                   ),
                   _TypeGrid(
@@ -694,7 +788,33 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                         ),
                       ),
                     ],
-                    if (!widget._firstLaunch) ...[
+                    // Its rate, when its currency is not the main one.
+                    if (_rateWay case (final base, final quote)
+                        when _asksRate) ...[
+                      const SizedBox(height: 16),
+                      ValueField(
+                        key: _rateKey,
+                        label: l.rateSheetTitle(
+                          currencyNameAfterOf(
+                            _lang,
+                            currencyName(context, currency),
+                          ),
+                        ),
+                        prefix: '1 ${currencyOf(base).symbol} =',
+                        value: shownTyped(context, _rate),
+                        placeholder: '',
+                        unit: currencyOf(quote).symbol,
+                        focused: _keypad && _typing == _Typing.rate,
+                        selected:
+                            _keypad && _typing == _Typing.rate && _selected,
+                        onTap: () => _openKeypad(_Typing.rate),
+                        onSelect: () => _select(_Typing.rate),
+                        note: _name.text.trim().isEmpty
+                            ? l.accountRateNoteUnnamed(_main!.code)
+                            : l.accountRateNote(_name.text.trim(), _main!.code),
+                      ),
+                    ],
+                    if (!widget._startsToday) ...[
                       const SizedBox(height: 16),
                       FieldLabel(l.accountOpeningDate),
                       DateField(text: _dateText(l), onTap: _pickDate),
@@ -707,6 +827,10 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                     FieldLabel(l.overdraftLabel),
                     _overdraftCard(l, currency),
                     ..._belowZeroWarning(l),
+                  ],
+                  if (widget.below case final below?) ...[
+                    const SizedBox(height: 24),
+                    below,
                   ],
                   if (_editing) ...[
                     const SizedBox(height: 24),
@@ -740,7 +864,10 @@ class _AccountFormScreenState extends State<AccountFormScreen> {
                       ? () =>
                             setState(() => _openingNegative = !_openingNegative)
                       : null,
-                  allowDecimal: currency?.usesDecimals ?? false,
+                  // A rate may have decimals whatever its currencies.
+                  allowDecimal:
+                      _typing == _Typing.rate ||
+                      (currency?.usesDecimals ?? false),
                   decimalSeparator: NumberFormat.decimalPattern(_lang)
                       .symbols
                       .DECIMAL_SEP,
@@ -865,7 +992,7 @@ class _TypeChip extends StatelessWidget {
   }
 }
 
-enum _Typing { opening, limit, current }
+enum _Typing { opening, limit, current, rate }
 
 /// « Corriger le solde de M-Pesa ? » (canvas RegulFeuille): before and
 /// after, then the operation that makes up the difference, its category

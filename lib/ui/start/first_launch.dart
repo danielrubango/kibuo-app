@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:kibuo/data/account_repository.dart';
 import 'package:kibuo/data/backup_service.dart';
+import 'package:kibuo/data/category_repository.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/first_launch_store.dart';
+import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/currency.dart';
+import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/transactions/search.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/accounts/account_form_screen.dart';
+import 'package:kibuo/ui/accounts/account_types.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/auto_backup_task.dart';
 import 'package:kibuo/ui/backup/backup_files.dart';
@@ -19,14 +23,17 @@ import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/choice_tile.dart';
 import 'package:kibuo/ui/kit/fields.dart';
+import 'package:kibuo/ui/kit/icon_tile.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/lock/create_pin_screen.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
+import 'package:kibuo/ui/money/money_format.dart';
 import 'package:kibuo/ui/settings/currency_screens.dart';
 import 'package:kibuo/ui/settings/language_sheet.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
 import 'package:kibuo/ui/start/start_entrance.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
+import 'package:kibuo/ui/theme/kibuo_icons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -211,6 +218,191 @@ class _FirstLaunchFlowState extends State<FirstLaunchFlow> {
       ),
       action: l.firstContinue,
       onCreated: (_) => _go(4),
+      below: _OtherAccounts(
+        db: widget.db,
+        accounts: _accounts,
+        currencies: _currencies,
+      ),
+    );
+  }
+}
+
+/// Step 3's other accounts (canvas LancementComptesB, PRODUCT 2 December
+/// 2026): each made in its own page with « Ajouter un autre compte », kept
+/// at once, and listed with its balance and rate; touching one opens it as
+/// in Comptes. Every account already made is one of them: the step's own is
+/// made at « Continuer ».
+class _OtherAccounts extends StatefulWidget {
+  const _OtherAccounts({
+    required this.db,
+    required this.accounts,
+    required this.currencies,
+  });
+
+  final KibuoDatabase db;
+  final AccountRepository accounts;
+  final CurrencyRepository currencies;
+
+  @override
+  State<_OtherAccounts> createState() => _OtherAccountsState();
+}
+
+class _OtherAccountsState extends State<_OtherAccounts> {
+  List<({AccountInfo account, CurrencyInfo currency, ExchangeRate? rate})>
+  _rows = const [];
+  List<CustomAccountType> _custom = const [];
+  String? _main;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final accounts = await widget.accounts.accounts();
+    final custom = await widget.accounts.types();
+    final mainCode = await widget.currencies.primaryCurrency();
+    final main = mainCode == null
+        ? null
+        : await widget.currencies.currency(mainCode);
+    final rows =
+        <({AccountInfo account, CurrencyInfo currency, ExchangeRate? rate})>[];
+    for (final account in accounts) {
+      final currency = await widget.currencies.currency(account.currency);
+      ExchangeRate? rate;
+      if (main != null && currency.code != main.code) {
+        final latest = await widget.currencies.latestRate(
+          main.code,
+          currency.code,
+        );
+        final (base, quote) = rateDirection(main: main, other: currency);
+        rate = latest?.rate.toward(base, quote);
+      }
+      rows.add((account: account, currency: currency, rate: rate));
+    }
+    if (!mounted) return;
+    setState(() {
+      _rows = rows;
+      _custom = custom;
+      _main = mainCode;
+    });
+  }
+
+  Future<void> _add() async {
+    // Back on the step, the list shows, not the phone's keyboard.
+    FocusManager.instance.primaryFocus?.unfocus();
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (context) => AccountFormScreen(
+          accounts: widget.accounts,
+          currencies: widget.currencies,
+          action: AppLocalizations.of(context).firstAddAccountButton,
+          setup: true,
+        ),
+      ),
+    );
+    await _load();
+  }
+
+  Future<void> _open(AccountInfo account) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => AccountFormScreen(
+          accounts: widget.accounts,
+          currencies: widget.currencies,
+          account: account,
+          categories: CategoryRepository(widget.db),
+          transactions: TransactionRepository(widget.db),
+        ),
+      ),
+    );
+    await _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final labels = AccountTypeLabels(l, _custom);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_rows.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+            child: Text(l.firstOtherAccounts, style: KibuoType.sectionTitle),
+          ),
+          SettingsCard(
+            children: [
+              for (final row in _rows)
+                InkWell(
+                  onTap: () => _open(row.account),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+                    child: Row(
+                      children: [
+                        IconTile(icon: labels.icon(row.account.type)),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                row.account.name,
+                                style: KibuoType.rowLabel.weight(600),
+                              ),
+                              Text(
+                                '${labels.name(row.account.type)} · '
+                                '${row.currency.code}',
+                                style: KibuoType.caption,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              formatMoney(
+                                row.account.balance,
+                                row.currency,
+                                lang,
+                              ),
+                              style: KibuoType.cardTitle.copyWith(fontSize: 16),
+                            ),
+                            if (row.currency.code != _main)
+                              Text(
+                                row.rate == null
+                                    ? l.accountsNoRate
+                                    : formatRate(row.rate!, lang),
+                                style: KibuoType.caption,
+                              ),
+                          ],
+                        ),
+                        const SizedBox(width: 4),
+                        Icon(
+                          KibuoIcons.caretRight,
+                          size: 16,
+                          color: KibuoColors.inkMuted,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 12),
+        ],
+        KibuoButton(
+          label: l.firstAddAccount,
+          kind: ButtonKind.create,
+          icon: KibuoIcons.plusBold,
+          onPressed: _add,
+        ),
+      ],
     );
   }
 }
