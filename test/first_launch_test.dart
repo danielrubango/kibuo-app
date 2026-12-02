@@ -10,9 +10,11 @@ import 'package:kibuo/data/backup_service.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/first_launch_store.dart';
+import 'package:kibuo/data/first_steps_store.dart';
 import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/domain/accounts/account_total.dart';
 import 'package:kibuo/domain/money/money.dart';
+import 'package:kibuo/domain/start/first_steps.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
@@ -139,6 +141,9 @@ void main() {
     await next(tester, 'Commencer');
     expect(find.text('Accueil'), findsOneWidget);
     expect(await FirstLaunchStore(db).needed(), isFalse);
+    // « Pour bien démarrer » (PRODUCT, 2 December 2026): five steps, the
+    // automatic backup left off.
+    expect(await FirstStepsStore(db).steps(), FirstStep.values);
   });
 
   testWidgets('step 3: other accounts, each with its rate, all count in '
@@ -268,6 +273,13 @@ void main() {
       expect(state.auto, isTrue);
       expect(state.folder?.name, 'Download/Kibuo');
       expect(scheduled, [true]);
+      // Turned on here: « Pour bien démarrer » has no backup step.
+      expect(await FirstStepsStore(db).steps(), [
+        FirstStep.expense,
+        FirstStep.monthStart,
+        FirstStep.debt,
+        FirstStep.budget,
+      ]);
     });
   });
 }

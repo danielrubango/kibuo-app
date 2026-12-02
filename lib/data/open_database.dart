@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:kibuo/data/backup_file.dart';
 import 'package:kibuo/data/database.dart';
+import 'package:kibuo/data/first_steps_store.dart';
 import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/data/recovery_store.dart';
 import 'package:kibuo/domain/lock/recovery_code.dart';
@@ -163,11 +164,15 @@ Future<OpenResult> replaceWithBackup({
   for (final file in contents.attachments.listSync().whereType<File>()) {
     await file.copy(p.join(attachments.path, p.basename(file.path)));
   }
-  return openKibuoDatabase(
+  final opened = await openKibuoDatabase(
     folder: folder,
     vault: vault,
     inBackground: inBackground,
   );
+  // An app restored is one already in use: no « Pour bien démarrer »
+  // (PRODUCT, 2 December 2026), even if the backup had it.
+  if (opened is Opened) await FirstStepsStore(opened.database).end();
+  return opened;
 }
 
 /// Deletes the database and every file set aside, and forgets all keys, then

@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/account_repository.dart';
 import 'package:kibuo/data/backup_file.dart';
 import 'package:kibuo/data/database.dart';
+import 'package:kibuo/data/first_steps_store.dart';
 import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/data/open_database.dart';
 import 'package:kibuo/domain/money/money.dart';
@@ -95,6 +96,22 @@ void main() {
         .sublist(0, 15);
     expect(String.fromCharCodes(head), isNot('SQLite format 3'));
     expect(await vault.read(KeyVault.databaseKey), isNotNull);
+  });
+
+  test('a restored app is one already in use: no « Pour bien démarrer » '
+      '(PRODUCT, 2 December 2026)', () async {
+    await FirstStepsStore(db).start(backupOn: false);
+    final contents = await backupNow();
+    await db.close();
+
+    final result = await replaceWithBackup(
+      folder: folder,
+      contents: contents,
+      vault: vault,
+      inBackground: false,
+    );
+    db = (result as Opened).database;
+    expect(await FirstStepsStore(db).steps(), isEmpty);
   });
 
   test('a backup from a newer kibuo is refused, nothing touched', () async {

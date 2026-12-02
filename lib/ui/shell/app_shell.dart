@@ -22,6 +22,7 @@ import 'package:kibuo/data/reminder_store.dart';
 import 'package:kibuo/data/search_history.dart';
 import 'package:kibuo/data/todo_store.dart';
 import 'package:kibuo/data/transaction_repository.dart';
+import 'package:kibuo/domain/start/first_steps.dart';
 import 'package:kibuo/domain/usage/usage_event.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/accounts/accounts_screen.dart';
@@ -34,9 +35,11 @@ import 'package:kibuo/ui/backup/restore_sheet.dart';
 import 'package:kibuo/ui/budgets/budget_alerts.dart';
 import 'package:kibuo/ui/budgets/budget_book.dart';
 import 'package:kibuo/ui/budgets/budget_detail_screen.dart';
+import 'package:kibuo/ui/budgets/budget_form_screen.dart';
 import 'package:kibuo/ui/budgets/budgets_screen.dart';
 import 'package:kibuo/ui/categories/categories_screen.dart';
 import 'package:kibuo/ui/device_country.dart';
+import 'package:kibuo/ui/home/first_steps_card.dart';
 import 'package:kibuo/ui/home/home_screen.dart';
 import 'package:kibuo/ui/kit/choice_sheet.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
@@ -59,6 +62,7 @@ import 'package:kibuo/ui/recurrences/recurrences_screen.dart';
 import 'package:kibuo/ui/reminders/notifier.dart';
 import 'package:kibuo/ui/reminders/reminder_planner.dart';
 import 'package:kibuo/ui/screens/placeholders.dart';
+import 'package:kibuo/ui/settings/month_start_sheet.dart';
 import 'package:kibuo/ui/settings/settings_screen.dart';
 import 'package:kibuo/ui/shell/add_choice.dart';
 import 'package:kibuo/ui/shell/add_sheet.dart';
@@ -583,6 +587,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                             _openDebts(KibuoData.maybeOf(context)!, tab),
                         onOpenProjects: _openProjects,
                         onNewProject: _newProject,
+                        firstSteps: switch (KibuoData.maybeOf(context)) {
+                          final db? => FirstStepsLoader(db: db, data: data),
+                          null => null,
+                        },
+                        onFirstStep: _firstStep,
                         // The month's figures open the overview (PRODUCT).
                         onOpenMonth: () {
                           _overviewNow.value++;
@@ -953,6 +962,38 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       ),
     );
     if (made == true) _saved.value++;
+  }
+
+  /// A step of « Pour bien démarrer » touched (PRODUCT, 2 December 2026):
+  /// where it is done.
+  Future<void> _firstStep(FirstStep step) async {
+    final db = KibuoData.maybeOf(context);
+    final data = _entryData(context);
+    if (db == null || data == null) return;
+    switch (step) {
+      case FirstStep.expense:
+        await _openEntry(AddChoice.expense);
+      case FirstStep.monthStart:
+        await showMonthStartSheet(context, MonthStartStore(db));
+      case FirstStep.debt:
+        await _openDebts(db, DebtDirection.owe);
+      case FirstStep.budget:
+        await _newBudget(BudgetLoader(data, BudgetRepository(db)));
+      case FirstStep.backup:
+        await _openBackup();
+    }
+  }
+
+  /// « Nouveau budget », for the current period, as from Budgets.
+  Future<void> _newBudget(BudgetLoader loader) async {
+    final book = await loader.load(periodOf(DateTime.now()).month);
+    if (!mounted) return;
+    final made = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => BudgetFormScreen(loader: loader, book: book),
+      ),
+    );
+    if (made ?? false) _saved.value++;
   }
 
   /// Dettes et créances, on [tab].
