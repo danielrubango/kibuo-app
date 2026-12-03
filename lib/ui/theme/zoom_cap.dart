@@ -2,7 +2,6 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 /// The largest kibuo shows itself, against its normal size: 115 %, whether
@@ -43,28 +42,24 @@ class KibuoBinding extends WidgetsFlutterBinding {
 
   static KibuoBinding? _binding;
 
-  static KibuoBinding ensureInitialized() => _binding ??= KibuoBinding._();
+  /// [args]: kibuo's start arguments, where Android gives its normal
+  /// display size (« normalDensity=420 », MainActivity).
+  static KibuoBinding ensureInitialized(List<String> args) {
+    for (final arg in args) {
+      if (!arg.startsWith('normalDensity=')) continue;
+      final dpi = int.tryParse(arg.substring('normalDensity='.length));
+      if (dpi != null && dpi > 0) normalRatio = dpi / 160;
+    }
+    return _binding ??= KibuoBinding._();
+  }
 
-  /// Android's normal display size, in the screen's pixels per unit; null
-  /// until read ([readNormalRatio]), and off Android.
+  /// Android's normal display size, in the screen's pixels per unit, known
+  /// before the first frame; null off Android.
   static double? normalRatio;
 
   /// How many of the phone's units one of kibuo's spans, per view: 1 below
   /// [maxZoom].
   final _stretch = <int, double>{};
-
-  /// Android's normal display size, before kibuo's first screen.
-  static Future<void> readNormalRatio() async {
-    try {
-      final dpi = await const MethodChannel('kibuo/device')
-          .invokeMethod<int>('normalDensity');
-      if (dpi != null && dpi > 0) normalRatio = dpi / 160;
-    } on MissingPluginException {
-      // Not on Android: the text alone stops.
-    } on PlatformException {
-      // Android refused: the text alone stops.
-    }
-  }
 
   @override
   ViewConfiguration createViewConfigurationFor(RenderView renderView) {
