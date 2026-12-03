@@ -46,6 +46,13 @@ class MainActivity : FlutterFragmentActivity() {
         backupFiles.onIntent(intent)
     }
 
+    // kibuo's zoom (lib/ui/theme/zoom_cap.dart): Android's normal display
+    // size, which the phone's « Taille d'affichage » does not change, given
+    // to kibuo's main at once, so its first frame is already at its size.
+    override fun getDartEntrypointArgs(): List<String> =
+        super.getDartEntrypointArgs().orEmpty() +
+            "normalDensity=${DisplayMetrics.DENSITY_DEVICE_STABLE}"
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         // Sauvegarde: the folder chosen in Android's picker.
@@ -121,11 +128,6 @@ class MainActivity : FlutterFragmentActivity() {
                             .putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
                     )
                     return@setMethodCallHandler result.success(true)
-                }
-                // kibuo's zoom: Android's normal display size, which the
-                // phone's « Taille d'affichage » does not change.
-                if (call.method == "normalDensity") {
-                    return@setMethodCallHandler result.success(DisplayMetrics.DENSITY_DEVICE_STABLE)
                 }
                 if (call.method != "country") return@setMethodCallHandler result.notImplemented()
                 val phone = getSystemService(TELEPHONY_SERVICE) as? TelephonyManager

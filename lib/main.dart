@@ -32,9 +32,9 @@ import 'package:path_provider/path_provider.dart';
 /// The app's navigator, to show screens from outside a screen's context.
 final navigator = GlobalKey<NavigatorState>();
 
-Future<void> main() async {
+Future<void> main(List<String> args) async {
   // kibuo's binding: no larger than 115 %, whatever the phone's zoom.
-  KibuoBinding.ensureInitialized();
+  KibuoBinding.ensureInitialized(args);
   registerBundledLicences();
   const vault = SecureKeyVault();
   // « Aider à améliorer kibuo » (ADR 0013): nothing leaves before a yes.
@@ -73,16 +73,9 @@ Future<void> main() async {
   });
   final lockLoading = lock.load();
   // Réglages › Apparence before the first screen, so kibuo opens in it; a
-  // phone slow to answer shows its own setting until then. Android's normal
-  // display size too, for kibuo's zoom: without it, the text alone stops.
-  await Future.wait([
-    loadAppearance(const AppearanceStore(vault))
-        .timeout(const Duration(seconds: 1), onTimeout: () {}),
-    KibuoBinding.readNormalRatio().timeout(
-      const Duration(seconds: 1),
-      onTimeout: () {},
-    ),
-  ]);
+  // phone slow to answer shows its own setting until then.
+  await loadAppearance(const AppearanceStore(vault))
+      .timeout(const Duration(seconds: 1), onTimeout: () {});
   runApp(
     KibuoTheming(
       child: KibuoApp(
