@@ -17,6 +17,7 @@ import 'package:kibuo/ui/budgets/budget_detail_screen.dart';
 import 'package:kibuo/ui/categories/category_labels.dart';
 import 'package:kibuo/ui/home/drafts_sheet.dart';
 import 'package:kibuo/ui/kit/dashed_border.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/icon_tile.dart';
@@ -613,7 +614,37 @@ class _TodoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final look = TodoLook.of(context, item);
     final urgent = item.group == TodoGroup.urgent;
+    final ink = urgent ? KibuoColors.danger : KibuoColors.accent;
     final tile = IconTile(icon: look.icon, tint: look.tint, ink: look.ink);
+    final title = KibuoType.body.copyWith(
+      fontWeight: FontWeight.w600,
+      fontVariations: const [FontVariation.weight(600)],
+    );
+    final subtitle = KibuoType.caption.copyWith(
+      color:
+          look.subColor ??
+          (urgent ? KibuoColors.danger : KibuoColors.inkSecondary),
+    );
+    final act = KibuoType.help.copyWith(
+      fontWeight: FontWeight.w700,
+      fontVariations: const [FontVariation.weight(700)],
+      color: ink,
+    );
+    final action = InkWell(
+      onTap: () => actions.act(context, item),
+      borderRadius: BorderRadius.circular(KibuoTheme.radiusPill),
+      child: SizedBox(
+        height: KibuoTheme.heightTouch,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(look.action, style: act),
+            const SizedBox(width: 2),
+            Icon(KibuoIcons.caretRight, size: 18, color: ink),
+          ],
+        ),
+      ),
+    );
     final row = InkWell(
       onTap: () => actions.open(context, item),
       child: ConstrainedBox(
@@ -621,76 +652,93 @@ class _TodoRow extends StatelessWidget {
         child: Padding(
           // The home cards' margin, the action's › at 12 (DIRECTION).
           padding: const EdgeInsets.only(left: 14, right: 12),
-          child: Row(
-            children: [
-              if (look.dashed)
-                DashedBorder(
-                  radius: KibuoTheme.radiusPill,
-                  color: KibuoColors.inkMuted,
-                  child: tile,
-                )
-              else
-                tile,
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              // The action beside the words while both lines hold there;
+              // under them otherwise, the phrase then on two lines
+              // (DIRECTION, « Quand ça ne tient pas »).
+              final room =
+                  box.maxWidth -
+                  tile.size -
+                  10 -
+                  8 -
+                  textWidth(context, TextSpan(text: look.action), style: act) -
+                  2 -
+                  18;
+              final beside =
+                  textHolds(
+                    context,
+                    TextSpan(text: look.title),
+                    room,
+                    style: title,
+                  ) &&
+                  textHolds(
+                    context,
+                    TextSpan(text: look.subtitle),
+                    room,
+                    style: subtitle,
+                  );
+              final words = [
+                // A name and its amount: the line shrinks, never cut.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(look.title, maxLines: 1, style: title),
+                ),
+                const SizedBox(height: 1),
+                Text(
+                  look.subtitle,
+                  maxLines: beside ? 1 : 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: subtitle,
+                ),
+              ];
+              final icon = look.dashed
+                  ? DashedBorder(
+                      radius: KibuoTheme.radiusPill,
+                      color: KibuoColors.inkMuted,
+                      child: tile,
+                    )
+                  : tile;
+              if (beside) {
+                return Row(
                   children: [
-                    Text(
-                      look.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.body.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontVariations: const [FontVariation.weight(600)],
+                    icon,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: words,
                       ),
                     ),
-                    const SizedBox(height: 1),
-                    Text(
-                      look.subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.caption.copyWith(
-                        color:
-                            look.subColor ??
-                            (urgent
-                                ? KibuoColors.danger
-                                : KibuoColors.inkSecondary),
+                    const SizedBox(width: 8),
+                    action,
+                  ],
+                );
+              }
+              return Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    icon,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ...words,
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: action,
+                          ),
+                        ],
                       ),
                     ),
                   ],
                 ),
-              ),
-              const SizedBox(width: 8),
-              InkWell(
-                onTap: () => actions.act(context, item),
-                borderRadius: BorderRadius.circular(KibuoTheme.radiusPill),
-                child: SizedBox(
-                  height: KibuoTheme.heightTouch,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        look.action,
-                        style: KibuoType.help.copyWith(
-                          fontWeight: FontWeight.w700,
-                          fontVariations: const [FontVariation.weight(700)],
-                          color: urgent
-                              ? KibuoColors.danger
-                              : KibuoColors.accent,
-                        ),
-                      ),
-                      const SizedBox(width: 2),
-                      Icon(
-                        KibuoIcons.caretRight,
-                        size: 18,
-                        color: urgent ? KibuoColors.danger : KibuoColors.accent,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+              );
+            },
           ),
         ),
       ),

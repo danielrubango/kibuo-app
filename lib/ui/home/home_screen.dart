@@ -20,6 +20,7 @@ import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/card_arrow.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/day_header.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/month_summary_card.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
@@ -795,31 +796,44 @@ class _ProjectsStrip extends StatelessWidget {
             ),
             child: Row(
               children: [
+                // Too long, both shrink together; no amount is cut
+                // (DIRECTION, « Quand ça ne tient pas »).
                 Expanded(
-                  child: Text.rich(
-                    part(l.homeTotalLabel, total),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: KibuoType.body.copyWith(fontSize: 13, color: ink),
+                  child: FitLine(
+                    children: [
+                      Text.rich(
+                        part(l.homeTotalLabel, total),
+                        maxLines: 1,
+                        style: KibuoType.body.copyWith(
+                          fontSize: 13,
+                          color: ink,
+                        ),
+                      ),
+                      if (held != null)
+                        Text.rich(
+                          part(l.homeOfProjectsLabel, held),
+                          maxLines: 1,
+                          style: KibuoType.body.copyWith(
+                            fontSize: 13,
+                            color: ink,
+                          ),
+                        )
+                      else
+                        Text(
+                          '+ ${l.homeNewProject}',
+                          maxLines: 1,
+                          style: KibuoType.body
+                              .copyWith(
+                                fontSize: 13,
+                                color: tone == _Tone.positive
+                                    ? KibuoColors.accent
+                                    : ink,
+                              )
+                              .weight(600),
+                        ),
+                    ],
                   ),
                 ),
-                if (held != null)
-                  Text.rich(
-                    part(l.homeOfProjectsLabel, held),
-                    style: KibuoType.body.copyWith(fontSize: 13, color: ink),
-                  )
-                else
-                  Text(
-                    '+ ${l.homeNewProject}',
-                    style: KibuoType.body
-                        .copyWith(
-                          fontSize: 13,
-                          color: tone == _Tone.positive
-                              ? KibuoColors.accent
-                              : ink,
-                        )
-                        .weight(600),
-                  ),
                 const SizedBox(width: 2),
                 CardArrow(color: ink),
               ],

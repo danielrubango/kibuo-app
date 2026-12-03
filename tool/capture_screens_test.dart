@@ -4,12 +4,16 @@
 //   flutter test --update-goldens tool/capture_screens_test.dart
 //
 // Images land in tool/screens_out/ (ignored by git). With KIBUO_NUIT=1, the
-// screens are drawn in « Nuit », as nuit-<name>.png.
+// screens are drawn in « Nuit », as nuit-<name>.png. KIBUO_LARGEUR=360 draws
+// them on a narrower phone, KIBUO_TEXTE=1.15 with the phone's text that much
+// larger (kibuo stops at 115 %), as <name>-360-115.png; KIBUO_COUPES=1 lists
+// the texts cut on each screen (DIRECTION, « Quand ça ne tient pas »).
 import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/account_repository.dart';
@@ -39,6 +43,7 @@ import 'package:kibuo/ui/overview/categories_card.dart';
 import 'package:kibuo/ui/overview/overview_screen.dart';
 import 'package:kibuo/ui/settings/currency_screens.dart';
 import 'package:kibuo/ui/settings/security_screens.dart';
+import 'package:kibuo/ui/shell/app_shell.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
 import 'package:kibuo/ui/start/first_launch.dart';
 import 'package:kibuo/ui/start/start_screen.dart';
@@ -114,14 +119,29 @@ Future<void> _loadFonts() async {
 /// The screens in « Nuit » rather than in the light palette.
 final _night = Platform.environment['KIBUO_NUIT'] == '1';
 
+/// The phone's width, 390 like the canvas unless told.
+final _width = double.parse(Platform.environment['KIBUO_LARGEUR'] ?? '390');
+
+/// The phone's text size: 1, or up to kibuo's 1.15.
+final _text = double.parse(Platform.environment['KIBUO_TEXTE'] ?? '1');
+
+/// « -360-115 » after a name drawn otherwise than at 390 and 100 %.
+final _size = _width == 390 && _text == 1
+    ? ''
+    : '-${_width.round()}-${(_text * 100).round()}';
+
+/// Lists the texts cut on each screen.
+final _cuts = Platform.environment['KIBUO_COUPES'] == '1';
+
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   setUpAll(_loadFonts);
 
   Future<void> show(WidgetTester tester, Widget home) async {
     KibuoColors.current = _night ? KibuoPalette.night : KibuoPalette.day;
-    tester.view.physicalSize = const Size(780, 1688);
+    tester.view.physicalSize = Size(_width * 2, 1688);
     tester.view.devicePixelRatio = 2;
+    tester.platformDispatcher.textScaleFactorTestValue = _text;
     // The phone's status bar and gesture bar (24 each), as on the device,
     // so a button too close to the edge shows in the capture.
     tester.view.padding = const FakeViewPadding(top: 48, bottom: 48);
@@ -186,8 +206,9 @@ void main() {
     }
     await expectLater(
       find.byType(MaterialApp),
-      matchesGoldenFile('screens_out/${_night ? 'nuit-' : ''}$name.png'),
+      matchesGoldenFile('screens_out/${_night ? 'nuit-' : ''}$name$_size.png'),
     );
+    if (_cuts) _printCuts(tester, name);
   }
 
   Future<LockController> lock({bool pin = true}) async {
@@ -480,6 +501,103 @@ void main() {
         matchesGoldenFile('screens_out/demarrage_$ms.png'),
       );
     }
+  });
+
+  testWidgets('Accueil et Plus, dans toute l\'app', (tester) async {
+    // The whole app, with its tabs, as the emulator's data: what a larger
+    // text or a narrower phone cuts (KIBUO_LARGEUR, KIBUO_TEXTE).
+    for (final name in [
+      'plugins.it_nomads.com/flutter_secure_storage',
+      'kibuo/privacy',
+      'kibuo/folder',
+      'kibuo/backup-file',
+      'kibuo/auto-backup',
+      'dexterous.com/flutter/local_notifications',
+    ]) {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        MethodChannel(name),
+        (call) async => call.method == 'readAll' ? <String, String>{} : null,
+      );
+    }
+    final db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'tout');
+    addTearDown(db.close);
+    final data = EntryData(
+      accounts: AccountRepository(db),
+      categories: CategoryRepository(db),
+      currencies: CurrencyRepository(db),
+      transactions: TransactionRepository(db),
+      attachments: AttachmentRepository.withFiles(db, MemoryFiles()),
+      debts: DebtRepository(db),
+      projects: ProjectRepository(db),
+    );
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    DateTime daysAgo(int n) => today.subtract(Duration(days: n));
+    await tester.runAsync(() async {
+      await data.currencies.ensurePrimaryCurrency('CD');
+      final cca = await data.accounts.create(
+        name: 'CCa',
+        type: AccountType.mobile,
+        opening: const Money(8400000, 'CDF'),
+        openingDate: DateTime.utc(2026, 11, 1),
+      );
+      final trip = await data.projects!.create(
+        name: 'Voyage',
+        icon: 'airplane',
+        accountId: cca,
+        goal: 3000000,
+        startedOn: DateTime(2026, 11, 1),
+      );
+      await data.projects!.putAside(trip, amount: 1000000, date: today);
+      for (final (direction, person, minor, late) in [
+        (DebtDirection.owe, 'Patrick', 4000000, 8),
+        (DebtDirection.owed, 'Grace', 100000, 13),
+      ]) {
+        await data.debts!.create(
+          direction: direction,
+          person: person,
+          amount: Money(minor, 'CDF'),
+          openedOn: DateTime(2026, 11, 1),
+          due: daysAgo(late),
+        );
+      }
+    });
+    Future<void> settle() async {
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
+        );
+        await tester.pumpAndSettle();
+      }
+    }
+
+    await show(tester, KibuoData(database: db, child: const AppShell()));
+    await settle();
+    await snap(tester, 'Accueil_tout');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await settle();
+    await snap(tester, 'Accueil_tout_bas');
+    await tester.tap(find.text('Plus').last);
+    await settle();
+    await snap(tester, 'Plus_tout');
+    // A third debt, of seven figures, and a long name.
+    await tester.runAsync(
+      () => data.debts!.create(
+        direction: DebtDirection.owed,
+        person: 'Jean-Pierre Kabongo',
+        amount: const Money(125000000, 'CDF'),
+        openedOn: DateTime(2026, 11, 1),
+        due: daysAgo(3),
+      ),
+    );
+    await tester.tap(find.text('Accueil').last);
+    await settle();
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+    await settle();
+    await snap(tester, 'Accueil_grand');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await settle();
+    await snap(tester, 'Accueil_grand_bas');
   });
 
   testWidgets('Accueil, Disponible sous zéro et à zéro', (tester) async {
@@ -794,4 +912,28 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await snap(tester, 'lancement_4');
   });
+}
+
+/// Prints every text drawn shorter than it is: cut by « … », or by the edge.
+void _printCuts(WidgetTester tester, String name) {
+  final cut = <String>[];
+  void visit(RenderObject o) {
+    if (o is RenderParagraph && o.attached) {
+      final wide = o.getMaxIntrinsicWidth(double.infinity);
+      if (o.didExceedMaxLines ||
+          (o.maxLines == 1 && wide > o.size.width + .5)) {
+        cut.add(o.text.toPlainText().replaceAll('\n', ' '));
+      }
+    }
+    // Only what is on screen: a tab kept aside or offstage is skipped.
+    if (o is RenderIndexedStack || o is RenderOffstage) {
+      o.visitChildrenForSemantics(visit);
+    } else {
+      o.visitChildren(visit);
+    }
+  }
+
+  visit(tester.binding.rootElement!.renderObject!);
+  // ignore: avoid_print
+  print('$name$_size: ${cut.isEmpty ? 'rien de coupé' : cut.join(' | ')}');
 }

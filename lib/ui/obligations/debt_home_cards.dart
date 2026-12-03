@@ -3,6 +3,7 @@ import 'package:kibuo/data/debt_repository.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/kit/card_arrow.dart';
 import 'package:kibuo/ui/kit/dashed_border.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/money/money_format.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
@@ -22,7 +23,10 @@ class DebtSide {
 
 /// « Je dois › » and « On me doit › » side by side, under the month
 /// (canvas Aujourdhui): the amount in the colour of its side, then « 3
-/// dettes · 1 en retard », the delay in red. No name, no date.
+/// dettes · 1 en retard », the delay in red. No name, no date. One under
+/// the other when a card would not hold beside its neighbour, its phrase
+/// on two lines and its amount at its normal size (DIRECTION, « Quand ça
+/// ne tient pas »).
 class DebtHomeCards extends StatelessWidget {
   const DebtHomeCards({
     super.key,
@@ -38,32 +42,51 @@ class DebtHomeCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: _Card(
-              label: l.debtsOwe,
-              side: owe,
-              ink: KibuoColors.debtInk,
-              count: l.debtsCountOwe(owe.count),
-              onTap: () => onOpen(DebtDirection.owe),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: _Card(
-              label: l.debtsOwed,
-              side: owed,
-              ink: KibuoColors.accent,
-              count: l.debtsCountOwed(owed.count),
-              onTap: () => onOpen(DebtDirection.owed),
-            ),
-          ),
-        ],
+    return CardPair(
+      fits: (width) => _fits(context, width),
+      first: _Card(
+        label: l.debtsOwe,
+        side: owe,
+        ink: KibuoColors.debtInk,
+        count: l.debtsCountOwe(owe.count),
+        onTap: () => onOpen(DebtDirection.owe),
+      ),
+      second: _Card(
+        label: l.debtsOwed,
+        side: owed,
+        ink: KibuoColors.accent,
+        count: l.debtsCountOwed(owed.count),
+        onTap: () => onOpen(DebtDirection.owed),
       ),
     );
+  }
+
+  /// Whether both cards hold at this width each: the amount at its normal
+  /// size, « 1 créance · 1 en retard » on two lines.
+  bool _fits(BuildContext context, double width) {
+    final l = AppLocalizations.of(context);
+    final room = width - CardArrow.edge * 2 - _Card.arrow;
+    for (final (side, count) in [
+      (owe, l.debtsCountOwe(owe.count)),
+      (owed, l.debtsCountOwed(owed.count)),
+    ]) {
+      final amount = TextSpan(text: side.total ?? l.debtsNothing);
+      if (textWidth(context, amount, style: _Card.amount, normal: true) >
+          room) {
+        return false;
+      }
+      if (side.count > 0 &&
+          !textHolds(
+            context,
+            _Card.status(l, side, count),
+            room,
+            style: KibuoType.caption,
+            lines: 2,
+          )) {
+        return false;
+      }
+    }
+    return true;
   }
 }
 
@@ -81,6 +104,28 @@ class _Card extends StatelessWidget {
   final Color ink;
   final String count;
   final VoidCallback onTap;
+
+  /// The › at the end.
+  static const arrow = 18.0;
+
+  static TextStyle get amount => KibuoType.highlight.copyWith(fontSize: 22);
+
+  /// « 3 dettes · 1 en retard », the delay in red. On two lines, it breaks
+  /// after the « · » only: « 1 créance · » then « 1 en retard ».
+  static InlineSpan status(AppLocalizations l, DebtSide side, String count) =>
+      TextSpan(
+        text: _whole(count),
+        children: [
+          if (side.late > 0)
+            TextSpan(
+              text: '\u00A0· ${_whole(l.debtsLateCount(side.late))}',
+              style: TextStyle(color: KibuoColors.danger).weight(700),
+            ),
+        ],
+      );
+
+  /// Its words kept on one line.
+  static String _whole(String words) => words.replaceAll(' ', '\u00A0');
 
   @override
   Widget build(BuildContext context) {
@@ -120,8 +165,7 @@ class _Card extends StatelessWidget {
                       child: Text(
                         total ?? l.debtsNothing,
                         maxLines: 1,
-                        style: KibuoType.highlight.copyWith(
-                          fontSize: 22,
+                        style: amount.copyWith(
                           color: total == null ? KibuoColors.inkMuted : ink,
                         ),
                       ),
@@ -131,18 +175,8 @@ class _Card extends StatelessWidget {
                     // top, like its neighbour (owner, 24 November).
                     if (side.count > 0)
                       Text.rich(
-                        TextSpan(
-                          text: count,
-                          children: [
-                            if (side.late > 0)
-                              TextSpan(
-                                text: ' · ${l.debtsLateCount(side.late)}',
-                                style: TextStyle(color: KibuoColors.danger)
-                                    .weight(700),
-                              ),
-                          ],
-                        ),
-                        maxLines: 1,
+                        status(l, side, count),
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: KibuoType.caption,
                       )
