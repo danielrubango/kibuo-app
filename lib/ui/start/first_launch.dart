@@ -32,6 +32,7 @@ import 'package:kibuo/ui/money/money_format.dart';
 import 'package:kibuo/ui/settings/currency_screens.dart';
 import 'package:kibuo/ui/settings/language_sheet.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
+import 'package:kibuo/ui/start/launch_end.dart';
 import 'package:kibuo/ui/start/start_entrance.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_icons.dart';
@@ -56,8 +57,9 @@ class LaunchBackups {
       BackupService(db: db, appFolder: getApplicationSupportDirectory);
 }
 
-/// Shows the guided first launch on a new app, then [child] (PRODUCT). Also
-/// applies the language chosen in kibuo when Android does not keep it.
+/// Shows the guided first launch on a new app, then [child] (PRODUCT), which
+/// comes in after the coin has fallen into the piggy bank ([LaunchEnd]).
+/// Also applies the language chosen in kibuo when Android does not keep it.
 class FirstLaunchGate extends StatefulWidget {
   const FirstLaunchGate({
     super.key,
@@ -76,6 +78,12 @@ class _FirstLaunchGateState extends State<FirstLaunchGate> {
   KibuoDatabase? _db;
   bool? _needed;
   int _step = 1;
+
+  /// « Commencer » touched: the end plays (PRODUCT, 4 December 2026).
+  bool _ending = false;
+
+  /// The steps keep their state as the end puts them under the logo.
+  final _steps = GlobalKey();
 
   @override
   void didChangeDependencies() {
@@ -113,11 +121,16 @@ class _FirstLaunchGateState extends State<FirstLaunchGate> {
     return switch (_needed) {
       null => ColoredBox(color: KibuoColors.background),
       false => widget.child,
-      true => FirstLaunchFlow(
-        db: db,
-        step: _step,
-        backups: widget.backups,
-        onDone: () => setState(() => _needed = false),
+      true => LaunchEnd(
+        playing: _ending,
+        steps: FirstLaunchFlow(
+          key: _steps,
+          db: db,
+          step: _step,
+          backups: widget.backups,
+          onDone: () => setState(() => _ending = true),
+        ),
+        child: widget.child,
       ),
     };
   }
@@ -172,12 +185,16 @@ class _FirstLaunchFlowState extends State<FirstLaunchFlow> {
     );
   }
 
+  /// « Commencer »: the steps are over, even while they fade.
+  var _finished = false;
+
   Future<void> _finish() async {
     // « Pour bien démarrer » on Accueil (PRODUCT, 2 December 2026): its
     // steps fixed now, the backup's only if it was left off.
     final backup = await widget.backups.serviceFor(widget.db).state();
     await FirstStepsStore(widget.db).start(backupOn: backup.auto);
     await _store.finish();
+    _finished = true;
     widget.onDone();
   }
 
@@ -192,7 +209,7 @@ class _FirstLaunchFlowState extends State<FirstLaunchFlow> {
       // Back: the step before; from the first, Android closes kibuo.
       canPop: _step == 1 || _step == 4,
       onPopInvokedWithResult: (popped, _) {
-        if (!popped && _step > 1) _go(_step - 1);
+        if (!popped && _step > 1 && !_finished) _go(_step - 1);
       },
       child: switch (_step) {
         1 => _LanguageStep(

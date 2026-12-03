@@ -1203,6 +1203,8 @@
   "@firstLater": {"description": "First launch"},
   "firstStart": "Commencer",
   "@firstStart": {"description": "First launch"},
+  "firstStartReady": "Tout est prêt",
+  "@firstStartReady": {"description": "Under the logo once the coin has fallen into the piggy bank, at the end of the first launch; read by TalkBack."},
   "draftLabel": "Brouillon",
   "@draftLabel": {"description": "Drafts in the list and their card."},
   "draftIgnore": "Ignorer",
