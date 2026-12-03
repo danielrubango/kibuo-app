@@ -144,50 +144,55 @@ class _Card extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(14, 12, CardArrow.edge, 12),
           child: Row(
             children: [
+              // From the top, so the two cards' words stay level when one
+              // phrase takes two lines (owner, 4 December 2026).
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      label,
-                      style: KibuoType.body
-                          .copyWith(
-                            fontSize: 13,
-                            color: KibuoColors.inkSecondary,
-                          )
-                          .weight(600),
-                    ),
-                    const SizedBox(height: 2),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        total ?? l.debtsNothing,
-                        maxLines: 1,
-                        style: amount.copyWith(
-                          color: total == null ? KibuoColors.inkMuted : ink,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    // Always three lines: « Rien » keeps its place at the
-                    // top, like its neighbour (owner, 24 November).
-                    if (side.count > 0)
-                      Text.rich(
-                        status(l, side, count),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: KibuoType.caption,
-                      )
-                    else
+                child: Align(
+                  alignment: AlignmentDirectional.topStart,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
                       Text(
-                        '—',
-                        style: KibuoType.caption.copyWith(
-                          color: KibuoColors.inkMuted,
+                        label,
+                        style: KibuoType.body
+                            .copyWith(
+                              fontSize: 13,
+                              color: KibuoColors.inkSecondary,
+                            )
+                            .weight(600),
+                      ),
+                      const SizedBox(height: 2),
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          total ?? l.debtsNothing,
+                          maxLines: 1,
+                          style: amount.copyWith(
+                            color: total == null ? KibuoColors.inkMuted : ink,
+                          ),
                         ),
                       ),
-                  ],
+                      const SizedBox(height: 2),
+                      // Always three lines: « Rien » keeps its place at the
+                      // top, like its neighbour (owner, 24 November).
+                      if (side.count > 0)
+                        Text.rich(
+                          status(l, side, count),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: KibuoType.caption,
+                        )
+                      else
+                        Text(
+                          '—',
+                          style: KibuoType.caption.copyWith(
+                            color: KibuoColors.inkMuted,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
               const CardArrow(),
