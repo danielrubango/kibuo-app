@@ -25,7 +25,7 @@ class DebtSide {
 /// (canvas Aujourdhui): the amount in the colour of its side, then « 3
 /// dettes · 1 en retard », the delay in red. No name, no date. One under
 /// the other when a card would not hold beside its neighbour, its phrase
-/// on two lines and its amount at its normal size (DIRECTION, « Quand ça
+/// on two lines and its amount at 90 % of its normal size (DIRECTION, « Quand ça
 /// ne tient pas »).
 class DebtHomeCards extends StatelessWidget {
   const DebtHomeCards({
@@ -71,7 +71,7 @@ class DebtHomeCards extends StatelessWidget {
       (owed, l.debtsCountOwed(owed.count)),
     ]) {
       final amount = TextSpan(text: side.total ?? l.debtsNothing);
-      if (textWidth(context, amount, style: _Card.amount, normal: true) >
+      if (textWidth(context, amount, style: _Card.amount, smallest: true) >
           room) {
         return false;
       }

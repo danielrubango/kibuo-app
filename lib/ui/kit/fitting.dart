@@ -4,14 +4,19 @@ import 'package:flutter/widgets.dart';
 // rearranges rather than cut, only where something would be cut, so a
 // screen stays as its board as long as everything holds.
 
-/// How wide [text] is on one line, at the phone's text size, or at most at
-/// kibuo's normal size when [normal] (the smallest an amount shrinks to
-/// before its cards rearrange).
+/// The smallest an amount shrinks to before its cards rearrange: 90 % of
+/// its normal size (owner, 4 December 2026), so Je dois and On me doit stay
+/// side by side on a phone 360 wide with « 40 000 FC ».
+const smallestAmount = .9;
+
+/// How wide [text] is on one line, at the phone's text size, or as small
+/// as an amount may get when [smallest] ([smallestAmount] of kibuo's normal
+/// size, or less when the phone's text is smaller).
 double textWidth(
   BuildContext context,
   InlineSpan text, {
   TextStyle? style,
-  bool normal = false,
+  bool smallest = false,
 }) {
   final scaler = MediaQuery.textScalerOf(context);
   final painter = TextPainter(
@@ -20,10 +25,10 @@ double textWidth(
       children: [text],
     ),
     textDirection: Directionality.of(context),
-    textScaler: normal ? scaler.clamp(maxScaleFactor: 1) : scaler,
+    textScaler: smallest ? scaler.clamp(maxScaleFactor: 1) : scaler,
     maxLines: 1,
   )..layout();
-  final width = painter.width;
+  final width = painter.width * (smallest ? smallestAmount : 1);
   painter.dispose();
   return width;
 }
@@ -55,7 +60,7 @@ bool textHolds(
 /// Two cards side by side, [gap] apart and the same height; one under the
 /// other in full width, [gap] apart too, when [fits] says a card would not
 /// hold at half the width, its phrases on two lines and its amounts at
-/// their normal size (Je dois and On me doit).
+/// [smallestAmount] of their normal size (Je dois and On me doit).
 class CardPair extends StatelessWidget {
   const CardPair({
     super.key,
