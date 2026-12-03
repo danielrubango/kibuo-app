@@ -7,6 +7,7 @@ import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import android.telephony.TelephonyManager
+import android.util.DisplayMetrics
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -120,6 +121,11 @@ class MainActivity : FlutterFragmentActivity() {
                             .putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
                     )
                     return@setMethodCallHandler result.success(true)
+                }
+                // kibuo's zoom: Android's normal display size, which the
+                // phone's « Taille d'affichage » does not change.
+                if (call.method == "normalDensity") {
+                    return@setMethodCallHandler result.success(DisplayMetrics.DENSITY_DEVICE_STABLE)
                 }
                 if (call.method != "country") return@setMethodCallHandler result.notImplemented()
                 val phone = getSystemService(TELEPHONY_SERVICE) as? TelephonyManager

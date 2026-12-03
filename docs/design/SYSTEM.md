@@ -116,6 +116,7 @@ Fixé en construisant, le 29 novembre 2026, en parcourant toute l'app sur l'ému
 - **Inter** (`textFont`) : tout le reste, avec son axe de taille optique réglé comme dans un navigateur.
 - **Space Grotesk** (`brandFont`) : seulement le nom à côté du logo. Le nom seul se dessine avec `KibuoWordmark` (la pièce en point du i).
 - Les deux polices sont variables : changer de graisse avec l'extension `.weight(600)`, jamais `fontWeight` seul.
+- **Taille du téléphone** (4 décembre 2026, règle dans DIRECTION) : kibuo suit la taille de la police et la taille d'affichage d'Android jusqu'à 115 % de sa taille normale au total (`maxZoom`, `lib/ui/theme/zoom_cap.dart`). Au-delà de 115 % d'affichage, kibuo se dessine comme à 115 % et ramène les touchers à cette échelle (`KibuoBinding`, qui lit la taille d'affichage normale d'Android par `kibuo/device`) ; son texte ne grandit que du reste (`ZoomCap`, posé une fois dans le `builder` de `MaterialApp`, au-dessus de chaque écran, feuille et dialogue). Les tailles et hauteurs de ce document sont en unités de kibuo : elles suivent le plafond, sans rien à faire écran par écran.
 
 | Style | Police, taille, graisse | Rôle |
 |---|---|---|
