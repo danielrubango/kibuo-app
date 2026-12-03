@@ -3685,6 +3685,12 @@ abstract class AppLocalizations {
   /// **'Commencer'**
   String get firstStart;
 
+  /// Under the logo once the coin has fallen into the piggy bank, at the end of the first launch; read by TalkBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est prêt'**
+  String get firstStartReady;
+
   /// Drafts in the list and their card.
   ///
   /// In fr, this message translates to:

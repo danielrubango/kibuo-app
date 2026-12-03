@@ -149,7 +149,7 @@ Commencée pendant le test fermé (26 novembre 2026). Le propriétaire a décid�
 
 ## Version 0.5 : Accompagner
 
-- [ ] Premier lancement qui accompagne la première configuration ([backlog/premier-lancement.md](backlog/premier-lancement.md))
+- [x] Premier lancement qui accompagne la première configuration ([backlog/premier-lancement.md](backlog/premier-lancement.md))
 - [ ] Aide et support ([backlog/aide.md](backlog/aide.md)), « Noter kibuo »
 - [ ] Guide de réglage des notifications selon les marques
 - [ ] Ordre des catégories et sous-catégories ([backlog/ordre-categories.md](backlog/ordre-categories.md))

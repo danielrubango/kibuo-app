@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
@@ -332,7 +333,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     }
     _asking = true;
     try {
-      // Once the home has shown.
+      // Once the home has shown: come in, then a moment.
+      await _wayIn();
       await Future<void>.delayed(const Duration(milliseconds: 800));
       if (!mounted || !usage.toAsk) return;
       // Another sheet or screen on top: next time.
@@ -341,6 +343,25 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     } finally {
       _asking = false;
     }
+  }
+
+  /// Completes once Accueil has come in, the logo above it gone: the
+  /// start's, or the coin of the first launch's end, which builds Accueil
+  /// under it (PRODUCT, 4 December 2026).
+  Future<void> _wayIn() {
+    final entrance = context
+        .getInheritedWidgetOfExactType<StartEntrance>()
+        ?.animation;
+    if (entrance == null || entrance.isCompleted) return Future.value();
+    final over = Completer<void>();
+    void listen(AnimationStatus status) {
+      if (status != AnimationStatus.completed) return;
+      entrance.removeStatusListener(listen);
+      over.complete();
+    }
+
+    entrance.addStatusListener(listen);
+    return over.future;
   }
 
   /// The answer read from the vault, after the shell first showed.

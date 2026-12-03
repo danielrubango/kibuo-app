@@ -2236,6 +2236,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get firstStart => 'Commencer';
 
   @override
+  String get firstStartReady => 'Tout est prêt';
+
+  @override
   String get draftLabel => 'Brouillon';
 
   @override

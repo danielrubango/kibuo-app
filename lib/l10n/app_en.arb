@@ -608,6 +608,7 @@
   "firstLockHelp": "PIN or fingerprint. You will be given a recovery code.",
   "firstLater": "You can change these choices at any time in the settings.",
   "firstStart": "Start",
+  "firstStartReady": "All set",
   "draftLabel": "Draft",
   "draftIgnore": "Ignore",
   "draftValidate": "Confirm",

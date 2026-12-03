@@ -94,6 +94,8 @@ Décidé le 29 novembre 2026 (PRODUCT, Export CSV). Les tests du fichier sont da
 | Le logo reste tant que le premier écran n'a pas ses chiffres : l'accueil ne se montre jamais vide (sur l'émulateur, ses chiffres arrivaient 2,5 s après lui) | `test/start_gate_test.dart` « the logo stays until the first screen has its figures » |
 | Un premier écran qui ne dirait jamais qu'il est prêt ne garde pas le logo plus de 8 s | `test/start_gate_test.dart` « a first screen that never says it is ready holds the logo 8 s at most » |
 | La fin de la transition ne reconstruit pas l'accueil (vu sur l'émulateur : un écran vide, puis l'accueil sans cartes) | à l'œil sur l'émulateur, 29 novembre 2026 |
+| Fin du premier lancement : le premier lancement est fini dès « Commencer », si bien que kibuo quitté ou arrêté pendant la chute rouvre sur l'accueil ; l'accueil se prépare sous le logo une fois la pièce entrée, n'est construit qu'une fois et ne paraît qu'avec ses chiffres | `test/first_launch_test.dart` « the first launch is over at once; Accueil comes in once the coin has fallen and it shows its figures, built only once » |
+| Fin du premier lancement : le retour d'Android pendant la chute ne fait rien, et ne ramène pas l'étape 4 à l'étape 3 pendant qu'elle s'efface ; animations supprimées, pas de chute, l'étape 4 reste jusqu'aux chiffres de l'accueil ; la question « Aider à améliorer kibuo ? » n'arrive qu'une fois l'accueil en place | à l'œil sur l'émulateur, 4 décembre 2026 |
 
 ## Pour bien démarrer
 

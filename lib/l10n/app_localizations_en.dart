@@ -2203,6 +2203,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get firstStart => 'Start';
 
   @override
+  String get firstStartReady => 'All set';
+
+  @override
   String get draftLabel => 'Draft';
 
   @override
