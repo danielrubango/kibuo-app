@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:kibuo/data/overview_store.dart';
 import 'package:kibuo/data/project_repository.dart';
@@ -15,6 +17,7 @@ import 'package:kibuo/domain/transactions/flow_totals.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/budgets/budget_book.dart';
 import 'package:kibuo/ui/categories/category_labels.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/tab_strip.dart';
 import 'package:kibuo/ui/money/fit_amount.dart';
@@ -699,65 +702,111 @@ class _Header extends StatelessWidget {
         ),
       ),
     );
-    return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: KibuoTheme.heightTouch),
-      child: Row(
-        children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 4),
-            child: Text(title, style: KibuoType.tabTitle),
+    Widget picker({required bool alone}) => InkWell(
+      borderRadius: BorderRadius.circular(KibuoTheme.radiusPill),
+      onTap: onPeriod,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 40),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(
+                child: Text(
+                  period,
+                  maxLines: alone ? 2 : 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: KibuoType.buttonSmall,
+                ),
+              ),
+              const SizedBox(width: 4),
+              Icon(KibuoIcons.caretDown, size: 16, color: KibuoColors.accent),
+            ],
           ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Transform.translate(
-              offset: const Offset(8, 0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  arrow(KibuoIcons.caretLeft, backLabel, onBack),
-                  Flexible(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 180),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(
-                          KibuoTheme.radiusPill,
-                        ),
-                        onTap: onPeriod,
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(minHeight: 40),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Flexible(
-                                  child: Text(
-                                    period,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: KibuoType.buttonSmall,
-                                  ),
-                                ),
-                                const SizedBox(width: 4),
-                                Icon(
-                                  KibuoIcons.caretDown,
-                                  size: 16,
-                                  color: KibuoColors.accent,
-                                ),
-                              ],
-                            ),
+        ),
+      ),
+    );
+    final name = Padding(
+      padding: const EdgeInsets.only(left: 4),
+      child: Text(title, style: KibuoType.tabTitle),
+    );
+    return LayoutBuilder(
+      builder: (context, box) {
+        // The period beside the name while it holds in its 180; otherwise
+        // under it, on its own line with its arrows (DIRECTION, « Quand ça
+        // ne tient pas »).
+        final wanted =
+            textWidth(
+              context,
+              TextSpan(text: period),
+              style: KibuoType.buttonSmall,
+            ) +
+            24;
+        final room =
+            box.maxWidth -
+            4 -
+            textWidth(
+              context,
+              TextSpan(text: title),
+              style: KibuoType.tabTitle,
+            ) -
+            8 -
+            80 -
+            2;
+        if (wanted <= math.min(180, room)) {
+          return ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: KibuoTheme.heightTouch,
+            ),
+            child: Row(
+              children: [
+                name,
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Transform.translate(
+                    offset: const Offset(8, 0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        arrow(KibuoIcons.caretLeft, backLabel, onBack),
+                        Flexible(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 180),
+                            child: picker(alone: false),
                           ),
                         ),
-                      ),
+                        arrow(KibuoIcons.caretRight, aheadLabel, onAhead),
+                      ],
                     ),
                   ),
+                ),
+              ],
+            ),
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(
+                minHeight: KibuoTheme.heightTouch,
+              ),
+              child: Align(alignment: Alignment.centerLeft, child: name),
+            ),
+            Transform.translate(
+              offset: const Offset(-8, 0),
+              child: Row(
+                children: [
+                  arrow(KibuoIcons.caretLeft, backLabel, onBack),
+                  Flexible(child: picker(alone: true)),
                   arrow(KibuoIcons.caretRight, aheadLabel, onAhead),
                 ],
               ),
             ),
-          ),
-        ],
-      ),
+          ],
+        );
+      },
     );
   }
 }

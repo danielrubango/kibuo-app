@@ -227,32 +227,36 @@ class EnlargedTiles {
         );
     if (change == null) return CardNote(atDate);
     final color = change.good ? KibuoColors.accent : KibuoColors.warningInk;
-    return Row(
-      children: [
-        CustomPaint(
-          size: const Size.square(14),
-          painter: TrendArrow(up: change.up, color: color),
-        ),
-        const SizedBox(width: 4),
-        Text(
-          '${change.percent} %',
-          style: KibuoType.caption.copyWith(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            fontVariations: const [FontVariation.weight(600)],
-            color: color,
+    // A line with an amount: it shrinks as a whole rather than cut
+    // (DIRECTION, « Quand ça ne tient pas »).
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CustomPaint(
+            size: const Size.square(14),
+            painter: TrendArrow(up: change.up, color: color),
           ),
-        ),
-        const SizedBox(width: 4),
-        Flexible(
-          child: Text(
+          const SizedBox(width: 4),
+          Text(
+            '${change.percent} %',
+            style: KibuoType.caption.copyWith(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              fontVariations: const [FontVariation.weight(600)],
+              color: color,
+            ),
+          ),
+          const SizedBox(width: 4),
+          Text(
             '· $atDate',
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
             style: KibuoType.caption.copyWith(fontSize: 13),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

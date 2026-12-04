@@ -63,6 +63,9 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
     expect(find.text('Église'), findsOneWidget);
+    // Clear of « Ajouter une catégorie » at the bottom.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.bySemanticsLabel('Église').last);
     await tester.pumpAndSettle();

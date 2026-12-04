@@ -16,7 +16,7 @@ class FormTopBar extends StatelessWidget {
     // The button's own 12 of padding plus 4 here: « Annuler » starts on
     // the cards' edge, 16 from the screen's.
     return Container(
-      height: 52,
+      constraints: const BoxConstraints(minHeight: 52),
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
         children: [
@@ -36,7 +36,9 @@ class FormTopBar extends StatelessWidget {
               title,
               textAlign: TextAlign.center,
               style: KibuoType.button,
-              maxLines: 1,
+              // Two lines rather than cut, the bar growing (DIRECTION,
+              // « Quand ça ne tient pas »).
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ),

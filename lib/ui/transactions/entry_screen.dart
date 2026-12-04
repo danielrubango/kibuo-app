@@ -1702,9 +1702,11 @@ class EntryField extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(label, style: KibuoType.caption),
+                  // Two lines rather than cut (DIRECTION, « Quand ça ne
+                  // tient pas »).
                   Text(
                     value ?? placeholder ?? '',
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: KibuoType.rowLabel.copyWith(
                       fontWeight: value == null ? null : FontWeight.w600,

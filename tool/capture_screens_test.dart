@@ -591,6 +591,12 @@ void main() {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
     await settle();
     await snap(tester, 'Accueil_tout_venir');
+    // The + sheet, then closed.
+    await tester.tap(find.bySemanticsLabel(RegExp('Ajouter une opération')));
+    await settle();
+    await snap(tester, 'Ajouter_tout');
+    await tester.tap(find.byTooltip('Fermer'));
+    await settle();
     await tester.tap(find.text('Opérations').last);
     // Its first visit shows the swipe tip, which loops: no settling.
     for (var i = 0; i < 10; i++) {
@@ -784,7 +790,7 @@ void main() {
     }
 
     Future<void> choose(List<String> taps) async {
-      await tester.tap(find.byIcon(KibuoIcons.caretDown));
+      await tester.tap(find.byIcon(KibuoIcons.caretDown).first);
       await tester.pumpAndSettle();
       for (final t in taps) {
         await tester.ensureVisible(find.text(t).last);
@@ -822,6 +828,9 @@ void main() {
     await tester.tap(find.text('Terminé'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.textContaining('Voir les'), 300);
+    // Clear of the bottom bar, whatever the grid's columns.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+    await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Voir les'));
     await tester.pumpAndSettle();
     await tiles('Apercu_tuiles_mois_toutes');
@@ -843,7 +852,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView).first, const Offset(0, 2000));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(KibuoIcons.caretDown));
+    await tester.tap(find.byIcon(KibuoIcons.caretDown).first);
     await tester.pumpAndSettle();
     await snap(tester, 'Apercu_feuille');
     await tester.tap(find.text('Voir'));
@@ -872,7 +881,7 @@ void main() {
     await tester.tap(find.byIcon(KibuoIcons.caretLeft));
     await tester.pumpAndSettle();
     await snap(tester, 'Apercu_24h_avant');
-    await tester.tap(find.byIcon(KibuoIcons.caretDown));
+    await tester.tap(find.byIcon(KibuoIcons.caretDown).first);
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Personnalisée'));
     await tester.pumpAndSettle();

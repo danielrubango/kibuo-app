@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/shell/add_choice.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
@@ -76,23 +77,45 @@ class _AddSheet extends StatelessWidget {
             _ExpenseCard(onTap: () => _pick(context, AddChoice.expense)),
             const SizedBox(height: 8),
             // Two by two, 64 high whatever the screen's width (canvas
-            // PlusBtnB1).
-            for (var i = 0; i < others.length; i += 2) ...[
-              if (i > 0) const SizedBox(height: 8),
-              Row(
-                children: [
-                  for (final (j, choice) in others.skip(i).take(2).indexed) ...[
-                    if (j > 0) const SizedBox(width: 8),
-                    Expanded(
-                      child: _ChoiceTile(
-                        choice: choice,
-                        onTap: () => _pick(context, choice),
+            // PlusBtnB1); one per row, all of them, as soon as one would
+            // not hold beside its neighbour (DIRECTION, « Quand ça ne tient
+            // pas »).
+            LayoutBuilder(
+              builder: (context, box) {
+                final pairs = others.every(
+                  (choice) => _ChoiceTile.holds(
+                    context,
+                    choice,
+                    CardPair.half(box.maxWidth),
+                  ),
+                );
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var i = 0; i < others.length; i += pairs ? 2 : 1) ...[
+                      if (i > 0) const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          for (final (j, choice)
+                              in others
+                                  .skip(i)
+                                  .take(pairs ? 2 : 1)
+                                  .indexed) ...[
+                            if (j > 0) const SizedBox(width: 8),
+                            Expanded(
+                              child: _ChoiceTile(
+                                choice: choice,
+                                onTap: () => _pick(context, choice),
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
-                    ),
+                    ],
                   ],
-                ],
-              ),
-            ],
+                );
+              },
+            ),
             FutureBuilder(
               future: redo,
               builder: (context, snap) => _redoSection(context, snap.data),
@@ -203,6 +226,30 @@ class _ChoiceTile extends StatelessWidget {
   final AddChoice choice;
   final VoidCallback onTap;
 
+  static TextStyle get _label => KibuoType.rowLabel.copyWith(
+    fontWeight: FontWeight.w700,
+    fontVariations: const [FontVariation.weight(700)],
+  );
+
+  /// Whether its name and its hint each hold on one line in a tile [width]
+  /// wide: 12 around, its tile of 40, 12.
+  static bool holds(BuildContext context, AddChoice choice, double width) {
+    final l = AppLocalizations.of(context);
+    final room = width - 24 - 40 - 12;
+    return textHolds(
+          context,
+          TextSpan(text: choice.label(l)),
+          room,
+          style: _label,
+        ) &&
+        textHolds(
+          context,
+          TextSpan(text: choice.hint(l)),
+          room,
+          style: KibuoType.caption,
+        );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -230,18 +277,15 @@ class _ChoiceTile extends StatelessWidget {
                     children: [
                       Text(
                         choice.label(AppLocalizations.of(context)),
-                        style: KibuoType.rowLabel.copyWith(
-                          fontWeight: FontWeight.w700,
-                          fontVariations: const [FontVariation.weight(700)],
-                        ),
-                        maxLines: 1,
+                        style: _label,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: 1),
                       Text(
                         choice.hint(AppLocalizations.of(context)),
                         style: KibuoType.caption,
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ],
