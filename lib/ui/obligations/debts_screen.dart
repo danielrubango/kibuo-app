@@ -13,6 +13,7 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/empty_card.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/guide.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
@@ -391,13 +392,41 @@ class _DebtsScreenState extends State<DebtsScreen> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
                 children: [
-                  Row(
-                    children: [
-                      for (final d in DebtDirection.values) ...[
-                        if (d == DebtDirection.owed) const SizedBox(width: 10),
-                        Expanded(child: _tabCard(l, d, lines, now)),
-                      ],
-                    ],
+                  // Both tabs the same height; their delay under their name
+                  // as soon as one does not hold beside it.
+                  LayoutBuilder(
+                    builder: (context, box) {
+                      final below = DebtDirection.values.any(
+                        (d) => !_tabHolds(
+                          context,
+                          l,
+                          d,
+                          lines,
+                          now,
+                          (box.maxWidth - 10) / 2 - 24,
+                        ),
+                      );
+                      return IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (final d in DebtDirection.values) ...[
+                              if (d == DebtDirection.owed)
+                                const SizedBox(width: 10),
+                              Expanded(
+                                child: _tabCard(
+                                  l,
+                                  d,
+                                  lines,
+                                  now,
+                                  lateBelow: below,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      );
+                    },
                   ),
                   if (listing.groups.isEmpty && listing.paid.isEmpty) ...[
                     const SizedBox(height: 16),
@@ -518,12 +547,43 @@ class _DebtsScreenState extends State<DebtsScreen> {
     );
   }
 
-  Widget _tabCard(
+  /// Whether a tab's name and its delay hold side by side in [room].
+  bool _tabHolds(
+    BuildContext context,
     AppLocalizations l,
     DebtDirection d,
     List<DebtLine> lines,
     DateTime now,
+    double room,
   ) {
+    final late = lines
+        .where(
+          (x) => x.direction == d && debtState(x, now).$1 == DebtState.late,
+        )
+        .length;
+    final name = textWidth(
+      context,
+      TextSpan(text: d == DebtDirection.owe ? l.debtsOwe : l.debtsOwed),
+      style: KibuoType.body.copyWith(fontSize: 13),
+    );
+    final delay = late == 0
+        ? 0
+        : 8 +
+              textWidth(
+                context,
+                TextSpan(text: l.debtsLateCount(late)),
+                style: KibuoType.body.copyWith(fontSize: 13).weight(600),
+              );
+    return name + delay <= room;
+  }
+
+  Widget _tabCard(
+    AppLocalizations l,
+    DebtDirection d,
+    List<DebtLine> lines,
+    DateTime now, {
+    bool lateBelow = false,
+  }) {
     final on = d == _tab;
     final its = [
       for (final x in lines)
@@ -532,6 +592,15 @@ class _DebtsScreenState extends State<DebtsScreen> {
     final late = its
         .where((x) => debtState(x, now).$1 == DebtState.late)
         .length;
+    final delay = Text(
+      l.debtsLateCount(late),
+      style: KibuoType.body
+          .copyWith(
+            fontSize: 13,
+            color: on ? KibuoColors.dangerOnInk : KibuoColors.danger,
+          )
+          .weight(600),
+    );
     return Material(
       color: on ? KibuoColors.ink : KibuoColors.surface,
       borderRadius: BorderRadius.circular(16),
@@ -547,6 +616,8 @@ class _DebtsScreenState extends State<DebtsScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            // The amount at the bottom: both tabs' amounts stay level.
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
                 children: [
@@ -559,28 +630,22 @@ class _DebtsScreenState extends State<DebtsScreen> {
                       ),
                     ),
                   ),
-                  if (late > 0)
-                    Text(
-                      l.debtsLateCount(late),
-                      style: KibuoType.body
-                          .copyWith(
-                            fontSize: 13,
-                            color: on
-                                ? KibuoColors.dangerOnInk
-                                : KibuoColors.danger,
-                          )
-                          .weight(600),
-                    ),
+                  if (late > 0 && !lateBelow) delay,
                 ],
               ),
-              Text(
-                _total(its) ?? '',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: KibuoType.highlight.copyWith(
-                  fontSize: 21,
-                  height: 26 / 21,
-                  color: on ? KibuoColors.surface : KibuoColors.ink,
+              if (late > 0 && lateBelow) delay,
+              // An amount is never cut: it shrinks.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  _total(its) ?? '',
+                  maxLines: 1,
+                  style: KibuoType.highlight.copyWith(
+                    fontSize: 21,
+                    height: 26 / 21,
+                    color: on ? KibuoColors.surface : KibuoColors.ink,
+                  ),
                 ),
               ),
             ],
@@ -909,9 +974,11 @@ class _DebtRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    // Two lines rather than cut (DIRECTION, « Quand ça
+                    // ne tient pas »).
                     Text(
                       line.person,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: KibuoType.rowLabel
                           .copyWith(
@@ -924,7 +991,7 @@ class _DebtRow extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       debtWord(l, line, now),
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: KibuoType.body
                           .copyWith(fontSize: 13, color: look.word)

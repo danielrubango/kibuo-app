@@ -616,6 +616,35 @@ void main() {
     await tester.tap(find.text('Plus').last);
     await settle();
     await snap(tester, 'Plus_tout');
+    // Each space and setting opened from Plus, then back.
+    for (final (row, name) in [
+      ('Comptes', 'Plus_comptes'),
+      ('Budgets', 'Plus_budgets'),
+      ('Projets', 'Plus_projets'),
+      ('Dettes et créances', 'Plus_dettes'),
+      ('Récurrences', 'Plus_recurrences'),
+      ('Réglages', 'Plus_reglages'),
+      ('Sauvegarde et export', 'Plus_sauvegarde'),
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(row).last,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.text(row).last);
+      for (var i = 0; i < 8; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      await snap(tester, name, settle: false);
+      // kibuo's own ‹: the app's navigator goes back.
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+    }
     // A third debt, of seven figures, and a long name.
     await tester.runAsync(
       () => data.debts!.create(

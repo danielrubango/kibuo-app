@@ -13,6 +13,7 @@ import 'package:kibuo/ui/accounts/account_form_screen.dart';
 import 'package:kibuo/ui/accounts/account_types.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/money/fit_amount.dart';
@@ -591,26 +592,45 @@ class _TotalCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _Part(
-                    dot: KibuoColors.mint,
-                    label: s.freeLabel,
-                    amount: s.free,
-                    color: s.negative ? KibuoColors.danger : null,
+            // Side by side while both names hold on their line; one under
+            // the other otherwise (DIRECTION, « Quand ça ne tient pas »).
+            LayoutBuilder(
+              builder: (context, box) {
+                final free = _Part(
+                  dot: KibuoColors.mint,
+                  label: s.freeLabel,
+                  amount: s.free,
+                  color: s.negative ? KibuoColors.danger : null,
+                );
+                final held = _Part(
+                  dot: KibuoColors.projectLine,
+                  label: s.heldLabel,
+                  amount: s.held,
+                );
+                final room = (box.maxWidth - 12) / 2 - 14;
+                final beside = [s.freeLabel, s.heldLabel].every(
+                  (label) => textHolds(
+                    context,
+                    TextSpan(text: label),
+                    room,
+                    style: _Part.labelStyle,
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _Part(
-                    dot: KibuoColors.projectLine,
-                    label: s.heldLabel,
-                    amount: s.held,
-                  ),
-                ),
-              ],
+                );
+                if (!beside) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [free, const SizedBox(height: 8), held],
+                  );
+                }
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: free),
+                    const SizedBox(width: 12),
+                    Expanded(child: held),
+                  ],
+                );
+              },
             ),
           ],
         ],
@@ -632,6 +652,8 @@ class _Part extends StatelessWidget {
   final String label;
   final String amount;
   final Color? color;
+
+  static TextStyle get labelStyle => KibuoType.caption.copyWith(fontSize: 13);
 
   @override
   Widget build(BuildContext context) => Column(
