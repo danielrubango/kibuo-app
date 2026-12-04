@@ -25,9 +25,11 @@ import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/debt_repository.dart';
 import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/data/project_repository.dart';
+import 'package:kibuo/data/recurring_repository.dart';
 import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
+import 'package:kibuo/domain/recurrences/schedule.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/accounts/accounts_screen.dart';
 import 'package:kibuo/ui/app_language.dart';
@@ -549,6 +551,15 @@ void main() {
         startedOn: DateTime(2026, 11, 1),
       );
       await data.projects!.putAside(trip, amount: 1000000, date: today);
+      // « À venir »: Internet, each month, from a day still to come.
+      await RecurringRepository(db).create(
+        kind: EntryKind.expense,
+        accountId: cca,
+        categoryId: 'default-internet',
+        amount: const Money(1000000, 'CDF'),
+        unit: RepeatUnit.month,
+        start: today.add(const Duration(days: 13)),
+      );
       for (final (direction, person, minor, late) in [
         (DebtDirection.owe, 'Patrick', 4000000, 8),
         (DebtDirection.owed, 'Grace', 100000, 13),
@@ -577,6 +588,25 @@ void main() {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
     await settle();
     await snap(tester, 'Accueil_tout_bas');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await settle();
+    await snap(tester, 'Accueil_tout_venir');
+    await tester.tap(find.text('Opérations').last);
+    // Its first visit shows the swipe tip, which loops: no settling.
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await tester.tap(find.text('Compris'));
+    for (var i = 0; i < 6; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await snap(tester, 'Operations_tout', settle: false);
     await tester.tap(find.text('Plus').last);
     await settle();
     await snap(tester, 'Plus_tout');
