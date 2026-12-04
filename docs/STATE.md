@@ -1,6 +1,6 @@
 # État du projet
 
-Photographie au **4 décembre 2026**, branche `main` (dernière fusion : `fix/auto-backup-overlap`, le faux échec de la sauvegarde automatique ; avant, `feat/mise-en-page-souple`, après `fix/zoom-plafond` : kibuo plafonné à 115 % de sa taille et ses écrans qui se réarrangent au lieu de couper). À tenir à jour à chaque fusion. Les cases de la roadmap sont dans [ROADMAP.md](ROADMAP.md) ; ce qui suit ajoute les dates, ce qui reste ouvert et les pièges connus.
+Photographie au **4 décembre 2026**, branche `main` (dernière fusion : `chore/v0.1.0-beta-3`, le numéro du paquet de test `v0.1.0-beta-3`, construit le même jour ; avant, `fix/auto-backup-overlap`, le faux échec de la sauvegarde automatique ; avant, `feat/mise-en-page-souple`, après `fix/zoom-plafond` : kibuo plafonné à 115 % de sa taille et ses écrans qui se réarrangent au lieu de couper). À tenir à jour à chaque fusion. Les cases de la roadmap sont dans [ROADMAP.md](ROADMAP.md) ; ce qui suit ajoute les dates, ce qui reste ouvert et les pièges connus.
 
 ## Livré
 
