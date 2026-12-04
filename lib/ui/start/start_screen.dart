@@ -186,7 +186,12 @@ class _StartScreenState extends State<StartScreen>
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     final centre = size.center(Offset.zero);
-    const box = StartScreen.logoBox;
+    // Android draws its logo at the phone's display size; past kibuo's 115 %
+    // (ZoomCap), the same logo takes more of kibuo's units.
+    final box =
+        StartScreen.logoBox *
+        View.of(context).devicePixelRatio /
+        MediaQuery.devicePixelRatioOf(context);
     return Semantics(
       label: 'kibuo',
       container: true,
