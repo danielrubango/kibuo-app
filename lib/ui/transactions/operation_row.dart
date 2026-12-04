@@ -295,10 +295,42 @@ class _RowBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The grey line on two lines when it does not hold on one, flowing
+    // under its tag; the name keeps one (DIRECTION, « Quand ça ne tient
+    // pas »).
+    final tag = this.tag;
     final second = _MarkedText(
       subtitle,
       KibuoType.help.copyWith(height: 1.2),
       markWeight: 600,
+      lines: 2,
+      lead: tag == null
+          ? null
+          : WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(end: 6),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: tagTint ?? KibuoColors.background,
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                  child: Text(
+                    tag,
+                    style: KibuoType.caption.copyWith(
+                      color: tagInk,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                      fontVariations: const [FontVariation.weight(600)],
+                    ),
+                  ),
+                ),
+              ),
+            ),
     );
     return Row(
       children: [
@@ -340,34 +372,7 @@ class _RowBody extends StatelessWidget {
                   markWeight: 700,
                 ),
               const SizedBox(height: 2),
-              if (tag case final tag?)
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      decoration: BoxDecoration(
-                        color: tagTint ?? KibuoColors.background,
-                        borderRadius: BorderRadius.circular(7),
-                      ),
-                      child: Text(
-                        tag,
-                        style: KibuoType.caption.copyWith(
-                          color: tagInk,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          fontVariations: const [FontVariation.weight(600)],
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Flexible(child: second),
-                  ],
-                )
-              else
-                second,
+              second,
             ],
           ),
         ),
@@ -403,19 +408,45 @@ class _RowBody extends StatelessWidget {
 }
 
 class _MarkedText extends StatelessWidget {
-  const _MarkedText(this.marked, this.style, {required this.markWeight});
+  const _MarkedText(
+    this.marked,
+    this.style, {
+    required this.markWeight,
+    this.lines = 1,
+    this.lead,
+  });
 
   final Marked marked;
   final TextStyle style;
   final int markWeight;
 
+  /// The most lines it takes, then « … ».
+  final int lines;
+
+  /// Before the words, on their first line: a tag (« Prévu »).
+  final InlineSpan? lead;
+
   @override
   Widget build(BuildContext context) {
     final (text, mark) = marked;
+    final lead = this.lead;
     if (mark == null) {
-      return Text(
-        text,
-        maxLines: 1,
+      if (lead == null) {
+        return Text(
+          text,
+          maxLines: lines,
+          overflow: TextOverflow.ellipsis,
+          style: style,
+        );
+      }
+      return Text.rich(
+        TextSpan(
+          children: [
+            lead,
+            TextSpan(text: text),
+          ],
+        ),
+        maxLines: lines,
         overflow: TextOverflow.ellipsis,
         style: style,
       );
@@ -424,6 +455,7 @@ class _MarkedText extends StatelessWidget {
     return Text.rich(
       TextSpan(
         children: [
+          ?lead,
           TextSpan(text: text.substring(0, start)),
           WidgetSpan(
             alignment: PlaceholderAlignment.baseline,
@@ -446,7 +478,7 @@ class _MarkedText extends StatelessWidget {
           TextSpan(text: text.substring(end)),
         ],
       ),
-      maxLines: 1,
+      maxLines: lines,
       overflow: TextOverflow.ellipsis,
       style: style,
     );

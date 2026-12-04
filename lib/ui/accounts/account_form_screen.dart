@@ -974,10 +974,11 @@ class _TypeChip extends StatelessWidget {
                 children: [
                   Icon(icon, size: 20, color: fg),
                   const SizedBox(width: 8),
+                  // Two lines in its 44 rather than cut (« Mobile money »).
                   Expanded(
                     child: Text(
                       label,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: KibuoType.rowLabel.copyWith(color: fg),
                     ),

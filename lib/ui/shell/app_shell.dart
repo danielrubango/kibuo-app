@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
@@ -43,6 +44,7 @@ import 'package:kibuo/ui/device_country.dart';
 import 'package:kibuo/ui/home/first_steps_card.dart';
 import 'package:kibuo/ui/home/home_screen.dart';
 import 'package:kibuo/ui/kit/choice_sheet.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/kit/toast.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
@@ -1093,13 +1095,33 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final bottom = MediaQuery.paddingOf(context).bottom;
+    // The four names shrink together, just enough for the longest to hold
+    // in its fifth of the bar, 2 from each side (DIRECTION, « Quand ça ne
+    // tient pas »): two lines do not fit in the bar.
+    final style = _TabButton.style(context);
+    final scaler = MediaQuery.textScalerOf(context);
+    final room = (MediaQuery.sizeOf(context).width - 24) / 5 - 4;
+    final widest = [
+      l.tabHome,
+      l.tabOperations,
+      l.tabOverview,
+      l.tabMore,
+    ].map((name) => textWidth(context, TextSpan(text: name), style: style));
+    final longest = widest.reduce(math.max);
+    final names = longest <= room
+        ? scaler
+        : TextScaler.linear(
+            scaler.scale(style.fontSize!) / style.fontSize! * room / longest,
+          );
     Widget tab(_Tab t, String label, TabGlyph glyph) => Expanded(
       child: _TabButton(
         label: label,
         glyph: glyph,
         selected: current == t,
         onTap: () => onTab(t),
+        scaler: names,
       ),
     );
 
@@ -1126,16 +1148,8 @@ class _BottomBar extends StatelessWidget {
           ),
           child: Row(
             children: [
-              tab(
-                _Tab.home,
-                AppLocalizations.of(context).tabHome,
-                TabGlyph.home,
-              ),
-              tab(
-                _Tab.operations,
-                AppLocalizations.of(context).tabOperations,
-                TabGlyph.operations,
-              ),
+              tab(_Tab.home, l.tabHome, TabGlyph.home),
+              tab(_Tab.operations, l.tabOperations, TabGlyph.operations),
               Expanded(
                 child: OverflowBox(
                   minWidth: 0,
@@ -1153,16 +1167,8 @@ class _BottomBar extends StatelessWidget {
                   ),
                 ),
               ),
-              tab(
-                _Tab.overview,
-                AppLocalizations.of(context).tabOverview,
-                TabGlyph.overview,
-              ),
-              tab(
-                _Tab.more,
-                AppLocalizations.of(context).tabMore,
-                TabGlyph.more,
-              ),
+              tab(_Tab.overview, l.tabOverview, TabGlyph.overview),
+              tab(_Tab.more, l.tabMore, TabGlyph.more),
             ],
           ),
         ),
@@ -1177,12 +1183,19 @@ class _TabButton extends StatelessWidget {
     required this.glyph,
     required this.selected,
     required this.onTap,
+    required this.scaler,
   });
 
   final String label;
   final TabGlyph glyph;
   final bool selected;
   final VoidCallback onTap;
+
+  /// The names' size, the same for the four.
+  final TextScaler scaler;
+
+  static TextStyle style(BuildContext context) =>
+      Theme.of(context).textTheme.labelSmall!.copyWith(letterSpacing: 0);
 
   @override
   Widget build(BuildContext context) {
@@ -1205,8 +1218,8 @@ class _TabButton extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelSmall
-                    ?.copyWith(color: color, letterSpacing: 0),
+                textScaler: scaler,
+                style: style(context).copyWith(color: color),
               ),
             ],
           ),

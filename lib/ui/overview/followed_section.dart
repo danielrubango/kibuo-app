@@ -21,6 +21,7 @@ import 'package:kibuo/domain/transactions/flow_totals.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/budgets/budget_book.dart';
 import 'package:kibuo/ui/categories/category_labels.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/spent_bar.dart';
 import 'package:kibuo/ui/money/money_format.dart';
 import 'package:kibuo/ui/overview/enlarged_tiles.dart';
@@ -380,10 +381,24 @@ class FollowedSection extends StatelessWidget {
   final FollowedLinks links;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, box) => _build(context, box.maxWidth));
+
+  Widget _build(BuildContext context, double width) {
     final l = AppLocalizations.of(context);
     final lang = Localizations.localeOf(context).languageCode;
     final shown = choice.shown;
+    // Two by two while every followed tile holds beside a neighbour, even
+    // those folded under « Voir les autres »; otherwise one per row, all of
+    // them (DIRECTION, « Quand ça ne tient pas »).
+    final twoByTwo =
+        data == null ||
+        [
+              for (final f in shown)
+                _Tiles(l, lang, period, data!, book, choice, links).tile(f),
+            ]
+            .whereType<FollowedTile>()
+            .every((tile) => tile.holds(context, CardPair.half(width)));
     final tiles = data == null
         ? const <Widget>[]
         : [
@@ -423,7 +438,7 @@ class FollowedSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   l.followedTitle(title),
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: KibuoType.sectionTitle,
                 ),
@@ -438,23 +453,29 @@ class FollowedSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 8),
-        for (var i = 0; i < tiles.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: 8),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: tiles[i]),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: i + 1 < tiles.length
-                      ? tiles[i + 1]
-                      : const SizedBox.shrink(),
-                ),
-              ],
+        if (!twoByTwo)
+          for (final (i, tile) in tiles.indexed) ...[
+            if (i > 0) const SizedBox(height: 8),
+            tile,
+          ]
+        else
+          for (var i = 0; i < tiles.length; i += 2) ...[
+            if (i > 0) const SizedBox(height: 8),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: tiles[i]),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: i + 1 < tiles.length
+                        ? tiles[i + 1]
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
         if (rest > 0)
           Center(
             child: _GreenAction(

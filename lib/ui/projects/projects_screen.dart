@@ -9,6 +9,7 @@ import 'package:kibuo/ui/categories/category_labels.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/card_link.dart';
 import 'package:kibuo/ui/kit/empty_card.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/status_pill.dart';
@@ -270,7 +271,10 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          Row(
+          // A line with an amount: both shrink together rather than cut
+          // (DIRECTION, « Quand ça ne tient pas »).
+          FitLine(
+            gap: 8,
             children: [
               Text.rich(
                 TextSpan(
@@ -282,22 +286,18 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                     TextSpan(text: ' ${l.projectsOfTotal}'),
                   ],
                 ),
+                maxLines: 1,
                 style: KibuoType.body.copyWith(
                   fontSize: 13,
                   color: KibuoColors.inkSecondary,
                 ),
               ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  l.projectsLeft(context.money(Money(left, main))),
-                  textAlign: TextAlign.right,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: KibuoType.body.copyWith(
-                    fontSize: 13,
-                    color: KibuoColors.inkSecondary,
-                  ),
+              Text(
+                l.projectsLeft(context.money(Money(left, main))),
+                maxLines: 1,
+                style: KibuoType.body.copyWith(
+                  fontSize: 13,
+                  color: KibuoColors.inkSecondary,
                 ),
               ),
             ],

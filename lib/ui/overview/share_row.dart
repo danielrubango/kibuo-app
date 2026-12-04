@@ -58,12 +58,15 @@ class ShareRow extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // The name takes what the amount leaves.
+                      // The name takes what the amount leaves, on two lines
+                      // rather than cut (DIRECTION, « Quand ça ne tient
+                      // pas »).
                       Expanded(
                         child: Text(
                           name,
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: nameStyle ?? KibuoType.rowLabel,
                         ),

@@ -17,6 +17,7 @@ import 'package:kibuo/ui/budgets/budget_detail_screen.dart';
 import 'package:kibuo/ui/categories/category_labels.dart';
 import 'package:kibuo/ui/home/drafts_sheet.dart';
 import 'package:kibuo/ui/kit/dashed_border.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/icon_tile.dart';
@@ -560,39 +561,47 @@ class TodoCard extends StatelessWidget {
   final TodoActions actions;
 
   @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: KibuoColors.surface,
-      borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
-      // A line slid away goes past the card's edge (owner, 18 November).
-      clipBehavior: Clip.none,
-      child: Column(
-        children: [
-          for (final (i, item) in items.indexed) ...[
-            if (i > 0)
-              Divider(
-                height: 1,
-                thickness: 1,
-                indent: 12,
-                endIndent: 12,
-                color: KibuoColors.background,
-              ),
-            _TodoRow(
-              key: ValueKey(item.key),
-              item: item,
-              actions: actions,
-              corners: BorderRadius.vertical(
-                top: Radius.circular(i == 0 ? KibuoTheme.radiusCard : 0),
-                bottom: Radius.circular(
-                  i == items.length - 1 ? KibuoTheme.radiusCard : 0,
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      // Every line the same way: its action under its words as soon as one
+      // line needs it (owner, 4 December 2026).
+      final below = items.any(
+        (item) => !_TodoRow.holdsBeside(context, item, box.maxWidth),
+      );
+      return Material(
+        color: KibuoColors.surface,
+        borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
+        // A line slid away goes past the card's edge (owner, 18 November).
+        clipBehavior: Clip.none,
+        child: Column(
+          children: [
+            for (final (i, item) in items.indexed) ...[
+              if (i > 0)
+                Divider(
+                  height: 1,
+                  thickness: 1,
+                  indent: 12,
+                  endIndent: 12,
+                  color: KibuoColors.background,
+                ),
+              _TodoRow(
+                key: ValueKey(item.key),
+                item: item,
+                actions: actions,
+                below: below,
+                corners: BorderRadius.vertical(
+                  top: Radius.circular(i == 0 ? KibuoTheme.radiusCard : 0),
+                  bottom: Radius.circular(
+                    i == items.length - 1 ? KibuoTheme.radiusCard : 0,
+                  ),
                 ),
               ),
-            ),
+            ],
           ],
-        ],
-      ),
-    );
-  }
+        ),
+      );
+    },
+  );
 }
 
 class _TodoRow extends StatelessWidget {
@@ -601,6 +610,7 @@ class _TodoRow extends StatelessWidget {
     required this.item,
     required this.actions,
     required this.corners,
+    required this.below,
   });
 
   final HomeTodo item;
@@ -609,11 +619,107 @@ class _TodoRow extends StatelessWidget {
   /// Its corners in the card: the first and the last are round.
   final BorderRadius corners;
 
+  /// Its action under its words, its phrase then on two lines (DIRECTION,
+  /// « Quand ça ne tient pas »): decided for the whole card.
+  final bool below;
+
+  static const _tile = 36.0;
+
+  static TextStyle _title() => KibuoType.body.copyWith(
+    fontWeight: FontWeight.w600,
+    fontVariations: const [FontVariation.weight(600)],
+  );
+
+  static TextStyle _subtitle(TodoLook look, bool urgent) =>
+      KibuoType.caption.copyWith(
+        color:
+            look.subColor ??
+            (urgent ? KibuoColors.danger : KibuoColors.inkSecondary),
+      );
+
+  static TextStyle _act(bool urgent) => KibuoType.help.copyWith(
+    fontWeight: FontWeight.w700,
+    fontVariations: const [FontVariation.weight(700)],
+    color: urgent ? KibuoColors.danger : KibuoColors.accent,
+  );
+
+  /// Whether [item]'s two lines hold beside its action, in a card [width]
+  /// wide: its margins, its tile, the action and its ›.
+  static bool holdsBeside(BuildContext context, HomeTodo item, double width) {
+    final look = TodoLook.of(context, item);
+    final urgent = item.group == TodoGroup.urgent;
+    final room =
+        width -
+        14 -
+        12 -
+        _tile -
+        10 -
+        8 -
+        textWidth(context, TextSpan(text: look.action), style: _act(urgent)) -
+        2 -
+        18;
+    return textHolds(
+          context,
+          TextSpan(text: look.title),
+          room,
+          style: _title(),
+        ) &&
+        textHolds(
+          context,
+          TextSpan(text: look.subtitle),
+          room,
+          style: _subtitle(look, urgent),
+        );
+  }
+
   @override
   Widget build(BuildContext context) {
     final look = TodoLook.of(context, item);
     final urgent = item.group == TodoGroup.urgent;
-    final tile = IconTile(icon: look.icon, tint: look.tint, ink: look.ink);
+    final ink = urgent ? KibuoColors.danger : KibuoColors.accent;
+    final tile = IconTile(
+      icon: look.icon,
+      tint: look.tint,
+      ink: look.ink,
+      size: _tile,
+    );
+    final action = InkWell(
+      onTap: () => actions.act(context, item),
+      borderRadius: BorderRadius.circular(KibuoTheme.radiusPill),
+      child: SizedBox(
+        height: KibuoTheme.heightTouch,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(look.action, style: _act(urgent)),
+            const SizedBox(width: 2),
+            Icon(KibuoIcons.caretRight, size: 18, color: ink),
+          ],
+        ),
+      ),
+    );
+    final words = [
+      // A name and its amount: the line shrinks, never cut.
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(look.title, maxLines: 1, style: _title()),
+      ),
+      const SizedBox(height: 1),
+      Text(
+        look.subtitle,
+        maxLines: below ? 2 : 1,
+        overflow: TextOverflow.ellipsis,
+        style: _subtitle(look, urgent),
+      ),
+    ];
+    final icon = look.dashed
+        ? DashedBorder(
+            radius: KibuoTheme.radiusPill,
+            color: KibuoColors.inkMuted,
+            child: tile,
+          )
+        : tile;
     final row = InkWell(
       onTap: () => actions.open(context, item),
       child: ConstrainedBox(
@@ -621,77 +727,43 @@ class _TodoRow extends StatelessWidget {
         child: Padding(
           // The home cards' margin, the action's › at 12 (DIRECTION).
           padding: const EdgeInsets.only(left: 14, right: 12),
-          child: Row(
-            children: [
-              if (look.dashed)
-                DashedBorder(
-                  radius: KibuoTheme.radiusPill,
-                  color: KibuoColors.inkMuted,
-                  child: tile,
-                )
-              else
-                tile,
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      look.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.body.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontVariations: const [FontVariation.weight(600)],
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      look.subtitle,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.caption.copyWith(
-                        color:
-                            look.subColor ??
-                            (urgent
-                                ? KibuoColors.danger
-                                : KibuoColors.inkSecondary),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              InkWell(
-                onTap: () => actions.act(context, item),
-                borderRadius: BorderRadius.circular(KibuoTheme.radiusPill),
-                child: SizedBox(
-                  height: KibuoTheme.heightTouch,
+          child: below
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 12),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        look.action,
-                        style: KibuoType.help.copyWith(
-                          fontWeight: FontWeight.w700,
-                          fontVariations: const [FontVariation.weight(700)],
-                          color: urgent
-                              ? KibuoColors.danger
-                              : KibuoColors.accent,
+                      icon,
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ...words,
+                            Align(
+                              alignment: AlignmentDirectional.centerStart,
+                              child: action,
+                            ),
+                          ],
                         ),
-                      ),
-                      const SizedBox(width: 2),
-                      Icon(
-                        KibuoIcons.caretRight,
-                        size: 18,
-                        color: urgent ? KibuoColors.danger : KibuoColors.accent,
                       ),
                     ],
                   ),
+                )
+              : Row(
+                  children: [
+                    icon,
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: words,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    action,
+                  ],
                 ),
-              ),
-            ],
-          ),
         ),
       ),
     );
