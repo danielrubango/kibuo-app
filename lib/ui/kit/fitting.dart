@@ -57,48 +57,46 @@ bool textHolds(
   return holds;
 }
 
-/// Two cards side by side, [gap] apart and the same height; one under the
-/// other in full width, [gap] apart too, when [fits] says a card would not
-/// hold at half the width, its phrases on two lines and its amounts at
-/// [smallestAmount] of their normal size (Je dois and On me doit).
+/// Two cards side by side, [gap] apart and the same height, or one under
+/// the other in full width, [gap] apart too: Je dois and On me doit, which
+/// decide by their words (DIRECTION, « Quand ça ne tient pas »).
 class CardPair extends StatelessWidget {
   const CardPair({
     super.key,
     required this.first,
     required this.second,
-    required this.fits,
+    required this.sideBySide,
   });
 
   static const gap = 8.0;
 
+  /// Each card's width side by side, in a row [width] wide.
+  static double half(double width) => (width - gap) / 2;
+
   final Widget first;
   final Widget second;
-
-  /// Whether both cards hold at this width each.
-  final bool Function(double width) fits;
+  final bool sideBySide;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) => fits((box.maxWidth - gap) / 2)
-        ? IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: first),
-                const SizedBox(width: gap),
-                Expanded(child: second),
-              ],
-            ),
-          )
-        : Column(
+  Widget build(BuildContext context) => sideBySide
+      ? IntrinsicHeight(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              first,
-              const SizedBox(height: gap),
-              second,
+              Expanded(child: first),
+              const SizedBox(width: gap),
+              Expanded(child: second),
             ],
           ),
-  );
+        )
+      : Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            first,
+            const SizedBox(height: gap),
+            second,
+          ],
+        );
 }
 
 /// Texts on one line, spread over its width; when they do not fit, they

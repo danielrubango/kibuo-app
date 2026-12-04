@@ -598,6 +598,17 @@ void main() {
     await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
     await settle();
     await snap(tester, 'Accueil_grand_bas');
+    // Nothing owed any more: Je dois empty, « Rien » and its « — ».
+    final patrick = (await tester.runAsync(data.debts!.debts))!
+        .firstWhere((d) => d.person == 'Patrick');
+    await tester.runAsync(() => data.debts!.delete(patrick.id));
+    await tester.tap(find.text('Plus').last);
+    await settle();
+    await tester.tap(find.text('Accueil').last);
+    await settle();
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+    await settle();
+    await snap(tester, 'Accueil_vide');
   });
 
   testWidgets('Accueil, Disponible sous zéro et à zéro', (tester) async {
