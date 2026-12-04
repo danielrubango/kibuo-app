@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/share_bar.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
@@ -66,10 +67,46 @@ class FollowedTile extends StatelessWidget {
   final bool? arrowUp;
   final VoidCallback? onTap;
 
+  static TextStyle get _line => KibuoType.caption.copyWith(height: 16 / 12);
+
+  static TextStyle get _value =>
+      KibuoType.cardTitle.copyWith(fontSize: 18, height: 22 / 18);
+
+  TextStyle get _detail => _line.copyWith(
+    fontWeight: FontWeight.w600,
+    fontVariations: const [FontVariation.weight(600)],
+    color: detailColor,
+  );
+
+  /// Whether it holds beside a neighbour, [width] wide: its name and its
+  /// detail each on one line, its figure down to 90 % (DIRECTION, « Quand
+  /// ça ne tient pas »). Two lines in one tile would leave its neighbour
+  /// empty at the bottom.
+  bool holds(BuildContext context, double width) {
+    final room = width - 28;
+    return textHolds(context, TextSpan(text: name), room, style: _line) &&
+        textWidth(
+              context,
+              TextSpan(text: value),
+              style: _value,
+              smallest: true,
+            ) <=
+            room &&
+        textHolds(
+          context,
+          TextSpan(text: detail),
+          room - (arrowUp == null ? 0 : 16),
+          style: _detail,
+        );
+  }
+
   @override
   Widget build(BuildContext context) {
     final arrowUp = this.arrowUp;
-    final line = KibuoType.caption.copyWith(height: 16 / 12);
+    final line = _line;
+    // The figure keeps its line's height when it shrinks, like its
+    // neighbour's.
+    final figure = MediaQuery.textScalerOf(context).scale(18) * 22 / 18;
     return Material(
       color: KibuoColors.surface,
       borderRadius: BorderRadius.circular(KibuoTheme.radiusField),
@@ -86,21 +123,25 @@ class FollowedTile extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Two lines only alone on its row: beside a neighbour, the
+              // grid keeps them on one ([holds]).
               Text(
                 name,
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: line,
               ),
               const SizedBox(height: 6),
-              Text(
-                value,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: KibuoType.cardTitle.copyWith(
-                  fontSize: 18,
-                  height: 22 / 18,
-                  color: valueColor,
+              SizedBox(
+                height: figure,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    value,
+                    maxLines: 1,
+                    style: _value.copyWith(color: valueColor),
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -127,13 +168,9 @@ class FollowedTile extends StatelessWidget {
                   Flexible(
                     child: Text(
                       detail,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: line.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontVariations: const [FontVariation.weight(600)],
-                        color: detailColor,
-                      ),
+                      style: _detail,
                     ),
                   ),
                 ],

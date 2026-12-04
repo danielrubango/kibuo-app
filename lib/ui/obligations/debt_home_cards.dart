@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:kibuo/data/debt_repository.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/kit/card_arrow.dart';
 import 'package:kibuo/ui/kit/dashed_border.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/money/money_format.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
@@ -22,7 +25,11 @@ class DebtSide {
 
 /// « Je dois › » and « On me doit › » side by side, under the month
 /// (canvas Aujourdhui): the amount in the colour of its side, then « 3
-/// dettes · 1 en retard », the delay in red. No name, no date.
+/// dettes · 1 en retard », the delay in red. No name, no date. Side by
+/// side, both cards always hold the same lines (owner, 4 December 2026):
+/// their amounts at one size, down to 90 % of its normal size, their
+/// phrases both on one line or both on two, broken after the « · »;
+/// otherwise one under the other (DIRECTION, « Quand ça ne tient pas »).
 class DebtHomeCards extends StatelessWidget {
   const DebtHomeCards({
     super.key,
@@ -36,34 +43,83 @@ class DebtHomeCards extends StatelessWidget {
   final ValueChanged<DebtDirection> onOpen;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final l = AppLocalizations.of(context);
+      final look = _look(context, CardPair.half(box.maxWidth));
+      return CardPair(
+        sideBySide: look != null,
+        first: _Card(
+          label: l.debtsOwe,
+          side: owe,
+          ink: KibuoColors.debtInk,
+          count: l.debtsCountOwe(owe.count),
+          onTap: () => onOpen(DebtDirection.owe),
+          twoLines: look?.twoLines ?? false,
+          amounts: look?.amounts,
+        ),
+        second: _Card(
+          label: l.debtsOwed,
+          side: owed,
+          ink: KibuoColors.accent,
+          count: l.debtsCountOwed(owed.count),
+          onTap: () => onOpen(DebtDirection.owed),
+          twoLines: look?.twoLines ?? false,
+          amounts: look?.amounts,
+        ),
+      );
+    },
+  );
+
+  /// How both cards look side by side, each [width] wide: their phrases on
+  /// two lines or not, their amounts' size; null when they go one under
+  /// the other.
+  ({bool twoLines, TextScaler amounts})? _look(
+    BuildContext context,
+    double width,
+  ) {
     final l = AppLocalizations.of(context);
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(
-            child: _Card(
-              label: l.debtsOwe,
-              side: owe,
-              ink: KibuoColors.debtInk,
-              count: l.debtsCountOwe(owe.count),
-              onTap: () => onOpen(DebtDirection.owe),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: _Card(
-              label: l.debtsOwed,
-              side: owed,
-              ink: KibuoColors.accent,
-              count: l.debtsCountOwed(owed.count),
-              onTap: () => onOpen(DebtDirection.owed),
-            ),
-          ),
-        ],
-      ),
+    final room = width - CardArrow.edge * 2 - _Card.arrow;
+    final sides = [
+      (owe, l.debtsCountOwe(owe.count)),
+      (owed, l.debtsCountOwed(owed.count)),
+    ];
+    // One size for both amounts: the widest decides, down to 90 %.
+    var widest = 0.0;
+    for (final (side, _) in sides) {
+      final amount = TextSpan(text: side.total ?? l.debtsNothing);
+      if (textWidth(context, amount, style: _Card.amount, smallest: true) >
+          room) {
+        return null;
+      }
+      widest = math.max(
+        widest,
+        textWidth(context, amount, style: _Card.amount),
+      );
+    }
+    final size = _Card.amount.fontSize!;
+    final amounts = TextScaler.linear(
+      MediaQuery.textScalerOf(context).scale(size) /
+          size *
+          (widest <= room ? 1 : room / widest),
     );
+    // Both phrases on one line, or both on two; a card without a delay, or
+    // without debts (« — »), has nothing to put on a second line.
+    bool hold(bool two) => sides.every((entry) {
+      final (side, count) = entry;
+      if (side.count == 0) return !two;
+      if (two && side.late == 0) return false;
+      return textHolds(
+        context,
+        _Card.status(l, side, count, twoLines: two),
+        room,
+        style: KibuoType.caption,
+        lines: two ? 2 : 1,
+      );
+    });
+    if (hold(false)) return (twoLines: false, amounts: amounts);
+    if (hold(true)) return (twoLines: true, amounts: amounts);
+    return null;
   }
 }
 
@@ -74,6 +130,8 @@ class _Card extends StatelessWidget {
     required this.ink,
     required this.count,
     required this.onTap,
+    required this.twoLines,
+    this.amounts,
   });
 
   final String label;
@@ -81,6 +139,40 @@ class _Card extends StatelessWidget {
   final Color ink;
   final String count;
   final VoidCallback onTap;
+
+  /// Its phrase on two lines, like its neighbour's.
+  final bool twoLines;
+
+  /// Its amount's size, the same as its neighbour's; the phone's alone.
+  final TextScaler? amounts;
+
+  /// The › at the end.
+  static const arrow = 18.0;
+
+  static TextStyle get amount => KibuoType.highlight.copyWith(fontSize: 22);
+
+  /// « 3 dettes · 1 en retard », the delay in red; on [twoLines], « 1
+  /// créance · » then « 1 en retard ».
+  static InlineSpan status(
+    AppLocalizations l,
+    DebtSide side,
+    String count, {
+    bool twoLines = false,
+  }) => TextSpan(
+    text: _whole(count),
+    children: [
+      if (side.late > 0)
+        TextSpan(
+          text:
+              '\u00A0·${twoLines ? '\n' : ' '}'
+              '${_whole(l.debtsLateCount(side.late))}',
+          style: TextStyle(color: KibuoColors.danger).weight(700),
+        ),
+    ],
+  );
+
+  /// Its words kept on one line.
+  static String _whole(String words) => words.replaceAll(' ', '\u00A0');
 
   @override
   Widget build(BuildContext context) {
@@ -120,8 +212,8 @@ class _Card extends StatelessWidget {
                       child: Text(
                         total ?? l.debtsNothing,
                         maxLines: 1,
-                        style: KibuoType.highlight.copyWith(
-                          fontSize: 22,
+                        textScaler: amounts,
+                        style: amount.copyWith(
                           color: total == null ? KibuoColors.inkMuted : ink,
                         ),
                       ),
@@ -131,18 +223,8 @@ class _Card extends StatelessWidget {
                     // top, like its neighbour (owner, 24 November).
                     if (side.count > 0)
                       Text.rich(
-                        TextSpan(
-                          text: count,
-                          children: [
-                            if (side.late > 0)
-                              TextSpan(
-                                text: ' · ${l.debtsLateCount(side.late)}',
-                                style: TextStyle(color: KibuoColors.danger)
-                                    .weight(700),
-                              ),
-                          ],
-                        ),
-                        maxLines: 1,
+                        status(l, side, count, twoLines: twoLines),
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: KibuoType.caption,
                       )

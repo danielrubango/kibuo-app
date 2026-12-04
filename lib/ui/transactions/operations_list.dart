@@ -561,11 +561,15 @@ class _OperationsScreenState extends State<OperationsScreen> {
     String cap(String t) => t[0].toUpperCase() + t.substring(1);
     final full = cap(DateFormat.MMMM(_lang).format(month));
     final short = cap(DateFormat.MMM(_lang).format(month));
+    // Its icons, 10 into the margin: the magnifier, and « Affichage » with
+    // the recurrences.
+    final icons =
+        KibuoTheme.heightTouch * (widget.data.recurrences == null ? 1 : 2) - 10;
     final room =
         MediaQuery.sizeOf(context).width -
         32 -
         8 -
-        KibuoTheme.heightTouch -
+        icons -
         (month != _thisMonth() ? 110 : 0);
     final fits =
         (TextPainter(
@@ -594,29 +598,35 @@ class _OperationsScreenState extends State<OperationsScreen> {
       child: TabHeader(
         subtitle: range,
         onTitleTap: () => setState(() => _picker = !_picker),
-        title: Text.rich(
-          maxLines: 1,
-          softWrap: false,
-          TextSpan(
-            children: [
-              TextSpan(text: name),
-              TextSpan(
-                text: ' ${month.year} ',
-                style: TextStyle(
-                  color: KibuoColors.inkSecondary,
-                  fontWeight: FontWeight.w500,
-                  fontVariations: [FontVariation.weight(500)],
+        // Even the short month shrinks just enough rather than cut
+        // (owner, 4 December 2026).
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text.rich(
+            maxLines: 1,
+            softWrap: false,
+            TextSpan(
+              children: [
+                TextSpan(text: name),
+                TextSpan(
+                  text: ' ${month.year} ',
+                  style: TextStyle(
+                    color: KibuoColors.inkSecondary,
+                    fontWeight: FontWeight.w500,
+                    fontVariations: [FontVariation.weight(500)],
+                  ),
                 ),
-              ),
-              WidgetSpan(
-                alignment: PlaceholderAlignment.middle,
-                child: Icon(
-                  KibuoIcons.caretDown,
-                  size: 18,
-                  color: KibuoColors.accent,
+                WidgetSpan(
+                  alignment: PlaceholderAlignment.middle,
+                  child: Icon(
+                    KibuoIcons.caretDown,
+                    size: 18,
+                    color: KibuoColors.accent,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         actions: [

@@ -4,6 +4,7 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/categories/category_form_screen.dart';
 import 'package:kibuo/ui/categories/category_labels.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/segmented_tabs.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
@@ -75,69 +76,95 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           ),
           const SizedBox(height: 12),
           if (_list.isNotEmpty)
-            Material(
-              color: KibuoColors.surface,
-              borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
-              clipBehavior: Clip.antiAlias,
-              child: Column(
-                children: [
-                  for (final (i, c) in _list.indexed) ...[
-                    if (i > 0 && _open != c.id && _open != _list[i - 1].id)
-                      Divider(
-                        height: 1,
-                        indent: 14,
-                        endIndent: 14,
-                        color: KibuoColors.background,
-                      ),
-                    _CategoryRow(
-                      category: c,
-                      name: categoryName(l, c),
-                      count: c.subs.isEmpty
-                          ? null
-                          : l.categoriesSubCount(c.subs.length),
-                      open: _open == c.id,
-                      onEdit: () => _form(category: c),
-                      onToggle: () =>
-                          setState(() => _open = _open == c.id ? null : c.id),
-                    ),
-                    if (_open == c.id)
-                      Container(
-                        color: KibuoColors.fillSoft,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (final s in c.subs)
-                              InkWell(
-                                onTap: () => _form(category: s),
-                                child: Padding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    52,
-                                    12,
-                                    16,
-                                    12,
-                                  ),
-                                  child: Text(
-                                    categoryName(l, s),
-                                    style: KibuoType.rowLabel,
-                                  ),
-                                ),
+            LayoutBuilder(
+              builder: (context, box) {
+                // Every count under its name as soon as one name would not
+                // hold beside its count (owner, 4 December 2026).
+                final below = _list.any(
+                  (c) =>
+                      c.subs.isNotEmpty &&
+                      !textHolds(
+                        context,
+                        TextSpan(text: categoryName(l, c)),
+                        box.maxWidth -
+                            _CategoryRow.around -
+                            textWidth(
+                              context,
+                              TextSpan(
+                                text: l.categoriesSubCount(c.subs.length),
                               ),
-                            Padding(
-                              padding: const EdgeInsets.only(left: 40),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: TextAction(
-                                  label: l.categoriesAddSub,
-                                  onPressed: () => _form(parent: c),
-                                ),
-                              ),
+                              style: _CategoryRow.countStyle,
                             ),
-                          ],
-                        ),
+                        style: _CategoryRow.nameStyle,
                       ),
-                  ],
-                ],
-              ),
+                );
+                return Material(
+                  color: KibuoColors.surface,
+                  borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    children: [
+                      for (final (i, c) in _list.indexed) ...[
+                        if (i > 0 && _open != c.id && _open != _list[i - 1].id)
+                          Divider(
+                            height: 1,
+                            indent: 14,
+                            endIndent: 14,
+                            color: KibuoColors.background,
+                          ),
+                        _CategoryRow(
+                          category: c,
+                          name: categoryName(l, c),
+                          count: c.subs.isEmpty
+                              ? null
+                              : l.categoriesSubCount(c.subs.length),
+                          open: _open == c.id,
+                          below: below,
+                          onEdit: () => _form(category: c),
+                          onToggle: () => setState(
+                            () => _open = _open == c.id ? null : c.id,
+                          ),
+                        ),
+                        if (_open == c.id)
+                          Container(
+                            color: KibuoColors.fillSoft,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                for (final s in c.subs)
+                                  InkWell(
+                                    onTap: () => _form(category: s),
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        52,
+                                        12,
+                                        16,
+                                        12,
+                                      ),
+                                      child: Text(
+                                        categoryName(l, s),
+                                        style: KibuoType.rowLabel,
+                                      ),
+                                    ),
+                                  ),
+                                Padding(
+                                  padding: const EdgeInsets.only(left: 40),
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: TextAction(
+                                      label: l.categoriesAddSub,
+                                      onPressed: () => _form(parent: c),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                      ],
+                    ],
+                  ),
+                );
+              },
             ),
         ],
       ),
@@ -155,6 +182,7 @@ class _CategoryRow extends StatelessWidget {
     required this.open,
     required this.onEdit,
     required this.onToggle,
+    required this.below,
     this.count,
   });
 
@@ -162,6 +190,18 @@ class _CategoryRow extends StatelessWidget {
   final String name;
   final String? count;
   final bool open;
+
+  /// Its count under its name rather than beside it (DIRECTION, « Quand
+  /// ça ne tient pas »).
+  final bool below;
+
+  /// Around the name: 16, the tile of 28, 8, the 8 before the chevron of
+  /// 44, 8, and 4 before the count.
+  static const around = 16.0 + 28 + 8 + 8 + 44 + 8 + 4;
+
+  static TextStyle get nameStyle => KibuoType.rowLabel.weight(600);
+
+  static TextStyle get countStyle => KibuoType.caption.copyWith(fontSize: 13);
   final VoidCallback onEdit;
   final VoidCallback onToggle;
 
@@ -181,23 +221,29 @@ class _CategoryRow extends StatelessWidget {
                     CategoryTile(category: category, colored: true),
                     const SizedBox(width: 8),
                     Expanded(
-                      child: Text(
-                        name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: KibuoType.rowLabel.copyWith(
-                          fontWeight: open ? FontWeight.w600 : null,
-                          fontVariations: open
-                              ? const [FontVariation.weight(600)]
-                              : null,
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            name,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: KibuoType.rowLabel.copyWith(
+                              fontWeight: open ? FontWeight.w600 : null,
+                              fontVariations: open
+                                  ? const [FontVariation.weight(600)]
+                                  : null,
+                            ),
+                          ),
+                          if (count != null && below)
+                            Text(count!, style: countStyle),
+                        ],
                       ),
                     ),
-                    if (count != null)
-                      Text(
-                        count!,
-                        style: KibuoType.caption.copyWith(fontSize: 13),
-                      ),
+                    if (count != null && !below) ...[
+                      const SizedBox(width: 4),
+                      Text(count!, style: countStyle),
+                    ],
                   ],
                 ),
               ),

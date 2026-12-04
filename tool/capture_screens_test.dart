@@ -4,12 +4,16 @@
 //   flutter test --update-goldens tool/capture_screens_test.dart
 //
 // Images land in tool/screens_out/ (ignored by git). With KIBUO_NUIT=1, the
-// screens are drawn in « Nuit », as nuit-<name>.png.
+// screens are drawn in « Nuit », as nuit-<name>.png. KIBUO_LARGEUR=360 draws
+// them on a narrower phone, KIBUO_TEXTE=1.15 with the phone's text that much
+// larger (kibuo stops at 115 %), as <name>-360-115.png; KIBUO_COUPES=1 lists
+// the texts cut on each screen (DIRECTION, « Quand ça ne tient pas »).
 import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/account_repository.dart';
@@ -21,9 +25,11 @@ import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/debt_repository.dart';
 import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/data/project_repository.dart';
+import 'package:kibuo/data/recurring_repository.dart';
 import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
+import 'package:kibuo/domain/recurrences/schedule.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/accounts/accounts_screen.dart';
 import 'package:kibuo/ui/app_language.dart';
@@ -39,6 +45,7 @@ import 'package:kibuo/ui/overview/categories_card.dart';
 import 'package:kibuo/ui/overview/overview_screen.dart';
 import 'package:kibuo/ui/settings/currency_screens.dart';
 import 'package:kibuo/ui/settings/security_screens.dart';
+import 'package:kibuo/ui/shell/app_shell.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
 import 'package:kibuo/ui/start/first_launch.dart';
 import 'package:kibuo/ui/start/start_screen.dart';
@@ -114,14 +121,29 @@ Future<void> _loadFonts() async {
 /// The screens in « Nuit » rather than in the light palette.
 final _night = Platform.environment['KIBUO_NUIT'] == '1';
 
+/// The phone's width, 390 like the canvas unless told.
+final _width = double.parse(Platform.environment['KIBUO_LARGEUR'] ?? '390');
+
+/// The phone's text size: 1, or up to kibuo's 1.15.
+final _text = double.parse(Platform.environment['KIBUO_TEXTE'] ?? '1');
+
+/// « -360-115 » after a name drawn otherwise than at 390 and 100 %.
+final _size = _width == 390 && _text == 1
+    ? ''
+    : '-${_width.round()}-${(_text * 100).round()}';
+
+/// Lists the texts cut on each screen.
+final _cuts = Platform.environment['KIBUO_COUPES'] == '1';
+
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   setUpAll(_loadFonts);
 
   Future<void> show(WidgetTester tester, Widget home) async {
     KibuoColors.current = _night ? KibuoPalette.night : KibuoPalette.day;
-    tester.view.physicalSize = const Size(780, 1688);
+    tester.view.physicalSize = Size(_width * 2, 1688);
     tester.view.devicePixelRatio = 2;
+    tester.platformDispatcher.textScaleFactorTestValue = _text;
     // The phone's status bar and gesture bar (24 each), as on the device,
     // so a button too close to the edge shows in the capture.
     tester.view.padding = const FakeViewPadding(top: 48, bottom: 48);
@@ -186,8 +208,9 @@ void main() {
     }
     await expectLater(
       find.byType(MaterialApp),
-      matchesGoldenFile('screens_out/${_night ? 'nuit-' : ''}$name.png'),
+      matchesGoldenFile('screens_out/${_night ? 'nuit-' : ''}$name$_size.png'),
     );
+    if (_cuts) _printCuts(tester, name);
   }
 
   Future<LockController> lock({bool pin = true}) async {
@@ -482,6 +505,177 @@ void main() {
     }
   });
 
+  testWidgets('Accueil et Plus, dans toute l\'app', (tester) async {
+    // The whole app, with its tabs, as the emulator's data: what a larger
+    // text or a narrower phone cuts (KIBUO_LARGEUR, KIBUO_TEXTE).
+    for (final name in [
+      'plugins.it_nomads.com/flutter_secure_storage',
+      'kibuo/privacy',
+      'kibuo/folder',
+      'kibuo/backup-file',
+      'kibuo/auto-backup',
+      'dexterous.com/flutter/local_notifications',
+    ]) {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        MethodChannel(name),
+        (call) async => call.method == 'readAll' ? <String, String>{} : null,
+      );
+    }
+    final db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'tout');
+    addTearDown(db.close);
+    final data = EntryData(
+      accounts: AccountRepository(db),
+      categories: CategoryRepository(db),
+      currencies: CurrencyRepository(db),
+      transactions: TransactionRepository(db),
+      attachments: AttachmentRepository.withFiles(db, MemoryFiles()),
+      debts: DebtRepository(db),
+      projects: ProjectRepository(db),
+    );
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    DateTime daysAgo(int n) => today.subtract(Duration(days: n));
+    await tester.runAsync(() async {
+      await data.currencies.ensurePrimaryCurrency('CD');
+      final cca = await data.accounts.create(
+        name: 'CCa',
+        type: AccountType.mobile,
+        opening: const Money(8400000, 'CDF'),
+        openingDate: DateTime.utc(2026, 11, 1),
+      );
+      final trip = await data.projects!.create(
+        name: 'Voyage',
+        icon: 'airplane',
+        accountId: cca,
+        goal: 3000000,
+        startedOn: DateTime(2026, 11, 1),
+      );
+      await data.projects!.putAside(trip, amount: 1000000, date: today);
+      // « À venir »: Internet, each month, from a day still to come.
+      await RecurringRepository(db).create(
+        kind: EntryKind.expense,
+        accountId: cca,
+        categoryId: 'default-internet',
+        amount: const Money(1000000, 'CDF'),
+        unit: RepeatUnit.month,
+        start: today.add(const Duration(days: 13)),
+      );
+      for (final (direction, person, minor, late) in [
+        (DebtDirection.owe, 'Patrick', 4000000, 8),
+        (DebtDirection.owed, 'Grace', 100000, 13),
+      ]) {
+        await data.debts!.create(
+          direction: direction,
+          person: person,
+          amount: Money(minor, 'CDF'),
+          openedOn: DateTime(2026, 11, 1),
+          due: daysAgo(late),
+        );
+      }
+    });
+    Future<void> settle() async {
+      for (var i = 0; i < 20; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
+        );
+        await tester.pumpAndSettle();
+      }
+    }
+
+    await show(tester, KibuoData(database: db, child: const AppShell()));
+    await settle();
+    await snap(tester, 'Accueil_tout');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await settle();
+    await snap(tester, 'Accueil_tout_bas');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await settle();
+    await snap(tester, 'Accueil_tout_venir');
+    // The + sheet, then closed.
+    await tester.tap(find.bySemanticsLabel(RegExp('Ajouter une opération')));
+    await settle();
+    await snap(tester, 'Ajouter_tout');
+    await tester.tap(find.byTooltip('Fermer'));
+    await settle();
+    await tester.tap(find.text('Opérations').last);
+    // Its first visit shows the swipe tip, which loops: no settling.
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await tester.tap(find.text('Compris'));
+    for (var i = 0; i < 6; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await snap(tester, 'Operations_tout', settle: false);
+    await tester.tap(find.text('Plus').last);
+    await settle();
+    await snap(tester, 'Plus_tout');
+    // Each space and setting opened from Plus, then back.
+    for (final (row, name) in [
+      ('Comptes', 'Plus_comptes'),
+      ('Budgets', 'Plus_budgets'),
+      ('Projets', 'Plus_projets'),
+      ('Dettes et créances', 'Plus_dettes'),
+      ('Récurrences', 'Plus_recurrences'),
+      ('Réglages', 'Plus_reglages'),
+      ('Sauvegarde et export', 'Plus_sauvegarde'),
+    ]) {
+      await tester.scrollUntilVisible(
+        find.text(row).last,
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tester.tap(find.text(row).last);
+      for (var i = 0; i < 8; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+      await snap(tester, name, settle: false);
+      // kibuo's own ‹: the app's navigator goes back.
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      for (var i = 0; i < 4; i++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+    }
+    // A third debt, of seven figures, and a long name.
+    await tester.runAsync(
+      () => data.debts!.create(
+        direction: DebtDirection.owed,
+        person: 'Jean-Pierre Kabongo',
+        amount: const Money(125000000, 'CDF'),
+        openedOn: DateTime(2026, 11, 1),
+        due: daysAgo(3),
+      ),
+    );
+    await tester.tap(find.text('Accueil').last);
+    await settle();
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+    await settle();
+    await snap(tester, 'Accueil_grand');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await settle();
+    await snap(tester, 'Accueil_grand_bas');
+    // Nothing owed any more: Je dois empty, « Rien » and its « — ».
+    final patrick = (await tester.runAsync(data.debts!.debts))!
+        .firstWhere((d) => d.person == 'Patrick');
+    await tester.runAsync(() => data.debts!.delete(patrick.id));
+    await tester.tap(find.text('Plus').last);
+    await settle();
+    await tester.tap(find.text('Accueil').last);
+    await settle();
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+    await settle();
+    await snap(tester, 'Accueil_vide');
+  });
+
   testWidgets('Accueil, Disponible sous zéro et à zéro', (tester) async {
     // DIRECTION, boards Total_negatif and Total_zero (29 November 2026).
     for (final (name, opening) in [
@@ -625,7 +819,7 @@ void main() {
     }
 
     Future<void> choose(List<String> taps) async {
-      await tester.tap(find.byIcon(KibuoIcons.caretDown));
+      await tester.tap(find.byIcon(KibuoIcons.caretDown).first);
       await tester.pumpAndSettle();
       for (final t in taps) {
         await tester.ensureVisible(find.text(t).last);
@@ -663,6 +857,9 @@ void main() {
     await tester.tap(find.text('Terminé'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.textContaining('Voir les'), 300);
+    // Clear of the bottom bar, whatever the grid's columns.
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+    await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Voir les'));
     await tester.pumpAndSettle();
     await tiles('Apercu_tuiles_mois_toutes');
@@ -684,7 +881,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.drag(find.byType(ListView).first, const Offset(0, 2000));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(KibuoIcons.caretDown));
+    await tester.tap(find.byIcon(KibuoIcons.caretDown).first);
     await tester.pumpAndSettle();
     await snap(tester, 'Apercu_feuille');
     await tester.tap(find.text('Voir'));
@@ -713,7 +910,7 @@ void main() {
     await tester.tap(find.byIcon(KibuoIcons.caretLeft));
     await tester.pumpAndSettle();
     await snap(tester, 'Apercu_24h_avant');
-    await tester.tap(find.byIcon(KibuoIcons.caretDown));
+    await tester.tap(find.byIcon(KibuoIcons.caretDown).first);
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Personnalisée'));
     await tester.pumpAndSettle();
@@ -794,4 +991,28 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await snap(tester, 'lancement_4');
   });
+}
+
+/// Prints every text drawn shorter than it is: cut by « … », or by the edge.
+void _printCuts(WidgetTester tester, String name) {
+  final cut = <String>[];
+  void visit(RenderObject o) {
+    if (o is RenderParagraph && o.attached) {
+      final wide = o.getMaxIntrinsicWidth(double.infinity);
+      if (o.didExceedMaxLines ||
+          (o.maxLines == 1 && wide > o.size.width + .5)) {
+        cut.add(o.text.toPlainText().replaceAll('\n', ' '));
+      }
+    }
+    // Only what is on screen: a tab kept aside or offstage is skipped.
+    if (o is RenderIndexedStack || o is RenderOffstage) {
+      o.visitChildrenForSemantics(visit);
+    } else {
+      o.visitChildren(visit);
+    }
+  }
+
+  visit(tester.binding.rootElement!.renderObject!);
+  // ignore: avoid_print
+  print('$name$_size: ${cut.isEmpty ? 'rien de coupé' : cut.join(' | ')}');
 }

@@ -2024,6 +2024,90 @@ abstract class AppLocalizations {
   /// **'Ajouter le compte'**
   String get firstAddAccountButton;
 
+  /// Accueil of a new app: the title of the first steps' card (canvas DemarrerA, PRODUCT 2 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour bien démarrer'**
+  String get firstStepsTitle;
+
+  /// « Pour bien démarrer »: how many steps are ticked, at the right of the title.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} sur {total}'**
+  String firstStepsCount(int done, int total);
+
+  /// « Pour bien démarrer »: a step; opens « Nouvelle dépense ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter une première dépense'**
+  String get firstStepExpense;
+
+  /// « Pour bien démarrer »: the line under « Noter une première dépense ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Le + en bas de l’écran'**
+  String get firstStepExpenseHelp;
+
+  /// « Pour bien démarrer »: a step; opens the sheet « Début du mois ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Régler le début du mois'**
+  String get firstStepMonthStart;
+
+  /// « Pour bien démarrer »: the line under « Régler le début du mois ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Si votre salaire tombe le 25, votre mois peut commencer le 25'**
+  String get firstStepMonthStartHelp;
+
+  /// « Pour bien démarrer »: a step; opens « Dettes et créances ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Noter une dette ou une créance'**
+  String get firstStepDebt;
+
+  /// « Pour bien démarrer »: the line under « Noter une dette ou une créance ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce que vous devez, ce qu’on vous doit'**
+  String get firstStepDebtHelp;
+
+  /// « Pour bien démarrer »: a step; opens « Nouveau budget ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un premier budget'**
+  String get firstStepBudget;
+
+  /// « Pour bien démarrer »: the line under « Créer un premier budget ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Un plafond pour une catégorie'**
+  String get firstStepBudgetHelp;
+
+  /// « Pour bien démarrer »: a step, when the automatic backup was left off; opens Sauvegarde.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarder chaque semaine'**
+  String get firstStepBackup;
+
+  /// « Pour bien démarrer »: the line under « Sauvegarder chaque semaine ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Une copie de vos données, dans le dossier de votre choix'**
+  String get firstStepBackupHelp;
+
+  /// « Pour bien démarrer »: at the foot of the card; takes it away for good.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquer'**
+  String get firstStepsHide;
+
+  /// « Pour bien démarrer »: the message after « Masquer », with « Annuler ».
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte masquée'**
+  String get firstStepsHidden;
+
   /// Accounts: accountSave
   ///
   /// In fr, this message translates to:
@@ -3600,6 +3684,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Commencer'**
   String get firstStart;
+
+  /// Under the logo once the coin has fallen into the piggy bank, at the end of the first launch; read by TalkBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est prêt'**
+  String get firstStartReady;
 
   /// Drafts in the list and their card.
   ///

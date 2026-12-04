@@ -77,9 +77,11 @@ class EnlargedCard extends StatelessWidget {
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(right: 30),
+                    // Two lines rather than cut (DIRECTION, « Quand ça ne
+                    // tient pas »).
                     child: Text(
                       title,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: KibuoType.caption.copyWith(fontSize: 13),
                     ),
@@ -117,15 +119,18 @@ class EnlargedCard extends StatelessWidget {
                   InkWell(
                     borderRadius: BorderRadius.circular(KibuoTheme.radiusPill),
                     onTap: onAction,
-                    child: SizedBox(
-                      height: KibuoTheme.heightTouch,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        minHeight: KibuoTheme.heightTouch,
+                      ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Flexible(
                             child: Text(
                               action,
-                              maxLines: 1,
+                              maxLines: 2,
+                              textAlign: TextAlign.center,
                               overflow: TextOverflow.ellipsis,
                               style: KibuoType.buttonSmall.copyWith(
                                 fontSize: 14,

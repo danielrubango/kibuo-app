@@ -11,19 +11,37 @@ import 'package:kibuo/ui/theme/kibuo_colors.dart';
 ///
 /// [coinDrop] moves the coin down into the slot, in logo units; the part that
 /// enters the slot is hidden by it. [squash] (0 to 1) flattens the piggy
-/// bank a little from its base, as when it takes the coin.
+/// bank a little from its base, as when it takes the coin. [slotOpen] moves
+/// each end of the slot out, in logo units, so that the whole coin goes in,
+/// round and of its size; the slot keeps its round ends (canvas
+/// LancementChuteC1). [rim] draws the coin's edge along the slot, as in the
+/// logo at rest; while the coin goes in, the slot's top is its edge.
+///
+/// The coin goes on one unit under the slot's flat top, which covers it: no
+/// light line between them (DIRECTION, « Fin du premier lancement »).
 ///
 /// Its ink stays the same in both themes (DIRECTION, `LogoTeinteA`): at
 /// night, the coin's edge and the slot melt into the background.
 class KibuoMarkPainter extends CustomPainter {
-  const KibuoMarkPainter({this.coinDrop = 0, this.squash = 0});
+  const KibuoMarkPainter({
+    this.coinDrop = 0,
+    this.squash = 0,
+    this.slotOpen = 0,
+    this.rim = true,
+  });
 
   final double coinDrop;
   final double squash;
+  final double slotOpen;
+  final bool rim;
 
   static const _coinY = 27.0;
   static const _coinR = 10.0;
   static const _slotTop = 35.0;
+  static const _slotBottom = 40.0;
+  static const _slotLeft = 37.0;
+  static const _slotRight = 59.0;
+  static const _slotRadius = 2.5;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -38,6 +56,19 @@ class KibuoMarkPainter extends CustomPainter {
       ..drawCircle(const Offset(48, 48), 25, Paint()..color = KibuoColors.mint)
       ..restore();
 
+    // Where the coin shows: above the slot, and one unit under its flat top.
+    final left = _slotLeft - slotOpen;
+    final right = _slotRight + slotOpen;
+    final shown = Path()
+      ..moveTo(0, 0)
+      ..lineTo(96, 0)
+      ..lineTo(96, _slotTop)
+      ..lineTo(right - _slotRadius, _slotTop)
+      ..lineTo(right - _slotRadius, _slotTop + 1)
+      ..lineTo(left + _slotRadius, _slotTop + 1)
+      ..lineTo(left + _slotRadius, _slotTop)
+      ..lineTo(0, _slotTop)
+      ..close();
     final coinY = _coinY + coinDrop;
     final edge = Paint()
       ..color = KibuoColors.onMint
@@ -45,12 +76,12 @@ class KibuoMarkPainter extends CustomPainter {
       ..strokeWidth = 2.5;
     canvas
       ..save()
-      ..clipRect(const Rect.fromLTRB(0, 0, 96, _slotTop))
+      ..clipPath(shown)
       ..drawCircle(Offset(48, coinY), _coinR, Paint()..color = KibuoColors.coin)
       ..drawCircle(Offset(48, coinY), _coinR, edge);
     // The coin's edge along the slot, as in the logo.
     final dy = _slotTop - coinY;
-    if (dy.abs() < _coinR) {
+    if (rim && dy.abs() < _coinR) {
       final half = math.sqrt(_coinR * _coinR - dy * dy);
       canvas.drawLine(
         Offset(48 - half, _slotTop),
@@ -69,7 +100,13 @@ class KibuoMarkPainter extends CustomPainter {
       )
       ..restore()
       ..drawRRect(
-        RRect.fromLTRBR(37, _slotTop, 59, 40, const Radius.circular(2.5)),
+        RRect.fromLTRBR(
+          left,
+          _slotTop,
+          right,
+          _slotBottom,
+          const Radius.circular(_slotRadius),
+        ),
         Paint()..color = KibuoColors.onMint,
       )
       ..restore();
@@ -77,5 +114,8 @@ class KibuoMarkPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(KibuoMarkPainter old) =>
-      old.coinDrop != coinDrop || old.squash != squash;
+      old.coinDrop != coinDrop ||
+      old.squash != squash ||
+      old.slotOpen != slotOpen ||
+      old.rim != rim;
 }

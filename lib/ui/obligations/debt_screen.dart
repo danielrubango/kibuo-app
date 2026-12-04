@@ -12,6 +12,7 @@ import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/clock.dart';
 import 'package:kibuo/ui/kit/confirm_sheet.dart';
 import 'package:kibuo/ui/kit/fields.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/form_top_bar.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
@@ -748,34 +749,70 @@ class _RepaySheetState extends State<_RepaySheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Expanded(
-                    child: Text.rich(
+              // The delay beside the person while both hold there; under
+              // it otherwise, the person on two lines (DIRECTION, « Quand
+              // ça ne tient pas »).
+              LayoutBuilder(
+                builder: (context, box) {
+                  final who = TextSpan(
+                    text: _line.person,
+                    children: [
                       TextSpan(
-                        text: _line.person,
-                        children: [
-                          TextSpan(
-                            text:
-                                ' · ${_owe ? l.debtBorrowedOn(DateFormat.MMMd(lang).format(widget.detail.openedOn)) : l.debtLentOn(DateFormat.MMMd(lang).format(widget.detail.openedOn))}',
-                          ),
-                        ],
+                        text:
+                            ' · ${_owe ? l.debtBorrowedOn(DateFormat.MMMd(lang).format(widget.detail.openedOn)) : l.debtLentOn(DateFormat.MMMd(lang).format(widget.detail.openedOn))}',
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.body.weight(700),
-                    ),
-                  ),
-                  if (state == DebtState.late)
-                    Text(
-                      debtWord(l, _line, now),
-                      style: KibuoType.caption
-                          .copyWith(color: KibuoColors.danger)
-                          .weight(600),
-                    ),
-                ],
+                    ],
+                  );
+                  final whoStyle = KibuoType.body.weight(700);
+                  final lateStyle = KibuoType.caption
+                      .copyWith(color: KibuoColors.danger)
+                      .weight(600);
+                  final late = state == DebtState.late
+                      ? debtWord(l, _line, now)
+                      : null;
+                  final beside =
+                      late == null ||
+                      textWidth(context, who, style: whoStyle) +
+                              8 +
+                              textWidth(
+                                context,
+                                TextSpan(text: late),
+                                style: lateStyle,
+                              ) <=
+                          box.maxWidth;
+                  if (!beside) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text.rich(
+                          who,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: whoStyle,
+                        ),
+                        Text(late, style: lateStyle),
+                      ],
+                    );
+                  }
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Expanded(
+                        child: Text.rich(
+                          who,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: whoStyle,
+                        ),
+                      ),
+                      if (late != null) ...[
+                        const SizedBox(width: 8),
+                        Text(late, style: lateStyle),
+                      ],
+                    ],
+                  );
+                },
               ),
               const SizedBox(height: 10),
               HatchedBar(
@@ -786,23 +823,22 @@ class _RepaySheetState extends State<_RepaySheet> {
                 hatch: hatch,
               ),
               const SizedBox(height: 10),
-              Row(
+              // Amounts: both shrink together rather than cut.
+              FitLine(
+                gap: 8,
                 children: [
-                  Expanded(
-                    child: Text(
-                      _owe
-                          ? l.debtRepaidOf(
-                              context.money(Money(paid, _line.amount.currency)),
-                              context.money(_line.amount),
-                            )
-                          : l.debtReceivedOf(
-                              context.money(Money(paid, _line.amount.currency)),
-                              context.money(_line.amount),
-                            ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.caption,
-                    ),
+                  Text(
+                    _owe
+                        ? l.debtRepaidOf(
+                            context.money(Money(paid, _line.amount.currency)),
+                            context.money(_line.amount),
+                          )
+                        : l.debtReceivedOf(
+                            context.money(Money(paid, _line.amount.currency)),
+                            context.money(_line.amount),
+                          ),
+                    maxLines: 1,
+                    style: KibuoType.caption,
                   ),
                   Text.rich(
                     TextSpan(

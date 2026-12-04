@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:kibuo/domain/overview/overview_choice.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
@@ -99,49 +100,89 @@ class EvolutionChart extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            _Swatch(
+        // Both names on one line while they hold there; one under the other
+        // otherwise, rather than cut (DIRECTION, « Quand ça ne tient pas »).
+        LayoutBuilder(
+          builder: (context, box) {
+            final current = _Swatch(
               width: 10,
               height: 10,
               radius: 3,
               color: out ? KibuoColors.debtLine : KibuoColors.chartIn,
-            ),
-            const SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                currentName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: legend,
-              ),
-            ),
-            if (compared != null && comparedName != null) ...[
-              const SizedBox(width: 14),
-              sticks
-                  ? _Swatch(
-                      width: 10,
-                      height: 10,
-                      radius: 3,
-                      color: KibuoColors.track,
-                    )
-                  : _Swatch(
-                      width: 14,
-                      height: 2,
-                      radius: 1,
-                      color: KibuoColors.chartCompared,
-                    ),
-              const SizedBox(width: 6),
-              Flexible(
-                child: Text(
-                  comparedName!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: legend,
+            );
+            final other = sticks
+                ? _Swatch(
+                    width: 10,
+                    height: 10,
+                    radius: 3,
+                    color: KibuoColors.track,
+                  )
+                : _Swatch(
+                    width: 14,
+                    height: 2,
+                    radius: 1,
+                    color: KibuoColors.chartCompared,
+                  );
+            final both = compared != null && comparedName != null;
+            final wanted =
+                10 +
+                6 +
+                textWidth(context, TextSpan(text: currentName), style: legend) +
+                (both
+                    ? 14 +
+                          other.width +
+                          6 +
+                          textWidth(
+                            context,
+                            TextSpan(text: comparedName),
+                            style: legend,
+                          )
+                    : 0);
+            Widget name(String text, {required bool alone}) => Text(
+              text,
+              maxLines: alone ? 2 : 1,
+              overflow: TextOverflow.ellipsis,
+              style: legend,
+            );
+            if (wanted <= box.maxWidth) {
+              // Both hold: each at its own width, none shared out.
+              return Row(
+                children: [
+                  current,
+                  const SizedBox(width: 6),
+                  name(currentName, alone: false),
+                  if (both) ...[
+                    const SizedBox(width: 14),
+                    other,
+                    const SizedBox(width: 6),
+                    name(comparedName!, alone: false),
+                  ],
+                ],
+              );
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    current,
+                    const SizedBox(width: 6),
+                    Flexible(child: name(currentName, alone: true)),
+                  ],
                 ),
-              ),
-            ],
-          ],
+                if (both) ...[
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      SizedBox(width: 10, child: Center(child: other)),
+                      const SizedBox(width: 6),
+                      Flexible(child: name(comparedName!, alone: true)),
+                    ],
+                  ),
+                ],
+              ],
+            );
+          },
         ),
       ],
     );

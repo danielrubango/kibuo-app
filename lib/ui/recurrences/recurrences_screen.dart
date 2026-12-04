@@ -267,7 +267,7 @@ class _RuleRow extends StatelessWidget {
                       Flexible(
                         child: Text(
                           names.title(l, rule),
-                          maxLines: 1,
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: KibuoType.rowLabel,
                         ),
@@ -279,9 +279,11 @@ class _RuleRow extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 2),
+                  // Two lines rather than cut (DIRECTION, « Quand ça ne
+                  // tient pas »).
                   Text(
                     rhythm,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: KibuoType.help,
                   ),

@@ -24,6 +24,7 @@ import 'package:kibuo/ui/start/start_screen.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 import 'package:kibuo/ui/theme/theming.dart';
+import 'package:kibuo/ui/theme/zoom_cap.dart';
 import 'package:kibuo/ui/usage/posthog_sender.dart';
 import 'package:kibuo/ui/usage/usage_measure.dart';
 import 'package:path_provider/path_provider.dart';
@@ -31,8 +32,9 @@ import 'package:path_provider/path_provider.dart';
 /// The app's navigator, to show screens from outside a screen's context.
 final navigator = GlobalKey<NavigatorState>();
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+Future<void> main(List<String> args) async {
+  // kibuo's binding: no larger than 115 %, whatever the phone's zoom.
+  KibuoBinding.ensureInitialized(args);
   registerBundledLicences();
   const vault = SecureKeyVault();
   // « Aider à améliorer kibuo » (ADR 0013): nothing leaves before a yes.
@@ -164,13 +166,16 @@ class KibuoApp extends StatelessWidget {
         title: 'kibuo',
         navigatorKey: navigator,
         // The lock above every screen and sheet, once Accueil hands it over
-        // (lib/ui/lock/lock_gate.dart).
-        builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-          // The status bar's icons: dark on the light theme, light at night.
-          value: KibuoColors.current == KibuoPalette.night
-              ? SystemUiOverlayStyle.light
-              : SystemUiOverlayStyle.dark,
-          child: LockLayer(child: child!),
+        // (lib/ui/lock/lock_gate.dart); kibuo's zoom above both, so every
+        // screen, sheet and dialog stops at 115 % (lib/ui/theme/zoom_cap.dart).
+        builder: (context, child) => ZoomCap(
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            // The status bar's icons: dark on the light theme, light at night.
+            value: KibuoColors.current == KibuoPalette.night
+                ? SystemUiOverlayStyle.light
+                : SystemUiOverlayStyle.dark,
+            child: LockLayer(child: child!),
+          ),
         ),
         debugShowCheckedModeBanner: false,
         theme: KibuoTheme.light(),

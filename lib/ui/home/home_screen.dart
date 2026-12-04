@@ -9,19 +9,23 @@ import 'package:kibuo/domain/money/currency.dart';
 import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/domain/recurrences/schedule.dart';
+import 'package:kibuo/domain/start/first_steps.dart';
 import 'package:kibuo/domain/transactions/budget_period.dart';
 import 'package:kibuo/domain/transactions/flow_totals.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/budgets/budget_book.dart';
+import 'package:kibuo/ui/home/first_steps_card.dart';
 import 'package:kibuo/ui/home/todo.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/card_arrow.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/day_header.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/month_summary_card.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/kit/spent_bar.dart';
+import 'package:kibuo/ui/kit/toast.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
 import 'package:kibuo/ui/money/fit_amount.dart';
 import 'package:kibuo/ui/money/money_format.dart';
@@ -56,7 +60,15 @@ class HomeScreen extends StatefulWidget {
     this.onOpenDebts,
     this.onOpenProjects,
     this.onNewProject,
+    this.firstSteps,
+    this.onFirstStep,
   });
+
+  /// « Pour bien démarrer », on a new app (PRODUCT, 2 December 2026).
+  final FirstStepsLoader? firstSteps;
+
+  /// A step of it touched: where it is done; Accueil reloads after.
+  final Future<void> Function(FirstStep step)? onFirstStep;
 
   /// The strip under the available amount: the projects, or a first one.
   final VoidCallback? onOpenProjects;
@@ -90,8 +102,15 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   CurrencyInfo? _main;
+
+  /// « Pour bien démarrer », while it lasts.
+  FirstStepsProgress? _firstSteps;
+  final _firstStepsEnd = FirstStepsEnd();
+
+  /// kibuo left the screen (another app, the phone locked).
+  bool _away = false;
   AccountTotal? _available;
   FlowTotals? _month;
   List<HomeTodo> _todo = const [];
@@ -161,8 +180,23 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     widget.refresh?.addListener(_load);
     _load();
+  }
+
+  /// Opened again: a card seen fully ticked leaves (PRODUCT, 2 December
+  /// 2026).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.hidden ||
+        state == AppLifecycleState.paused) {
+      _away = true;
+    }
+    if (state != AppLifecycleState.resumed || !_away) return;
+    _away = false;
+    _firstStepsEnd.opened();
+    if (_firstSteps?.complete ?? false) _load();
   }
 
   @override
@@ -176,6 +210,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     widget.refresh?.removeListener(_load);
     super.dispose();
   }
@@ -215,6 +250,12 @@ class _HomeScreenState extends State<HomeScreen> {
     for (final code in codes) {
       final rate = await data.currencies.latestRate(mainCode, code);
       if (rate != null) rates[code] = rate.rate;
+    }
+    var firstSteps = await widget.firstSteps?.load();
+    if (firstSteps != null &&
+        _firstStepsEnd.leaves(complete: firstSteps.complete)) {
+      await widget.firstSteps!.store.end();
+      firstSteps = null;
     }
     if (!mounted) return;
     final todo = await _loader(context).load(context, now);
@@ -260,6 +301,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
     if (!mounted) return;
     setState(() {
+      _firstSteps = firstSteps;
       _todo = todo;
       _coming = coming;
       _comingCount = next.length + dueDebts.length;
@@ -289,6 +331,31 @@ class _HomeScreenState extends State<HomeScreen> {
         (_) => StartEntrance.tellReady(context),
       );
     }
+  }
+
+  Future<void> _openFirstStep(FirstStep step) async {
+    await widget.onFirstStep?.call(step);
+    await _load();
+  }
+
+  /// « Masquer »: gone for good, unless « Annuler » is touched a moment
+  /// after.
+  Future<void> _hideFirstSteps() async {
+    final store = widget.firstSteps?.store;
+    if (store == null) return;
+    final l = AppLocalizations.of(context);
+    await store.end();
+    await _load();
+    if (!mounted) return;
+    showKibuoToast(
+      context,
+      l.firstStepsHidden,
+      action: l.toastUndo,
+      onAction: () async {
+        await store.bringBack();
+        await _load();
+      },
+    );
   }
 
   Future<void> _openCurrencies() async {
@@ -376,6 +443,18 @@ class _HomeScreenState extends State<HomeScreen> {
                   label: l.accountsAddRate,
                   onPressed: _openCurrencies,
                 ),
+              ),
+            ),
+          ],
+          // Under « Disponible », before the month (canvas DemarrerA).
+          if (_firstSteps case final steps?) ...[
+            const SizedBox(height: 16),
+            RiseIn(
+              order: 2,
+              child: FirstStepsCard(
+                progress: steps,
+                onOpen: _openFirstStep,
+                onHide: _hideFirstSteps,
               ),
             ),
           ],
@@ -717,31 +796,44 @@ class _ProjectsStrip extends StatelessWidget {
             ),
             child: Row(
               children: [
+                // Too long, both shrink together; no amount is cut
+                // (DIRECTION, « Quand ça ne tient pas »).
                 Expanded(
-                  child: Text.rich(
-                    part(l.homeTotalLabel, total),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: KibuoType.body.copyWith(fontSize: 13, color: ink),
+                  child: FitLine(
+                    children: [
+                      Text.rich(
+                        part(l.homeTotalLabel, total),
+                        maxLines: 1,
+                        style: KibuoType.body.copyWith(
+                          fontSize: 13,
+                          color: ink,
+                        ),
+                      ),
+                      if (held != null)
+                        Text.rich(
+                          part(l.homeOfProjectsLabel, held),
+                          maxLines: 1,
+                          style: KibuoType.body.copyWith(
+                            fontSize: 13,
+                            color: ink,
+                          ),
+                        )
+                      else
+                        Text(
+                          '+ ${l.homeNewProject}',
+                          maxLines: 1,
+                          style: KibuoType.body
+                              .copyWith(
+                                fontSize: 13,
+                                color: tone == _Tone.positive
+                                    ? KibuoColors.accent
+                                    : ink,
+                              )
+                              .weight(600),
+                        ),
+                    ],
                   ),
                 ),
-                if (held != null)
-                  Text.rich(
-                    part(l.homeOfProjectsLabel, held),
-                    style: KibuoType.body.copyWith(fontSize: 13, color: ink),
-                  )
-                else
-                  Text(
-                    '+ ${l.homeNewProject}',
-                    style: KibuoType.body
-                        .copyWith(
-                          fontSize: 13,
-                          color: tone == _Tone.positive
-                              ? KibuoColors.accent
-                              : ink,
-                        )
-                        .weight(600),
-                  ),
                 const SizedBox(width: 2),
                 CardArrow(color: ink),
               ],

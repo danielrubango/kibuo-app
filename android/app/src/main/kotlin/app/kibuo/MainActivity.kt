@@ -7,6 +7,7 @@ import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import android.telephony.TelephonyManager
+import android.util.DisplayMetrics
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -63,6 +64,13 @@ class MainActivity : FlutterFragmentActivity() {
         var visible = false
             private set
     }
+
+    // kibuo's zoom (lib/ui/theme/zoom_cap.dart): Android's normal display
+    // size, which the phone's « Taille d'affichage » does not change, given
+    // to kibuo's main at once, so its first frame is already at its size.
+    override fun getDartEntrypointArgs(): List<String> =
+        super.getDartEntrypointArgs().orEmpty() +
+            "normalDensity=${DisplayMetrics.DENSITY_DEVICE_STABLE}"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)

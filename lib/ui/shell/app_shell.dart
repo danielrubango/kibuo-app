@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
@@ -22,6 +24,7 @@ import 'package:kibuo/data/reminder_store.dart';
 import 'package:kibuo/data/search_history.dart';
 import 'package:kibuo/data/todo_store.dart';
 import 'package:kibuo/data/transaction_repository.dart';
+import 'package:kibuo/domain/start/first_steps.dart';
 import 'package:kibuo/domain/usage/usage_event.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/accounts/accounts_screen.dart';
@@ -34,11 +37,14 @@ import 'package:kibuo/ui/backup/restore_sheet.dart';
 import 'package:kibuo/ui/budgets/budget_alerts.dart';
 import 'package:kibuo/ui/budgets/budget_book.dart';
 import 'package:kibuo/ui/budgets/budget_detail_screen.dart';
+import 'package:kibuo/ui/budgets/budget_form_screen.dart';
 import 'package:kibuo/ui/budgets/budgets_screen.dart';
 import 'package:kibuo/ui/categories/categories_screen.dart';
 import 'package:kibuo/ui/device_country.dart';
+import 'package:kibuo/ui/home/first_steps_card.dart';
 import 'package:kibuo/ui/home/home_screen.dart';
 import 'package:kibuo/ui/kit/choice_sheet.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/kit/toast.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
@@ -59,6 +65,7 @@ import 'package:kibuo/ui/recurrences/recurrences_screen.dart';
 import 'package:kibuo/ui/reminders/notifier.dart';
 import 'package:kibuo/ui/reminders/reminder_planner.dart';
 import 'package:kibuo/ui/screens/placeholders.dart';
+import 'package:kibuo/ui/settings/month_start_sheet.dart';
 import 'package:kibuo/ui/settings/settings_screen.dart';
 import 'package:kibuo/ui/shell/add_choice.dart';
 import 'package:kibuo/ui/shell/add_sheet.dart';
@@ -328,7 +335,8 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     }
     _asking = true;
     try {
-      // Once the home has shown.
+      // Once the home has shown: come in, then a moment.
+      await _wayIn();
       await Future<void>.delayed(const Duration(milliseconds: 800));
       if (!mounted || !usage.toAsk) return;
       // Another sheet or screen on top: next time.
@@ -337,6 +345,25 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     } finally {
       _asking = false;
     }
+  }
+
+  /// Completes once Accueil has come in, the logo above it gone: the
+  /// start's, or the coin of the first launch's end, which builds Accueil
+  /// under it (PRODUCT, 4 December 2026).
+  Future<void> _wayIn() {
+    final entrance = context
+        .getInheritedWidgetOfExactType<StartEntrance>()
+        ?.animation;
+    if (entrance == null || entrance.isCompleted) return Future.value();
+    final over = Completer<void>();
+    void listen(AnimationStatus status) {
+      if (status != AnimationStatus.completed) return;
+      entrance.removeStatusListener(listen);
+      over.complete();
+    }
+
+    entrance.addStatusListener(listen);
+    return over.future;
   }
 
   /// The answer read from the vault, after the shell first showed.
@@ -583,6 +610,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                             _openDebts(KibuoData.maybeOf(context)!, tab),
                         onOpenProjects: _openProjects,
                         onNewProject: _newProject,
+                        firstSteps: switch (KibuoData.maybeOf(context)) {
+                          final db? => FirstStepsLoader(db: db, data: data),
+                          null => null,
+                        },
+                        onFirstStep: _firstStep,
                         // The month's figures open the overview (PRODUCT).
                         onOpenMonth: () {
                           _overviewNow.value++;
@@ -955,6 +987,38 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     if (made == true) _saved.value++;
   }
 
+  /// A step of « Pour bien démarrer » touched (PRODUCT, 2 December 2026):
+  /// where it is done.
+  Future<void> _firstStep(FirstStep step) async {
+    final db = KibuoData.maybeOf(context);
+    final data = _entryData(context);
+    if (db == null || data == null) return;
+    switch (step) {
+      case FirstStep.expense:
+        await _openEntry(AddChoice.expense);
+      case FirstStep.monthStart:
+        await showMonthStartSheet(context, MonthStartStore(db));
+      case FirstStep.debt:
+        await _openDebts(db, DebtDirection.owe);
+      case FirstStep.budget:
+        await _newBudget(BudgetLoader(data, BudgetRepository(db)));
+      case FirstStep.backup:
+        await _openBackup();
+    }
+  }
+
+  /// « Nouveau budget », for the current period, as from Budgets.
+  Future<void> _newBudget(BudgetLoader loader) async {
+    final book = await loader.load(periodOf(DateTime.now()).month);
+    if (!mounted) return;
+    final made = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => BudgetFormScreen(loader: loader, book: book),
+      ),
+    );
+    if (made ?? false) _saved.value++;
+  }
+
   /// Dettes et créances, on [tab].
   Future<void> _openDebts(KibuoDatabase db, DebtDirection tab) =>
       Navigator.of(context).push(
@@ -1031,13 +1095,33 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final bottom = MediaQuery.paddingOf(context).bottom;
+    // The four names shrink together, just enough for the longest to hold
+    // in its fifth of the bar, 2 from each side (DIRECTION, « Quand ça ne
+    // tient pas »): two lines do not fit in the bar.
+    final style = _TabButton.style(context);
+    final scaler = MediaQuery.textScalerOf(context);
+    final room = (MediaQuery.sizeOf(context).width - 24) / 5 - 4;
+    final widest = [
+      l.tabHome,
+      l.tabOperations,
+      l.tabOverview,
+      l.tabMore,
+    ].map((name) => textWidth(context, TextSpan(text: name), style: style));
+    final longest = widest.reduce(math.max);
+    final names = longest <= room
+        ? scaler
+        : TextScaler.linear(
+            scaler.scale(style.fontSize!) / style.fontSize! * room / longest,
+          );
     Widget tab(_Tab t, String label, TabGlyph glyph) => Expanded(
       child: _TabButton(
         label: label,
         glyph: glyph,
         selected: current == t,
         onTap: () => onTab(t),
+        scaler: names,
       ),
     );
 
@@ -1064,16 +1148,8 @@ class _BottomBar extends StatelessWidget {
           ),
           child: Row(
             children: [
-              tab(
-                _Tab.home,
-                AppLocalizations.of(context).tabHome,
-                TabGlyph.home,
-              ),
-              tab(
-                _Tab.operations,
-                AppLocalizations.of(context).tabOperations,
-                TabGlyph.operations,
-              ),
+              tab(_Tab.home, l.tabHome, TabGlyph.home),
+              tab(_Tab.operations, l.tabOperations, TabGlyph.operations),
               Expanded(
                 child: OverflowBox(
                   minWidth: 0,
@@ -1091,16 +1167,8 @@ class _BottomBar extends StatelessWidget {
                   ),
                 ),
               ),
-              tab(
-                _Tab.overview,
-                AppLocalizations.of(context).tabOverview,
-                TabGlyph.overview,
-              ),
-              tab(
-                _Tab.more,
-                AppLocalizations.of(context).tabMore,
-                TabGlyph.more,
-              ),
+              tab(_Tab.overview, l.tabOverview, TabGlyph.overview),
+              tab(_Tab.more, l.tabMore, TabGlyph.more),
             ],
           ),
         ),
@@ -1115,12 +1183,19 @@ class _TabButton extends StatelessWidget {
     required this.glyph,
     required this.selected,
     required this.onTap,
+    required this.scaler,
   });
 
   final String label;
   final TabGlyph glyph;
   final bool selected;
   final VoidCallback onTap;
+
+  /// The names' size, the same for the four.
+  final TextScaler scaler;
+
+  static TextStyle style(BuildContext context) =>
+      Theme.of(context).textTheme.labelSmall!.copyWith(letterSpacing: 0);
 
   @override
   Widget build(BuildContext context) {
@@ -1143,8 +1218,8 @@ class _TabButton extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelSmall
-                    ?.copyWith(color: color, letterSpacing: 0),
+                textScaler: scaler,
+                style: style(context).copyWith(color: color),
               ),
             ],
           ),

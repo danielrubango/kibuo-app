@@ -10,9 +10,11 @@ import 'package:kibuo/data/backup_service.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/first_launch_store.dart';
+import 'package:kibuo/data/first_steps_store.dart';
 import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/domain/accounts/account_total.dart';
 import 'package:kibuo/domain/money/money.dart';
+import 'package:kibuo/domain/start/first_steps.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
@@ -21,6 +23,7 @@ import 'package:kibuo/ui/kit/fields.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
 import 'package:kibuo/ui/start/data_gate.dart';
 import 'package:kibuo/ui/start/first_launch.dart';
+import 'package:kibuo/ui/start/start_entrance.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
 void main() {
@@ -48,7 +51,11 @@ void main() {
     await db.close();
   });
 
-  Future<void> start(WidgetTester tester, {LockController? lock}) async {
+  Future<void> start(
+    WidgetTester tester, {
+    LockController? lock,
+    Widget home = const Text('Accueil'),
+  }) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.75;
     addTearDown(tester.view.reset);
@@ -70,7 +77,7 @@ void main() {
               folders: folders,
               schedule: ({required on}) async => scheduled.add(on),
             ),
-            child: const Text('Accueil'),
+            child: home,
           ),
         ),
       ),
@@ -139,6 +146,9 @@ void main() {
     await next(tester, 'Commencer');
     expect(find.text('Accueil'), findsOneWidget);
     expect(await FirstLaunchStore(db).needed(), isFalse);
+    // « Pour bien démarrer » (PRODUCT, 2 December 2026): five steps, the
+    // automatic backup left off.
+    expect(await FirstStepsStore(db).steps(), FirstStep.values);
   });
 
   testWidgets('step 3: other accounts, each with its rate, all count in '
@@ -268,8 +278,82 @@ void main() {
       expect(state.auto, isTrue);
       expect(state.folder?.name, 'Download/Kibuo');
       expect(scheduled, [true]);
+      // Turned on here: « Pour bien démarrer » has no backup step.
+      expect(await FirstStepsStore(db).steps(), [
+        FirstStep.expense,
+        FirstStep.monthStart,
+        FirstStep.debt,
+        FirstStep.budget,
+      ]);
     });
   });
+
+  group('the end, at « Commencer » (PRODUCT, 4 December 2026)', () {
+    setUp(() => FirstLaunchStore(db).reached(4));
+
+    testWidgets('the first launch is over at once; Accueil comes in once the '
+        'coin has fallen and it shows its figures, built only once', (
+      tester,
+    ) async {
+      final figures = ValueNotifier(false);
+      addTearDown(figures.dispose);
+      _Home.built = 0;
+      await start(tester, home: _Home(figures));
+
+      await tester.tap(find.text('Commencer'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      // The coin lifts. Left now, kibuo would open on Accueil.
+      expect(await FirstLaunchStore(db).needed(), isFalse);
+      expect(find.bySemanticsLabel('Accueil'), findsNothing);
+
+      // In the piggy bank: Accueil gets ready under the logo, unseen.
+      await tester.pump(const Duration(seconds: 2));
+      expect(_Home.built, 1);
+      expect(find.bySemanticsLabel('Accueil'), findsNothing);
+
+      // Its figures there: the logo leaves, Accueil's blocks rise.
+      figures.value = true;
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Accueil'), findsOneWidget);
+      expect(_Home.built, 1);
+    });
+  });
+}
+
+/// Accueil as the app has it: it says once that it shows its figures, when
+/// they come.
+class _Home extends StatefulWidget {
+  const _Home(this.figures);
+
+  final ValueNotifier<bool> figures;
+
+  static var built = 0;
+
+  @override
+  State<_Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<_Home> {
+  @override
+  void initState() {
+    super.initState();
+    _Home.built++;
+    widget.figures.addListener(_shown);
+  }
+
+  void _shown() {
+    if (widget.figures.value) StartEntrance.tellReady(context);
+  }
+
+  @override
+  void dispose() {
+    widget.figures.removeListener(_shown);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const Text('Accueil');
 }
 
 class _MemoryVault implements KeyVault {
