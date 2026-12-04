@@ -46,6 +46,25 @@ class MainActivity : FlutterFragmentActivity() {
         backupFiles.onIntent(intent)
     }
 
+    override fun onStart() {
+        super.onStart()
+        visible = true
+    }
+
+    override fun onStop() {
+        visible = false
+        super.onStop()
+    }
+
+    companion object {
+        /// kibuo on screen: it backs up by itself, at its opening and
+        /// return, and the daily check stays out of its way
+        /// (AutoBackupWorker).
+        @Volatile
+        var visible = false
+            private set
+    }
+
     // kibuo's zoom (lib/ui/theme/zoom_cap.dart): Android's normal display
     // size, which the phone's « Taille d'affichage » does not change, given
     // to kibuo's main at once, so its first frame is already at its size.

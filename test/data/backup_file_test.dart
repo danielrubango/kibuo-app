@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/account_repository.dart';
 import 'package:kibuo/data/backup_file.dart';
@@ -27,6 +28,7 @@ class _MemoryVault implements KeyVault {
 }
 
 void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   late Directory folder;
   late Directory scratch;
   late KibuoDatabase db;
@@ -207,5 +209,43 @@ void main() {
     );
     final opened = await openBackup(out, into: into());
     expect(opened.manifest.language, 'fr');
+  });
+
+  // 2 December 2026: two copies at once (an automatic backup and a manual
+  // one, or the copy made before a restore) took the same name in the
+  // database, and the second failed.
+  test('two backups written at once both come out whole', () async {
+    final app = Directory.systemTemp.createTempSync('kibuo_app_');
+    addTearDown(() => app.deleteSync(recursive: true));
+    // In the background, as on the phone, where the two met.
+    final phone = ((await openKibuoDatabase(
+      folder: app,
+      vault: _MemoryVault(),
+      inBackground: true,
+    )) as Opened).database;
+    addTearDown(phone.close);
+    final outs = [
+      File('${scratch.path}/first.kibuo'),
+      File('${scratch.path}/second.kibuo'),
+    ];
+
+    await Future.wait([
+      for (final out in outs)
+        writeBackup(
+          phone,
+          appFolder: app,
+          out: out,
+          createdAt: createdAt,
+          rounds: 1000,
+        ),
+    ]);
+
+    for (final (i, out) in outs.indexed) {
+      final opened = await openBackup(
+        out,
+        into: Directory('${scratch.path}/opened-$i')..createSync(),
+      );
+      expect(opened.manifest.createdAt, createdAt);
+    }
   });
 }
