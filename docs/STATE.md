@@ -31,6 +31,7 @@ Validés sur le canvas, absents de l'app : Aide et support (0.5), Noter kibuo (a
 
 ## En cours ou non fusionné
 
+- `design/aide-support` (5 décembre) : Aide et support sur le canvas, page « En cours » (`tool/boards/aide.py`) : la page avec l'e-mail seul, la réponse à une question en A (une page), B (une feuille) ou C (dépliée sous sa question), et « Toutes les questions » rangées par thème. Attend le choix du propriétaire ; décisions du jour dans PRODUCT (« Aide et support, version 0.5 »).
 - Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2 et le 4 décembre encore) ; s'il bloque encore après un redémarrage, il peut être réinitialisé.
 
 ## Prochaines étapes
