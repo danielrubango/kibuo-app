@@ -150,7 +150,7 @@ Commencée pendant le test fermé (26 novembre 2026). Le propriétaire a décid�
 ## Version 0.5 : Accompagner
 
 - [x] Premier lancement qui accompagne la première configuration ([backlog/premier-lancement.md](backlog/premier-lancement.md))
-- [ ] Aide et support ([backlog/aide.md](backlog/aide.md)) : livraison 1 (les pages, les réponses et leur lien, « Nous écrire ») fusionnée le 7 décembre 2026, les captures et les animations restent ; « Noter kibuo » attend la publication (PRODUCT, redit par le propriétaire le 5 décembre 2026)
+- [x] Aide et support ([backlog/aide.md](backlog/aide.md)) : les pages, les réponses et leur lien, « Nous écrire », puis les captures et les animations, fusionnées le 7 décembre 2026 ; « Noter kibuo » attend la publication (PRODUCT, redit par le propriétaire le 5 décembre 2026)
 - [ ] Guide de réglage des notifications selon les marques
 - [ ] Ordre des catégories et sous-catégories ([backlog/ordre-categories.md](backlog/ordre-categories.md))
 
