@@ -4038,6 +4038,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupPasswordSheetOld => 'Backups already made keep the old one.';
 
   @override
+  String get backupPasswordSheetNone =>
+      'Backups already made stay without a password.';
+
+  @override
   String get backupPasswordKeep => 'Remember the password';
 
   @override

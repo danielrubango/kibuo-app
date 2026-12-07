@@ -2081,6 +2081,8 @@
   "@backupPasswordSheetBody": {"description": "Remembered backup password."},
   "backupPasswordSheetOld": "Les sauvegardes déjà faites gardent l’ancien.",
   "@backupPasswordSheetOld": {"description": "Backup password sheet, when a password is already remembered and is being changed (owner, 7 December 2026)."},
+  "backupPasswordSheetNone": "Les sauvegardes déjà faites restent sans mot de passe.",
+  "@backupPasswordSheetNone": {"description": "Backup password sheet, when no password is remembered yet (owner, 7 December 2026)."},
   "backupPasswordKeep": "Retenir le mot de passe",
   "@backupPasswordKeep": {"description": "Remembered backup password."},
   "backupPasswordChange": "Changer le mot de passe",
