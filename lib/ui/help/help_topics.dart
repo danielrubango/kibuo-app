@@ -1,4 +1,5 @@
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/ui/help/help_figure.dart';
 
 /// The six themes of « Toutes les questions » (canvas AideToutes).
 enum HelpTheme {
@@ -97,6 +98,50 @@ enum HelpTopic {
     uninstall => l.helpQUninstall,
     export => l.helpQExport,
     forgotPin => l.helpQForgotPin,
+  };
+
+  /// The capture or the animation of the answer (PRODUCT, 7 December 2026):
+  /// an animation when the way crosses several screens, a capture when one
+  /// is enough, nothing for an idea. Images and fingers: tool/help_captures/.
+  HelpFigure? get figure => switch (this) {
+    fixBalance => const HelpFigure([
+      HelpFrame('plus', 'plus.accounts'),
+      HelpFrame('accounts', 'accounts.mpesa'),
+      HelpFrame('account-edit', 'accountEdit.save'),
+      HelpFrame('account-adjust', 'accountAdjust.add'),
+    ], after: 0),
+    rate => const HelpFigure([HelpFrame('rate-sheet')], after: 1),
+    repeat => const HelpFigure([
+      HelpFrame('entry-expense', 'entryExpense.repeat'),
+      HelpFrame('repeat', 'repeat.save'),
+      HelpFrame('entry-repeat', 'entryRepeat.save'),
+    ], after: 0),
+    draft => const HelpFigure([HelpFrame('operations-draft')], after: 1),
+    budget => const HelpFigure([HelpFrame('budgets')], after: 1),
+    monthStart => const HelpFigure([HelpFrame('month-start')], after: 0),
+    debt => const HelpFigure([
+      HelpFrame('plus', 'plus.debts'),
+      HelpFrame('debts', 'debts.new'),
+      HelpFrame('debt-new', 'debtNew.save'),
+    ], after: 1),
+    project => const HelpFigure([
+      HelpFrame('plus', 'plus.projects'),
+      HelpFrame('projects', 'projects.putAside'),
+      HelpFrame('project-sheet', 'projectSheet.putAside'),
+    ], after: 1),
+    newPhone => const HelpFigure([
+      HelpFrame('backup', 'backup.now'),
+      HelpFrame('backup-done', 'backupDone.send'),
+      HelpFrame('welcome', 'welcome.backup'),
+      HelpFrame('welcome-restore', 'welcomeRestore.restore'),
+    ], after: 1),
+    export => const HelpFigure([
+      HelpFrame('plus', 'plus.backup'),
+      HelpFrame('backup', 'backup.export'),
+      HelpFrame('export', 'export.export'),
+    ], after: 0),
+    forgotPin => const HelpFigure([HelpFrame('lock-forgot')], after: 0),
+    _ => null,
   };
 
   /// The answer's paragraphs; in the text, an empty line between two.

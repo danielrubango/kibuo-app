@@ -350,10 +350,12 @@ class _RepeatScreenState extends State<RepeatScreen> {
                           ),
                         ),
                         const SizedBox(height: 4),
+                        // Dark on the mint in both palettes, as the line
+                        // above: in Nuit, ink is almost white.
                         Text(
                           l.repeatNext(next),
                           style: KibuoType.help.copyWith(
-                            color: KibuoColors.ink,
+                            color: KibuoColors.onMint,
                           ),
                         ),
                       ],

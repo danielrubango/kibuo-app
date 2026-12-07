@@ -4462,7 +4462,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpAMonthStart =>
-      'Open More › Settings › Start of the month, pick the day your month starts, payday for example, then tap “Save”.\n\nEach month is named after the one it ends in: starting on the 25th, November runs from October 25 to November 24. Transactions, Home and budgets follow at once; no transaction moves.';
+      'Open More › Settings › Start of the month, pick the day your month starts, payday for example, then tap “Save”.\n\nEach month is named after the one it ends in: starting on the 25th, it runs from the 25th of the month before to the 24th. Transactions, Home and budgets follow at once; no transaction moves.';
 
   @override
   String get helpADebt =>

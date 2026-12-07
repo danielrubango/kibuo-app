@@ -13,6 +13,13 @@ import 'package:kibuo/ui/theme/kibuo_theme.dart';
 /// line about the phone and nothing else; an opened answer is counted by
 /// its number alone.
 void main() {
+  // An answer's animation loops and never settles: a few frames instead.
+  Future<void> frames(WidgetTester tester) async {
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
   Future<void> start(
     WidgetTester tester, {
     OpenHelpLink? onLink,
@@ -38,7 +45,7 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await frames(tester);
   }
 
   testWidgets('a question opens its answer, and its link the right screen', (
@@ -50,30 +57,36 @@ void main() {
     await tester.tap(
       find.text('Comment mettre de l’argent de côté pour un projet ?'),
     );
-    await tester.pumpAndSettle();
+    await frames(tester);
     // The answer's page: the question as its title, then where to go.
     expect(find.byType(HelpAnswerScreen), findsOneWidget);
     expect(
       find.text('Comment mettre de l’argent de côté pour un projet ?'),
       findsOneWidget,
     );
+    // Under the answer's picture: brought into view first.
+    await tester.ensureVisible(find.text('Ouvrir les projets ›'));
+    await frames(tester);
     await tester.tap(find.text('Ouvrir les projets ›'));
-    await tester.pumpAndSettle();
+    await frames(tester);
     expect(opened, [HelpLink.projects]);
 
     // Back, then the same through « Toutes les questions ».
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();
-    await tester.pumpAndSettle();
+    await frames(tester);
     await tester.tap(find.text('Toutes les questions'));
-    await tester.pumpAndSettle();
+    await frames(tester);
     await tester.scrollUntilVisible(
       find.text('Comment changer un taux de change ?'),
       200,
     );
     await tester.tap(find.text('Comment changer un taux de change ?'));
-    await tester.pumpAndSettle();
+    await frames(tester);
+    // Under the answer's picture: brought into view first.
+    await tester.ensureVisible(find.text('Ouvrir les devises ›'));
+    await frames(tester);
     await tester.tap(find.text('Ouvrir les devises ›'));
-    await tester.pumpAndSettle();
+    await frames(tester);
     expect(opened, [HelpLink.projects, HelpLink.currencies]);
   });
 
@@ -89,7 +102,7 @@ void main() {
       },
     );
     await tester.tap(find.text('E-mail'));
-    await tester.pumpAndSettle();
+    await frames(tester);
 
     final mail = mails.single;
     expect(mail.scheme, 'mailto');

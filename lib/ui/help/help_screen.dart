@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:kibuo/app_version.dart';
 import 'package:kibuo/domain/usage/usage_event.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/ui/help/help_figure.dart';
 import 'package:kibuo/ui/help/help_topics.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
@@ -229,6 +230,7 @@ class HelpAnswerScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final link = topic.link;
+    final figure = topic.figure;
     final paragraph = KibuoType.body.copyWith(fontSize: 15, height: 22 / 15);
     return Scaffold(
       appBar: AppBar(),
@@ -255,6 +257,11 @@ class HelpAnswerScreen extends StatelessWidget {
                   for (final (i, text) in topic.answer(l).indexed) ...[
                     if (i > 0) const SizedBox(height: 10),
                     Text(text, style: paragraph),
+                    if (figure != null && figure.after == i) ...[
+                      const SizedBox(height: 14),
+                      Center(child: HelpFigureView(figure: figure)),
+                      const SizedBox(height: 4),
+                    ],
                   ],
                   if (link != null) ...[
                     const SizedBox(height: 6),
