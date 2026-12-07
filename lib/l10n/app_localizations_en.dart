@@ -52,7 +52,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get longAmountsNote =>
-      'Entry, an operation’s details and confirmations always show the whole amount.';
+      'Entry, a transaction’s details and confirmations always show the whole amount.';
 
   @override
   String listPeriod(String first, String last) {
@@ -209,7 +209,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get budgetDeleteText => 'Operations don’t change.';
+  String get budgetDeleteText => 'Transactions don’t change.';
 
   @override
   String get budgetDeleteConfirm => 'Delete';
@@ -273,7 +273,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get budgetOps => 'This month’s operations';
+  String get budgetOps => 'This month’s transactions';
 
   @override
   String budgetNoOps(String category) {
@@ -281,7 +281,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get budgetSeeInList => 'See in Operations';
+  String get budgetSeeInList => 'See in Transactions';
 
   @override
   String get budgetEditAction => 'Edit';
@@ -452,7 +452,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Handy for a loan or instalments: it stops by itself.';
 
   @override
-  String get repeatEndDateHelp => 'No operation will be made after this date.';
+  String get repeatEndDateHelp =>
+      'No transaction will be made after this date.';
 
   @override
   String repeatNext(String dates) {
@@ -470,7 +471,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get repeatModeSaveHelp =>
-      'The operation is added by itself on its date.';
+      'The transaction is added by itself on its date.';
 
   @override
   String get repeatModeDraftHelp =>
@@ -1611,7 +1612,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get entryLater => 'Later';
 
   @override
-  String get entryDeleteOperation => 'Delete operation';
+  String get entryDeleteOperation => 'Delete transaction';
 
   @override
   String get entryDeleteExpenseTitle => 'Delete this expense?';
@@ -2269,14 +2270,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get draftNotice =>
-      'This operation is waiting for your go-ahead. Check the amount, it sometimes changes, then confirm to add it to the account.';
+      'This transaction is waiting for your go-ahead. Check the amount, it sometimes changes, then confirm to add it to the account.';
 
   @override
   String get ignoredNotice =>
       'You ignored it this time: it doesn’t count in the account. If it did happen, confirm it here.';
 
   @override
-  String get draftValidateAction => 'Confirm the operation';
+  String get draftValidateAction => 'Confirm the transaction';
 
   @override
   String get draftChangeAmount => 'Change the amount';
@@ -2323,7 +2324,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get displayOnTopHelp => 'Late and today’s, at the top.';
 
   @override
-  String get displayPlanned => 'Planned operations this month';
+  String get displayPlanned => 'Planned transactions this month';
 
   @override
   String get displayPlannedHelp => 'Dashed, marked “Planned”.';
@@ -2346,11 +2347,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get displayAutoLong =>
-      'The operation is made and counted, except for recurrences that ask for confirmation.';
+      'The transaction is made and counted, except for recurrences that ask for confirmation.';
 
   @override
   String get displayAskLong =>
-      'Each operation arrives as a draft and waits for your go-ahead.';
+      'Each transaction arrives as a draft and waits for your go-ahead.';
 
   @override
   String get displayAtDateLong => 'Each draft stays on its day.';
@@ -2368,7 +2369,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsRecurrencesFoot =>
-      'These choices are also in the operations list display. Each recurrence can ask for its own confirmation, in its card.';
+      'These choices are also in the transactions list display. Each recurrence can ask for its own confirmation, in its card.';
 
   @override
   String get displayAutoShort => 'Automatic';
@@ -2580,7 +2581,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersEntryGroup => 'Entries';
 
   @override
-  String get remindersEntry => 'Note my operations';
+  String get remindersEntry => 'Note my transactions';
 
   @override
   String remindersEntryHelp(String time) {
@@ -2607,7 +2608,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersTimeSave => 'Save';
 
   @override
-  String get reminderEntryTitle => 'Note my operations';
+  String get reminderEntryTitle => 'Note my transactions';
 
   @override
   String get reminderEntryBody => 'Nothing noted today. An expense, an income?';
@@ -2733,21 +2734,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'It doesn’t count yet. On its day, it arrives like the others: counted, or as a draft to confirm.';
 
   @override
-  String get plannedCancel => 'Cancel the planned operation';
+  String get plannedCancel => 'Cancel the planned transaction';
 
   @override
-  String get plannedCancelTitle => 'Cancel the planned operation?';
+  String get plannedCancelTitle => 'Cancel the planned transaction?';
 
   @override
   String get plannedCancelText =>
-      'It leaves the planned operations; nothing was counted yet.';
+      'It leaves the planned transactions; nothing was counted yet.';
 
   @override
-  String get plannedCancelAction => 'Cancel the operation';
+  String get plannedCancelAction => 'Cancel the transaction';
 
   @override
   String plannedCancelled(String name) {
-    return 'Planned operation cancelled: $name';
+    return 'Planned transaction cancelled: $name';
   }
 
   @override
@@ -3170,8 +3171,8 @@ class AppLocalizationsEn extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          'Its $count operations will be deleted too, and their accounts\' balances will be as before.',
-      one: 'Its operation will be deleted too, and its account\'s balance will be as before.',
+          'Its $count transactions will be deleted too, and their accounts\' balances will be as before.',
+      one: 'Its transaction will be deleted too, and its account\'s balance will be as before.',
       zero: 'Nothing moved on your accounts: only the line goes.',
     );
     return '$_temp0';
@@ -3747,7 +3748,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String projectTakeBackNote(String amount, String account) {
-    return 'No operation: the $amount is free again on $account.';
+    return 'No transaction: the $amount is free again on $account.';
   }
 
   @override
@@ -3980,7 +3981,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupEverything =>
-      'All your data is backed up: accounts, operations, projects, debts and settings.';
+      'All your data is backed up: accounts, transactions, projects, debts and settings.';
 
   @override
   String get backupSave => 'Back up';
@@ -4032,6 +4033,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get backupPasswordSheetBody =>
       'kibuo remembers it on this phone and encrypts all your backups with it, automatic and manual.';
+
+  @override
+  String get backupPasswordSheetOld => 'Backups already made keep the old one.';
 
   @override
   String get backupPasswordKeep => 'Remember the password';
@@ -4211,9 +4215,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp1 = intl.Intl.pluralLogic(
       ops,
       locale: localeName,
-      other: '$ops operations',
-      one: '1 operation',
-      zero: 'no operation',
+      other: '$ops transactions',
+      one: '1 transaction',
+      zero: 'no transaction',
     );
     return '$_temp0 · $_temp1';
   }
@@ -4273,7 +4277,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get restoreAccounts => 'Accounts';
 
   @override
-  String get restoreOperations => 'Operations';
+  String get restoreOperations => 'Transactions';
 
   @override
   String get restoreProjects => 'Projects';
@@ -4309,15 +4313,15 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp1 = intl.Intl.pluralLogic(
       ops,
       locale: localeName,
-      other: '$ops operations',
-      one: '1 operation',
-      zero: 'no operation',
+      other: '$ops transactions',
+      one: '1 transaction',
+      zero: 'no transaction',
     );
     return '$_temp0 · $_temp1';
   }
 
   @override
-  String get startRestoreHidden => '• accounts · • operations';
+  String get startRestoreHidden => '• accounts · • transactions';
 
   @override
   String get startRestoreNote =>
@@ -4877,8 +4881,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count operations',
-      one: '1 operation',
+      other: '$count transactions',
+      one: '1 transaction',
     );
     return '$share % of money out · $_temp0';
   }
@@ -4888,8 +4892,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count operations',
-      one: '1 operation',
+      other: '$count transactions',
+      one: '1 transaction',
     );
     return '$share % of money in · $_temp0';
   }
@@ -5322,11 +5326,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get enlSeeOperations => 'See the operations';
+  String get enlSeeOperations => 'See the transactions';
 
   @override
   String enlSeeCategory(String name) {
-    return 'See the $name operations';
+    return 'See the $name transactions';
   }
 
   @override
@@ -5583,9 +5587,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count operations',
-      one: '1 operation',
-      zero: 'No operations',
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: 'No transactions',
     );
     return '$_temp0';
   }
@@ -5645,9 +5649,9 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Export $count operations',
-      one: 'Export 1 operation',
-      zero: 'No operations to export',
+      other: 'Export $count transactions',
+      one: 'Export 1 transaction',
+      zero: 'No transactions to export',
     );
     return '$_temp0';
   }
@@ -5657,8 +5661,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count operations exported',
-      one: '1 operation exported',
+      other: '$count transactions exported',
+      one: '1 transaction exported',
     );
     return '$_temp0';
   }

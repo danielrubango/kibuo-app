@@ -16,7 +16,7 @@ const helpFingers = <String, Map<String, Offset>>{
     'debts.new': Offset(290, 306),
     'entryExpense.repeat': Offset(260, 530),
     'entryRepeat.save': Offset(290, 769),
-    'export.export': Offset(305, 769),
+    'export.export': Offset(312, 769),
     'plus.accounts': Offset(230, 151),
     'plus.backup': Offset(230, 555),
     'plus.budgets': Offset(230, 208),

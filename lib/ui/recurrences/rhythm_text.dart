@@ -2,9 +2,24 @@ import 'package:intl/intl.dart';
 import 'package:kibuo/domain/recurrences/schedule.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 
-/// « 1er » in French, « 1 » otherwise.
-String dayNumber(String lang, int day) =>
-    lang == 'fr' && day == 1 ? '1er' : '$day';
+/// The day of a month in a recurrence: « 1er », « 7 » in French; « 1st »,
+/// « 2nd », « 7th » in English (owner, 7 December 2026).
+String dayNumber(String lang, int day) => switch (lang) {
+  'fr' => day == 1 ? '1er' : '$day',
+  'en' => '$day${_englishOrdinal(day)}',
+  _ => '$day',
+};
+
+/// « st », « nd », « rd » or « th »: 11th, 12th and 13th, but 21st.
+String _englishOrdinal(int day) {
+  if (day % 100 >= 11 && day % 100 <= 13) return 'th';
+  return switch (day % 10) {
+    1 => 'st',
+    2 => 'nd',
+    3 => 'rd',
+    _ => 'th',
+  };
+}
 
 /// « a, b et c ».
 String joinAnd(AppLocalizations l, List<String> items) => items.length < 2

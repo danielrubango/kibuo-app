@@ -6313,6 +6313,12 @@ abstract class AppLocalizations {
   /// **'kibuo le retient sur ce téléphone et chiffre avec lui toutes vos sauvegardes, automatiques et manuelles.'**
   String get backupPasswordSheetBody;
 
+  /// Backup password sheet, when a password is already remembered and is being changed (owner, 7 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Les sauvegardes déjà faites gardent l’ancien.'**
+  String get backupPasswordSheetOld;
+
   /// Remembered backup password.
   ///
   /// In fr, this message translates to:

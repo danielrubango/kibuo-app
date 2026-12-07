@@ -31,6 +31,7 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 
 ## En cours ou non fusionné
 
+- `fix/textes-q2-q3` (7 décembre), partie de `main` : les réponses du propriétaire aux questions nées de l'aide (PRODUCT, « Aide et support, version 0.5 »). La feuille du mot de passe des sauvegardes dit, quand on le change, « Les sauvegardes déjà faites gardent l'ancien. » ; en anglais, « transaction » partout (34 textes) et « 7th » dans le résumé d'une récurrence ; captures de l'aide refaites. Vu sur l'émulateur en anglais (un budget, la feuille avec et sans mot de passe retenu, remise sans mot de passe après l'essai).
 - Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2 et le 4 décembre encore). Le 7 décembre, un `kibuo-essai` (n° 15) était de nouveau sur `Pixel_10_Kibuo`, laissé par une autre session, et tournait à côté du profil principal : mis en pause (`am stop-user 15`), pas supprimé ; s'il bloque encore après un redémarrage, il peut être réinitialisé.
 
 ## Prochaines étapes

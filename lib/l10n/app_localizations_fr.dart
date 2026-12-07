@@ -4075,6 +4075,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'kibuo le retient sur ce téléphone et chiffre avec lui toutes vos sauvegardes, automatiques et manuelles.';
 
   @override
+  String get backupPasswordSheetOld =>
+      'Les sauvegardes déjà faites gardent l’ancien.';
+
+  @override
   String get backupPasswordKeep => 'Retenir le mot de passe';
 
   @override
