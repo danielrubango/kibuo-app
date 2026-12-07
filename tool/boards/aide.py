@@ -364,23 +364,23 @@ if __name__ == '__main__':
     boards = [
         ('AidePage', shell('Aide et support', page()),
          'Aide et support · « Nous écrire » par e-mail seul, contact@kibuo.app (5 décembre) ; sans barre du bas, '
-         'comme À propos', 0, 844),
+         'comme À propos (validée le 7 décembre)', 0, 844),
         ('AideA', variant_a(), 'A · la réponse en page : la question en titre, le bouton vers le bon écran '
          '(retenue le 7 décembre, avec un lien à la place du bouton : voir A1 et A2)', 470, 844),
         ('AideB', variant_b(), 'B · la réponse en feuille, par-dessus la page (non retenue)', 940, 844),
         ('AideC', variant_c(h=900), 'C · la réponse dépliée sous sa question, sans quitter la page (non retenue)',
          1410, 900),
         ('AideToutes', shell('Toutes les questions', every_question(), h=1320),
-         'Toutes les questions · rangées par thème (liste proposée le 5 décembre)', 1880, 1320),
+         'Toutes les questions · rangées par thème (liste proposée le 5 décembre, validée le 7)', 1880, 1320),
     ]
     retained = [
         ('AideA1', lambda h: variant_a1(folder, h),
          'A1 · une réponse avec une animation : de vraies captures de kibuo l’une après l’autre, un rond vert où '
-         'toucher ; « Ouvrir les projets › » en lien (7 décembre)', 2350, 390, 1060),
+         'toucher ; « Ouvrir les projets › » en lien (retenue, validée le 7 décembre)', 2350, 390, 1060),
         ('AideA2', lambda h: variant_a2(folder, h),
-         'A2 · une réponse avec une capture : l’écran tel qu’on le verra, sans rond', 2820, 390, 980),
+         'A2 · une réponse avec une capture : l’écran tel qu’on le verra, sans rond (retenue, validée le 7 décembre)', 2820, 390, 980),
         ('AideA1-etapes', lambda h: steps_board(folder, 830, h),
-         'A1 · les trois images de l’animation, 2,5 s chacune, en boucle', 3290, 830, 600),
+         'A1 · les trois images de l’animation, 2,5 s chacune, en boucle (validée le 7 décembre)', 3290, 830, 600),
     ] if folder else []
     for name, html, _, _, _ in boards:
         write(project, name, html)
