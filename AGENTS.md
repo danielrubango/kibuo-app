@@ -64,6 +64,12 @@ flutter gen-l10n
 After adding text to `lib/l10n/app_fr.arb` (the source) and `app_en.arb` (every key translated).
 
 ```bash
+tool/help_images.sh
+```
+
+After changing a screen that the help shows (`tool/help_captures/`): it remakes the help's captures in French and English, light and Nuit, and where the finger goes (needs `cwebp`).
+
+```bash
 dart run build_runner build --delete-conflicting-outputs
 ```
 

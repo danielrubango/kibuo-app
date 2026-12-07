@@ -8,10 +8,12 @@ drawn from real captures of the app.
 
     python3 tool/boards/aide.py <canvas project folder> [<captures folder>]
 
-The captures folder holds the images Aide_1_plus.png… that the capture tool
-draws at 390 × 844 (tool/screens_out/):
+The captures folder holds the help's French captures (plus.png,
+projects.png…), drawn at 390 × 844 by the scenes of tool/help_captures/:
 
-    flutter test --update-goldens tool/capture_screens_test.dart --plain-name Aide
+    flutter test --update-goldens tool/help_captures/plus_test.dart
+
+then tool/screens_out/help/fr-clair as the folder.
 """
 import base64
 import json
@@ -213,9 +215,9 @@ CYCLE = 7.5
 #: in the capture's points (390 × 844), and what the step shows. The finger
 #: stays beside a label when its row or button leaves room, so it reads.
 STEPS = [
-    ('Aide_1_plus', (230, 265), 'Plus › Projets'),
-    ('Aide_2_projets', (308, 382), '« Mettre de côté » sur la carte'),
-    ('Aide_4_feuille', (290, 713), 'Le montant, puis « Mettre de côté »'),
+    ('plus', (230, 265), 'Plus › Projets'),
+    ('projects', (325, 382), '« Mettre de côté » sur la carte'),
+    ('project-sheet', (290, 713), 'Le montant, puis « Mettre de côté »'),
 ]
 ANSWER_A1 = [
     'Créez le projet dans Plus › Projets : son nom, son objectif et le compte qui garde l’argent. '
@@ -339,7 +341,7 @@ def variant_a2(folder, h):
     """A2: the answer with one capture, still: the screen as it will be
     seen, no finger."""
     return styled(shell('Aide · A2', answer_page(
-        QUESTION_A2, answer(ANSWER_A2, shot(folder, [('Aide_6_taux', None, '')]), 1, 'Ouvrir les devises')),
+        QUESTION_A2, answer(ANSWER_A2, shot(folder, [('rate-sheet', None, '')]), 1, 'Ouvrir les devises')),
         h=h))
 
 

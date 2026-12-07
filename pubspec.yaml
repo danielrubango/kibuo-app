@@ -49,6 +49,11 @@ flutter:
     - assets/fonts/OFL-PlusJakartaSans.txt
     - assets/fonts/OFL-SpaceGrotesk.txt
     - assets/icons/LICENSE-Phosphor.txt
+    # The help's captures (tool/help_images.sh).
+    - assets/help/fr-clair/
+    - assets/help/fr-nuit/
+    - assets/help/en-clair/
+    - assets/help/en-nuit/
 
   # Bundled so the app never fetches fonts from the internet (offline first).
   fonts:

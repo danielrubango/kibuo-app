@@ -4509,7 +4509,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpAMonthStart =>
-      'Ouvrez Plus › Réglages › Début du mois, choisissez le jour où votre mois commence, par exemple celui de la paie, puis touchez « Enregistrer ».\n\nUn mois porte le nom de celui où il se termine : avec le 25, novembre va du 25 octobre au 24 novembre. La liste des opérations, l’Accueil et les budgets suivent aussitôt ; aucune opération ne bouge.';
+      'Ouvrez Plus › Réglages › Début du mois, choisissez le jour où votre mois commence, par exemple celui de la paie, puis touchez « Enregistrer ».\n\nUn mois porte le nom de celui où il se termine : avec le 25, il va du 25 du mois précédent au 24. La liste des opérations, l’Accueil et les budgets suivent aussitôt ; aucune opération ne bouge.';
 
   @override
   String get helpADebt =>
