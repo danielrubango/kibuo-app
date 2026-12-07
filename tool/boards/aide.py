@@ -2,12 +2,23 @@
 of canvas AideSupport with « Nous écrire » by e-mail only, to
 contact@kibuo.app, then the three ways to open an answer (A a page, B a
 sheet, C unfolded under its question) and « Toutes les questions », sorted
-by theme.
+by theme. A retained (owner, 7 December 2026), with « Ouvrir les projets »
+as a link and, where it helps, a capture of kibuo or an animation: A1 and A2,
+drawn from real captures of the app.
 
-    python3 tool/boards/aide.py <canvas project folder>
+    python3 tool/boards/aide.py <canvas project folder> [<captures folder>]
+
+The captures folder holds the images Aide_1_plus.png… that the capture tool
+draws at 390 × 844 (tool/screens_out/):
+
+    flutter test --update-goldens tool/capture_screens_test.dart --plain-name Aide
 """
+import base64
+import json
 import os
+import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import C, DISPLAY, place, shell, svg, write  # noqa: E402
@@ -189,25 +200,204 @@ def every_question():
     return head('Toutes les questions') + groups
 
 
+# A retained, 7 December 2026: the answer as a page, « Ouvrir les projets ›»
+# as a link at its end, and, where it helps, a capture or an animation.
+
+#: A capture of kibuo, shown at 60 % in the answer (234 × 506).
+SCALE = 0.6
+SHOT_W, SHOT_H = round(390 * SCALE), round(844 * SCALE)
+#: Seconds for the three images of an animation, one after the other.
+CYCLE = 7.5
+
+#: The animation of « Mettre de côté »: each capture, where the finger goes
+#: in the capture's points (390 × 844), and what the step shows. The finger
+#: stays beside a label when its row or button leaves room, so it reads.
+STEPS = [
+    ('Aide_1_plus', (230, 265), 'Plus › Projets'),
+    ('Aide_2_projets', (308, 382), '« Mettre de côté » sur la carte'),
+    ('Aide_4_feuille', (290, 713), 'Le montant, puis « Mettre de côté »'),
+]
+ANSWER_A1 = [
+    'Créez le projet dans Plus › Projets : son nom, son objectif et le compte qui garde l’argent. '
+    'La date est facultative.',
+    'Puis touchez « Mettre de côté » sur sa carte. L’argent reste sur le compte, mais il est réservé au '
+    'projet : il ne compte plus dans Disponible.',
+    'Avec une date, kibuo vous propose un plan, une part par semaine, quinzaine ou mois, et vous le rappelle.',
+]
+QUESTION_A2 = FREQUENT[4]
+ANSWER_A2 = [
+    'Ouvrez Plus › Réglages › Devises, puis touchez la devise.',
+    'Tapez le nouveau taux, puis touchez « Enregistrer le taux ».',
+    'Les opérations déjà enregistrées gardent leur taux ; les suivantes prennent le nouveau.',
+]
+
+
+def rgba(color, alpha):
+    r, g, b = (int(color[i:i + 2], 16) for i in (1, 3, 5))
+    return f'rgba({r},{g},{b},{alpha})'
+
+
+CSS = (
+    f'.shot{{position:relative;width:{SHOT_W}px;height:{SHOT_H}px;flex:0 0 auto;border-radius:20px;'
+    f'overflow:hidden;border:1px solid {C["line"]};background:{C["background"]};'
+    f'box-shadow:0 6px 18px rgba(14,19,32,.10)}}'
+    '.shot img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}'
+    '.frame{position:absolute;inset:0}'
+    f'.moving .frame{{opacity:0;animation:show {CYCLE}s infinite both}}'
+    f'.dot{{position:absolute;width:22px;height:22px;box-sizing:border-box;border-radius:50%;'
+    f'background:{rgba(C["accent"], .16)};border:2px solid {C["accent"]}}}'
+    f'.ring{{position:absolute;width:36px;height:36px;box-sizing:border-box;border-radius:50%;'
+    f'border:2px solid {C["accent"]};animation:pulse 1.25s ease-out infinite}}'
+    '.steps{display:flex;gap:6px;justify-content:center}'
+    f'.steps i{{width:7px;height:7px;border-radius:50%;background:{C["lineStrong"]};'
+    f'animation:step {CYCLE}s infinite both}}'
+    '@keyframes show{0%{opacity:0}4%{opacity:1}33%{opacity:1}37%{opacity:0}100%{opacity:0}}'
+    f'@keyframes step{{0%{{background:{C["lineStrong"]}}}4%{{background:{C["accent"]}}}'
+    f'33%{{background:{C["accent"]}}}37%{{background:{C["lineStrong"]}}}100%{{background:{C["lineStrong"]}}}}}'
+    '@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}'
+)
+
+
+def styled(html):
+    """The board with the styles of captures and animations."""
+    return html.replace('<style>body{margin:0}</style>', '<style>body{margin:0}' + CSS + '</style>')
+
+
+def jpeg(png):
+    """The capture at twice its size in the answer, as JPEG, to keep the
+    boards light."""
+    out = os.path.join(tempfile.mkdtemp(), 'c.jpg')
+    subprocess.run(['sips', '-z', str(SHOT_H * 2), str(SHOT_W * 2), png, '--out', out + '.png'], check=True,
+                   capture_output=True)
+    subprocess.run(['sips', '-s', 'format', 'jpeg', '-s', 'formatOptions', '80', out + '.png', '--out', out],
+                   check=True, capture_output=True)
+    return 'data:image/jpeg;base64,' + base64.b64encode(open(out, 'rb').read()).decode()
+
+
+def finger(x, y):
+    """Where to touch: a green dot, and a ring that widens from it."""
+    cx, cy = x * SCALE, y * SCALE
+    return (f'<span class="ring" style="left: {cx - 18:.0f}px; top: {cy - 18:.0f}px"></span>'
+            f'<span class="dot" style="left: {cx - 11:.0f}px; top: {cy - 11:.0f}px"></span>')
+
+
+def delay(i, n):
+    """Image i of n shows in turn; the first already there when the page
+    opens."""
+    return f'animation-delay: {i * CYCLE / n - 0.4:.2f}s'
+
+
+def shot(folder, frames):
+    """One capture, still; or several, an animation that loops, each with
+    the finger where to touch and a dot per step under it."""
+    moving = len(frames) > 1
+    images = ''.join(
+        f'<span class="frame" style="{delay(i, len(frames)) if moving else ""}">'
+        f'<img src="{jpeg(os.path.join(folder, name + ".png"))}" alt="">{finger(*at) if at else ""}</span>'
+        for i, (name, at, _) in enumerate(frames))
+    steps = ('<span class="steps">' + ''.join(f'<i style="{delay(i, len(frames))}"></i>'
+                                              for i in range(len(frames))) + '</span>') if moving else ''
+    return (f'<span style="display: flex; flex-direction: column; align-items: center; gap: 10px; '
+            f'padding: 4px 0">'
+            f'<span class="shot{" moving" if moving else ""}">{images}</span>{steps}</span>')
+
+
+def fr(text):
+    """French spacing: no line break inside « », nor before : ; ?"""
+    for a, b in [('« ', '«\u00a0'), (' »', '\u00a0»'), (' :', '\u00a0:'), (' ;', '\u00a0;'), (' ?', '\u00a0?')]:
+        text = text.replace(a, b)
+    return text
+
+
+def answer(paragraphs, figure, after, link):
+    """The answer in its card, the figure after the paragraph it shows, and
+    the link to the right screen at its end."""
+    parts = ''
+    for i, text in enumerate(paragraphs):
+        parts += f'<span>{fr(text)}</span>' + (figure if i == after else '')
+    parts += (f'<b style="display: flex; align-items: center; min-height: 44px; margin: -4px 0 -10px; '
+              f'font-size: 15px; font-weight: 600; color: {C["accent"]}">{link} ›</b>')
+    return (f'<div style="background: {C["surface"]}; border-radius: 18px; padding: 16px; display: flex; '
+            f'flex-direction: column; gap: 10px; font-size: 15px; line-height: 22px">{parts}</div>')
+
+
+def answer_page(question_text, card):
+    return (head()
+            + f'<b style="font-family: {DISPLAY}; font-size: 22px; line-height: 28px; font-weight: 700; '
+              f'padding: 0 4px">{fr(question_text)}</b>'
+            + card + note(fr('Une autre question ? Écrivez-nous à contact@kibuo.app.')))
+
+
+def variant_a1(folder, h):
+    """A1: the answer with an animation, three captures one after the
+    other, the finger where to touch."""
+    return styled(shell('Aide · A1', answer_page(
+        QUESTION, answer(ANSWER_A1, shot(folder, STEPS), 1, 'Ouvrir les projets')), h=h))
+
+
+def variant_a2(folder, h):
+    """A2: the answer with one capture, still: the screen as it will be
+    seen, no finger."""
+    return styled(shell('Aide · A2', answer_page(
+        QUESTION_A2, answer(ANSWER_A2, shot(folder, [('Aide_6_taux', None, '')]), 1, 'Ouvrir les devises')),
+        h=h))
+
+
+def steps_board(folder, w, h):
+    """The three images of A1's animation side by side, with their step."""
+    columns = ''.join(
+        f'<div style="display: flex; flex-direction: column; align-items: center; gap: 12px; width: {SHOT_W}px">'
+        f'{shot(folder, [(name, at, text)])}'
+        f'<span style="font-size: 13px; line-height: 18px; color: {INK2}; text-align: center">'
+        f'<b style="color: {INK}">{i + 1}</b> · {text}</span></div>'
+        for i, (name, at, text) in enumerate(STEPS))
+    return styled(shell('Aide · A1, les étapes',
+                        f'<div style="display: flex; gap: 28px; justify-content: center; padding-top: 8px">'
+                        f'{columns}</div>', w=w, h=h))
+
+
 if __name__ == '__main__':
     project = sys.argv[1]
+    folder = sys.argv[2] if len(sys.argv) > 2 else None
     # Heights measured with render.sh: C and the whole list are taller than
     # a phone screen, drawn whole rather than cut.
     boards = [
         ('AidePage', shell('Aide et support', page()),
          'Aide et support · « Nous écrire » par e-mail seul, contact@kibuo.app (5 décembre) ; sans barre du bas, '
          'comme À propos', 0, 844),
-        ('AideA', variant_a(), 'A · la réponse en page : la question en titre, le bouton vers le bon écran', 470, 844),
-        ('AideB', variant_b(), 'B · la réponse en feuille, par-dessus la page', 940, 844),
-        ('AideC', variant_c(h=900), 'C · la réponse dépliée sous sa question, sans quitter la page', 1410, 900),
+        ('AideA', variant_a(), 'A · la réponse en page : la question en titre, le bouton vers le bon écran '
+         '(retenue le 7 décembre, avec un lien à la place du bouton : voir A1 et A2)', 470, 844),
+        ('AideB', variant_b(), 'B · la réponse en feuille, par-dessus la page (non retenue)', 940, 844),
+        ('AideC', variant_c(h=900), 'C · la réponse dépliée sous sa question, sans quitter la page (non retenue)',
+         1410, 900),
         ('AideToutes', shell('Toutes les questions', every_question(), h=1320),
          'Toutes les questions · rangées par thème (liste proposée le 5 décembre)', 1880, 1320),
     ]
+    retained = [
+        ('AideA1', lambda h: variant_a1(folder, h),
+         'A1 · une réponse avec une animation : de vraies captures de kibuo l’une après l’autre, un rond vert où '
+         'toucher ; « Ouvrir les projets › » en lien (7 décembre)', 2350, 390, 1060),
+        ('AideA2', lambda h: variant_a2(folder, h),
+         'A2 · une réponse avec une capture : l’écran tel qu’on le verra, sans rond', 2820, 390, 980),
+        ('AideA1-etapes', lambda h: steps_board(folder, 830, h),
+         'A1 · les trois images de l’animation, 2,5 s chacune, en boucle', 3290, 830, 600),
+    ] if folder else []
     for name, html, _, _, _ in boards:
         write(project, name, html)
+    for name, draw, _, _, _, h in retained:
+        write(project, name, draw(h))
     if os.path.exists(os.path.join(project, 'canvas.json')):
         place(project, [(n, t, x) for n, _, t, x, _ in boards], y=25400,
-              note=('titreAide', 'Aide et support · la page, puis une réponse : A page, B feuille, C dépliée'))
+              note=('titreAide', 'Aide et support · la page, puis une réponse : A page, B feuille, C dépliée · '
+                                 'A retenue, avec un lien, une capture ou une animation (A1, A2)'))
         for name, _, title, x, h in boards:
             if h != 844:
                 place(project, [(name, title, x)], y=25400, h=h)
+        for name, _, title, x, w, h in retained:
+            place(project, [(name, title, x)], y=25400, w=w, h=h)
+        # The title spans the whole row, A1 and its steps included.
+        if retained:
+            canvas_path = os.path.join(project, 'canvas.json')
+            canvas = json.load(open(canvas_path))
+            canvas['notes']['titreAide']['maxW'] = max(x + w for _, _, _, x, w, _ in retained)
+            json.dump(canvas, open(canvas_path, 'w'), ensure_ascii=False, indent=1)
