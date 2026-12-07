@@ -31,6 +31,7 @@ Validés sur le canvas, absents de l'app : Aide et support (0.5), Noter kibuo (a
 
 ## En cours ou non fusionné
 
+- `design/aide-support` (5 au 7 décembre) : Aide et support dessinée sur le canvas (`tool/boards/aide.py`) et validée le 7 décembre : la page avec l'e-mail seul (`AidePage`), « Toutes les questions » (`AideToutes`), la réponse en page avec un lien vers le bon écran et, au besoin, une animation (`AideA1`) ou une capture (`AideA2`), faites avec l'outil de captures (essais « Aide »). Planches copiées dans `docs/design/boards/` ; décisions Q1 à Q7 du 7 décembre dans PRODUCT (« Aide et support, version 0.5 »). Le code suit sur `feat/aide-support`, partie de cette branche, en deux livraisons : les pages, les réponses et leur lien, « Nous écrire » et la mesure ; puis les captures et les animations. Non fusionnée : les deux branches se fusionnent ensemble après le « je valide, fusionne » du propriétaire.
 - Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2 et le 4 décembre encore) ; s'il bloque encore après un redémarrage, il peut être réinitialisé.
 
 ## Prochaines étapes

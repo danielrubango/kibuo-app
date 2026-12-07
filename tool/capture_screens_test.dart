@@ -991,6 +991,96 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await snap(tester, 'lancement_4');
   });
+
+  // Aide et support (canvas AideA1, AideA2): « Mettre de côté » for a
+  // project, step by step, then the rate of a currency. Images Aide_*.png,
+  // drawn on the canvas by tool/boards/aide.py.
+  testWidgets('Aide: Projets, puis Mettre de côté', (tester) async {
+    for (final name in [
+      'plugins.it_nomads.com/flutter_secure_storage',
+      'kibuo/privacy',
+      'kibuo/folder',
+      'kibuo/backup-file',
+      'kibuo/auto-backup',
+      'dexterous.com/flutter/local_notifications',
+    ]) {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        MethodChannel(name),
+        (call) async => call.method == 'readAll' ? <String, String>{} : null,
+      );
+    }
+    final db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'aide');
+    addTearDown(db.close);
+    final data = EntryData(
+      accounts: AccountRepository(db),
+      categories: CategoryRepository(db),
+      currencies: CurrencyRepository(db),
+      transactions: TransactionRepository(db),
+      attachments: AttachmentRepository.withFiles(db, MemoryFiles()),
+      debts: DebtRepository(db),
+      projects: ProjectRepository(db),
+    );
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    await tester.runAsync(() async {
+      await data.currencies.ensurePrimaryCurrency('CD');
+      final mpesa = await data.accounts.create(
+        name: 'M-Pesa',
+        type: AccountType.mobile,
+        opening: const Money(84000000, 'CDF'),
+        openingDate: DateTime.utc(2026, 11, 1),
+      );
+      final trip = await data.projects!.create(
+        name: 'Voyage',
+        icon: 'airplane',
+        accountId: mpesa,
+        goal: 50000000,
+        startedOn: DateTime(2026, 11, 1),
+      );
+      await data.projects!.putAside(trip, amount: 15000000, date: today);
+    });
+    // A looping tip or caret: wait rather than settle.
+    Future<void> wait([int n = 10]) async {
+      for (var i = 0; i < n; i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 30)),
+        );
+        await tester.pump(const Duration(milliseconds: 200));
+      }
+    }
+
+    await show(tester, KibuoData(database: db, child: const AppShell()));
+    await wait(20);
+    await tester.tap(find.text('Plus').last);
+    await wait();
+    await snap(tester, 'Aide_1_plus', settle: false);
+    await tester.tap(find.text('Projets').last);
+    await wait();
+    await snap(tester, 'Aide_2_projets', settle: false);
+    await tester.tap(find.text('Voyage').last);
+    await wait();
+    await snap(tester, 'Aide_3_voyage', settle: false);
+    await tester.tap(find.text('Mettre de côté').last);
+    await wait();
+    await snap(tester, 'Aide_4_feuille', settle: false);
+  });
+
+  testWidgets('Aide: le taux', (tester) async {
+    final db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'p');
+    addTearDown(db.close);
+    var now = DateTime.utc(2026, 11, 3, 9);
+    final repo = CurrencyRepository(db, now: () => now);
+    await repo.ensurePrimaryCurrency('CD');
+    await repo.addCurrency('USD');
+    await repo.setRate('USD', 'CDF', RateValue.parse('2800'));
+    now = DateTime.utc(2026, 12, 5, 9);
+    await show(tester, CurrenciesScreen(repository: repo));
+    await snap(tester, 'Aide_5_devises');
+    await tester.tap(find.textContaining('USD').first);
+    await tester.pumpAndSettle();
+    await type(tester, '2850');
+    await snap(tester, 'Aide_6_taux', settle: false);
+  });
 }
 
 /// Prints every text drawn shorter than it is: cut by « … », or by the edge.
