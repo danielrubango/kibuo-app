@@ -6769,6 +6769,354 @@ abstract class AppLocalizations {
   /// **'À propos de kibuo'**
   String get plusAbout;
 
+  /// Plus: the line of Aide et support.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide et support'**
+  String get plusHelp;
+
+  /// Aide et support.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aide et support'**
+  String get helpTitle;
+
+  /// Aide et support: the title above the five frequent questions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Questions fréquentes'**
+  String get helpFrequent;
+
+  /// Aide et support: the link to every question, and that page's title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les questions'**
+  String get helpAll;
+
+  /// Aide et support: the title above the e-mail line.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous écrire'**
+  String get helpWrite;
+
+  /// Aide et support: the e-mail line.
+  ///
+  /// In fr, this message translates to:
+  /// **'E-mail'**
+  String get helpMail;
+
+  /// Aide et support: under the e-mail line.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre message part depuis votre téléphone. kibuo n’envoie aucune de vos données ; joignez une capture si elle aide.'**
+  String get helpFootnote;
+
+  /// Aide et support: under an answer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une autre question ? Écrivez-nous à {email}.'**
+  String helpOther(String email);
+
+  /// Aide et support: no e-mail app.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune appli d’e-mail sur ce téléphone. Écrivez-nous à {email}.'**
+  String helpNoMailApp(String email);
+
+  /// Toutes les questions: a theme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour commencer'**
+  String get helpThemeStart;
+
+  /// Toutes les questions: a theme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comptes et taux'**
+  String get helpThemeAccounts;
+
+  /// Toutes les questions: a theme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Opérations et budgets'**
+  String get helpThemeOperations;
+
+  /// Toutes les questions: a theme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dettes et projets'**
+  String get helpThemeDebts;
+
+  /// Toutes les questions: a theme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sauvegarde'**
+  String get helpThemeBackup;
+
+  /// Toutes les questions: a theme.
+  ///
+  /// In fr, this message translates to:
+  /// **'Code et sécurité'**
+  String get helpThemeSecurity;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que veut dire « Disponible » ?'**
+  String get helpQAvailable;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faut-il internet pour utiliser kibuo ?'**
+  String get helpQOffline;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes données sont-elles envoyées quelque part ?'**
+  String get helpQPrivacy;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon solde n’est pas juste : comment le corriger ?'**
+  String get helpQFixBalance;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment changer un taux de change ?'**
+  String get helpQRate;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment répéter une opération chaque mois ?'**
+  String get helpQRepeat;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qu’est-ce qu’un brouillon ?'**
+  String get helpQDraft;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment marche un budget ?'**
+  String get helpQBudget;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment changer le début du mois ?'**
+  String get helpQMonthStart;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment noter une dette, ou l’argent qu’on me doit ?'**
+  String get helpQDebt;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment mettre de l’argent de côté pour un projet ?'**
+  String get helpQProject;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment changer de téléphone sans rien perdre ?'**
+  String get helpQNewPhone;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai changé le mot de passe des sauvegardes : et les anciennes ?'**
+  String get helpQBackupPassword;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que se passe-t-il si je désinstalle kibuo ?'**
+  String get helpQUninstall;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment exporter mes opérations vers un tableur ?'**
+  String get helpQExport;
+
+  /// Aide et support: a question.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai oublié mon code : que faire ?'**
+  String get helpQForgotPin;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponible, en haut de l’Accueil, c’est ce que vous pouvez dépenser librement : l’argent de tous vos comptes, moins ce que vous avez mis de côté pour vos projets.\n\nIl est en devise principale ; un compte dans une devise sans taux n’y entre pas. Vos dettes n’en sont pas retirées. Touchez-le pour voir vos comptes.'**
+  String get helpAAvailable;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non. kibuo marche entièrement sans internet : vos comptes, vos opérations et vos rappels restent sur ce téléphone. Les taux de change ne se téléchargent pas : vous les tapez dans Plus › Réglages › Devises.\n\nInternet ne sert que si vous le choisissez : envoyer une sauvegarde ou un export, nous écrire, ou aider à améliorer kibuo.'**
+  String get helpAOffline;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos données restent sur ce téléphone, dans une base chiffrée : kibuo n’envoie rien sans votre accord.\n\nSi vous avez accepté « Aider à améliorer kibuo », il envoie les écrans ouverts, les actions faites et les erreurs, avec un numéro tiré au sort : jamais vos montants, vos noms ni vos notes. Vous pouvez arrêter dans Plus › Réglages › Confidentialité.\n\nAvec un code de récupération, Android peut aussi copier kibuo dans la sauvegarde Google du téléphone, chiffré : seul ce code l’ouvre.'**
+  String get helpAPrivacy;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez Plus › Comptes et touchez le compte. Dans « Solde actuel », tapez ce qu’il contient vraiment, puis touchez « Enregistrer » et « Ajouter la régularisation ».\n\nLa différence devient une dépense ou un revenu dans la catégorie « Régularisation », que vous pourrez modifier comme toute opération.\n\nSi l’écart vient d’une opération mal notée, corrigez-la plutôt : touchez-la dans Opérations, puis « Modifier ».'**
+  String get helpAFixBalance;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez Plus › Réglages › Devises, puis touchez la devise.\n\nTapez le nouveau taux, puis touchez « Enregistrer le taux ».\n\nLes opérations déjà enregistrées gardent leur taux ; les suivantes prennent le nouveau.'**
+  String get helpARate;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'En notant l’opération, touchez « Répéter » : « Mois » est déjà choisi. Touchez « Enregistrer », puis enregistrez l’opération. kibuo l’ajoutera ensuite chaque mois, à la même date.\n\nDéjà notée ce mois-ci ? Faites de même dans Plus › Récurrences › « Nouvelle récurrence », avec la « Première fois » le mois prochain.\n\nSi le montant varie, choisissez « Préparer un brouillon » sous « À chaque échéance » : il attendra votre accord.'**
+  String get helpARepeat;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un brouillon est une opération préparée par une récurrence, qui attend votre accord : une facture dont le montant varie, par exemple. Tant qu’il n’est pas validé, il ne compte ni dans vos soldes ni dans les totaux.\n\nVous le trouvez dans Opérations et dans « À traiter », sur l’Accueil. Vérifiez le montant, puis touchez « Valider ». « Ignorer » le laisse de côté, sans le compter.'**
+  String get helpADraft;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un budget fixe ce que vous voulez dépenser chaque mois dans une catégorie, sous-catégories comprises. Créez-le dans Plus › Budgets › « Ajouter un budget » : la catégorie, puis le montant par mois.\n\nChaque dépense de cette catégorie s’y ajoute, et kibuo vous prévient à 80 % puis à 100 %. Chaque mois repart de zéro : le reste ne se reporte pas.'**
+  String get helpABudget;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez Plus › Réglages › Début du mois, choisissez le jour où votre mois commence, par exemple celui de la paie, puis touchez « Enregistrer ».\n\nUn mois porte le nom de celui où il se termine : avec le 25, novembre va du 25 octobre au 24 novembre. La liste des opérations, l’Accueil et les budgets suivent aussitôt ; aucune opération ne bouge.'**
+  String get helpAMonthStart;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez Plus › Dettes et créances, choisissez « Je dois » ou « On me doit », puis touchez « Nouvelle dette » ou « Nouvelle créance ».\n\nNotez le nom, le montant et, si vous voulez, une échéance. Le solde du compte choisi est mis à jour ; pour une dette ancienne, éteignez l’interrupteur du compte.\n\nÀ chaque paiement, touchez la ligne, puis « Rembourser » ou « Encaisser ».'**
+  String get helpADebt;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez le projet dans Plus › Projets : son nom, son objectif et le compte qui garde l’argent. La date est facultative.\n\nPuis touchez « Mettre de côté » sur sa carte. L’argent reste sur le compte, mais il est réservé au projet : il ne compte plus dans Disponible.\n\nAvec une date, kibuo vous propose un plan, une part par semaine, quinzaine ou mois, et vous le rappelle.'**
+  String get helpAProject;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur l’ancien téléphone, ouvrez Plus › Sauvegarde et export, touchez « Sauvegarder maintenant », puis « Sauvegarder ». Touchez ensuite « Envoyer une copie » pour l’envoyer au nouveau (WhatsApp, Drive, e-mail…).\n\nSur le nouveau, installez kibuo, touchez « J’ai une sauvegarde » au premier écran, choisissez le fichier et, s’il en a un, tapez son mot de passe.\n\nVotre code et l’empreinte ne suivent pas : kibuo vous proposera un nouveau code.'**
+  String get helpANewPhone;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les sauvegardes déjà faites gardent l’ancien mot de passe : le nouveau ne les ouvre pas. Seules les suivantes prennent le nouveau.\n\nGardez donc l’ancien. Pour restaurer une ancienne sauvegarde, choisissez-la dans Plus › Sauvegarde et export › « Choisir un fichier » : kibuo demande son mot de passe, tapez l’ancien. kibuo ne peut pas retrouver un mot de passe oublié.'**
+  String get helpABackupPassword;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Android efface kibuo et tout ce qu’il garde sur ce téléphone. Vos sauvegardes, elles, restent dans le dossier où vous les avez rangées.\n\nFaites-en donc une juste avant. Après avoir réinstallé kibuo, touchez « J’ai une sauvegarde » au premier écran pour retrouver vos données.\n\nAvec un code de récupération, Android peut aussi en garder une copie, qui s’ouvre avec ce code.'**
+  String get helpAUninstall;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez Plus › Sauvegarde et export, puis touchez « Exporter en CSV », en bas de l’écran. Choisissez la période et les comptes : le bouton « Exporter » dit combien d’opérations partent.\n\nLe menu de partage du téléphone s’ouvre : envoyez le fichier où vous voulez, puis ouvrez-le dans Excel ou Google Sheets. Il n’est pas chiffré, et ne se restaure pas.'**
+  String get helpAExport;
+
+  /// Aide et support: its answer; an empty line between paragraphs.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur l’écran « Entrez votre code », touchez « Code oublié ? ». « Utiliser l’empreinte » ouvre kibuo si elle est activée ; « Utiliser le code de récupération » l’ouvre aussi, puis vous propose un nouveau code.\n\nAprès l’empreinte, choisissez un nouveau code dans Plus › Réglages › Verrouillage.\n\nSans l’un ni l’autre, il reste « Effacer et repartir de zéro », puis restaurer une sauvegarde. Créez donc un code de récupération à l’avance.'**
+  String get helpAForgotPin;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les comptes'**
+  String get helpLinkAccounts;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les devises'**
+  String get helpLinkCurrencies;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les récurrences'**
+  String get helpLinkRecurrences;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les budgets'**
+  String get helpLinkBudgets;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Régler le début du mois'**
+  String get helpLinkMonthStart;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les dettes et créances'**
+  String get helpLinkDebts;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les projets'**
+  String get helpLinkProjects;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la sauvegarde'**
+  String get helpLinkBackup;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exporter en CSV'**
+  String get helpLinkExport;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le code de récupération'**
+  String get helpLinkRecovery;
+
+  /// Aide et support: the link at the end of an answer, before ›.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la confidentialité'**
+  String get helpLinkPrivacy;
+
   /// À propos.
   ///
   /// In fr, this message translates to:
@@ -6814,20 +7162,8 @@ abstract class AppLocalizations {
   /// À propos.
   ///
   /// In fr, this message translates to:
-  /// **'Nous écrire'**
-  String get aboutWrite;
-
-  /// À propos.
-  ///
-  /// In fr, this message translates to:
   /// **'Fait avec soin'**
   String get aboutMadeWithCare;
-
-  /// À propos.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucune appli d’e-mail sur ce téléphone. Écrivez-nous à {email}.'**
-  String aboutNoMailApp(String email);
 
   /// Privacy policy (À propos).
   ///

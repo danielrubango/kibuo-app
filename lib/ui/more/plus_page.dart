@@ -24,12 +24,14 @@ enum PlusEntry {
   categories,
   settings,
   backup,
+  help,
   about,
 }
 
 /// The Plus tab (canvas Plus, PlusAncienne): « Mes espaces », then
-/// Réglages and « Sauvegarde et export », then « À propos de kibuo » (Aide
-/// and Noter come later: PRODUCT, 25 November 2026), then the version.
+/// Réglages and « Sauvegarde et export », then « Aide et support » and
+/// « À propos de kibuo » (Noter comes after the publication: PRODUCT,
+/// 25 November 2026), then the version.
 class PlusPage extends StatefulWidget {
   const PlusPage({
     super.key,
@@ -203,6 +205,11 @@ class _PlusPageState extends State<PlusPage> {
         const SizedBox(height: 14),
         PlusCard(
           children: [
+            PlusRow(
+              icon: KibuoIcons.question,
+              label: l.plusHelp,
+              onTap: () => _open(PlusEntry.help),
+            ),
             PlusRow(
               icon: KibuoIcons.info,
               label: l.plusAbout,

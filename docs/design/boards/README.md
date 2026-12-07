@@ -132,11 +132,11 @@ Les captures PNG de la page « Revue de fidélité » (écran construit à côt�
 |---|---|---|---|
 | [APropos](APropos.dc.html) | À propos : logo, version, confidentialité, licences | retenue | more/about_screen.dart |
 | [AideSupport](AideSupport.dc.html) | Aide et support : questions fréquentes, WhatsApp et e-mail | remplacée le 7 décembre 2026 par `AidePage` (l'e-mail seul) ; sa ligne WhatsApp attend un numéro ([backlog/aide.md](../../backlog/aide.md)) | — |
-| [AidePage](AidePage.dc.html) | Aide et support : cinq questions fréquentes, « Toutes les questions », « Nous écrire » par e-mail seul, sans barre du bas | validée le 7 décembre 2026 | pas encore construit |
-| [AideToutes](AideToutes.dc.html) | Toutes les questions, rangées par thème | validée le 7 décembre 2026 | pas encore construit |
-| [AideA1](AideA1.dc.html) | Une réponse en page avec une animation : trois captures l'une après l'autre, un rond vert où toucher, un point par étape, puis le lien vers le bon écran | validée le 7 décembre 2026 | pas encore construit |
-| [AideA1-etapes](AideA1-etapes.dc.html) | Les trois images de l'animation d'`AideA1`, côte à côte | validée le 7 décembre 2026 | pas encore construit |
-| [AideA2](AideA2.dc.html) | Une réponse en page avec une capture fixe, sans rond | validée le 7 décembre 2026 | pas encore construit |
+| [AidePage](AidePage.dc.html) | Aide et support : cinq questions fréquentes, « Toutes les questions », « Nous écrire » par e-mail seul, sans barre du bas | validée le 7 décembre 2026 | help/help_screen.dart |
+| [AideToutes](AideToutes.dc.html) | Toutes les questions, rangées par thème | validée le 7 décembre 2026 | help/help_screen.dart |
+| [AideA1](AideA1.dc.html) | Une réponse en page avec une animation : trois captures l'une après l'autre, un rond vert où toucher, un point par étape, puis le lien vers le bon écran | validée le 7 décembre 2026 | help/help_screen.dart (sans l'animation : livraison 2) |
+| [AideA1-etapes](AideA1-etapes.dc.html) | Les trois images de l'animation d'`AideA1`, côte à côte | validée le 7 décembre 2026 | pas encore construit (livraison 2) |
+| [AideA2](AideA2.dc.html) | Une réponse en page avec une capture fixe, sans rond | validée le 7 décembre 2026 | help/help_screen.dart (sans la capture : livraison 2) |
 | [CacheRecentes](CacheRecentes.dc.html) | Kibuo masqué dans les applications récentes | retenue | settings/security_screens.dart |
 | [CatModif](CatModif.dc.html) | Modifier la catégorie (validé) | validée (date à vérifier) | categories/category_form_screen.dart |
 | [CatNouvelle](CatNouvelle.dc.html) | Nouvelle sous-catégorie (validé) | validée (date à vérifier) | categories/category_form_screen.dart |

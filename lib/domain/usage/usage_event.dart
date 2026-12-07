@@ -22,6 +22,7 @@ enum UsagePlace {
   categories,
   settings,
   backup,
+  help,
   about,
 }
 
@@ -70,6 +71,11 @@ class UsageEvent {
   factory UsageEvent.language(String code) =>
       UsageEvent._('language_changed', {'language': code});
 
+  /// An answer of Aide et support opened, by its number alone (PRODUCT,
+  /// 7 December 2026).
+  factory UsageEvent.helpAnswer(int number) =>
+      UsageEvent._('help_answer_opened', {'answer': number});
+
   /// The appearance changed in Réglages (PRODUCT: Thème sombre).
   factory UsageEvent.appearance(Appearance choice) =>
       UsageEvent._('appearance_changed', {'appearance': choice.name});
@@ -93,6 +99,7 @@ class UsageEvent {
     UsageEvent.language('fr'),
     UsageEvent.language('en'),
     for (final a in Appearance.values) UsageEvent.appearance(a),
+    UsageEvent.helpAnswer(1),
   ];
 }
 
@@ -106,6 +113,7 @@ final _allowed = <String, bool Function(Object)>{
   'outcome': (v) => v == 'done' || v == 'failed',
   'language': (v) => v is String && RegExp(r'^[a-z]{2}$').hasMatch(v),
   'appearance': (v) => Appearance.values.any((a) => a.name == v),
+  'answer': (v) => v is int && v >= 1 && v <= 99,
 };
 
 final _eventName = RegExp(r'^[a-z_]{3,32}$');
