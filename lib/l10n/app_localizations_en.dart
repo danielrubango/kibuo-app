@@ -4330,6 +4330,202 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plusAbout => 'About kibuo';
 
   @override
+  String get plusHelp => 'Help and support';
+
+  @override
+  String get helpTitle => 'Help and support';
+
+  @override
+  String get helpFrequent => 'Common questions';
+
+  @override
+  String get helpAll => 'All questions';
+
+  @override
+  String get helpWrite => 'Write to us';
+
+  @override
+  String get helpMail => 'E-mail';
+
+  @override
+  String get helpFootnote =>
+      'Your message leaves from your phone. kibuo sends none of your data; attach a screenshot if it helps.';
+
+  @override
+  String helpOther(String email) {
+    return 'Another question? Write to us at $email.';
+  }
+
+  @override
+  String helpNoMailApp(String email) {
+    return 'No e-mail app on this phone. Write to us at $email.';
+  }
+
+  @override
+  String get helpThemeStart => 'Getting started';
+
+  @override
+  String get helpThemeAccounts => 'Accounts and rates';
+
+  @override
+  String get helpThemeOperations => 'Transactions and budgets';
+
+  @override
+  String get helpThemeDebts => 'Debts and projects';
+
+  @override
+  String get helpThemeBackup => 'Backup';
+
+  @override
+  String get helpThemeSecurity => 'Code and security';
+
+  @override
+  String get helpQAvailable => 'What does “Available” mean?';
+
+  @override
+  String get helpQOffline => 'Do I need the internet to use kibuo?';
+
+  @override
+  String get helpQPrivacy => 'Is my data sent anywhere?';
+
+  @override
+  String get helpQFixBalance => 'My balance is wrong: how do I fix it?';
+
+  @override
+  String get helpQRate => 'How do I change an exchange rate?';
+
+  @override
+  String get helpQRepeat => 'How do I repeat a transaction every month?';
+
+  @override
+  String get helpQDraft => 'What is a draft?';
+
+  @override
+  String get helpQBudget => 'How does a budget work?';
+
+  @override
+  String get helpQMonthStart => 'How do I change the start of my month?';
+
+  @override
+  String get helpQDebt => 'How do I record a debt, or money someone owes me?';
+
+  @override
+  String get helpQProject => 'How do I set money aside for a project?';
+
+  @override
+  String get helpQNewPhone => 'How do I switch phones without losing anything?';
+
+  @override
+  String get helpQBackupPassword =>
+      'I changed the backup password: what about my old backups?';
+
+  @override
+  String get helpQUninstall => 'What happens if I uninstall kibuo?';
+
+  @override
+  String get helpQExport => 'How do I export my transactions to a spreadsheet?';
+
+  @override
+  String get helpQForgotPin => 'I forgot my code: what can I do?';
+
+  @override
+  String get helpAAvailable =>
+      'Available, at the top of Home, is what you can spend freely: the money in all your accounts, minus what you’ve put aside for your projects.\n\nIt’s in your main currency; an account in a currency without a rate is left out. Your debts aren’t taken off. Tap it to see your accounts.';
+
+  @override
+  String get helpAOffline =>
+      'No. kibuo works fully offline: your accounts, transactions and reminders stay on this phone. Exchange rates aren’t downloaded: you type them in More › Settings › Currencies.\n\nThe internet is only used when you choose to: sending a backup or an export, writing to us, or helping improve kibuo.';
+
+  @override
+  String get helpAPrivacy =>
+      'Your data stays on this phone, in an encrypted database: kibuo sends nothing without your consent.\n\nIf you agreed to “Help improve kibuo”, it sends the screens opened, the actions taken and the errors, with a random number: never your amounts, names or notes. You can stop this in More › Settings › Privacy.\n\nWith a recovery code, Android may also copy kibuo into the phone’s Google backup, encrypted: only that code opens it.';
+
+  @override
+  String get helpAFixBalance =>
+      'Open More › Accounts and tap the account. In “Current balance”, type what it really holds, then tap “Save” and “Add the adjustment”.\n\nThe difference becomes an expense or an income in the “Adjustment” category, which you can edit like any transaction.\n\nIf the gap comes from a transaction recorded wrongly, fix that one instead: tap it in Transactions, then “Edit”.';
+
+  @override
+  String get helpARate =>
+      'Open More › Settings › Currencies, then tap the currency.\n\nType the new rate, then tap “Save the rate”.\n\nTransactions already recorded keep their rate; new ones take the new one.';
+
+  @override
+  String get helpARepeat =>
+      'While recording it, tap “Repeat”: “Month” is already chosen. Tap “Save”, then save the transaction. kibuo will then add it every month, on the same date.\n\nAlready recorded this month? Do the same in More › Recurrences › “New recurrence”, with the “First time” next month.\n\nIf the amount varies, pick “Prepare a draft” under “Each time”: it will wait for your go-ahead.';
+
+  @override
+  String get helpADraft =>
+      'A draft is a transaction prepared by a recurrence that waits for your go-ahead: a bill whose amount varies, for example. Until you confirm it, it counts neither in your balances nor in the totals.\n\nYou’ll find it in Transactions and in “To do” on Home. Check the amount, then tap “Confirm”. “Ignore” sets it aside without counting it.';
+
+  @override
+  String get helpABudget =>
+      'A budget sets what you want to spend each month in a category, subcategories included. Create it in More › Budgets › “Add a budget”: the category, then the amount per month.\n\nEvery expense in that category counts toward it, and kibuo lets you know at 80% and then at 100%. Each month starts again from zero: what’s left doesn’t carry over.';
+
+  @override
+  String get helpAMonthStart =>
+      'Open More › Settings › Start of the month, pick the day your month starts, payday for example, then tap “Save”.\n\nEach month is named after the one it ends in: starting on the 25th, November runs from October 25 to November 24. Transactions, Home and budgets follow at once; no transaction moves.';
+
+  @override
+  String get helpADebt =>
+      'Open More › Debts and money owed, pick “I owe” or “Owed to me”, then tap “New debt” or “New money owed”.\n\nEnter the name, the amount and, if you like, a due date. The chosen account’s balance is updated; for an old debt, turn off the account switch.\n\nEach time money changes hands, tap the line, then “Pay back” or “Collect”.';
+
+  @override
+  String get helpAProject =>
+      'Create the project in More › Projects: its name, its goal and the account that holds the money. The date is optional.\n\nThen tap “Put aside” on its card. The money stays in the account, but it’s held for the project: it no longer counts in Available.\n\nWith a date, kibuo suggests a plan, one share per week, fortnight or month, and reminds you of it.';
+
+  @override
+  String get helpANewPhone =>
+      'On the old phone, open More › Backup and export, tap “Back up now”, then “Back up”. Next, tap “Send a copy” to send it to the new phone (WhatsApp, Drive, email…).\n\nOn the new phone, install kibuo, tap “I have a backup” on the first screen, choose the file and, if it has one, type its password.\n\nYour code and fingerprint don’t come along: kibuo will offer you a new code.';
+
+  @override
+  String get helpABackupPassword =>
+      'Backups already made keep the old password: the new one doesn’t open them. Only later backups use the new one.\n\nSo keep the old one. To restore an old backup, pick it in More › Backup and export › “Choose a file”: kibuo asks for its password, type the old one. kibuo can’t recover a forgotten password.';
+
+  @override
+  String get helpAUninstall =>
+      'Android erases kibuo and everything it keeps on this phone. Your backups, though, stay in the folder where you stored them.\n\nSo make one just before. Once kibuo is reinstalled, tap “I have a backup” on the first screen to get your data back.\n\nWith a recovery code, Android may also keep a copy, which opens with that code.';
+
+  @override
+  String get helpAExport =>
+      'Open More › Backup and export, then tap “Export to CSV” at the bottom of the screen. Pick the period and the accounts: the “Export” button tells you how many transactions go.\n\nYour phone’s share menu opens: send the file wherever you like, then open it in Excel or Google Sheets. It isn’t encrypted and can’t be restored.';
+
+  @override
+  String get helpAForgotPin =>
+      'On the “Enter your code” screen, tap “Forgot your code?”. “Use fingerprint” opens kibuo if it’s turned on; “Use the recovery code” opens it too, then offers you a new code.\n\nAfter using your fingerprint, pick a new code in More › Settings › App lock.\n\nWithout either, what’s left is “Erase and start over”, then restoring a backup. So create a recovery code ahead of time.';
+
+  @override
+  String get helpLinkAccounts => 'Open accounts';
+
+  @override
+  String get helpLinkCurrencies => 'Open currencies';
+
+  @override
+  String get helpLinkRecurrences => 'Open recurrences';
+
+  @override
+  String get helpLinkBudgets => 'Open budgets';
+
+  @override
+  String get helpLinkMonthStart => 'Set the start of your month';
+
+  @override
+  String get helpLinkDebts => 'Open debts and money owed';
+
+  @override
+  String get helpLinkProjects => 'Open projects';
+
+  @override
+  String get helpLinkBackup => 'Open backup';
+
+  @override
+  String get helpLinkExport => 'Export to CSV';
+
+  @override
+  String get helpLinkRecovery => 'Open the recovery code';
+
+  @override
+  String get helpLinkPrivacy => 'Open privacy';
+
+  @override
   String get aboutTitle => 'About';
 
   @override
@@ -4354,15 +4550,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutLicencesDetail => 'The open-source software used';
 
   @override
-  String get aboutWrite => 'Write to us';
-
-  @override
   String get aboutMadeWithCare => 'Made with care';
-
-  @override
-  String aboutNoMailApp(String email) {
-    return 'No e-mail app on this phone. Write to us at $email.';
-  }
 
   @override
   String privacyUpdated(String date) {

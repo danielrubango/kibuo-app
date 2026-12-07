@@ -4374,6 +4374,205 @@ class AppLocalizationsFr extends AppLocalizations {
   String get plusAbout => 'À propos de kibuo';
 
   @override
+  String get plusHelp => 'Aide et support';
+
+  @override
+  String get helpTitle => 'Aide et support';
+
+  @override
+  String get helpFrequent => 'Questions fréquentes';
+
+  @override
+  String get helpAll => 'Toutes les questions';
+
+  @override
+  String get helpWrite => 'Nous écrire';
+
+  @override
+  String get helpMail => 'E-mail';
+
+  @override
+  String get helpFootnote =>
+      'Votre message part depuis votre téléphone. kibuo n’envoie aucune de vos données ; joignez une capture si elle aide.';
+
+  @override
+  String helpOther(String email) {
+    return 'Une autre question ? Écrivez-nous à $email.';
+  }
+
+  @override
+  String helpNoMailApp(String email) {
+    return 'Aucune appli d’e-mail sur ce téléphone. Écrivez-nous à $email.';
+  }
+
+  @override
+  String get helpThemeStart => 'Pour commencer';
+
+  @override
+  String get helpThemeAccounts => 'Comptes et taux';
+
+  @override
+  String get helpThemeOperations => 'Opérations et budgets';
+
+  @override
+  String get helpThemeDebts => 'Dettes et projets';
+
+  @override
+  String get helpThemeBackup => 'Sauvegarde';
+
+  @override
+  String get helpThemeSecurity => 'Code et sécurité';
+
+  @override
+  String get helpQAvailable => 'Que veut dire « Disponible » ?';
+
+  @override
+  String get helpQOffline => 'Faut-il internet pour utiliser kibuo ?';
+
+  @override
+  String get helpQPrivacy => 'Mes données sont-elles envoyées quelque part ?';
+
+  @override
+  String get helpQFixBalance =>
+      'Mon solde n’est pas juste : comment le corriger ?';
+
+  @override
+  String get helpQRate => 'Comment changer un taux de change ?';
+
+  @override
+  String get helpQRepeat => 'Comment répéter une opération chaque mois ?';
+
+  @override
+  String get helpQDraft => 'Qu’est-ce qu’un brouillon ?';
+
+  @override
+  String get helpQBudget => 'Comment marche un budget ?';
+
+  @override
+  String get helpQMonthStart => 'Comment changer le début du mois ?';
+
+  @override
+  String get helpQDebt =>
+      'Comment noter une dette, ou l’argent qu’on me doit ?';
+
+  @override
+  String get helpQProject =>
+      'Comment mettre de l’argent de côté pour un projet ?';
+
+  @override
+  String get helpQNewPhone => 'Comment changer de téléphone sans rien perdre ?';
+
+  @override
+  String get helpQBackupPassword =>
+      'J’ai changé le mot de passe des sauvegardes : et les anciennes ?';
+
+  @override
+  String get helpQUninstall => 'Que se passe-t-il si je désinstalle kibuo ?';
+
+  @override
+  String get helpQExport => 'Comment exporter mes opérations vers un tableur ?';
+
+  @override
+  String get helpQForgotPin => 'J’ai oublié mon code : que faire ?';
+
+  @override
+  String get helpAAvailable =>
+      'Disponible, en haut de l’Accueil, c’est ce que vous pouvez dépenser librement : l’argent de tous vos comptes, moins ce que vous avez mis de côté pour vos projets.\n\nIl est en devise principale ; un compte dans une devise sans taux n’y entre pas. Vos dettes n’en sont pas retirées. Touchez-le pour voir vos comptes.';
+
+  @override
+  String get helpAOffline =>
+      'Non. kibuo marche entièrement sans internet : vos comptes, vos opérations et vos rappels restent sur ce téléphone. Les taux de change ne se téléchargent pas : vous les tapez dans Plus › Réglages › Devises.\n\nInternet ne sert que si vous le choisissez : envoyer une sauvegarde ou un export, nous écrire, ou aider à améliorer kibuo.';
+
+  @override
+  String get helpAPrivacy =>
+      'Vos données restent sur ce téléphone, dans une base chiffrée : kibuo n’envoie rien sans votre accord.\n\nSi vous avez accepté « Aider à améliorer kibuo », il envoie les écrans ouverts, les actions faites et les erreurs, avec un numéro tiré au sort : jamais vos montants, vos noms ni vos notes. Vous pouvez arrêter dans Plus › Réglages › Confidentialité.\n\nAvec un code de récupération, Android peut aussi copier kibuo dans la sauvegarde Google du téléphone, chiffré : seul ce code l’ouvre.';
+
+  @override
+  String get helpAFixBalance =>
+      'Ouvrez Plus › Comptes et touchez le compte. Dans « Solde actuel », tapez ce qu’il contient vraiment, puis touchez « Enregistrer » et « Ajouter la régularisation ».\n\nLa différence devient une dépense ou un revenu dans la catégorie « Régularisation », que vous pourrez modifier comme toute opération.\n\nSi l’écart vient d’une opération mal notée, corrigez-la plutôt : touchez-la dans Opérations, puis « Modifier ».';
+
+  @override
+  String get helpARate =>
+      'Ouvrez Plus › Réglages › Devises, puis touchez la devise.\n\nTapez le nouveau taux, puis touchez « Enregistrer le taux ».\n\nLes opérations déjà enregistrées gardent leur taux ; les suivantes prennent le nouveau.';
+
+  @override
+  String get helpARepeat =>
+      'En notant l’opération, touchez « Répéter » : « Mois » est déjà choisi. Touchez « Enregistrer », puis enregistrez l’opération. kibuo l’ajoutera ensuite chaque mois, à la même date.\n\nDéjà notée ce mois-ci ? Faites de même dans Plus › Récurrences › « Nouvelle récurrence », avec la « Première fois » le mois prochain.\n\nSi le montant varie, choisissez « Préparer un brouillon » sous « À chaque échéance » : il attendra votre accord.';
+
+  @override
+  String get helpADraft =>
+      'Un brouillon est une opération préparée par une récurrence, qui attend votre accord : une facture dont le montant varie, par exemple. Tant qu’il n’est pas validé, il ne compte ni dans vos soldes ni dans les totaux.\n\nVous le trouvez dans Opérations et dans « À traiter », sur l’Accueil. Vérifiez le montant, puis touchez « Valider ». « Ignorer » le laisse de côté, sans le compter.';
+
+  @override
+  String get helpABudget =>
+      'Un budget fixe ce que vous voulez dépenser chaque mois dans une catégorie, sous-catégories comprises. Créez-le dans Plus › Budgets › « Ajouter un budget » : la catégorie, puis le montant par mois.\n\nChaque dépense de cette catégorie s’y ajoute, et kibuo vous prévient à 80 % puis à 100 %. Chaque mois repart de zéro : le reste ne se reporte pas.';
+
+  @override
+  String get helpAMonthStart =>
+      'Ouvrez Plus › Réglages › Début du mois, choisissez le jour où votre mois commence, par exemple celui de la paie, puis touchez « Enregistrer ».\n\nUn mois porte le nom de celui où il se termine : avec le 25, novembre va du 25 octobre au 24 novembre. La liste des opérations, l’Accueil et les budgets suivent aussitôt ; aucune opération ne bouge.';
+
+  @override
+  String get helpADebt =>
+      'Ouvrez Plus › Dettes et créances, choisissez « Je dois » ou « On me doit », puis touchez « Nouvelle dette » ou « Nouvelle créance ».\n\nNotez le nom, le montant et, si vous voulez, une échéance. Le solde du compte choisi est mis à jour ; pour une dette ancienne, éteignez l’interrupteur du compte.\n\nÀ chaque paiement, touchez la ligne, puis « Rembourser » ou « Encaisser ».';
+
+  @override
+  String get helpAProject =>
+      'Créez le projet dans Plus › Projets : son nom, son objectif et le compte qui garde l’argent. La date est facultative.\n\nPuis touchez « Mettre de côté » sur sa carte. L’argent reste sur le compte, mais il est réservé au projet : il ne compte plus dans Disponible.\n\nAvec une date, kibuo vous propose un plan, une part par semaine, quinzaine ou mois, et vous le rappelle.';
+
+  @override
+  String get helpANewPhone =>
+      'Sur l’ancien téléphone, ouvrez Plus › Sauvegarde et export, touchez « Sauvegarder maintenant », puis « Sauvegarder ». Touchez ensuite « Envoyer une copie » pour l’envoyer au nouveau (WhatsApp, Drive, e-mail…).\n\nSur le nouveau, installez kibuo, touchez « J’ai une sauvegarde » au premier écran, choisissez le fichier et, s’il en a un, tapez son mot de passe.\n\nVotre code et l’empreinte ne suivent pas : kibuo vous proposera un nouveau code.';
+
+  @override
+  String get helpABackupPassword =>
+      'Les sauvegardes déjà faites gardent l’ancien mot de passe : le nouveau ne les ouvre pas. Seules les suivantes prennent le nouveau.\n\nGardez donc l’ancien. Pour restaurer une ancienne sauvegarde, choisissez-la dans Plus › Sauvegarde et export › « Choisir un fichier » : kibuo demande son mot de passe, tapez l’ancien. kibuo ne peut pas retrouver un mot de passe oublié.';
+
+  @override
+  String get helpAUninstall =>
+      'Android efface kibuo et tout ce qu’il garde sur ce téléphone. Vos sauvegardes, elles, restent dans le dossier où vous les avez rangées.\n\nFaites-en donc une juste avant. Après avoir réinstallé kibuo, touchez « J’ai une sauvegarde » au premier écran pour retrouver vos données.\n\nAvec un code de récupération, Android peut aussi en garder une copie, qui s’ouvre avec ce code.';
+
+  @override
+  String get helpAExport =>
+      'Ouvrez Plus › Sauvegarde et export, puis touchez « Exporter en CSV », en bas de l’écran. Choisissez la période et les comptes : le bouton « Exporter » dit combien d’opérations partent.\n\nLe menu de partage du téléphone s’ouvre : envoyez le fichier où vous voulez, puis ouvrez-le dans Excel ou Google Sheets. Il n’est pas chiffré, et ne se restaure pas.';
+
+  @override
+  String get helpAForgotPin =>
+      'Sur l’écran « Entrez votre code », touchez « Code oublié ? ». « Utiliser l’empreinte » ouvre kibuo si elle est activée ; « Utiliser le code de récupération » l’ouvre aussi, puis vous propose un nouveau code.\n\nAprès l’empreinte, choisissez un nouveau code dans Plus › Réglages › Verrouillage.\n\nSans l’un ni l’autre, il reste « Effacer et repartir de zéro », puis restaurer une sauvegarde. Créez donc un code de récupération à l’avance.';
+
+  @override
+  String get helpLinkAccounts => 'Ouvrir les comptes';
+
+  @override
+  String get helpLinkCurrencies => 'Ouvrir les devises';
+
+  @override
+  String get helpLinkRecurrences => 'Ouvrir les récurrences';
+
+  @override
+  String get helpLinkBudgets => 'Ouvrir les budgets';
+
+  @override
+  String get helpLinkMonthStart => 'Régler le début du mois';
+
+  @override
+  String get helpLinkDebts => 'Ouvrir les dettes et créances';
+
+  @override
+  String get helpLinkProjects => 'Ouvrir les projets';
+
+  @override
+  String get helpLinkBackup => 'Ouvrir la sauvegarde';
+
+  @override
+  String get helpLinkExport => 'Exporter en CSV';
+
+  @override
+  String get helpLinkRecovery => 'Ouvrir le code de récupération';
+
+  @override
+  String get helpLinkPrivacy => 'Ouvrir la confidentialité';
+
+  @override
   String get aboutTitle => 'À propos';
 
   @override
@@ -4398,15 +4597,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get aboutLicencesDetail => 'Les logiciels libres utilisés';
 
   @override
-  String get aboutWrite => 'Nous écrire';
-
-  @override
   String get aboutMadeWithCare => 'Fait avec soin';
-
-  @override
-  String aboutNoMailApp(String email) {
-    return 'Aucune appli d’e-mail sur ce téléphone. Écrivez-nous à $email.';
-  }
 
   @override
   String privacyUpdated(String date) {

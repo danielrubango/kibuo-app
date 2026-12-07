@@ -33,6 +33,7 @@ import 'package:kibuo/ui/backup/auto_backup_task.dart';
 import 'package:kibuo/ui/backup/backup_files.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
 import 'package:kibuo/ui/backup/backup_screen.dart';
+import 'package:kibuo/ui/backup/export_screen.dart';
 import 'package:kibuo/ui/backup/restore_sheet.dart';
 import 'package:kibuo/ui/budgets/budget_alerts.dart';
 import 'package:kibuo/ui/budgets/budget_book.dart';
@@ -41,6 +42,8 @@ import 'package:kibuo/ui/budgets/budget_form_screen.dart';
 import 'package:kibuo/ui/budgets/budgets_screen.dart';
 import 'package:kibuo/ui/categories/categories_screen.dart';
 import 'package:kibuo/ui/device_country.dart';
+import 'package:kibuo/ui/help/help_screen.dart';
+import 'package:kibuo/ui/help/help_topics.dart';
 import 'package:kibuo/ui/home/first_steps_card.dart';
 import 'package:kibuo/ui/home/home_screen.dart';
 import 'package:kibuo/ui/kit/choice_sheet.dart';
@@ -48,6 +51,7 @@ import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/kit/toast.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
+import 'package:kibuo/ui/lock/recovery_screens.dart';
 import 'package:kibuo/ui/money/fit_amount.dart';
 import 'package:kibuo/ui/month_start.dart';
 import 'package:kibuo/ui/more/about_screen.dart';
@@ -65,7 +69,9 @@ import 'package:kibuo/ui/recurrences/recurrences_screen.dart';
 import 'package:kibuo/ui/reminders/notifier.dart';
 import 'package:kibuo/ui/reminders/reminder_planner.dart';
 import 'package:kibuo/ui/screens/placeholders.dart';
+import 'package:kibuo/ui/settings/currency_screens.dart';
 import 'package:kibuo/ui/settings/month_start_sheet.dart';
+import 'package:kibuo/ui/settings/security_screens.dart';
 import 'package:kibuo/ui/settings/settings_screen.dart';
 import 'package:kibuo/ui/shell/add_choice.dart';
 import 'package:kibuo/ui/shell/add_sheet.dart';
@@ -747,6 +753,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   /// A line of Plus touched (canvas Plus).
   Future<void> _openPlus(PlusEntry entry) async {
     usage.track(UsageEvent.place(UsagePlace.values.byName(entry.name)));
+    await _openPlace(entry);
+  }
+
+  /// What a line of Plus opens, also reached from an answer of Aide et
+  /// support.
+  Future<void> _openPlace(PlusEntry entry) async {
     final db = KibuoData.maybeOf(context);
     final data = _entryData(context);
     if (db == null || data == null) return;
@@ -786,8 +798,48 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         );
       case PlusEntry.backup:
         await _openBackup();
+      case PlusEntry.help:
+        await push(HelpScreen(onLink: _openHelpLink));
       case PlusEntry.about:
         await push(const AboutScreen());
+    }
+  }
+
+  /// An answer's link in Aide et support: its screen opens over the answer,
+  /// which ‹ brings back.
+  Future<void> _openHelpLink(HelpLink link) async {
+    final db = KibuoData.maybeOf(context);
+    if (db == null) return;
+    Future<void> push(Widget screen) =>
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => screen));
+    switch (link) {
+      case HelpLink.privacy:
+        final lock = KibuoLock.maybeControllerOf(context);
+        if (lock == null) return;
+        await push(PrivacyScreen(lock: lock));
+      case HelpLink.accounts:
+        await _openPlace(PlusEntry.accounts);
+      case HelpLink.currencies:
+        await push(CurrenciesScreen(repository: CurrencyRepository(db)));
+      case HelpLink.recurrences:
+        await _openPlace(PlusEntry.recurrences);
+      case HelpLink.budgets:
+        await _openPlace(PlusEntry.budgets);
+      case HelpLink.monthStart:
+        await showMonthStartSheet(context, MonthStartStore(db));
+      case HelpLink.debts:
+        await _openPlace(PlusEntry.debts);
+      case HelpLink.projects:
+        await _openPlace(PlusEntry.projects);
+      case HelpLink.backup:
+        await _openPlace(PlusEntry.backup);
+      case HelpLink.export:
+        await push(ExportScreen(source: ExportSource(db)));
+      case HelpLink.recovery:
+        final lock = KibuoLock.maybeControllerOf(context);
+        if (lock == null) return;
+        await push(RecoverySettingsScreen(lock: lock));
     }
   }
 

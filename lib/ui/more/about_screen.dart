@@ -4,23 +4,10 @@ import 'package:kibuo/app_version.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/brand/kibuo_mark.dart';
 import 'package:kibuo/ui/brand/kibuo_wordmark.dart';
-import 'package:kibuo/ui/kit/toast.dart';
 import 'package:kibuo/ui/more/plus_page.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_icons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
-import 'package:url_launcher/url_launcher.dart';
-
-/// Opens the phone's e-mail app on [to]; false when there is none.
-typedef WriteMail = Future<bool> Function(String to);
-
-Future<bool> _writeMail(String to) async {
-  try {
-    return await launchUrl(Uri(scheme: 'mailto', path: to));
-  } on Object {
-    return false;
-  }
-}
 
 /// « 25 novembre 2026 » in the app's language.
 String _longDate(BuildContext context, String iso) =>
@@ -29,24 +16,14 @@ String _longDate(BuildContext context, String iso) =>
 
 /// Plus › À propos de kibuo (canvas APropos; PRODUCT, 25 November 2026):
 /// the logo and the drawn name, the version and its date, a sentence on
-/// kibuo, then the privacy policy, the licences and « Nous écrire ».
-/// Conditions d'utilisation and Site web wait for the public site.
+/// kibuo, then the privacy policy and the licences. « Nous écrire » moved
+/// to Aide et support on 7 December 2026. Conditions d'utilisation and
+/// Site web wait for the public site.
 class AboutScreen extends StatelessWidget {
-  const AboutScreen({
-    super.key,
-    this.email = contactEmail,
-    this.writeMail = _writeMail,
-  });
+  const AboutScreen({super.key, this.email = contactEmail});
 
-  /// Where « Nous écrire » writes; no line while it is empty.
+  /// Who publishes kibuo, in the privacy policy.
   final String email;
-  final WriteMail writeMail;
-
-  Future<void> _write(BuildContext context) async {
-    final opened = await writeMail(email);
-    if (opened || !context.mounted) return;
-    showKibuoToast(context, AppLocalizations.of(context).aboutNoMailApp(email));
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -120,13 +97,6 @@ class AboutScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              if (email.isNotEmpty)
-                PlusRow(
-                  icon: KibuoIcons.envelopeSimple,
-                  label: l.aboutWrite,
-                  detail: email,
-                  onTap: () => _write(context),
-                ),
             ],
           ),
           const SizedBox(height: 14),
