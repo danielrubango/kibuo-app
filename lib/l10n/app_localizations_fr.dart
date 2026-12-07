@@ -4079,6 +4079,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les sauvegardes déjà faites gardent l’ancien.';
 
   @override
+  String get backupPasswordSheetNone =>
+      'Les sauvegardes déjà faites restent sans mot de passe.';
+
+  @override
   String get backupPasswordKeep => 'Retenir le mot de passe';
 
   @override

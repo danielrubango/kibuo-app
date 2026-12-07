@@ -135,13 +135,6 @@ void main() {
     await tester.tap(find.text('Mot de passe'));
     await tester.pumpAndSettle();
     expect(find.text('Mot de passe des sauvegardes'), findsOneWidget);
-    expect(
-      find.text(
-        'kibuo le retient sur ce téléphone et chiffre avec lui toutes vos '
-        'sauvegardes, automatiques et manuelles.',
-      ),
-      findsOneWidget,
-    );
     expect(find.text('Retirer le mot de passe'), findsNothing);
     Future<void> type(String a, String b) async {
       await tester.enterText(

@@ -1047,6 +1047,7 @@
   "backupPasswordSheetTitle": "Backup password",
   "backupPasswordSheetBody": "kibuo remembers it on this phone and encrypts all your backups with it, automatic and manual.",
   "backupPasswordSheetOld": "Backups already made keep the old one.",
+  "backupPasswordSheetNone": "Backups already made stay without a password.",
   "backupPasswordKeep": "Remember the password",
   "backupPasswordChange": "Change the password",
   "backupPasswordRemove": "Remove the password",

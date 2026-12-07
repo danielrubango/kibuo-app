@@ -6319,6 +6319,12 @@ abstract class AppLocalizations {
   /// **'Les sauvegardes déjà faites gardent l’ancien.'**
   String get backupPasswordSheetOld;
 
+  /// Backup password sheet, when no password is remembered yet (owner, 7 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Les sauvegardes déjà faites restent sans mot de passe.'**
+  String get backupPasswordSheetNone;
+
   /// Remembered backup password.
   ///
   /// In fr, this message translates to:
