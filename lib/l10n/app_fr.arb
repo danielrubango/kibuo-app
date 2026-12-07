@@ -2079,6 +2079,8 @@
   "@backupPasswordSheetTitle": {"description": "Remembered backup password."},
   "backupPasswordSheetBody": "kibuo le retient sur ce téléphone et chiffre avec lui toutes vos sauvegardes, automatiques et manuelles.",
   "@backupPasswordSheetBody": {"description": "Remembered backup password."},
+  "backupPasswordSheetOld": "Les sauvegardes déjà faites gardent l’ancien.",
+  "@backupPasswordSheetOld": {"description": "Backup password sheet, when a password is already remembered and is being changed (owner, 7 December 2026)."},
   "backupPasswordKeep": "Retenir le mot de passe",
   "@backupPasswordKeep": {"description": "Remembered backup password."},
   "backupPasswordChange": "Changer le mot de passe",

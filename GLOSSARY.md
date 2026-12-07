@@ -26,7 +26,7 @@ Compte retiré des listes et des totaux, dont les opérations restent.
 Nature d'un compte, avec son icône. Quatre types sont fournis, et l'utilisateur peut en créer d'autres.
 
 **Opération** (`Transaction`) :
-Mouvement d'argent enregistré : dépense, revenu ou transfert.
+Mouvement d'argent enregistré : dépense, revenu ou transfert. En anglais dans l'app : « transaction », comme l'onglet Transactions, jamais « operation » (propriétaire, 7 décembre 2026).
 _Avoid_ : transaction (en français), écriture, mouvement
 
 **Dépense** (`Expense`) :

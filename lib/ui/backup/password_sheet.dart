@@ -82,8 +82,12 @@ class _PasswordSheetState extends State<_PasswordSheet> {
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
+          // Changing it: the backups already made keep the old one (owner,
+          // 7 December 2026).
           child: Text(
-            l.backupPasswordSheetBody,
+            widget.has
+                ? '${l.backupPasswordSheetBody} ${l.backupPasswordSheetOld}'
+                : l.backupPasswordSheetBody,
             style: KibuoType.body.copyWith(color: KibuoColors.inkSecondary),
           ),
         ),
