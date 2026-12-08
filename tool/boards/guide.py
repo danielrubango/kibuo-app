@@ -256,19 +256,19 @@ if __name__ == '__main__':
     project = sys.argv[1]
     boards = [
         ('GuideA', variant_a(), 'A · une page : l’état du téléphone, trois étapes numérotées avec leur bouton, '
-         'puis la notification d’essai', 0, 1120),
-        ('GuideB', variant_b(), 'B · une seule liste des trois réglages et de leur état, chaque ligne ouvre son écran',
+         'puis la notification d’essai (retenue le 8 décembre)', 0, 1120),
+        ('GuideB', variant_b(), 'B · une seule liste des trois réglages et de leur état, chaque ligne ouvre son écran (non retenue)',
          470, 844),
-        ('GuideC', variant_c(), 'C · le guide dans une feuille, par-dessus Rappels et alertes', 940, 844),
+        ('GuideC', variant_c(), 'C · le guide dans une feuille, par-dessus Rappels et alertes (non retenue)', 940, 844),
         ('GuideEntree', reminders(card=True, h=900), 'Rappels et alertes : la carte, une seule fois sous le premier '
-         'rappel allumé, et « Les rappels n’arrivent pas ? » en bas', 1410, 900),
-        ('GuideEssai', test_notification(), 'La notification d’essai, téléphone verrouillé', 1880, 844),
+         'rappel allumé, et « Les rappels n’arrivent pas ? » en bas (avec A, 8 décembre)', 1410, 900),
+        ('GuideEssai', test_notification(), 'La notification d’essai, téléphone verrouillé (avec A, 8 décembre)', 1880, 844),
     ]
     for name, html, _, _, _ in boards:
         write(project, name, html)
     if os.path.exists(os.path.join(project, 'canvas.json')):
         place(project, [(n, t, x) for n, _, t, x, _ in boards], y=30720,
-              note=('titreGuideNotif', 'Guide de réglage des notifications · A page, B liste, C feuille'))
+              note=('titreGuideNotif', 'Guide de réglage des notifications · A page, B liste, C feuille · A retenue'))
         for name, _, title, x, h in boards:
             if h != 844:
                 place(project, [(name, title, x)], y=30720, h=h)

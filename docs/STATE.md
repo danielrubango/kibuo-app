@@ -31,7 +31,7 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 
 ## En cours ou non fusionné
 
-- `design/guide-notifications` (7 décembre) : le guide de réglage des notifications, générique pour Android (décisions du 7 décembre dans PRODUCT, « Rappels et alertes ») ; sur le canvas, page « En cours » (`tool/boards/guide.py`) : A une page d'étapes, B une liste des réglages et de leur état, C une feuille par-dessus Rappels et alertes, puis le chemin d'entrée et la notification d'essai. Attend le choix du propriétaire.
+- `design/guide-notifications` (7 décembre) : le guide de réglage des notifications, générique pour Android (décisions du 7 décembre dans PRODUCT, « Rappels et alertes ») ; sur le canvas, page « En cours » (`tool/boards/guide.py`) : A une page d'étapes, B une liste des réglages et de leur état, C une feuille par-dessus Rappels et alertes, puis le chemin d'entrée et la notification d'essai. A retenue le 8 décembre ; planches copiées dans `docs/design/boards/`. Le code suit sur `feat/guide-notifications`, partie de cette branche.
 - Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2 et le 4 décembre encore). Le 7 décembre, un `kibuo-essai` (n° 15) était de nouveau sur `Pixel_10_Kibuo`, laissé par une autre session, et tournait à côté du profil principal : mis en pause (`am stop-user 15`), pas supprimé ; s'il bloque encore après un redémarrage, il peut être réinitialisé.
 
 ## Prochaines étapes
