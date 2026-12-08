@@ -31,6 +31,7 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 
 ## En cours ou non fusionné
 
+- `chore/retro-outillage` (9 décembre), partie de `main` : la rétro du 9 décembre ([retros/2026-12-09-aide-et-guide.md](retros/2026-12-09-aide-et-guide.md)), huit améliorations retenues par le propriétaire. Faites ici : un commit de documents seuls ne lance plus les tests ; « operation » refusé dans l'anglais de l'app ; `tool/emu.sh` tient l'émulateur pour une branche ; `tool/boards/compare.sh` pose une planche à côté de l'écran de l'app, et les groupes des planches se dessinent avec `group()`. À faire ensuite : les liens de carte en vrais boutons (après la fusion du guide), STATE en photo courte, le passage sur les vieux tests de phrases.
 - Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2 et le 4 décembre encore). Le 7 décembre, un `kibuo-essai` (n° 15) était de nouveau sur `Pixel_10_Kibuo`, laissé par une autre session, et tournait à côté du profil principal : mis en pause (`am stop-user 15`), pas supprimé ; s'il bloque encore après un redémarrage, il peut être réinitialisé.
 
 ## Prochaines étapes

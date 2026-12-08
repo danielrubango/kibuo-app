@@ -17,6 +17,14 @@ if grep -rn "showTimePicker(" lib | grep -v "^lib/ui/kit/clock.dart:"; then
   exit 1
 fi
 
+# The glossary: in English kibuo says « transaction », never « operation »
+# (owner, 7 December 2026).
+echo "English words…"
+if grep -nE '^  "[^@][^"]*": ".*[Oo]peration' lib/l10n/app_en.arb; then
+  echo "Say « transaction » in English, not « operation » (GLOSSARY, Opération)." >&2
+  exit 1
+fi
+
 # In the users' time zone (Lubumbashi, UTC+2), not the Mac's: an account's
 # start once fell at 02:00 there and nobody saw it (docs/CAS-PARTICULIERS.md).
 echo "Tests, Lubumbashi time…"
