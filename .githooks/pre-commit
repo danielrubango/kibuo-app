@@ -1,6 +1,14 @@
 #!/bin/sh
 # Blocks a commit when the checks fail. Enabled by: git config core.hooksPath .githooks
 top="$(git rev-parse --show-toplevel)"
+# Documents only (retro of 9 December 2026): their words are never tested,
+# so the commit skips the tests. Any other file, or nothing staged, runs
+# every check.
+staged=$(git diff --cached --name-only --diff-filter=ACMRD)
+if [ -n "$staged" ] && ! printf '%s\n' "$staged" | grep -qvE '\.md$|^docs/|^tool/boards/'; then
+  echo "Documents only: no tests."
+  exit 0
+fi
 # In a worktree, git hands the hook its own GIT_DIR; Flutter would then read
 # its version from this repository instead of its own and refuse to run.
 unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX

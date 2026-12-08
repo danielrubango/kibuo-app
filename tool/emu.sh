@@ -11,6 +11,12 @@
 #   tool/emu.sh back                   the Android back key
 #   tool/emu.sh scroll [up|down]       one screen's swipe
 #   tool/emu.sh shot <file.png>        a capture, cut to 900 high to read cheaply
+#   tool/emu.sh claim                  hold the emulator for this branch (before raw adb)
+#   tool/emu.sh release [--force]      free it for another session
+#
+# One session drives an emulator at a time (retro of 9 December 2026): any
+# command holds it for this branch; another branch is refused while the
+# hold is younger than 30 minutes. The owner's phone is never held.
 #
 # kibuo takes up to a minute to start on the emulator. Reading the screen
 # over and over slows it, and a touch sent before its window has the focus
@@ -19,7 +25,31 @@
 # to touch its own buttons. Another device: DEVICE=abe5999d tool/emu.sh
 # texts
 set -e
-adb="adb -s ${DEVICE:-emulator-5554}"
+device="${DEVICE:-emulator-5554}"
+adb="adb -s $device"
+hold="$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null || echo /tmp)/emulator-$device.hold"
+me="$(git rev-parse --abbrev-ref HEAD 2>/dev/null) $(pwd -P)"
+
+# This branch holds the emulator, unless another one used it less than 30
+# minutes ago.
+claim() {
+  case "$device" in emulator-*) ;; *) return 0 ;; esac
+  if [ -f "$hold" ]; then
+    holder=$(head -n 1 "$hold")
+    age=$(( $(date +%s) - $(stat -f %m "$hold") ))
+    if [ "$holder" != "$me" ] && [ "$age" -lt 1800 ]; then
+      echo "The emulator is driven by: $holder, $((age / 60)) min ago." >&2
+      echo "Wait for it, or ask the owner, then: tool/emu.sh release --force" >&2
+      exit 4
+    fi
+  fi
+  echo "$me" > "$hold"
+}
+
+case "$1" in
+  release|""|-h|--help) ;;
+  *) claim ;;
+esac
 
 # The screen's elements as « clickable<TAB>x<TAB>y<TAB>area<TAB>label »,
 # their label flattened to one line.
@@ -123,6 +153,15 @@ for ch in text:
     $adb exec-out screencap -p > "$2"
     sips -Z 900 "$2" >/dev/null
     echo "$2" ;;
+  claim)
+    echo "held by: $me" ;;
+  release)
+    if [ -f "$hold" ] && [ "$(head -n 1 "$hold")" != "$me" ] && [ "$2" != --force ]; then
+      echo "Held by another session: $(head -n 1 "$hold"). tool/emu.sh release --force" >&2
+      exit 4
+    fi
+    rm -f "$hold"
+    echo "released" ;;
   *)
-    sed -n '2,21p' "$0"; exit 1 ;;
+    sed -n '2,/^set -e/p' "$0" | sed '$d'; exit 1 ;;
 esac

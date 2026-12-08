@@ -21,7 +21,7 @@ Code, identifiers and commits in English. Product docs, ADRs, glossary and backl
 - Changing a table: bump `KibuoDatabase.currentSchema` in `lib/data/database.dart`, run `dart run drift_dev make-migrations`, and write the migration test against the saved schemas first.
 - `tool/check.sh` runs formatting, analysis and tests; the pre-commit hook runs it.
 - Every Android-only API or plugin gets a line in `docs/backlog/ios.md` in the same change.
-- Validated design is the reference: any departure from a validated board, or any board whose logic looks wrong, is proposed to the owner and waits for an explicit yes. Measure the board before coding a screen.
+- Validated design is the reference: any departure from a validated board, or any board whose logic looks wrong, is proposed to the owner and waits for an explicit yes. Measure the board before coding a screen, and before showing it, set the app beside its board (`tool/boards/compare.sh`).
 - Every release gets a version number, a name and release notes in French and English, proposed to the owner unasked before building the package, and waiting for his yes: [docs/releases/](docs/releases/README.md) (the owner's rule of 26 November 2026).
 - Never clear the app's data on the emulator without asking, except wiping a blocked emulator (see Commands). On the owner's phone, install as an update only; never uninstall.
 
@@ -85,7 +85,7 @@ Emulator (AVD `Pixel_10_Kibuo`, in English, `emulator-5554`), on the users' time
 ~/Library/Android/sdk/emulator/emulator -avd Pixel_10_Kibuo -no-snapshot-save -timezone Africa/Lubumbashi &
 ```
 
-Build and install on the emulator, then, after the walkthrough, on the owner's phone (Poco X3 NFC, `abe5999d`). With both connected, every `adb` command takes `-s`. Walk the app by what the screen says, not by coordinates: `tool/emu.sh` (`start`, `texts`, `wait`, `tap`, `type`, `back`, `scroll`, `shot`); read `texts`, and take a `shot` only to judge appearance.
+Build and install on the emulator, then, after the walkthrough, on the owner's phone (Poco X3 NFC, `abe5999d`). With both connected, every `adb` command takes `-s`. Walk the app by what the screen says, not by coordinates: `tool/emu.sh` (`start`, `texts`, `wait`, `tap`, `type`, `back`, `scroll`, `shot`); read `texts`, and take a `shot` only to judge appearance. One session drives an emulator at a time: `tool/emu.sh` holds it for your branch (`claim` before a raw `adb install`, `release` when done), and a test Android user you create is removed before your turn ends.
 
 ```bash
 flutter build apk --profile

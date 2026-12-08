@@ -18,6 +18,8 @@ Avec l'outil Artifact, `action: "read"` sur le lien, `paths: ["project/canvas.js
 
 `jour.py` est l'exemple complet : les trois façons de montrer le jour sur la courbe d'un compte (J1, J2, J3).
 
+Les groupes se dessinent avec `group(titre, carte…)` : 8 entre le titre et sa carte, 20 entre deux groupes, comme l'app (DIRECTION, « Groupes »). Un titre posé seul dans la page prend les 14 du `shell` et ne tombe pas comme dans l'app : la carte du guide des notifications a dû être reprise pour cela (rétro du 9 décembre 2026).
+
 ```bash
 python3 tool/boards/jour.py <dossier>/project
 ```
@@ -29,6 +31,14 @@ tool/boards/render.sh <dossier>/project/JourJ3.dc.html /tmp/JourJ3.png
 ```
 
 Chrome dessine la planche comme le canvas ; lire l'image avant de publier.
+
+Avant de montrer un écran construit d'après une planche, poser l'écran de l'app à côté d'elle, à la même largeur :
+
+```bash
+tool/boards/compare.sh docs/design/boards/GuideEntree.dc.html app.png /tmp/cote-a-cote.png 900
+```
+
+La capture vient d'une scène de `tool/help_captures/` ou de l'émulateur (`adb -s emulator-5554 exec-out screencap -p > app.png`).
 
 ## Publier
 
