@@ -166,6 +166,7 @@ Future<void> openHelpAnswer(
   String email,
 ) {
   usage.track(UsageEvent.helpAnswer(topic.number));
+  if (topic.direct && topic.link != null) return onLink(topic.link!);
   return Navigator.of(context).push(
     MaterialPageRoute<void>(
       builder: (_) =>

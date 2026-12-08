@@ -7,6 +7,7 @@ import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/export_source.dart';
 import 'package:kibuo/data/first_launch_store.dart';
+import 'package:kibuo/data/hint_store.dart';
 import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/data/long_amounts_store.dart';
 import 'package:kibuo/data/month_start_store.dart';
@@ -167,6 +168,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 RemindersScreen(
                   store: ReminderStore(db),
                   notifier: notifier,
+                  hints: HintStore(db),
                   onChanged: widget.onRemindersChanged ?? () async {},
                 ),
               ),

@@ -11,7 +11,10 @@ import android.util.DisplayMetrics
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
+import android.os.PowerManager
 import android.provider.Settings
 import io.flutter.plugin.common.MethodChannel
 
@@ -142,11 +145,25 @@ class MainActivity : FlutterFragmentActivity() {
                 // « Ouvrir les réglages du téléphone » when notifications are
                 // blocked (PRODUCT: Rappels).
                 if (call.method == "notificationSettings") {
-                    startActivity(
-                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                            .putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
+                    return@setMethodCallHandler result.success(
+                        openSettings(
+                            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
+                        ),
                     )
-                    return@setMethodCallHandler result.success(true)
+                }
+                // Guide de réglage des notifications: true when the battery
+                // saver leaves kibuo free (no optimisation for it).
+                if (call.method == "batteryFree") {
+                    val power = getSystemService(POWER_SERVICE) as PowerManager
+                    return@setMethodCallHandler result.success(
+                        power.isIgnoringBatteryOptimizations(packageName),
+                    )
+                }
+                // « Ouvrir la batterie »: kibuo's page in Android's settings,
+                // where « Batterie » leads to « Sans restriction ».
+                if (call.method == "batterySettings") {
+                    return@setMethodCallHandler result.success(openSettings(appDetails()))
                 }
                 if (call.method != "country") return@setMethodCallHandler result.notImplemented()
                 val phone = getSystemService(TELEPHONY_SERVICE) as? TelephonyManager
@@ -190,5 +207,27 @@ class MainActivity : FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    // kibuo's page in Android's settings: every phone has it.
+    private fun appDetails() = Intent(
+        Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+        Uri.fromParts("package", packageName, null),
+    )
+
+    // Opens the intent, or kibuo's own page when a maker removed that
+    // screen; false when neither opens (docs/backlog/notifications-marques.md).
+    private fun openSettings(intent: Intent): Boolean {
+        for (candidate in listOf(intent, appDetails())) {
+            try {
+                startActivity(candidate)
+                return true
+            } catch (e: ActivityNotFoundException) {
+                // The next one.
+            } catch (e: SecurityException) {
+                // The next one.
+            }
+        }
+        return false
     }
 }

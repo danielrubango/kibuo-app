@@ -5793,4 +5793,101 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupCopyFailed => 'La copie n’a pas pu être envoyée.';
+
+  @override
+  String get guideTitle => 'Recevoir les rappels';
+
+  @override
+  String get guideIntro =>
+      'Pour économiser la batterie, certains téléphones retardent les rappels de kibuo, ou les arrêtent. Ces trois réglages les laissent passer.';
+
+  @override
+  String get guidePhone => 'Sur ce téléphone';
+
+  @override
+  String get guideNotifications => 'Notifications';
+
+  @override
+  String get guideAllowed => 'Autorisées';
+
+  @override
+  String get guideBlocked => 'Bloquées';
+
+  @override
+  String get guideBattery => 'Batterie';
+
+  @override
+  String get guideBatteryFree => 'Sans restriction';
+
+  @override
+  String get guideBatteryHeld => 'Peut retenir kibuo';
+
+  @override
+  String get guideSteps => 'Trois réglages';
+
+  @override
+  String get guideStep1Title => 'Autoriser les notifications';
+
+  @override
+  String get guideStep1Text => 'Elles doivent être allumées pour kibuo.';
+
+  @override
+  String get guideStep1Action => 'Ouvrir les notifications de kibuo';
+
+  @override
+  String get guideStep2Title => 'Batterie sans restriction';
+
+  @override
+  String get guideStep2Text =>
+      'Pour kibuo, choisissez « Sans restriction » ou « Ne pas optimiser ».';
+
+  @override
+  String get guideStep2Action => 'Ouvrir la batterie';
+
+  @override
+  String get guideStep3Title => 'Démarrage automatique';
+
+  @override
+  String get guideStep3Text =>
+      'Si votre téléphone a ce réglage, autorisez-y kibuo.';
+
+  @override
+  String get guideCheck => 'Vérifier';
+
+  @override
+  String get guideTest => 'M’envoyer une notification d’essai';
+
+  @override
+  String get guideTestNote =>
+      'Elle arrive dans une à deux minutes. Verrouillez le téléphone : si elle sonne, vos rappels passeront aussi.';
+
+  @override
+  String get guideTestPlanned =>
+      'Notification d’essai prévue dans une à deux minutes.';
+
+  @override
+  String get guideTestBlocked =>
+      'Les notifications sont bloquées : autorisez-les d’abord.';
+
+  @override
+  String get guideTestTitle => 'Notification d’essai';
+
+  @override
+  String get guideTestBody => 'Vos rappels arrivent bien sur ce téléphone.';
+
+  @override
+  String get remindersGuideLink => 'Les rappels n’arrivent pas ?';
+
+  @override
+  String get remindersGuideCard =>
+      'Certains téléphones retardent les rappels pour économiser la batterie.';
+
+  @override
+  String get remindersGuideCardLink => 'Voir comment régler';
+
+  @override
+  String get helpQReminders => 'Mes rappels n’arrivent pas : que faire ?';
+
+  @override
+  String get helpLinkGuide => 'Ouvrir le guide';
 }

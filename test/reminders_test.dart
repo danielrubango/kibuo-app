@@ -34,6 +34,19 @@ class FakeNotifier implements Notifier {
   @override
   Future<void> openSettings() async => settingsOpened++;
 
+  bool free = false;
+  int batteryOpened = 0;
+  Notice? tested;
+
+  @override
+  Future<bool> batteryFree() async => free;
+
+  @override
+  Future<void> openBatterySettings() async => batteryOpened++;
+
+  @override
+  Future<void> test(Notice notice) async => tested = notice;
+
   @override
   Future<void> replace(List<Notice> notices) async => scheduled = notices;
 }

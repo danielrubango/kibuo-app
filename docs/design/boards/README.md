@@ -169,9 +169,9 @@ Les captures PNG de la page « Revue de fidélité » (écran construit à côt�
 | [PinEmpreinte](PinEmpreinte.dc.html) | Proposer l’empreinte, juste après le code | retenue | lock/protect_sheet.dart |
 | [ProtectionCodeB](ProtectionCodeB.dc.html) | Puis le code, dans une feuille | retenue | lock/protect_sheet.dart |
 | [Rappels](Rappels.dc.html) | Rappels | retenue | reminders/reminders_screen.dart |
-| [GuideA](GuideA.dc.html) | Recevoir les rappels : l'état du téléphone, trois étapes numérotées avec leur bouton, la notification d'essai | validée le 8 décembre 2026 | pas encore construit |
-| [GuideEntree](GuideEntree.dc.html) | Rappels et alertes avec la carte du premier rappel et « Les rappels n'arrivent pas ? » en bas | validée le 8 décembre 2026 (avec A) | pas encore construit |
-| [GuideEssai](GuideEssai.dc.html) | La notification d'essai, téléphone verrouillé | validée le 8 décembre 2026 (avec A) | pas encore construit |
+| [GuideA](GuideA.dc.html) | Recevoir les rappels : l'état du téléphone, trois étapes numérotées avec leur bouton, la notification d'essai | validée le 8 décembre 2026 | reminders/notification_guide_screen.dart |
+| [GuideEntree](GuideEntree.dc.html) | Rappels et alertes avec la carte du premier rappel et « Les rappels n'arrivent pas ? » en bas | validée le 8 décembre 2026 (avec A) | reminders/reminders_screen.dart |
+| [GuideEssai](GuideEssai.dc.html) | La notification d'essai, téléphone verrouillé | validée le 8 décembre 2026 (avec A) | reminders/notification_guide_screen.dart |
 | [RecupIllisible](RecupIllisible.dc.html) | Données illisibles · avec le code de récupération | retenue | lock/recovery_screens.dart |
 | [RecupPreuve](RecupPreuve.dc.html) | Prouver qu’on a noté le code | retenue | lock/recovery_screens.dart |
 | [RecupReglage](RecupReglage.dc.html) | Sécurité › Code de récupération | retenue | lock/recovery_screens.dart |

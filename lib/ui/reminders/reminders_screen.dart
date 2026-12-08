@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:kibuo/data/hint_store.dart';
 import 'package:kibuo/data/reminder_store.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/choice_sheet.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
+import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
+import 'package:kibuo/ui/reminders/notification_guide_screen.dart';
 import 'package:kibuo/ui/reminders/notifier.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
+import 'package:kibuo/ui/theme/kibuo_icons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
 /// « 20:00 »: a time of day in minutes after midnight.
@@ -24,10 +28,15 @@ class RemindersScreen extends StatefulWidget {
     required this.store,
     required this.notifier,
     required this.onChanged,
+    this.hints,
   });
 
   final ReminderStore store;
   final Notifier notifier;
+
+  /// Whether the card offering the notifications guide was shown; without
+  /// it, no card.
+  final HintStore? hints;
 
   /// The reminders are scheduled again.
   final Future<void> Function() onChanged;
@@ -45,6 +54,11 @@ class _RemindersScreenState extends State<RemindersScreen>
   bool _at100 = true;
   int _dueDays = ReminderStore.defaultDueDays;
   bool _blocked = false;
+
+  /// The guide's card, shown once, right after a reminder is turned on
+  /// (PRODUCT, 7 December 2026), under that reminder's card: « entry » or
+  /// « due ».
+  String? _guideUnder;
 
   @override
   void initState() {
@@ -101,6 +115,7 @@ class _RemindersScreenState extends State<RemindersScreen>
         _blocked = false;
       });
     }
+    if (on) await _offerGuide('entry');
     await widget.onChanged();
   }
 
@@ -113,6 +128,7 @@ class _RemindersScreenState extends State<RemindersScreen>
       }
     }
     await widget.store.setDueOn(on);
+    if (on) await _offerGuide('due');
     if (mounted) {
       setState(() {
         _dueOn = on;
@@ -151,10 +167,33 @@ class _RemindersScreenState extends State<RemindersScreen>
     await widget.onChanged();
   }
 
+  /// The first reminder turned on: the card, this once.
+  Future<void> _offerGuide(String under) async {
+    final hints = widget.hints;
+    if (hints == null || await hints.notificationGuideShown()) return;
+    await hints.notificationGuideDone();
+    if (mounted) setState(() => _guideUnder = under);
+  }
+
+  /// « Les rappels n'arrivent pas ? », or the card's link.
+  Future<void> _openGuide() async {
+    _closeGuide();
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => NotificationGuideScreen(notifier: widget.notifier),
+      ),
+    );
+  }
+
+  void _closeGuide() {
+    if (mounted) setState(() => _guideUnder = null);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final on = _on;
+    final card = _GuideCard(onOpen: _openGuide, onClose: _closeGuide);
     return Scaffold(
       appBar: AppBar(title: Text(l.remindersTitle)),
       body: on == null
@@ -184,7 +223,17 @@ class _RemindersScreenState extends State<RemindersScreen>
                       ),
                   ],
                 ),
-                const SizedBox(height: GroupTitle.before),
+                if (_guideUnder == 'entry') ...[
+                  const SizedBox(height: 14),
+                  card,
+                ],
+                // 14 from the card to the next title's words, as drawn;
+                // otherwise the groups' 20.
+                SizedBox(
+                  height: _guideUnder == 'entry'
+                      ? 14 - GroupTitle.inner
+                      : GroupTitle.before,
+                ),
                 GroupTitle(title: l.remindersDueGroup),
                 SettingsCard(
                   children: [
@@ -204,6 +253,11 @@ class _RemindersScreenState extends State<RemindersScreen>
                       ),
                   ],
                 ),
+                if (_guideUnder == 'due') ...[
+                  const SizedBox(height: 14),
+                  card,
+                  const SizedBox(height: 6),
+                ],
                 const SizedBox(height: 8),
                 HelpText(l.remindersRuleNote),
                 // Messages in kibuo, not notifications: no leave to ask.
@@ -241,8 +295,100 @@ class _RemindersScreenState extends State<RemindersScreen>
                     ),
                   ),
                 ],
+                const SizedBox(height: 4),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextAction(
+                    label: '${l.remindersGuideLink} ›',
+                    onPressed: _openGuide,
+                  ),
+                ),
               ],
             ),
+    );
+  }
+}
+
+/// Shown once, right after a first reminder is turned on (canvas
+/// GuideEntree, measured: 12 above and under, 14 at the sides, the link 6
+/// under the words, ✕ in the corner): some phones hold the reminders back;
+/// the guide, or ✕. The link's touch zone runs to the card's foot and the
+/// ✕'s fills the corner, without moving what is drawn.
+class _GuideCard extends StatelessWidget {
+  const _GuideCard({required this.onOpen, required this.onClose});
+
+  final Future<void> Function() onOpen;
+  final VoidCallback onClose;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Material(
+      color: KibuoColors.warningTint,
+      borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
+      clipBehavior: Clip.antiAlias,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // The 16 of the mark, its middle on the first line's.
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 13, 10, 0),
+            child: Icon(
+              KibuoIcons.warning,
+              size: 16,
+              color: KibuoColors.warningInk,
+            ),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 12),
+                Text(
+                  l.remindersGuideCard,
+                  style: KibuoType.body.copyWith(height: 20 / 14),
+                ),
+                // Its own button for TalkBack, not a tap of the whole card.
+                Semantics(
+                  container: true,
+                  button: true,
+                  child: InkWell(
+                    onTap: () {
+                      Haptics.tap();
+                      onOpen();
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 6, bottom: 12),
+                      child: Text(
+                        '${l.remindersGuideCardLink} ›',
+                        style: KibuoType.body
+                            .copyWith(color: KibuoColors.accent)
+                            .weight(700),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // ✕ 12 from the top and 14 from the side.
+          Semantics(
+            button: true,
+            label: MaterialLocalizations.of(context).closeButtonTooltip,
+            child: InkWell(
+              onTap: onClose,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(10, 12, 14, 14),
+                child: Icon(
+                  KibuoIcons.x,
+                  size: 18,
+                  color: KibuoColors.inkSecondary,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
