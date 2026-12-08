@@ -14,7 +14,7 @@ Chaque version publiée a ici sa fiche : son numéro, son nom et sa note de publ
 2. L'installer sur l'émulateur `Kibuo_Release` (Android 17, sans les données d'essai), l'ouvrir, faire le premier lancement et enregistrer une opération avec rappel, en lisant `adb logcat` : aucune « FATAL EXCEPTION ».
 3. Seulement ensuite, `flutter build appbundle --release`.
 
-Les versions d'essai (`--profile`) ne sont pas compactées : elles ne montrent pas ce genre de problème. Le 26 novembre 2026, les paquets `v0.1.0-alpha-1` et `-alpha-2` s'arrêtaient au lancement sur tous les téléphones, à cause de R8 (voir STATE, Pièges).
+Les versions d'essai (`--profile`) ne sont pas compactées : elles ne montrent pas ce genre de problème. Le 26 novembre 2026, les paquets `v0.1.0-alpha-1` et `-alpha-2` s'arrêtaient au lancement sur tous les téléphones, à cause de R8 (voir [PIEGES.md](../PIEGES.md#émulateur-et-android)).
 
 ## Fiches
 

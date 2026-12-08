@@ -2,7 +2,7 @@
 
 Android-first Flutter budgeting app, offline by default. The app's name is always lowercase: **kibuo**.
 
-Start here: [docs/STATE.md](docs/STATE.md) says what is delivered, what is next, the open questions and the known pitfalls.
+Start here: [docs/STATE.md](docs/STATE.md) says what is delivered, what is next and the open questions; [docs/PIEGES.md](docs/PIEGES.md) holds the known pitfalls.
 
 ## Working with the owner
 
@@ -33,7 +33,9 @@ No agent attribution in commits or pull requests: no `Co-Authored-By` line namin
 
 ## Where to look
 
-- [docs/STATE.md](docs/STATE.md): what is done, next, open, and the pitfalls already met.
+- [docs/STATE.md](docs/STATE.md): what is done, next and open; one short dated line per delivery, updated at each merge.
+- [docs/HISTORIQUE.md](docs/HISTORIQUE.md): the detail of each delivery, by version; STATE's lines link to it.
+- [docs/PIEGES.md](docs/PIEGES.md): the pitfalls already met and their fix (emulator, encrypted database, Git, tests, Flutter).
 - [docs/WORKING.md](docs/WORKING.md): the owner, the step cycle, the canvas method, the environment, the skills.
 - [docs/PRODUCT.md](docs/PRODUCT.md): before building or changing any feature.
 - [GLOSSARY.md](GLOSSARY.md): when naming a concept in code, UI or docs.
@@ -117,7 +119,7 @@ adb -s emulator-5554 shell pm remove-user <id>
 
 If the emulator keeps blocking after a restart, the owner allows wiping it (`emulator -avd Pixel_10_Kibuo -wipe-data`), even though its data is lost (25 November 2026).
 
-Restarting a saturated emulator, unlocking a test user, pushing a file to it: [docs/STATE.md](docs/STATE.md#émulateur-et-android).
+Restarting a saturated emulator, unlocking a test user, pushing a file to it: [docs/PIEGES.md](docs/PIEGES.md#émulateur-et-android).
 
 ## Skills
 
