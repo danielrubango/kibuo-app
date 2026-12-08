@@ -184,7 +184,9 @@ class LocalNotifier implements Notifier {
         id: n.id,
         scheduledDate: tz.TZDateTime.from(n.at, tz.local),
         notificationDetails: _details,
-        // Inexact: no special permission, a few minutes late at worst.
+        // Inexact: no special permission. Android 12+ promises them within
+        // the hour, often a few minutes; Doze and the battery saver can
+        // hold them longer (docs/backlog/notifications-marques.md).
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         title: n.title,
         body: n.body,
