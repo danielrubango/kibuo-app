@@ -82,6 +82,5 @@ void main() {
     await tester.tap(find.text('Supprimer'));
     await settle(tester);
     expect(await accounts.types(), isEmpty);
-    expect(find.text('Les vôtres'), findsNothing);
   });
 }

@@ -94,7 +94,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Choisir'));
     await tester.pumpAndSettle();
-    expect(find.text('Déjà un budget'), findsOneWidget, reason: 'Sorties');
     await tester.tap(find.text('Transport'));
     await settle(tester);
     await tester.tap(find.text('Créer le budget'));

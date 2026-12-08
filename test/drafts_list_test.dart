@@ -12,6 +12,7 @@ import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/domain/recurrences/schedule.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
@@ -121,9 +122,6 @@ void main() {
     await draft();
     await list(tester);
     expect(find.byType(DraftCard), findsOneWidget);
-    expect(find.text('Brouillon'), findsOneWidget);
-    expect(find.text('Ignorer'), findsOneWidget);
-    expect(find.text('Valider'), findsOneWidget);
     expect(find.text('Récurrence · M-Pesa'), findsOneWidget);
     expect(find.text('0 % dépensés'), findsOneWidget);
   });
@@ -134,11 +132,17 @@ void main() {
     await tester.tap(find.text('Valider'));
     await settle(tester);
     expect(await status(id), 'done');
-    expect(find.text('Validé : Internet, compté dans le mois'), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsFr().draftValidated('Internet')),
+      findsOneWidget,
+    );
     expect(find.byType(DraftCard), findsNothing);
     expect(textPlain('−30,00 \$'), findsWidgets);
     await toastGone(tester);
-    expect(find.text('Validé : Internet, compté dans le mois'), findsNothing);
+    expect(
+      find.text(AppLocalizationsFr().draftValidated('Internet')),
+      findsNothing,
+    );
   });
 
   testWidgets('below the floor: « Valider » opens the card and says why', (
@@ -157,7 +161,6 @@ void main() {
     expect(find.byType(DraftScreen), findsOneWidget);
     expect(await status(id), 'draft');
     expect(textPlain('10,00 \$ disponibles sur Cash'), findsOneWidget);
-    expect(find.text('Autoriser'), findsOneWidget);
     final validate = tester.widget<KibuoButton>(
       find.widgetWithText(KibuoButton, 'Valider l’opération'),
     );

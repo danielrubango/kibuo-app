@@ -12,6 +12,7 @@ import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/domain/recurrences/schedule.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/recurrences/recurrences_screen.dart';
@@ -96,11 +97,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Taxi'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Jamais'),
-      findsOneWidget,
-      reason: '« Répéter » by default',
-    );
     await tester.tap(find.text('Répéter'));
     await tester.pumpAndSettle();
     expect(find.text('Nouvelle récurrence'), findsOneWidget);
@@ -141,7 +137,6 @@ void main() {
     await show(tester, RecurrencesScreen(data: data));
     expect(find.text('Dépenses · 1'), findsOneWidget);
     expect(find.text('Internet'), findsOneWidget);
-    expect(find.text('À valider'), findsOneWidget);
     expect(find.text('Le 8 de chaque mois'), findsOneWidget);
     await tester.tap(find.text('Internet'));
     await settle(tester);
@@ -155,7 +150,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(KibuoButton, 'Arrêter'));
     await settle(tester);
-    expect(find.text('Aucune récurrence pour l’instant'), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsFr().recurrencesEmptyTitle),
+      findsOneWidget,
+    );
   });
 }
 

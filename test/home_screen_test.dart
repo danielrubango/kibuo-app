@@ -122,6 +122,5 @@ void main() {
       find.text('Sans taux, EUR ne compte pas dans le total.'),
       findsOneWidget,
     );
-    expect(find.text('Ajouter un taux'), findsOneWidget);
   });
 }

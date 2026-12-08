@@ -11,6 +11,7 @@ import 'package:kibuo/data/recurring_repository.dart';
 import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 import 'package:kibuo/ui/transactions/entry_screen.dart';
@@ -108,7 +109,7 @@ void main() {
     await settle(tester);
     await tester.tap(find.text('OK'));
     await settle(tester);
-    expect(find.text('Pièces jointes'), findsNothing);
+    expect(find.text(AppLocalizationsFr().attachTitle), findsNothing);
     await tester.tap(find.text('Enregistrer'));
     await settle(tester);
     expect(saved, startsWith('planned:'));

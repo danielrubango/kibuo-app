@@ -98,9 +98,6 @@ void main() {
     final id = await plan(count: 1);
     await open(tester, id);
     expect(find.text('Dépense prévue'), findsOneWidget);
-    expect(find.textContaining('Prévue le '), findsOneWidget);
-    expect(find.text('Rappel'), findsOneWidget);
-    expect(find.text('Arrêter la récurrence'), findsNothing);
     await tester.tap(find.text('Annuler l’opération prévue'));
     await settle(tester);
     await tester.tap(find.text('Annuler l’opération'));

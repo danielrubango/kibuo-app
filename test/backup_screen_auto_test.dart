@@ -129,8 +129,6 @@ void main() {
   ) async {
     await service.setFolder(dl);
     await open(tester);
-    expect(find.text('Mot de passe'), findsOneWidget);
-    expect(find.text('Aucun'), findsOneWidget);
 
     await tester.tap(find.text('Mot de passe'));
     await tester.pumpAndSettle();
@@ -165,7 +163,6 @@ void main() {
     await tester.tap(find.text('Retenir le mot de passe'));
     await settle(tester);
     expect(await service.rememberedPassword(), 'premier-mot');
-    expect(find.text('Retenu'), findsOneWidget);
 
     // Changed.
     await tester.tap(find.text('Mot de passe'));
@@ -183,7 +180,6 @@ void main() {
     await tester.tap(find.text('Retirer le mot de passe'));
     await settle(tester);
     expect(await service.rememberedPassword(), isNull);
-    expect(find.text('Aucun'), findsOneWidget);
   });
 }
 

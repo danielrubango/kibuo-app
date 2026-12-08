@@ -9,6 +9,7 @@ import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/open_database.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/backup_files.dart';
 import 'package:kibuo/ui/backup/start_restore_sheet.dart';
@@ -116,7 +117,10 @@ void main() {
     expect(replaced, hasLength(1));
     expect(find.text('Données restaurées'), findsOneWidget);
     // No copy before: nothing was there.
-    expect(find.textContaining('Copie d’avant'), findsNothing);
+    expect(
+      find.textContaining(AppLocalizationsFr().restoreCopyWhere('')),
+      findsNothing,
+    );
     await tester.tap(find.text('Voir mes données'));
     await settle(tester);
     expect(after, [1]);
@@ -129,7 +133,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 900));
     await settle(tester);
     expect(
-      find.text('Ce n’est pas le bon mot de passe. Réessayez.'),
+      find.text(AppLocalizationsFr().restoreWrongPassword),
       findsOneWidget,
     );
     await tester.enterText(find.byType(TextField), 'secret-123');

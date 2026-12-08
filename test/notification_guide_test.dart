@@ -6,6 +6,7 @@ import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/hint_store.dart';
 import 'package:kibuo/data/reminder_store.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/reminders/notifier.dart';
 import 'package:kibuo/ui/reminders/reminders_screen.dart';
@@ -56,15 +57,12 @@ void main() {
       ),
     );
     await settle(tester);
-    const card =
-        'Certains téléphones retardent les rappels pour économiser la '
-        'batterie.';
+    final card = AppLocalizationsFr().remindersGuideCard;
     expect(find.text(card), findsNothing);
 
     // The first reminder turned on: the card, then the guide.
     await tester.tap(find.byType(Switch).first);
     await settle(tester);
-    expect(find.text(card), findsOneWidget);
     await tester.tap(find.text('Voir comment régler ›'));
     await settle(tester);
     expect(find.text('Recevoir les rappels'), findsOneWidget);

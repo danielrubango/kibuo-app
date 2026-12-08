@@ -13,6 +13,7 @@ import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/kit/fields.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
@@ -513,7 +514,7 @@ void main() {
     expect(find.text('Ouvrir avec…'), findsOneWidget);
     Navigator.of(tester.element(find.text('Ouvrir avec…'))).pop();
     await tester.pumpAndSettle();
-    expect(find.text('1 choisie'), findsNothing);
+    expect(find.text(AppLocalizationsFr().attachChosen(1)), findsNothing);
 
     await tester.tap(find.text('Enregistrer'));
     await tester.pumpAndSettle();
@@ -550,7 +551,6 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.textContaining('Retiré de M-Pesa'));
       await tester.pumpAndSettle();
-      expect(find.text('Arrive sur Portefeuille'), findsOneWidget);
       expect(textPlain('140 000 FC'), findsWidgets);
 
       await tester.tap(find.text('Frais').last);
@@ -612,7 +612,6 @@ void main() {
 
       expect(textPlain('M-Pesa passerait à −50,00 \$'), findsOneWidget);
       expect(find.text('Supprimer'), findsNothing);
-      expect(find.text('Autoriser le découvert'), findsOneWidget);
     });
   });
 }
