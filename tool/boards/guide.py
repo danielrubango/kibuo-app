@@ -38,12 +38,12 @@ STEPS = [
     ('Autoriser les notifications', 'Elles doivent être allumées pour kibuo.', 'Ouvrir les notifications de kibuo'),
     ('Batterie sans restriction',
      'Pour kibuo, choisissez « Sans restriction » ou « Ne pas optimiser ».', 'Ouvrir la batterie'),
-    ('Démarrage automatique',
-     'Si votre téléphone a ce réglage (Xiaomi, Tecno, Infinix, Oppo, Vivo, Huawei…), autorisez-y kibuo. '
-     'Il est souvent dans l’appli Sécurité ou Gestionnaire du téléphone.', None),
+    # Without the makers' names, shorter (owner, 8 December 2026).
+    ('Démarrage automatique', 'Si votre téléphone a ce réglage, autorisez-y kibuo.', None),
 ]
 TEST = 'M’envoyer une notification d’essai'
-TEST_NOTE = 'Elle arrive dans une minute. Verrouillez le téléphone : si elle sonne, vos rappels passeront aussi.'
+TEST_NOTE = ('Elle arrive dans une à deux minutes. Verrouillez le téléphone : si elle sonne, vos rappels passeront '
+             'aussi.')
 WAY_IN = 'Les rappels n’arrivent pas ?'
 CARD = 'Certains téléphones retardent les rappels pour économiser la batterie.'
 CARD_LINK = 'Voir comment régler'
@@ -120,9 +120,8 @@ def step_card(n, title, text, action, done=False):
             f'<span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 4px">'
             f'<b style="font-size: 15px; line-height: 20px">{title}</b>'
             f'<span style="font-size: 14px; line-height: 20px; color: {INK2}">{text}</span></span></span>')
-    if done:
-        body += f'<span style="padding-left: 40px">{state("Fait", "ok")}</span>'
-    elif action:
+    # Set: the tick in place of the number says it (owner, 8 December 2026).
+    if action and not done:
         body += f'<span style="padding-left: 40px; display: flex">{small_button(action)}</span>'
     return white(body, pad='14px 16px', gap=10)
 
@@ -140,7 +139,7 @@ def variant_a():
     its button, then the test notification."""
     steps = ''.join(step_card(i + 1, t, x, a, done=(i == 0)) for i, (t, x, a) in enumerate(STEPS))
     return shell('Guide · A', head(TITLE) + intro() + section('Sur ce téléphone') + phone_state()
-                 + section('Trois réglages') + steps + test_part(), h=1120)
+                 + section('Trois réglages') + steps + test_part(), h=880)
 
 
 def variant_b():
@@ -256,7 +255,7 @@ if __name__ == '__main__':
     project = sys.argv[1]
     boards = [
         ('GuideA', variant_a(), 'A · une page : l’état du téléphone, trois étapes numérotées avec leur bouton, '
-         'puis la notification d’essai (retenue le 8 décembre)', 0, 1120),
+         'puis la notification d’essai (retenue le 8 décembre)', 0, 880),
         ('GuideB', variant_b(), 'B · une seule liste des trois réglages et de leur état, chaque ligne ouvre son écran (non retenue)',
          470, 844),
         ('GuideC', variant_c(), 'C · le guide dans une feuille, par-dessus Rappels et alertes (non retenue)', 940, 844),

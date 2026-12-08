@@ -5795,10 +5795,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideStep3Text =>
-      'If your phone has this setting (Xiaomi, Tecno, Infinix, Oppo, Vivo, Huawei…), allow kibuo in it. It is often in the Security or Phone Manager app.';
-
-  @override
-  String get guideDone => 'Done';
+      'If your phone has this setting, allow kibuo in it.';
 
   @override
   String get guideCheck => 'Check';

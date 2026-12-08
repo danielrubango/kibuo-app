@@ -8992,14 +8992,8 @@ abstract class AppLocalizations {
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
   ///
   /// In fr, this message translates to:
-  /// **'Si votre téléphone a ce réglage (Xiaomi, Tecno, Infinix, Oppo, Vivo, Huawei…), autorisez-y kibuo. Il est souvent dans l’appli Sécurité ou Gestionnaire du téléphone.'**
+  /// **'Si votre téléphone a ce réglage, autorisez-y kibuo.'**
   String get guideStep3Text;
-
-  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
-  ///
-  /// In fr, this message translates to:
-  /// **'Fait'**
-  String get guideDone;
 
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
   ///

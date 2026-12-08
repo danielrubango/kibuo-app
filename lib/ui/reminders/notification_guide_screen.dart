@@ -132,7 +132,6 @@ class _NotificationGuideScreenState extends State<NotificationGuideScreen>
             title: l.guideStep1Title,
             text: l.guideStep1Text,
             done: allowed ?? false,
-            doneLabel: l.guideDone,
             action: l.guideStep1Action,
             onAction: widget.notifier.openSettings,
           ),
@@ -142,7 +141,6 @@ class _NotificationGuideScreenState extends State<NotificationGuideScreen>
             title: l.guideStep2Title,
             text: l.guideStep2Text,
             done: free ?? false,
-            doneLabel: l.guideDone,
             action: l.guideStep2Action,
             onAction: widget.notifier.openBatterySettings,
           ),
@@ -153,7 +151,6 @@ class _NotificationGuideScreenState extends State<NotificationGuideScreen>
             title: l.guideStep3Title,
             text: l.guideStep3Text,
             done: false,
-            doneLabel: l.guideDone,
           ),
           const SizedBox(height: 20),
           SectionTitle(l.guideCheck),
@@ -225,14 +222,13 @@ class _StateLine extends StatelessWidget {
 }
 
 /// One of the three steps: its number, or a tick once it is set, then
-/// what to do and the button to the phone's screen.
+/// what to do and, until it is set, the button to the phone's screen.
 class _Step extends StatelessWidget {
   const _Step({
     required this.number,
     required this.title,
     required this.text,
     required this.done,
-    required this.doneLabel,
     this.action,
     this.onAction,
   });
@@ -241,7 +237,6 @@ class _Step extends StatelessWidget {
   final String title;
   final String text;
   final bool done;
-  final String doneLabel;
   final String? action;
   final Future<void> Function()? onAction;
 
@@ -297,23 +292,9 @@ class _Step extends StatelessWidget {
               ),
             ],
           ),
-          if (done)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(start: 40, top: 10),
-              child: Row(
-                children: [
-                  Icon(KibuoIcons.check, size: 16, color: KibuoColors.accent),
-                  const SizedBox(width: 4),
-                  Text(
-                    doneLabel,
-                    style: KibuoType.help
-                        .copyWith(color: KibuoColors.accent)
-                        .weight(600),
-                  ),
-                ],
-              ),
-            )
-          else if (action != null && onAction != null)
+          // Set: the tick in place of the number says it (owner, 8 December
+          // 2026), and the button goes.
+          if (!done && action != null && onAction != null)
             Padding(
               padding: const EdgeInsetsDirectional.only(start: 40, top: 10),
               // Its own button for TalkBack, apart from the step's words.
