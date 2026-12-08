@@ -224,10 +224,16 @@ class _RemindersScreenState extends State<RemindersScreen>
                   ],
                 ),
                 if (_guideUnder == 'entry') ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 14),
                   card,
                 ],
-                const SizedBox(height: GroupTitle.before),
+                // 14 from the card to the next title's words, as drawn;
+                // otherwise the groups' 20.
+                SizedBox(
+                  height: _guideUnder == 'entry'
+                      ? 14 - GroupTitle.inner
+                      : GroupTitle.before,
+                ),
                 GroupTitle(title: l.remindersDueGroup),
                 SettingsCard(
                   children: [
@@ -247,7 +253,11 @@ class _RemindersScreenState extends State<RemindersScreen>
                       ),
                   ],
                 ),
-                if (_guideUnder == 'due') ...[const SizedBox(height: 12), card],
+                if (_guideUnder == 'due') ...[
+                  const SizedBox(height: 14),
+                  card,
+                  const SizedBox(height: 6),
+                ],
                 const SizedBox(height: 8),
                 HelpText(l.remindersRuleNote),
                 // Messages in kibuo, not notifications: no leave to ask.
@@ -300,7 +310,10 @@ class _RemindersScreenState extends State<RemindersScreen>
 }
 
 /// Shown once, right after a first reminder is turned on (canvas
-/// GuideEntree): some phones hold the reminders back; the guide, or ✕.
+/// GuideEntree, measured: 12 above and under, 14 at the sides, the link 6
+/// under the words, ✕ in the corner): some phones hold the reminders back;
+/// the guide, or ✕. The link's touch zone runs to the card's foot and the
+/// ✕'s fills the corner, without moving what is drawn.
 class _GuideCard extends StatelessWidget {
   const _GuideCard({required this.onOpen, required this.onClose});
 
@@ -310,28 +323,27 @@ class _GuideCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Container(
-      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 4, 6),
-      decoration: BoxDecoration(
-        color: KibuoColors.warningTint,
-        borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
-      ),
+    return Material(
+      color: KibuoColors.warningTint,
+      borderRadius: BorderRadius.circular(KibuoTheme.radiusCard),
+      clipBehavior: Clip.antiAlias,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // The 16 of the mark, its middle on the first line's.
           Padding(
-            padding: const EdgeInsets.only(top: 1),
+            padding: const EdgeInsetsDirectional.fromSTEB(14, 13, 10, 0),
             child: Icon(
               KibuoIcons.warning,
-              size: 18,
+              size: 16,
               color: KibuoColors.warningInk,
             ),
           ),
-          const SizedBox(width: 10),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                const SizedBox(height: 12),
                 Text(
                   l.remindersGuideCard,
                   style: KibuoType.body.copyWith(height: 20 / 14),
@@ -345,19 +357,13 @@ class _GuideCard extends StatelessWidget {
                       Haptics.tap();
                       onOpen();
                     },
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(
-                        minHeight: KibuoTheme.heightTouch,
-                      ),
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        widthFactor: 1,
-                        child: Text(
-                          '${l.remindersGuideCardLink} ›',
-                          style: KibuoType.body
-                              .copyWith(color: KibuoColors.accent)
-                              .weight(700),
-                        ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 6, bottom: 12),
+                      child: Text(
+                        '${l.remindersGuideCardLink} ›',
+                        style: KibuoType.body
+                            .copyWith(color: KibuoColors.accent)
+                            .weight(700),
                       ),
                     ),
                   ),
@@ -365,10 +371,21 @@ class _GuideCard extends StatelessWidget {
               ],
             ),
           ),
-          IconButton(
-            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-            onPressed: onClose,
-            icon: Icon(KibuoIcons.x, size: 18, color: KibuoColors.inkSecondary),
+          // ✕ 12 from the top and 14 from the side.
+          Semantics(
+            button: true,
+            label: MaterialLocalizations.of(context).closeButtonTooltip,
+            child: InkWell(
+              onTap: onClose,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(10, 12, 14, 14),
+                child: Icon(
+                  KibuoIcons.x,
+                  size: 18,
+                  color: KibuoColors.inkSecondary,
+                ),
+              ),
+            ),
           ),
         ],
       ),
