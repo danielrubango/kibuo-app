@@ -39,6 +39,14 @@ class HintStore {
 
   Future<void> swipeDone() => _write(_swipe, 'true');
 
+  static const _guide = 'hint_notification_guide_done';
+
+  /// The card offering the notifications guide was shown, once, after a
+  /// first reminder was turned on (PRODUCT, 7 December 2026).
+  Future<bool> notificationGuideShown() async => await _read(_guide) == 'true';
+
+  Future<void> notificationGuideDone() => _write(_guide, 'true');
+
   static const _debts = 'hint_debts_coach_done';
 
   /// Whether the debts list's two-step guide was shown (owner, 23

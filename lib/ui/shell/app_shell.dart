@@ -66,6 +66,7 @@ import 'package:kibuo/ui/projects/project_money.dart';
 import 'package:kibuo/ui/projects/project_screen.dart';
 import 'package:kibuo/ui/projects/projects_screen.dart';
 import 'package:kibuo/ui/recurrences/recurrences_screen.dart';
+import 'package:kibuo/ui/reminders/notification_guide_screen.dart';
 import 'package:kibuo/ui/reminders/notifier.dart';
 import 'package:kibuo/ui/reminders/reminder_planner.dart';
 import 'package:kibuo/ui/screens/placeholders.dart';
@@ -840,6 +841,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         final lock = KibuoLock.maybeControllerOf(context);
         if (lock == null) return;
         await push(RecoverySettingsScreen(lock: lock));
+      case HelpLink.notificationGuide:
+        final notifier = widget.notifier;
+        if (notifier == null) return;
+        await push(NotificationGuideScreen(notifier: notifier));
     }
   }
 

@@ -5739,4 +5739,103 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupCopyFailed => 'The copy could not be sent.';
+
+  @override
+  String get guideTitle => 'Getting your reminders';
+
+  @override
+  String get guideIntro =>
+      'To save battery, some phones delay kibuo’s reminders, or stop them. These three settings let them through.';
+
+  @override
+  String get guidePhone => 'On this phone';
+
+  @override
+  String get guideNotifications => 'Notifications';
+
+  @override
+  String get guideAllowed => 'Allowed';
+
+  @override
+  String get guideBlocked => 'Blocked';
+
+  @override
+  String get guideBattery => 'Battery';
+
+  @override
+  String get guideBatteryFree => 'Unrestricted';
+
+  @override
+  String get guideBatteryHeld => 'May hold kibuo back';
+
+  @override
+  String get guideSteps => 'Three settings';
+
+  @override
+  String get guideStep1Title => 'Allow notifications';
+
+  @override
+  String get guideStep1Text => 'They must be on for kibuo.';
+
+  @override
+  String get guideStep1Action => 'Open kibuo’s notifications';
+
+  @override
+  String get guideStep2Title => 'Unrestricted battery';
+
+  @override
+  String get guideStep2Text =>
+      'For kibuo, choose “Unrestricted” or “Not optimized”.';
+
+  @override
+  String get guideStep2Action => 'Open the battery';
+
+  @override
+  String get guideStep3Title => 'Autostart';
+
+  @override
+  String get guideStep3Text =>
+      'If your phone has this setting (Xiaomi, Tecno, Infinix, Oppo, Vivo, Huawei…), allow kibuo in it. It is often in the Security or Phone Manager app.';
+
+  @override
+  String get guideDone => 'Done';
+
+  @override
+  String get guideCheck => 'Check';
+
+  @override
+  String get guideTest => 'Send me a test notification';
+
+  @override
+  String get guideTestNote =>
+      'It arrives within a minute or two. Lock your phone: if it rings, your reminders will get through too.';
+
+  @override
+  String get guideTestPlanned =>
+      'Test notification due within a minute or two.';
+
+  @override
+  String get guideTestBlocked => 'Notifications are blocked: allow them first.';
+
+  @override
+  String get guideTestTitle => 'Test notification';
+
+  @override
+  String get guideTestBody => 'Your reminders reach this phone.';
+
+  @override
+  String get remindersGuideLink => 'Reminders not arriving?';
+
+  @override
+  String get remindersGuideCard =>
+      'Some phones delay reminders to save battery.';
+
+  @override
+  String get remindersGuideCardLink => 'See how to set it up';
+
+  @override
+  String get helpQReminders => 'My reminders don’t arrive: what can I do?';
+
+  @override
+  String get helpLinkGuide => 'Open the guide';
 }

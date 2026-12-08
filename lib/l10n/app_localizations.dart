@@ -8886,6 +8886,192 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'La copie n’a pas pu être envoyée.'**
   String get backupCopyFailed;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir les rappels'**
+  String get guideTitle;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour économiser la batterie, certains téléphones retardent les rappels de kibuo, ou les arrêtent. Ces trois réglages les laissent passer.'**
+  String get guideIntro;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur ce téléphone'**
+  String get guidePhone;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get guideNotifications;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Autorisées'**
+  String get guideAllowed;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquées'**
+  String get guideBlocked;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Batterie'**
+  String get guideBattery;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans restriction'**
+  String get guideBatteryFree;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Peut retenir kibuo'**
+  String get guideBatteryHeld;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Trois réglages'**
+  String get guideSteps;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Autoriser les notifications'**
+  String get guideStep1Title;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Elles doivent être allumées pour kibuo.'**
+  String get guideStep1Text;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir les notifications de kibuo'**
+  String get guideStep1Action;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Batterie sans restriction'**
+  String get guideStep2Title;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour kibuo, choisissez « Sans restriction » ou « Ne pas optimiser ».'**
+  String get guideStep2Text;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir la batterie'**
+  String get guideStep2Action;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrage automatique'**
+  String get guideStep3Title;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Si votre téléphone a ce réglage (Xiaomi, Tecno, Infinix, Oppo, Vivo, Huawei…), autorisez-y kibuo. Il est souvent dans l’appli Sécurité ou Gestionnaire du téléphone.'**
+  String get guideStep3Text;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Fait'**
+  String get guideDone;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier'**
+  String get guideCheck;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'M’envoyer une notification d’essai'**
+  String get guideTest;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Elle arrive dans une à deux minutes. Verrouillez le téléphone : si elle sonne, vos rappels passeront aussi.'**
+  String get guideTestNote;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Notification d’essai prévue dans une à deux minutes.'**
+  String get guideTestPlanned;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Les notifications sont bloquées : autorisez-les d’abord.'**
+  String get guideTestBlocked;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Notification d’essai'**
+  String get guideTestTitle;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos rappels arrivent bien sur ce téléphone.'**
+  String get guideTestBody;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Les rappels n’arrivent pas ?'**
+  String get remindersGuideLink;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Certains téléphones retardent les rappels pour économiser la batterie.'**
+  String get remindersGuideCard;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir comment régler'**
+  String get remindersGuideCardLink;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes rappels n’arrivent pas : que faire ?'**
+  String get helpQReminders;
+
+  /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le guide'**
+  String get helpLinkGuide;
 }
 
 class _AppLocalizationsDelegate

@@ -12,6 +12,8 @@ import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import android.content.Intent
+import android.net.Uri
+import android.os.PowerManager
 import android.provider.Settings
 import io.flutter.plugin.common.MethodChannel
 
@@ -145,6 +147,25 @@ class MainActivity : FlutterFragmentActivity() {
                     startActivity(
                         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                             .putExtra(Settings.EXTRA_APP_PACKAGE, packageName),
+                    )
+                    return@setMethodCallHandler result.success(true)
+                }
+                // Guide de réglage des notifications: true when the battery
+                // saver leaves kibuo free (no optimisation for it).
+                if (call.method == "batteryFree") {
+                    val power = getSystemService(POWER_SERVICE) as PowerManager
+                    return@setMethodCallHandler result.success(
+                        power.isIgnoringBatteryOptimizations(packageName),
+                    )
+                }
+                // « Ouvrir la batterie »: kibuo's page in Android's settings,
+                // where « Batterie » leads to « Sans restriction ».
+                if (call.method == "batterySettings") {
+                    startActivity(
+                        Intent(
+                            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", packageName, null),
+                        ),
                     )
                     return@setMethodCallHandler result.success(true)
                 }

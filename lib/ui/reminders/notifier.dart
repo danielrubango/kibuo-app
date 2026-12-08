@@ -23,6 +23,10 @@ class Notice {
   final String payload;
 }
 
+/// The guide's test notification: its own number, apart from the reminders
+/// (1000 to 4999) and the automatic backup's (7001).
+const testNoticeId = 8001;
+
 /// The phone's notifications, as kibuo uses them: asking leave, knowing
 /// it, and replacing everything scheduled. Fake in tests.
 abstract class Notifier {
@@ -37,6 +41,16 @@ abstract class Notifier {
 
   /// Android's settings for kibuo's notifications.
   Future<void> openSettings();
+
+  /// Whether the phone's battery saver leaves kibuo free to remind.
+  Future<bool> batteryFree();
+
+  /// kibuo's page in the phone's settings, where its battery is set.
+  Future<void> openBatterySettings();
+
+  /// The test notification of the guide (PRODUCT, 7 December 2026), kept
+  /// when the reminders are scheduled again.
+  Future<void> test(Notice notice);
 
   /// Everything scheduled before is replaced by [notices].
   Future<void> replace(List<Notice> notices);
@@ -118,11 +132,46 @@ class LocalNotifier implements Notifier {
   }
 
   @override
+  Future<bool> batteryFree() async {
+    try {
+      return await _device.invokeMethod<bool>('batteryFree') ?? true;
+    } on MissingPluginException {
+      return true;
+    }
+  }
+
+  @override
+  Future<void> openBatterySettings() async {
+    try {
+      await _device.invokeMethod<bool>('batterySettings');
+    } on MissingPluginException {
+      // Not on Android.
+    }
+  }
+
+  @override
+  Future<void> test(Notice notice) async {
+    if (!_ready) return;
+    await _plugin.zonedSchedule(
+      id: testNoticeId,
+      scheduledDate: tz.TZDateTime.from(notice.at, tz.local),
+      notificationDetails: _details,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      title: notice.title,
+      body: notice.body,
+      payload: notice.payload,
+    );
+  }
+
+  @override
   Future<void> replace(List<Notice> notices) async {
     if (!_ready) return;
-    // Everything but a failed automatic backup's notice, which stays until
-    // it is touched or a backup works.
-    await _plugin.cancelAllPendingNotifications();
+    // Everything but the guide's test notification, still to come, and a
+    // failed automatic backup's notice, which stays until it is touched or
+    // a backup works.
+    for (final pending in await _plugin.pendingNotificationRequests()) {
+      if (pending.id != testNoticeId) await _plugin.cancel(id: pending.id);
+    }
     for (final shown
         in await _android?.getActiveNotifications() ??
             const <ActiveNotification>[]) {

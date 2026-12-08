@@ -100,6 +100,8 @@ abstract final class KibuoIcons {
   static const pencilSimple = IconData(0xe3b4, fontFamily: _regular);
   static const info = IconData(0xe2ce, fontFamily: _regular);
   static const question = IconData(0xe3e8, fontFamily: _regular);
+  static const bell = IconData(0xe0ce, fontFamily: _regular);
+  static const batteryHigh = IconData(0xe0c2, fontFamily: _regular);
   static const chartPieSlice = IconData(0xe15a, fontFamily: _regular);
   static const trendUp = IconData(0xe4ae, fontFamily: _regular);
   static const clock = IconData(0xe19a, fontFamily: _regular);

@@ -32,7 +32,8 @@ enum HelpLink {
   projects,
   backup,
   export,
-  recovery;
+  recovery,
+  notificationGuide;
 
   String label(AppLocalizations l) => switch (this) {
     privacy => l.helpLinkPrivacy,
@@ -46,6 +47,7 @@ enum HelpLink {
     backup => l.helpLinkBackup,
     export => l.helpLinkExport,
     recovery => l.helpLinkRecovery,
+    notificationGuide => l.helpLinkGuide,
   };
 }
 
@@ -68,7 +70,9 @@ enum HelpTopic {
   backupPassword(13, HelpTheme.backup, HelpLink.backup),
   uninstall(14, HelpTheme.backup, HelpLink.backup),
   export(15, HelpTheme.backup, HelpLink.export),
-  forgotPin(16, HelpTheme.security, HelpLink.recovery);
+  forgotPin(16, HelpTheme.security, HelpLink.recovery),
+  // Opens the notifications guide itself (owner, 7 December 2026).
+  reminders(17, HelpTheme.operations, HelpLink.notificationGuide);
 
   const HelpTopic(this.number, this.theme, [this.link]);
 
@@ -80,6 +84,10 @@ enum HelpTopic {
 
   /// « Questions fréquentes », in the order of canvas AidePage.
   static const frequent = [available, project, privacy, forgotPin, rate];
+
+  /// Its link opens at once, without an answer page: the notifications
+  /// guide is the answer.
+  bool get direct => this == reminders;
 
   String question(AppLocalizations l) => switch (this) {
     available => l.helpQAvailable,
@@ -98,6 +106,7 @@ enum HelpTopic {
     uninstall => l.helpQUninstall,
     export => l.helpQExport,
     forgotPin => l.helpQForgotPin,
+    reminders => l.helpQReminders,
   };
 
   /// The capture or the animation of the answer (PRODUCT, 7 December 2026):
@@ -144,8 +153,12 @@ enum HelpTopic {
     _ => null,
   };
 
-  /// The answer's paragraphs; in the text, an empty line between two.
-  List<String> answer(AppLocalizations l) => switch (this) {
+  /// The answer's paragraphs; in the text, an empty line between two. The
+  /// notifications guide is an answer of its own.
+  List<String> answer(AppLocalizations l) =>
+      direct ? const [] : _answer(l).split('\n\n');
+
+  String _answer(AppLocalizations l) => switch (this) {
     available => l.helpAAvailable,
     offline => l.helpAOffline,
     privacy => l.helpAPrivacy,
@@ -162,5 +175,6 @@ enum HelpTopic {
     uninstall => l.helpAUninstall,
     export => l.helpAExport,
     forgotPin => l.helpAForgotPin,
-  }.split('\n\n');
+    reminders => '',
+  };
 }
