@@ -17,8 +17,11 @@ import 'package:kibuo/ui/theme/kibuo_colors.dart';
 /// LancementChuteC1). [rim] draws the coin's edge along the slot, as in the
 /// logo at rest; while the coin goes in, the slot's top is its edge.
 ///
-/// The coin goes on one unit under the slot's flat top, which covers it: no
-/// light line between them (DIRECTION, « Fin du premier lancement »).
+/// The coin goes on one unit under the slot's top, which covers it, all along
+/// the slot: no light line between them, and where the start sets the coin 3
+/// units in, its edge, wider than the slot's flat top, meets the round ends
+/// with no mint between them (DIRECTION, « Écran de démarrage kibuo » and
+/// « Fin du premier lancement »).
 ///
 /// Its ink stays the same in both themes (DIRECTION, `LogoTeinteA`): at
 /// night, the coin's edge and the slot melt into the background.
@@ -56,19 +59,6 @@ class KibuoMarkPainter extends CustomPainter {
       ..drawCircle(const Offset(48, 48), 25, Paint()..color = KibuoColors.mint)
       ..restore();
 
-    // Where the coin shows: above the slot, and one unit under its flat top.
-    final left = _slotLeft - slotOpen;
-    final right = _slotRight + slotOpen;
-    final shown = Path()
-      ..moveTo(0, 0)
-      ..lineTo(96, 0)
-      ..lineTo(96, _slotTop)
-      ..lineTo(right - _slotRadius, _slotTop)
-      ..lineTo(right - _slotRadius, _slotTop + 1)
-      ..lineTo(left + _slotRadius, _slotTop + 1)
-      ..lineTo(left + _slotRadius, _slotTop)
-      ..lineTo(0, _slotTop)
-      ..close();
     final coinY = _coinY + coinDrop;
     final edge = Paint()
       ..color = KibuoColors.onMint
@@ -76,7 +66,8 @@ class KibuoMarkPainter extends CustomPainter {
       ..strokeWidth = 2.5;
     canvas
       ..save()
-      ..clipPath(shown)
+      // The coin shows above the slot, and one unit under its top, all along.
+      ..clipRect(const Rect.fromLTRB(0, 0, 96, _slotTop + 1))
       ..drawCircle(Offset(48, coinY), _coinR, Paint()..color = KibuoColors.coin)
       ..drawCircle(Offset(48, coinY), _coinR, edge);
     // The coin's edge along the slot, as in the logo.
@@ -101,9 +92,9 @@ class KibuoMarkPainter extends CustomPainter {
       ..restore()
       ..drawRRect(
         RRect.fromLTRBR(
-          left,
+          _slotLeft - slotOpen,
           _slotTop,
-          right,
+          _slotRight + slotOpen,
           _slotBottom,
           const Radius.circular(_slotRadius),
         ),

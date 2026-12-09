@@ -251,11 +251,12 @@ NIGHT = '#0E1320'
 
 
 def mark(piggy, coin=C['coin'], ring=C['ink'], outline=False, size=150):
-    """The piggy bank and its coin, settled in the slot (kibuo_mark.dart)."""
+    """The piggy bank and its coin, settled in the slot (kibuo_mark.dart): the
+    coin goes on one unit under the slot's top, which covers it."""
     body = (f'<circle cx="48" cy="48" r="23.5" fill="none" stroke="{piggy}" stroke-width="3"/>' if outline
             else f'<circle cx="48" cy="48" r="25" fill="{piggy}"/>')
     return (f'<svg viewBox="22 14 52 62" width="{size}" height="{size * 62 / 52:.0f}">{body}'
-            f'<clipPath id="s{abs(hash((piggy, ring, outline))) % 9999}"><rect x="0" y="0" width="96" height="35"/></clipPath>'
+            f'<clipPath id="s{abs(hash((piggy, ring, outline))) % 9999}"><rect x="0" y="0" width="96" height="36"/></clipPath>'
             f'<g clip-path="url(#s{abs(hash((piggy, ring, outline))) % 9999})"><circle cx="48" cy="30" r="10" fill="{coin}"/>'
             f'<circle cx="48" cy="30" r="10" fill="none" stroke="{ring}" stroke-width="2.5"/>'
             f'<line x1="45" y1="31.5" x2="51" y2="31.5" stroke="{ring}" stroke-opacity=".45" stroke-width="1.8" '
