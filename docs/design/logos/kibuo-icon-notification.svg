@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18.1364 15.7614 59.7273 59.7273">
+  <!-- notification icon (Android): one colour, the phone draws it in white or black; the logo fills the 24 dp square (22 high), with a wider cut around the coin (4) and a taller slot (6.5) than kibuo-icon-monochrome.svg, so the coin stays apart at 15 dp -->
+  <path fill="#000000" fill-rule="evenodd" d="M23 48A25 25 0 1 1 73 48A25 25 0 1 1 23 48Z M35.26 26.49A25 25 0 0 1 60.74 26.49A12.75 12.75 0 0 1 57.928 35L38.072 35A12.75 12.75 0 0 1 35.26 26.49Z M38.75 35H57.25A3.25 3.25 0 0 1 57.25 41.5H38.75A3.25 3.25 0 0 1 38.75 35Z"/>
+  <path fill="#000000" d="M42.432 33.75A8.75 8.75 0 1 1 53.568 33.75Z"/>
+</svg>

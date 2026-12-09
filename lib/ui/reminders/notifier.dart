@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:kibuo/ui/backup/auto_backup_task.dart';
+import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
@@ -67,12 +68,15 @@ class LocalNotifier implements Notifier {
         AndroidFlutterLocalNotificationsPlugin
       >();
 
-  static const _details = NotificationDetails(
+  // The icon and kibuo green, the circle behind it in the shade of Android
+  // 12 to 15 (BRAND, « Icône des notifications »).
+  static final _details = NotificationDetails(
     android: AndroidNotificationDetails(
       'reminders',
       'Rappels',
       channelDescription: 'Rappels de saisie et échéances',
-      icon: 'ic_launcher_monochrome',
+      icon: 'ic_notification',
+      color: KibuoPalette.day.accent,
       importance: Importance.defaultImportance,
       priority: Priority.defaultPriority,
     ),
@@ -100,7 +104,7 @@ class LocalNotifier implements Notifier {
       }
       await _plugin.initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('ic_launcher_monochrome'),
+          android: AndroidInitializationSettings('ic_notification'),
         ),
         onDidReceiveNotificationResponse: (r) {
           if (r.payload case final p?) onOpen(p);

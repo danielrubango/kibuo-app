@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The notifications' icon (BRAND, « Icône des notifications »; canvas
+     NotifIconeB, 9 December 2026), drawn from
+     docs/design/logos/kibuo-icon-notification.svg: the one-colour logo
+     filling its 24 dp square, 22 dp high. The cut around the coin (4 units
+     of the logo, 2.5 in the app icon) and the slot (6.5 high, 5 in the app
+     icon) are wider, so the coin stays apart at 15 dp in the status bar.
+     Android draws only its shape, in white or black. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="59.7273"
+    android:viewportHeight="59.7273">
+    <group android:translateX="-18.1364" android:translateY="-15.7614">
+        <path android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M23,48 A25,25 0 1,1 73,48 A25,25 0 1,1 23,48 Z
+                M35.26,26.49 A25,25 0 0,1 60.74,26.49 A12.75,12.75 0 0,1 57.928,35 L38.072,35 A12.75,12.75 0 0,1 35.26,26.49 Z
+                M38.75,35 H57.25 A3.25,3.25 0 0,1 57.25,41.5 H38.75 A3.25,3.25 0 0,1 38.75,35 Z" />
+        <path android:fillColor="#FFFFFF"
+            android:pathData="M42.432,33.75 A8.75,8.75 0 1,1 53.568,33.75 Z" />
+    </group>
+</vector>
