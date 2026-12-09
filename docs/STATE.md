@@ -1,6 +1,6 @@
 # État du projet
 
-Photographie au **9 décembre 2026**, branche `main` (dernière fusion : `docs/state-court`, STATE en photo courte, avec HISTORIQUE et PIEGES ; avant, `test/phrases`, les vieux tests de phrases retirés ; avant, `fix/liens-carte`, les liens de carte en vrais boutons). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
+Photographie au **10 décembre 2026**, branche `main` (dernière fusion : `feat/icone-notification`, l'icône des notifications à la taille de celles d'Android, sur un rond vert kibuo ; avant, `docs/state-court`, STATE en photo courte, avec HISTORIQUE et PIEGES ; avant, `test/phrases`, les vieux tests de phrases retirés). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
 
 ## Livré
 
@@ -62,6 +62,7 @@ Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 730 tests v
 - [7 déc.][0.5] : Aide et support, livraison 2 : captures et animations dans onze réponses
 - [7 déc.][0.5] : les questions nées de l'aide : la feuille du mot de passe des sauvegardes, « transaction » en anglais
 - [9 déc.][0.5] : le guide des notifications, « Recevoir les rappels », générique pour Android
+- [10 déc.][0.5] : l'icône des notifications remplit sa case ; derrière elle, un rond vert kibuo (Android 12 à 15)
 
 ### Hors plan
 
@@ -117,7 +118,6 @@ Pour publier la 0.1 :
 
 À construire ou à corriger :
 
-- Une icône de notification à elle, en deux ou trois variantes sur le canvas (demandé le 8 déc.) ([détail][0.5]).
 - Les petits espaces qui restent quand la pièce rentre dans la tirelire (demandé le 8 déc.) ([détail][0.5]).
 - Le canal des rappels s'appelle « Rappels » en dur, en français aussi pour un téléphone en anglais ([détail][0.5]).
 - À 115 %, restent à relever les feuilles de projets, de budgets avec des données, de sauvegarde, et le premier lancement ([détail][taille]).
@@ -130,6 +130,7 @@ Pas encore vu sur un vrai téléphone (celui du propriétaire porte la version d
 - Le premier lancement, sur une app neuve : « Pour bien démarrer », et la fin animée, aussi avec TalkBack ([détail][0.5]).
 - Aide et support, et son e-mail dans une vraie messagerie ([détail][0.5]).
 - Le guide des notifications, sur un téléphone de marque (Xiaomi, Tecno…) ([détail][0.5]).
+- L'icône des notifications ; le rond vert qui l'entoure dans le volet d'Android 12 à 15 n'a été vu nulle part, les essais se faisant sur l'Android le plus récent ([détail][0.5]).
 - La fin du faux échec de la sauvegarde automatique ([détail][faux échec]).
 - Poche, sur le téléphone du propriétaire : de −510 $ à +20 $ dès la beta-2 (noté le 29 nov.) ([détail][retours]).
 

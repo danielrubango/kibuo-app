@@ -200,6 +200,7 @@ Une ligne par écran livré : la planche retenue (dans [boards/](boards/), avec 
 |---|---|---|---|---|
 | Système de design (thème, kit) | `DSCouleurs`, `DSTextes`, `DSEspaces`, `DSChamps`, `DSBoutons`, `DSListes`, `DSFeuilles`, `DSPolices` (C) | 15 nov. | 15 nov. | « Système de design » ci-dessus ; [SYSTEM.md](SYSTEM.md) |
 | Logo, icône Android, nom | `LogoA1`, `Main`, `NomMinusculeB` | 17 nov. (nom) | avant le 15 nov. | [BRAND.md](../BRAND.md) |
+| Icône des notifications | `NotifIconeB`, sur le rond vert kibuo de `NotifCouleur` (Android 12 à 15) | 9 déc. | 10 déc. | [BRAND.md](../BRAND.md), « Icône des notifications » |
 | Démarrage animé | `DemarrageEC` (avec `Demarrage`) ; du logo à l'accueil : `DemarrageTA` (29 nov.) | 17 nov. ; 29 nov. | 17 nov. | « Icônes et animations » |
 | Barre du bas et + | `BarreIconesPh`, `PlusBtnB1`, `PlusBtnC1`, `PlusBtnC2` | à vérifier | 15 au 17 nov. | Règles d'écran (barre, feuille « Ajouter ») |
 | Verrouillage, code, récupération | `PinCreaC2`, `PinEmpreinte`, `VerrouC2`, `PinAttenteC2`, `CodeOublie`, `CodeRecup`, `RecupPreuve`, `RecupSaisie`, `RecupIllisible`, `RecupReglage` | à vérifier (revue de fidélité le 15 nov.) | 15 nov. | « Icônes et animations » (écrans du code) |
