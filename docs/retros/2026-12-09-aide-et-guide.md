@@ -28,7 +28,7 @@ Rétro demandée par le propriétaire (« /retro /grill-me ») après Aide et su
    - Constat : 34 textes à corriger, trouvés par la rédaction de l'aide ; la règle est mécanique (GLOSSARY, « Opération »).
 5. **L'émulateur partagé entre deux sessions** (fait le 9 décembre : `tool/emu.sh` tient l'émulateur pour une branche, `claim` et `release`, et AGENTS dit de supprimer un utilisateur d'essai avant de finir son tour).
    - Constat : l'autre session et celle-ci ont pris le même émulateur ; un utilisateur d'essai oublié tournait à côté du profil principal, puis l'émulateur est resté noir et a dû être redémarré.
-6. **STATE est trop long à tenir** (à faire, en documentation à part).
+6. **STATE est trop long à tenir** (fait le 9 décembre : STATE en photo courte, une ligne datée par livraison ; le détail dans [HISTORIQUE.md](../HISTORIQUE.md), rangé par version, les pièges dans [PIEGES.md](../PIEGES.md)).
    - Constat : sept paragraphes de plus de 1 500 caractères ; chaque mise à jour est un remplacement fragile et coûteux.
    - À faire : une photo courte, une ligne datée par livraison, l'historique renvoyé au backlog et aux versions.
 7. **Deux outils de captures** (noté pour plus tard : [backlog/outillage.md](../backlog/outillage.md)).
