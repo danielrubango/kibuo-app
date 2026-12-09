@@ -6,8 +6,8 @@ emulator, and draw the logo from its painter (lib/ui/brand/kibuo_mark.dart).
     python3 tool/boards/demarrage.py <canvas project folder> <images folder>
 
 The images folder holds home780.jpg (Accueil, 780 × 1750), name.png (the
-name, 209 × 79) and bar.png (the status bar, 780 × 87): see STATE, « Filmer
-le démarrage ».
+name, 209 × 79) and bar.png (the status bar, 780 × 87): see docs/PIEGES.md,
+« Filmer un démarrage de kibuo ».
 """
 import base64
 import os

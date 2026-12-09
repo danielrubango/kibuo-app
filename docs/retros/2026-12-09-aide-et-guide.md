@@ -19,7 +19,7 @@ Rétro demandée par le propriétaire (« /retro /grill-me ») après Aide et su
 1. **Les planches et l'app n'ont pas les mêmes espaces** (fait le 9 décembre : règle de `group()` dans [tool/boards/README.md](../../tool/boards/README.md), et `tool/boards/compare.sh`, cité dans AGENTS).
    - Constat : le `shell` des planches espace tout de 14, l'app met 20 entre deux groupes et 8 entre un titre et sa carte ; `group()`, qui suit la règle de l'app, ne servait qu'à une planche. La carte du guide a été dessinée à 14 et codée au rythme de l'app : le propriétaire l'a vu.
    - À faire : dessiner les groupes avec `group()` ; avant de montrer un écran, poser l'app à côté de sa planche.
-2. **Les liens d'une carte ne sont pas de vrais boutons** (à faire, sur une branche à part après la fusion du guide).
+2. **Les liens d'une carte ne sont pas de vrais boutons** (fait le 9 décembre : `CardLink` du kit est toujours son propre bouton, et les liens de l'aide et du guide passent par lui).
    - Constat : un lien vert fait d'un `InkWell` dans une carte se fond dans la carte. `tool/emu.sh` ne peut pas le toucher, et TalkBack lit la carte entière. Corrigé deux fois à la main (la réponse d'aide, la carte du guide) ; `CardLink` du kit a sans doute le même défaut.
    - À faire : un lien de carte du kit qui soit toujours son propre bouton (`Semantics(container: true, button: true)`), et y faire passer les liens de l'aide et du guide.
 3. **Le contrôle des commits prend 5 à 10 minutes, même pour un document** (fait le 9 décembre : `.githooks/pre-commit` ne lance que la mise en forme quand le commit ne touche que des `.md`, `docs/` ou `tool/boards/`).
@@ -32,6 +32,6 @@ Rétro demandée par le propriétaire (« /retro /grill-me ») après Aide et su
    - Constat : sept paragraphes de plus de 1 500 caractères ; chaque mise à jour est un remplacement fragile et coûteux.
    - À faire : une photo courte, une ligne datée par livraison, l'historique renvoyé au backlog et aux versions.
 7. **Deux outils de captures** (noté pour plus tard : [backlog/outillage.md](../backlog/outillage.md)).
-8. **De vieux tests lisent des phrases mot pour mot** (à faire).
+8. **De vieux tests lisent des phrases mot pour mot** (fait le 9 décembre : 61 vérifications retirées ; les 17 qui prouvaient seules un message le cherchent par sa clé, `AppLocalizationsFr()`, comme le dit AGENTS).
    - Constat : un test de l'écran Sauvegarde a bloqué un commit quand la feuille du mot de passe a changé ; la règle du 25 novembre l'interdit, ces tests datent d'avant.
    - À faire : un passage sur la suite pour retirer ces vérifications, en gardant celles qui protègent une donnée ou une promesse.

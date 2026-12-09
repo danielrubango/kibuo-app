@@ -57,7 +57,7 @@ class SettingsScreen extends StatefulWidget {
   final AppearanceStore appearance;
 
   /// The app lock, read where Plus shows: a pushed screen does not see it
-  /// (STATE, pitfalls). No Sécurité section without it.
+  /// (docs/PIEGES.md). No Sécurité section without it.
   final LockController? lock;
 
   /// « Rappels et alertes »; no line without it.

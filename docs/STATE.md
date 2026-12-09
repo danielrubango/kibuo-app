@@ -1,6 +1,6 @@
 # État du projet
 
-Photographie au **9 décembre 2026**, branche `main` (dernière fusion : `chore/retro-outillage`, les outils de la rétro du 9 décembre ; avant, `feat/guide-notifications`, le guide « Recevoir les rappels », après `design/guide-notifications`, ses planches et ses décisions). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
+Photographie au **9 décembre 2026**, branche `main` (dernière fusion : `docs/state-court`, STATE en photo courte, avec HISTORIQUE et PIEGES ; avant, `test/phrases`, les vieux tests de phrases retirés ; avant, `fix/liens-carte`, les liens de carte en vrais boutons). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
 
 ## Livré
 
@@ -75,6 +75,9 @@ Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 730 tests v
 - [4 déc.][taille] : taille du téléphone : le plafond à 115 %, puis les mises en page qui s'adaptent
 - [4 déc.][faux échec] : fin du faux échec de la sauvegarde automatique
 - [9 déc.][rétro] : les outils de la rétro du 9 décembre
+- [9 déc.][rétro] : les liens de carte deviennent de vrais boutons du kit (`CardLink`)
+- [9 déc.][rétro] : les vieux tests de phrases retirés ; un message se vérifie par sa clé
+- [9 déc.][rétro] : STATE en photo courte ; le détail dans HISTORIQUE, les pièges dans PIEGES
 
 [phases]: HISTORIQUE.md#phases-0-à-6
 [0.1]: HISTORIQUE.md#version-01--première-publication
@@ -116,8 +119,6 @@ Pour publier la 0.1 :
 
 - Une icône de notification à elle, en deux ou trois variantes sur le canvas (demandé le 8 déc.) ([détail][0.5]).
 - Les petits espaces qui restent quand la pièce rentre dans la tirelire (demandé le 8 déc.) ([détail][0.5]).
-- Rétro du 9 déc. : les liens de carte en vrais boutons du kit (`CardLink`, les liens d'Aide et du guide) ([détail][rétro]).
-- Rétro du 9 déc. : le passage sur les vieux tests de phrases ([détail][rétro]).
 - Le canal des rappels s'appelle « Rappels » en dur, en français aussi pour un téléphone en anglais ([détail][0.5]).
 - À 115 %, restent à relever les feuilles de projets, de budgets avec des données, de sauvegarde, et le premier lancement ([détail][taille]).
 - Nom d'une opération : le titre de son détail et la feuille « Supprimer cette dépense ? » restent à la catégorie ([détail][note vocale]).
