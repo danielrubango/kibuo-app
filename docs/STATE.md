@@ -1,6 +1,6 @@
 # État du projet
 
-Photographie au **10 décembre 2026**, branche `main` (dernière fusion : `feat/icone-notification`, l'icône des notifications à la taille de celles d'Android, sur un rond vert kibuo ; avant, `docs/state-court`, STATE en photo courte, avec HISTORIQUE et PIEGES ; avant, `test/phrases`, les vieux tests de phrases retirés). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
+Photographie au **10 décembre 2026**, branche `main` (dernière fusion : `fix/piece-fente`, au démarrage la pièce rejoint les bouts de la fente sans creux vert ; avant, `feat/icone-notification`, l'icône des notifications à la taille de celles d'Android, sur un rond vert kibuo ; avant, `docs/state-court`, STATE en photo courte, avec HISTORIQUE et PIEGES). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
 
 ## Livré
 
@@ -63,6 +63,7 @@ Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 730 tests v
 - [7 déc.][0.5] : les questions nées de l'aide : la feuille du mot de passe des sauvegardes, « transaction » en anglais
 - [9 déc.][0.5] : le guide des notifications, « Recevoir les rappels », générique pour Android
 - [10 déc.][0.5] : l'icône des notifications remplit sa case ; derrière elle, un rond vert kibuo (Android 12 à 15)
+- [10 déc.][0.5] : au démarrage, la pièce rejoint les bouts de la fente sans creux vert
 
 ### Hors plan
 
@@ -98,7 +99,7 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 
 ## En cours ou non fusionné
 
-- Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2 et le 4 décembre encore). Le 7 décembre, un `kibuo-essai` (n° 15) était de nouveau sur `Pixel_10_Kibuo`, laissé par une autre session, et tournait à côté du profil principal : mis en pause (`am stop-user 15`), pas supprimé ; s'il bloque encore après un redémarrage, il peut être réinitialisé.
+- Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2, le 4 et le 10 décembre encore). Le `kibuo-essai` n° 15 vu le 7 décembre n'y était plus le 10 : seul le profil principal reste.
 
 ## Ensuite
 
@@ -118,7 +119,6 @@ Pour publier la 0.1 :
 
 À construire ou à corriger :
 
-- Les petits espaces qui restent quand la pièce rentre dans la tirelire (demandé le 8 déc.) ([détail][0.5]).
 - Le canal des rappels s'appelle « Rappels » en dur, en français aussi pour un téléphone en anglais ([détail][0.5]).
 - À 115 %, restent à relever les feuilles de projets, de budgets avec des données, de sauvegarde, et le premier lancement ([détail][taille]).
 - Nom d'une opération : le titre de son détail et la feuille « Supprimer cette dépense ? » restent à la catégorie ([détail][note vocale]).
@@ -126,7 +126,7 @@ Pour publier la 0.1 :
 
 Pas encore vu sur un vrai téléphone (celui du propriétaire porte la version de Google Play, qui refuse une version d'essai) :
 
-- Le démarrage : le passage depuis l'écran d'Android, l'écran noir filmé une fois (29 nov., cause non établie), Android 8 à 11 ([détail][0.4]).
+- Le démarrage : le passage depuis l'écran d'Android, l'écran noir filmé une fois (29 nov., cause non établie), Android 8 à 11 ([détail][0.4]) ; la pièce sans creux aux bouts de la fente (10 déc.) ([détail][0.5]).
 - Le premier lancement, sur une app neuve : « Pour bien démarrer », et la fin animée, aussi avec TalkBack ([détail][0.5]).
 - Aide et support, et son e-mail dans une vraie messagerie ([détail][0.5]).
 - Le guide des notifications, sur un téléphone de marque (Xiaomi, Tecno…) ([détail][0.5]).
