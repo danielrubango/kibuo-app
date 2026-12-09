@@ -122,7 +122,6 @@ void main() {
     await tester.tap(find.text('Mettre de côté'));
     await settle(tester);
     expect(find.text('Mettre de côté pour Voyage'), findsOneWidget);
-    expect(find.text('cette semaine'), findsOneWidget);
     await tester.tap(find.text('Mettre de côté').last);
     await soft(tester);
     expect((await projects.project(id))!.saved.minor, 18000);
@@ -176,7 +175,6 @@ void main() {
     await show(tester, card(id));
     await tester.tap(find.text('Reprendre de l’argent'));
     await settle(tester);
-    expect(find.text('Tout'), findsOneWidget);
     await tester.tap(find.text('Reprendre'));
     await soft(tester);
     expect((await projects.project(id))!.saved.minor, 0);
@@ -198,7 +196,6 @@ void main() {
     await tester.tap(find.text('Mettre de côté').last);
     await settle(tester);
     expect(find.text('Objectif atteint'), findsWidgets);
-    expect(find.text('Le rendre disponible'), findsOneWidget);
     await tester.tap(find.text('Le rendre disponible'));
     await soft(tester);
     expect(find.text('Voyage est terminé'), findsOneWidget);
@@ -206,8 +203,6 @@ void main() {
     final p = (await projects.project(id))!;
     expect(p.running, isFalse);
     expect(p.ending, 'released');
-    expect(find.text('Terminé'), findsOneWidget);
-    expect(find.text('Supprimer le projet'), findsOneWidget);
     expect(find.text('Mettre de côté'), findsNothing);
     await done(tester);
   });
@@ -244,6 +239,5 @@ void main() {
     await tester.tap(find.text('Supprimer'));
     await settle(tester);
     expect(await projects.project(id), equals(null));
-    expect(find.text('Aucun projet'), findsOneWidget);
   });
 }

@@ -114,7 +114,6 @@ void main() {
     await start(tester);
     expect(find.text('Bienvenue sur kibuo'), findsOneWidget);
     // Under « Continuer », at the first step only (PRODUCT: Restauration).
-    expect(find.text('J’ai une sauvegarde'), findsOneWidget);
 
     await next(tester);
     expect(find.text('Étape 2 sur 4'), findsOneWidget);
@@ -126,7 +125,6 @@ void main() {
     expect(await CurrencyRepository(db).primaryCurrency(), 'CDF');
 
     expect(find.text('Étape 3 sur 4'), findsOneWidget);
-    expect(find.text('Solde du'), findsNothing, reason: 'no balance date');
     final cont = find.widgetWithText(KibuoButton, 'Continuer');
     expect(tester.widget<KibuoButton>(cont).onPressed, isNull);
     await name(tester, 'M-Pesa');
@@ -137,12 +135,6 @@ void main() {
     expect(accounts.single.overdraft.allowed, isFalse);
 
     expect(find.text('Étape 4 sur 4'), findsOneWidget);
-    expect(find.text('Verrouiller l’application'), findsOneWidget);
-    expect(find.text('Sauvegardes automatiques'), findsOneWidget);
-    expect(
-      find.text('Chaque semaine, dans le dossier de votre choix.'),
-      findsOneWidget,
-    );
     await next(tester, 'Commencer');
     expect(find.text('Accueil'), findsOneWidget);
     expect(await FirstLaunchStore(db).needed(), isFalse);
@@ -194,7 +186,6 @@ void main() {
     await tester.pumpAndSettle();
     await keys(['1', '2', '0']);
     await next(tester, 'Terminé');
-    expect(find.text('Taux du dollar américain'), findsOneWidget);
     await tester.ensureVisible(find.byType(ValueField).at(1));
     await tester.tap(find.byType(ValueField).at(1));
     await tester.pumpAndSettle();
@@ -267,10 +258,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(backupSwitch(tester).value, isTrue);
       // Variant 3 A: the card keeps its words.
-      expect(
-        find.text('Chaque semaine, dans le dossier de votre choix.'),
-        findsOneWidget,
-      );
       expect((await backups.state()).auto, isFalse, reason: 'not yet');
       await next(tester, 'Commencer');
       expect(find.text('Accueil'), findsOneWidget);

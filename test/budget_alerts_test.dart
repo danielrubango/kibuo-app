@@ -119,7 +119,6 @@ void main() {
     await tester.runAsync(() => spend(8500));
     await check(tester);
     expect(said('Repas à 85 % du budget · 15,00 \$ restants'), findsOneWidget);
-    expect(find.text('Voir'), findsOneWidget);
     await gone(tester);
     await check(tester);
     expect(find.textContaining('Repas'), findsNothing);

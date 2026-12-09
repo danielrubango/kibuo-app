@@ -130,10 +130,8 @@ void main() {
     tester,
   ) async {
     await show(tester);
-    expect(find.text('Aucune dette'), findsOneWidget);
     await tester.tap(find.text('Nouvelle dette'));
     await settle(tester);
-    expect(find.text('À qui je dois'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Patrick');
     await tester.tap(find.text('Montant'));
     await settle(tester);

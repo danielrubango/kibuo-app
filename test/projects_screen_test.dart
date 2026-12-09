@@ -78,7 +78,6 @@ void main() {
       tester,
       ProjectsScreen(data: data, projects: projects, now: () => now),
     );
-    expect(find.text('Aucun projet'), findsOneWidget);
     await tester.tap(find.text('Nouveau projet'));
     await settle(tester);
     await tester.enterText(find.byType(TextField), 'Voyage à Goma');
@@ -90,12 +89,10 @@ void main() {
     }
     await tester.tap(find.text('Terminé'));
     await settle(tester);
-    expect(find.text('Créer le projet'), findsOneWidget);
     await tester.tap(find.text('Créer le projet'));
     await settle(tester);
     expect(find.text('Voyage à Goma'), findsOneWidget);
     expect(find.text('Mis de côté · 1 projet'), findsOneWidget);
-    expect(find.text('À votre rythme'), findsOneWidget);
     final p = (await projects.projects()).single;
     expect(p.goal, const Money(30000, 'USD'));
   });

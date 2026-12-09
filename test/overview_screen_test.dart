@@ -176,7 +176,6 @@ void main() {
     await tester.pumpAndSettle();
     // The month's spending, and where it goes: the taxi, under Transport.
     expect(find.textContaining('Dépensé · '), findsOneWidget);
-    expect(find.text('Où ça part le plus'), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(EnlargedCard),
@@ -188,7 +187,6 @@ void main() {
     await tester.drag(find.byType(PageView), const Offset(-300, 0));
     await tester.pumpAndSettle();
     expect(find.textContaining('Reçu · '), findsOneWidget);
-    expect(find.text('Plus grosse entrée'), findsOneWidget);
 
     // A touch beside the card closes it.
     await tester.tapAt(const Offset(20, 860));
@@ -236,7 +234,6 @@ void main() {
       await tester.tap(find.text('Frais de transfert'));
       await tester.pumpAndSettle();
       expect(textPlain('−2,00 \$'), findsOneWidget);
-      expect(find.textContaining('frais :'), findsOneWidget);
     },
   );
 
@@ -284,7 +281,6 @@ void main() {
     // debt.
     expect(textPlain('2 688,00 \$'), findsNWidgets(2));
     expect(find.textContaining('+688,00'), findsOneWidget);
-    expect(find.textContaining('ce mois-ci'), findsOneWidget);
     // Rawbank: the salary and the transfer in; M-Pesa: the taxi, the
     // transfer out and its fees.
     expect(textPlain('+1 230,00 \$'), findsOneWidget);

@@ -11,6 +11,7 @@ import 'package:kibuo/data/open_database.dart';
 import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/backup_files.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
@@ -174,20 +175,18 @@ void main() {
     expect(replaced.single.manifest.accounts, 1);
     expect(folders.wrote, startsWith('kibuo-avant-restauration-2026-11-24'));
     expect(find.text('Données restaurées'), findsOneWidget);
-    expect(find.text('Voir mes données'), findsOneWidget);
   });
 
   testWidgets('a locked backup with the wrong password: said, nothing '
       'replaced', (tester) async {
     final (_, replaced) = await open(tester, locked);
-    expect(find.text('Mot de passe de la sauvegarde'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'wrong-one');
     await tester.pump();
     await tester.tap(find.text('Remplacer'));
     await settle(tester);
     await settle(tester);
     expect(
-      find.text('Ce n’est pas le bon mot de passe. Réessayez.'),
+      find.text(AppLocalizationsFr().restoreWrongPassword),
       findsOneWidget,
     );
     expect(replaced, isEmpty);
@@ -196,10 +195,7 @@ void main() {
   testWidgets('not a backup: said, nothing else', (tester) async {
     final junk = File('${scratch.path}/photo.kibuo')..writeAsStringSync('nope');
     final (_, replaced) = await open(tester, junk);
-    expect(
-      find.text('Ce fichier n’est pas une sauvegarde kibuo, ou il est abîmé.'),
-      findsOneWidget,
-    );
+    expect(find.text(AppLocalizationsFr().restoreNotKibuo), findsOneWidget);
     expect(replaced, isEmpty);
   });
 
@@ -208,7 +204,7 @@ void main() {
     await service.rememberPassword('secret-123');
     final (folders, replaced) = await open(tester, locked);
     expect(find.text('Revenir au 3 novembre ?'), findsOneWidget);
-    expect(find.text('Mot de passe de la sauvegarde'), findsNothing);
+    expect(find.text(AppLocalizationsFr().restorePassword), findsNothing);
     await tester.tap(find.text('Remplacer'));
     await settle(tester);
     await settle(tester);

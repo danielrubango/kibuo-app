@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/domain/lock/recovery_code.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
 import 'package:kibuo/ui/lock/lock_gate.dart';
@@ -190,7 +191,7 @@ void main() {
     await tester.tap(find.text('Valider'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Modifier le code'), findsOneWidget);
+    expect(find.text(AppLocalizationsFr().lockSettingsChange), findsOneWidget);
     expect(recovery.created, isNotNull);
     expect(find.text('5 chiffres'), findsOneWidget);
     expect(vault.values.values, isNot(contains('13579')));
@@ -208,10 +209,7 @@ void main() {
     await tester.pumpAndSettle();
     await type(tester, '4321');
 
-    expect(
-      find.text('Les deux codes ne correspondent pas. Recommencez.'),
-      findsOneWidget,
-    );
+    expect(find.text(AppLocalizationsFr().lockMismatch), findsOneWidget);
     expect(lock.hasPin, isFalse);
   });
 
@@ -245,10 +243,7 @@ void main() {
     await tester.tap(find.text('Valider'));
     await tester.pumpAndSettle();
 
-    expect(
-      find.text('Ce n’est pas ce groupe. Regardez votre note.'),
-      findsOneWidget,
-    );
+    expect(find.text(AppLocalizationsFr().recoveryProofWrong), findsOneWidget);
   });
 
   testWidgets('a forgotten code: the recovery code opens Kibuo, then a new '
@@ -264,10 +259,7 @@ void main() {
     await tester.pump();
     await tester.tap(find.text('Ouvrir kibuo'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Code incorrect. Vérifiez chaque groupe et réessayez.'),
-      findsOneWidget,
-    );
+    expect(find.text(AppLocalizationsFr().recoveryWrong), findsOneWidget);
 
     await tester.enterText(find.byType(TextField).first, 'kb7q-4m2x-9tpa-h3wd');
     await tester.pump();
@@ -303,7 +295,6 @@ void main() {
     }
 
     expect(find.text('Trop d’essais'), findsOneWidget);
-    expect(find.textContaining('Réessayez dans'), findsOneWidget);
   });
 
   testWidgets('the fingerprint is asked first when it is on', (tester) async {

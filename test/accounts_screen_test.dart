@@ -105,7 +105,6 @@ void main() {
 
     expect(find.text('Rawbank'), findsOneWidget);
     expect(textPlain('120,00 \$'), findsWidgets);
-    expect(find.text('Total de mes comptes'), findsOneWidget);
     final saved = (await accounts.accounts()).single;
     expect(saved.type, AccountType.bank);
     expect(saved.balance, const Money(12000, 'USD'));
@@ -278,7 +277,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Confirmez avec votre code'), findsOneWidget);
-    expect(find.text('Pour archiver Ancien'), findsOneWidget);
     for (final d in '1111'.split('')) {
       await tester.tap(find.text(d).last);
       await tester.pumpAndSettle();

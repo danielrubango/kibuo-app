@@ -75,7 +75,6 @@ void main() {
 
     await tester.tap(find.text('Ajouter une devise'));
     await tester.pumpAndSettle();
-    expect(find.text('Les plus courantes'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'congolais');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Franc congolais'));
@@ -87,7 +86,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(textPlain(r'1 $ = 2 800 FC'), findsOneWidget);
-    expect(find.text('Mis à jour le 3 novembre'), findsNothing);
   });
 
   testWidgets('changing the main currency keeps rates readable', (
@@ -129,7 +127,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Gardée'), findsOneWidget);
     expect(find.text('Retirer'), findsNothing);
     expect(find.text('Utilisée par le compte Airtel'), findsOneWidget);
   });

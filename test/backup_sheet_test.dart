@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/backup_service.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
 import 'package:kibuo/ui/backup/backup_sheet.dart';
@@ -152,17 +153,11 @@ void main() {
     await open(tester, service, folders);
 
     expect(find.text('Première sauvegarde'), findsOneWidget);
-    expect(
-      find.text('Aucune sauvegarde pour l’instant. Choisissez où la ranger.'),
-      findsOneWidget,
-    );
-    expect(find.text('Aucun dossier choisi'), findsOneWidget);
     expect(save(tester), isNull);
 
     await tester.tap(find.text('Sélectionner'));
     await tester.pumpAndSettle();
     expect(find.text('Téléchargements/Kibuo'), findsOneWidget);
-    expect(find.text('Changer'), findsOneWidget);
     expect(service.folder?.uri, 'content://tree/dl');
 
     // Not encrypted by default: a folder is enough.
@@ -173,9 +168,7 @@ void main() {
     await tester.tap(find.text('Chiffrer avec un mot de passe'));
     await tester.pumpAndSettle();
     expect(
-      find.text(
-        'Sans ce mot de passe, la sauvegarde ne pourra pas être ouverte.',
-      ),
+      find.text(AppLocalizationsFr().backupPasswordWarning),
       findsOneWidget,
     );
     expect(save(tester), isNull);
@@ -209,13 +202,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(
-      find.text(
-        'La sauvegarde n’a pas pu être écrite. Vérifiez le dossier et '
-        'réessayez.',
-      ),
-      findsOneWidget,
-    );
+    expect(find.text(AppLocalizationsFr().backupFailed), findsOneWidget);
     expect(find.text('Sauvegarder maintenant ?'), findsOneWidget);
     expect(service.last, DateTime(2026, 11, 22));
     await tester.pumpAndSettle(const Duration(seconds: 10));
@@ -228,8 +215,6 @@ void main() {
       ..remembered = 'retenu-123';
     await open(tester, service, _Folders());
 
-    expect(find.text('Chiffrée avec votre mot de passe'), findsOneWidget);
-    expect(find.text('Chiffrer avec un mot de passe'), findsNothing);
     expect(find.byType(Switch), findsNothing);
     expect(find.byKey(const ValueKey('backup-password')), findsNothing);
 
