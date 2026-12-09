@@ -10,6 +10,7 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/auto_backup.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
+import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -88,7 +89,7 @@ Future<void> _notify(AppLocalizations l, String body) async {
   final plugin = FlutterLocalNotificationsPlugin();
   await plugin.initialize(
     settings: const InitializationSettings(
-      android: AndroidInitializationSettings('ic_launcher_monochrome'),
+      android: AndroidInitializationSettings('ic_notification'),
     ),
   );
   await plugin.show(
@@ -100,7 +101,8 @@ Future<void> _notify(AppLocalizations l, String body) async {
       android: AndroidNotificationDetails(
         'backups',
         l.autoBackupChannel,
-        icon: 'ic_launcher_monochrome',
+        icon: 'ic_notification',
+        color: KibuoPalette.day.accent,
       ),
     ),
   );

@@ -34,7 +34,7 @@ Les captures PNG de la page « Revue de fidélité » (écran construit à côt�
 
 ## Les planches, page par page
 
-### Identité (6)
+### Identité (8)
 
 | Fichier | Écran | État | Code (`lib/ui/`) |
 |---|---|---|---|
@@ -44,6 +44,8 @@ Les captures PNG de la page « Revue de fidélité » (écran construit à côt�
 | [Main](Main.dc.html) | Logo retenu | retenue | brand/kibuo_mark.dart |
 | [NomChoix](NomChoix.dc.html) | Le nom : kibuo gardé face à bombika, akibao, tirelia (17 novembre) | retenue | — |
 | [NomMinusculeB](NomMinusculeB.dc.html) | kibuo en minuscules, la pièce en point du i (validé le 17 novembre) | validée le 17 novembre | brand/kibuo_wordmark.dart |
+| [NotifIconeB](NotifIconeB.dc.html) | Icône des notifications : le logo à une couleur qui remplit sa case, coupes élargies pour le petit ; captures de la barre d'état de l'émulateur | validée le 9 décembre 2026 | android/app/src/main/res/drawable/ic_notification.xml |
+| [NotifCouleur](NotifCouleur.dc.html) | Le rond des notifications sur les Android 12 à 15 : vert kibuo | validée le 9 décembre 2026 | reminders/notifier.dart, backup/auto_backup_task.dart |
 
 ### Système de design (8)
 
