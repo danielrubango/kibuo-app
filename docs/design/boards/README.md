@@ -39,7 +39,7 @@ Les captures PNG de la page « Revue de fidélité » (écran construit à côt�
 | Fichier | Écran | État | Code (`lib/ui/`) |
 |---|---|---|---|
 | [Demarrage](Demarrage.dc.html) | Démarrage : écran d’Android puis écran Kibuo (validé) | validée (date à vérifier) | start/start_screen.dart, android/app/src/main/res (à vérifier) |
-| [DemarrageEC](DemarrageEC.dc.html) | Démarrage : rebond de la pièce, tirelire qui s’aplatit, nom en ressort (validé le 17 novembre) | validée le 17 novembre | start/start_screen.dart |
+| [DemarrageEC](DemarrageEC.dc.html) | Démarrage : rebond de la pièce, tirelire qui s’aplatit, nom en ressort (validé le 17 novembre) | validée le 17 novembre ; reprise le 10 décembre 2026 (la pièce sans creux aux bouts de la fente) | start/start_screen.dart |
 | [LogoA1](LogoA1.dc.html) | Logo retenu et icône Android : formes, petites tailles, icône à thème | retenue | brand/kibuo_mark.dart, android/app/src/main/res |
 | [Main](Main.dc.html) | Logo retenu | retenue | brand/kibuo_mark.dart |
 | [NomChoix](NomChoix.dc.html) | Le nom : kibuo gardé face à bombika, akibao, tirelia (17 novembre) | retenue | — |
@@ -282,8 +282,8 @@ Les captures PNG de la page « Revue de fidélité » (écran construit à côt�
 | [NomLigneA](NomLigneA.dc.html) | Ligne d'opération nommée : le nom en titre, la catégorie sur la ligne grise | retenue le 29 novembre 2026 (variante A) | `lib/ui/transactions/operation_row.dart` |
 | [SombreA-accueil](SombreA-accueil.dc.html) | Thème sombre, palette Nuit : l'accueil (dessiné par `tool/boards/sombre.py` d'après l'app du 29 novembre) | retenue le 29 novembre 2026 (variante A) | à construire (thème sombre, troisième partie) |
 | [SombreA-ajouter](SombreA-ajouter.dc.html) | Thème sombre, palette Nuit : la feuille « Ajouter » et son voile | retenue le 29 novembre 2026 (variante A) | à construire |
-| [LogoTeinteA](LogoTeinteA.dc.html) | Le logo actuel, sur fond clair et sur fond nuit : gardé dans les deux thèmes | retenue le 29 novembre 2026 (teinte A) | `lib/ui/brand/kibuo_mark.dart` |
-| [DemarrageTA](DemarrageTA.dc.html) | Démarrage : le logo s'efface, les blocs de l'accueil montent l'un après l'autre (animée, en boucle ; dessinée par `tool/boards/demarrage.py` sur une capture de l'accueil) | retenue le 29 novembre 2026 (variante A) | `lib/ui/start/start_screen.dart` |
+| [LogoTeinteA](LogoTeinteA.dc.html) | Le logo actuel, sur fond clair et sur fond nuit : gardé dans les deux thèmes | retenue le 29 novembre 2026 (teinte A) ; reprise le 10 décembre 2026 (la pièce sans creux aux bouts de la fente) | `lib/ui/brand/kibuo_mark.dart` |
+| [DemarrageTA](DemarrageTA.dc.html) | Démarrage : le logo s'efface, les blocs de l'accueil montent l'un après l'autre (animée, en boucle ; dessinée par `tool/boards/demarrage.py` sur une capture de l'accueil) | retenue le 29 novembre 2026 (variante A) ; reprise le 10 décembre 2026 (la pièce sans creux aux bouts de la fente) | `lib/ui/start/start_screen.dart` |
 | [CopieB](CopieB.dc.html) | « Sauvegarde faite » sans mot de passe : la phrase ambre, puis « Envoyer une copie » en bouton menthe | retenue le 29 novembre 2026 (variante B) | `lib/ui/backup/backup_sheet.dart` (`runBackup`) |
 | [CopieB-mdp](CopieB-mdp.dc.html) | « Sauvegarde faite » avec un mot de passe : le cadenas, sans phrase ambre | retenue le 29 novembre 2026 (variante B) | `lib/ui/backup/backup_sheet.dart` (`runBackup`) |
 | [LancementComptesB](LancementComptesB.dc.html) | Premier lancement, étape 3 : le premier compte comme aujourd'hui, les autres en lignes dans « Autres comptes » (dessinée par `tool/boards/lancement.py`) | retenue le 30 novembre 2026 (variante B) | `lib/ui/start/first_launch.dart` (`_OtherAccounts`, 2 décembre 2026) |

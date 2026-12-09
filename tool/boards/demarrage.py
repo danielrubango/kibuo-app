@@ -40,12 +40,15 @@ def data(path, kind):
 
 def coin_svg(with_circle):
     """The piggy bank's coin and slot, the coin settled (drop 3), and the
-    circle when it moves with them."""
+    circle when it moves with them. The coin goes on one unit under the
+    slot's top, which covers it: its edge, wider than the slot's flat top,
+    meets the round ends with no mint between them (kibuo_mark.dart, 10
+    December 2026)."""
     ink, coin, mint = C['ink'], C['coin'], C['mint']
     circle = f'<circle cx="48" cy="48" r="25" fill="{mint}"/>' if with_circle else ''
     return (f'<svg viewBox="0 0 96 96" width="{BOX:.1f}" height="{BOX:.1f}" style="position: absolute; '
             f'left: {CX - BOX / 2:.1f}px; top: {CY - BOX / 2:.1f}px; overflow: visible">{circle}'
-            f'<clipPath id="slot"><rect x="0" y="0" width="96" height="35"/></clipPath>'
+            f'<clipPath id="slot"><rect x="0" y="0" width="96" height="36"/></clipPath>'
             f'<g clip-path="url(#slot)"><circle cx="48" cy="30" r="10" fill="{coin}"/>'
             f'<circle cx="48" cy="30" r="10" fill="none" stroke="{ink}" stroke-width="2.5"/>'
             f'<line x1="45" y1="31.5" x2="51" y2="31.5" stroke="{ink}" stroke-opacity=".45" '
