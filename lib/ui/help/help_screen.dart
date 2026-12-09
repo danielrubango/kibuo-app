@@ -6,6 +6,7 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/help/help_figure.dart';
 import 'package:kibuo/ui/help/help_topics.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
+import 'package:kibuo/ui/kit/card_link.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/toast.dart';
@@ -266,9 +267,14 @@ class HelpAnswerScreen extends StatelessWidget {
                   ],
                   if (link != null) ...[
                     const SizedBox(height: 6),
-                    _AnswerLink(
+                    // « Ouvrir les projets › », the way to the right screen:
+                    // its whole line, 44 high, answers the touch.
+                    CardLink(
                       label: link.label(l),
                       onTap: () => onLink(link),
+                      style: KibuoType.buttonSmall,
+                      padding: EdgeInsets.zero,
+                      minHeight: KibuoTheme.heightTouch,
                     ),
                   ],
                 ],
@@ -341,39 +347,6 @@ class _QuestionCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// « Ouvrir les projets › »: the way to the right screen, at the end of
-/// the answer. Its whole line, 44 high, answers the touch, and TalkBack
-/// reads it as a button of its own.
-class _AnswerLink extends StatelessWidget {
-  const _AnswerLink({required this.label, required this.onTap});
-
-  final String label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    container: true,
-    button: true,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(8),
-      onTap: () {
-        Haptics.tap();
-        onTap();
-      },
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: KibuoTheme.heightTouch),
-        child: Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(
-            '$label ›',
-            style: KibuoType.buttonSmall.copyWith(color: KibuoColors.accent),
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 /// The grey line under the page.

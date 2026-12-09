@@ -3,10 +3,10 @@ import 'package:kibuo/data/hint_store.dart';
 import 'package:kibuo/data/reminder_store.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
+import 'package:kibuo/ui/kit/card_link.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/choice_sheet.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
-import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/reminders/notification_guide_screen.dart';
 import 'package:kibuo/ui/reminders/notifier.dart';
@@ -348,25 +348,11 @@ class _GuideCard extends StatelessWidget {
                   l.remindersGuideCard,
                   style: KibuoType.body.copyWith(height: 20 / 14),
                 ),
-                // Its own button for TalkBack, not a tap of the whole card.
-                Semantics(
-                  container: true,
-                  button: true,
-                  child: InkWell(
-                    onTap: () {
-                      Haptics.tap();
-                      onOpen();
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 6, bottom: 12),
-                      child: Text(
-                        '${l.remindersGuideCardLink} ›',
-                        style: KibuoType.body
-                            .copyWith(color: KibuoColors.accent)
-                            .weight(700),
-                      ),
-                    ),
-                  ),
+                CardLink(
+                  label: l.remindersGuideCardLink,
+                  onTap: onOpen,
+                  style: KibuoType.body.weight(700),
+                  padding: const EdgeInsets.only(top: 6, bottom: 12),
                 ),
               ],
             ),

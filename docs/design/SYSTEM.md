@@ -227,7 +227,7 @@ Un composant naît à la deuxième apparition d'un élément. Les marges restent
 | `OperationHero` | `operation_card.dart` | Haut d'une opération pas encore faite (brouillon, prévue) |
 | `MonthSummaryCard` | `month_summary_card.dart` | Bilan du mois (accueil, Budgets) |
 | `CardArrow` | `card_arrow.dart` | La › d'une carte qui ouvre une page (à 12 du bord) |
-| `CardLink` | `card_link.dart` | Lien vert en fin de dernière ligne (« Mettre de côté › ») |
+| `CardLink` | `card_link.dart` | Lien vert dans une carte, toujours son propre bouton pour TalkBack et le toucher (rétro du 9 décembre 2026) : en fin de dernière ligne (« Mettre de côté › », 13 gras), sous une réponse d'aide (« Ouvrir les projets › », sa ligne de 44), dans la carte du guide (« Voir comment régler › », 14 gras) |
 | `IconTile` | `icon_tile.dart` | Icône sur un carré teinté (36 par défaut) |
 | `StatusPill` | `status_pill.dart` | Étiquette « En retard », « En avance », « Terminé » |
 | `DashedBorder` | `dashed_border.dart` | Contour pointillé (création, brouillon, codes facultatifs) |
