@@ -227,12 +227,21 @@ class _HeldList extends StatelessWidget {
                       scale: 1 + .04 * lift,
                       child: Container(
                         decoration: BoxDecoration(
-                          color: KibuoColors.surface,
+                          // Raised like the bottom bar at night (SYSTEM).
+                          color: lift > 0
+                              ? KibuoColors.bar
+                              : KibuoColors.surface,
                           borderRadius: BorderRadius.circular(12),
+                          border: KibuoColors.isNight && lift > 0
+                              ? Border.all(color: KibuoColors.barEdge)
+                              : null,
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0x380E1320)
-                                  .withValues(alpha: .22 * lift),
+                              color:
+                                  (KibuoColors.isNight
+                                          ? KibuoColors.bottomBarShadow
+                                          : const Color(0x380E1320))
+                                      .withValues(alpha: .22 * lift),
                               blurRadius: 24,
                               offset: const Offset(0, 10),
                             ),

@@ -106,6 +106,7 @@ Fixé en construisant, le 29 novembre 2026, en parcourant toute l'app sur l'ému
 - **Sur le menthe**, texte et icônes en `onMint`, un mot vert en `accentOnMint`, dans les deux thèmes.
 - **L'élément choisi en encre** (onglet, puce, « Terminé », message en bas d'écran, astuce) passe en clair la nuit, comme sur les captures validées ; un vert posé dessus (coche et « Annuler » du message, « Compris » de l'astuce) est `accentOnInk`.
 - **Une tuile de catégorie dans sa couleur** prend, la nuit, sa couleur à 22 % sur `surface`, l'icône dans sa couleur (`categoryTileColors`), comme les tuiles pêche et vertes ; les barres et le nuancier gardent leurs couleurs, la coche du nuancier en `onMint`.
+- **Une ligne soulevée** (Plus › Catégories, et la ligne de l'astuce qui la montre) : blanche avec son ombre le jour ; la nuit, elle prend la teinte et le bord de la barre du bas (`bar`, `barEdge`) et son ombre (`bottomBarShadow`), sans quoi elle se fond dans la carte (10 décembre 2026).
 - **Le logo** garde son encre `#0E1320` (bord de la pièce, fente) et son carré d'icône `#0E1320` (À propos, déverrouillage, premier lancement) : la nuit, le carré se fond dans le fond, comme au démarrage.
 
 ## Typographie

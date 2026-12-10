@@ -629,17 +629,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
           scale: 1.03,
           child: Container(
             clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              color: KibuoColors.surface,
-              borderRadius: BorderRadius.circular(KibuoTheme.radiusTile),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x3D0E1320),
-                  blurRadius: 34,
-                  offset: Offset(0, 14),
-                ),
-              ],
-            ),
+            decoration: _liftedLook(),
             child: held.parent == null
                 ? _CategoryRow(
                     category: item,
@@ -658,6 +648,24 @@ class _CategoriesScreenState extends State<CategoriesScreen>
       ),
     );
   }
+}
+
+/// A line held: white with a shadow by day; at night, raised like the
+/// bottom bar, its edge drawn (SYSTEM, « la palette Nuit »).
+BoxDecoration _liftedLook({double radius = KibuoTheme.radiusTile}) {
+  final night = KibuoColors.isNight;
+  return BoxDecoration(
+    color: KibuoColors.bar,
+    borderRadius: BorderRadius.circular(radius),
+    border: night ? Border.all(color: KibuoColors.barEdge) : null,
+    boxShadow: [
+      BoxShadow(
+        color: night ? KibuoColors.bottomBarShadow : const Color(0x3D0E1320),
+        blurRadius: 34,
+        offset: const Offset(0, 14),
+      ),
+    ],
+  );
 }
 
 /// Where the line held would land: a dashed green edge on pale green
