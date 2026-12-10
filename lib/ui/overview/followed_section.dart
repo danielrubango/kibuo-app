@@ -130,15 +130,17 @@ Future<FollowedData> loadFollowedData(
         rate.convert(Money(m.minor.abs(), m.currency), to: main).minor;
   }
 
+  // Removed ones too: their operations keep them, under their category
+  // and by their name (found on 10 December 2026, « — » lines).
   final tops = [
-    ...await data.categories.categories(CategoryKind.out),
-    ...await data.categories.categories(CategoryKind.into),
+    ...await data.categories.everyCategory(CategoryKind.out),
+    ...await data.categories.everyCategory(CategoryKind.into),
   ];
   final parents = <String, String>{};
   final categories = <String, CategoryInfo>{};
   for (final c in tops) {
     categories[c.id] = c;
-    for (final s in c.subs) {
+    for (final s in [...c.subs, ...c.formerSubs]) {
       parents[s.id] = c.id;
       categories[s.id] = s;
     }
@@ -946,7 +948,7 @@ class _Tiles {
     final today = DateTime(p.now.year, p.now.month, p.now.day);
     if (p.kind == PeriodKind.today && p.offset == 0) {
       // What is left for today (canvas ApercuTJour).
-      final ids = {line.category.id, for (final s in line.category.subs) s.id};
+      final ids = line.category.family;
       final spentToday = flowTotals(main, [
         for (final s in data.spends)
           if (ids.contains(s.category) &&

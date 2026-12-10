@@ -102,6 +102,36 @@ void main() {
     expect((await budgets.budgets()).length, 2);
   });
 
+  test('a removed subcategory still counts in its category\'s budget '
+      '(PRODUCT: its operations keep it; found on 10 December 2026)', () async {
+    final today = DateTime(now.year, now.month, now.day);
+    final period = periodOf(today).month;
+    await budgets.create(
+      categoryId: 'default-food',
+      amount: const Money(50000, 'USD'),
+      fromMonth: monthKey(period),
+    );
+    await data.transactions.create(
+      kind: EntryKind.expense,
+      accountId: (await data.accounts.accounts()).single.id,
+      categoryId: 'default-market',
+      paid: const Money(1200, 'USD'),
+      fees: 0,
+      date: today,
+    );
+    Future<int> spent() async =>
+        (await BudgetLoader(data, budgets).load(period))
+            .lines
+            .single
+            .status
+            .spent
+            .minor;
+    expect(await spent(), 1200);
+
+    await data.categories.remove('default-market');
+    expect(await spent(), 1200);
+  });
+
   test('a moved subcategory takes its past expenses to its new budget '
       '(PRODUCT, 10 December 2026)', () async {
     final day = DateTime(now.year, now.month - 2, 10);

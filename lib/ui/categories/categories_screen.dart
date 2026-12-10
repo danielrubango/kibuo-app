@@ -192,6 +192,7 @@ class _CategoriesScreenState extends State<CategoriesScreen>
         name: c.name,
         color: c.color,
         subs: subs,
+        formerSubs: c.formerSubs,
       );
 
   RenderBox? _box(GlobalKey? key) {

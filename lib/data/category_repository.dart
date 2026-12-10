@@ -26,6 +26,7 @@ class CategoryInfo {
     this.name,
     this.color = CategoryColor.grey,
     this.subs = const [],
+    this.formerSubs = const [],
   });
 
   final String id;
@@ -41,7 +42,21 @@ class CategoryInfo {
 
   /// Its colour, or its category's for a subcategory (ADR 0014).
   final CategoryColor color;
+
+  /// Its subcategories still offered.
   final List<CategoryInfo> subs;
+
+  /// Its subcategories taken out of the choices: their operations keep
+  /// them, so they still count with it (PRODUCT, « Retirer la catégorie »).
+  final List<CategoryInfo> formerSubs;
+
+  /// It and all its subcategories, removed ones included: what adds up
+  /// under it in a budget, the Aperçu or a filter.
+  Set<String> get family => {
+    id,
+    for (final s in subs) s.id,
+    for (final s in formerSubs) s.id,
+  };
 }
 
 /// The user's categories, provided ones included. Every write carries the
@@ -188,32 +203,51 @@ class CategoryRepository {
   }
 
   /// The categories of [kind] still offered, in order, each with its own
-  /// subcategories still offered.
-  Future<List<CategoryInfo>> categories(CategoryKind kind) async {
+  /// subcategories still offered, and those taken out of the choices
+  /// ([CategoryInfo.formerSubs]).
+  Future<List<CategoryInfo>> categories(CategoryKind kind) =>
+      _list(kind, removed: false);
+
+  /// Every category of [kind], removed ones too: what the operations
+  /// already noted can name, as the Aperçu does (PRODUCT: « ses opérations
+  /// la gardent »). Never a choice; never the debts' own categories, which
+  /// no list shows.
+  Future<List<CategoryInfo>> everyCategory(CategoryKind kind) =>
+      _list(kind, removed: true);
+
+  Future<List<CategoryInfo>> _list(
+    CategoryKind kind, {
+    required bool removed,
+  }) async {
     await _ensureProvided();
     await _ensureAdjustments();
     final rows =
         await (_db.select(_db.categories)
-              ..where(
-                (c) =>
-                    c.deleted.not() &
-                    c.removed.not() &
-                    c.kind.equals(kind.stored),
-              )
+              ..where((c) => c.deleted.not() & c.kind.equals(kind.stored))
               ..orderBy([
                 (c) => OrderingTerm.asc(c.position),
                 // Two at the same place keep one order on every phone.
                 (c) => OrderingTerm.asc(c.id),
               ]))
             .get();
-    final top = rows.where((r) => r.parentId == null);
+    final top = [
+      for (final r in rows)
+        if (r.parentId == null &&
+            (removed ? !isDebtCategoryId(r.id) : !r.removed))
+          r,
+    ];
     return [
       for (final r in top)
         _info(
           r,
           subs: [
             for (final s in rows)
-              if (s.parentId == r.id) _info(s, color: _colorOf(r)),
+              if (s.parentId == r.id && !s.removed)
+                _info(s, color: _colorOf(r)),
+          ],
+          formerSubs: [
+            for (final s in rows)
+              if (s.parentId == r.id && s.removed) _info(s, color: _colorOf(r)),
           ],
         ),
     ];
@@ -241,6 +275,7 @@ class CategoryRepository {
     CategoryRow r, {
     CategoryColor? color,
     List<CategoryInfo> subs = const [],
+    List<CategoryInfo> formerSubs = const [],
   }) => CategoryInfo(
     id: r.id,
     kind: CategoryKind.fromStored(r.kind),
@@ -251,6 +286,7 @@ class CategoryRepository {
     removed: r.removed,
     color: color ?? _colorOf(r),
     subs: subs,
+    formerSubs: formerSubs,
   );
 
   /// Adds a category, last of its siblings; under [parentId] for a

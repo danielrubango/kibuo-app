@@ -104,7 +104,7 @@ class _SearchScreenState extends State<SearchScreen> {
     ];
     CategoryInfo? topOf(String? id) {
       for (final c in categories) {
-        if (c.id == id || c.subs.any((s) => s.id == id)) return c;
+        if (c.family.contains(id)) return c;
       }
       return null;
     }

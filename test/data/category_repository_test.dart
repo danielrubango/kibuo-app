@@ -1,4 +1,4 @@
-import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/drift.dart' show Value, driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/category_repository.dart';
@@ -107,6 +107,48 @@ void main() {
       reason: 'old operations keep it',
     );
     expect((await repo.category(transport.subs.first.id))!.removed, isTrue);
+  });
+
+  test('a removed subcategory stays with its category, out of the choices '
+      '(found on 10 December 2026)', () async {
+    await repo.categories(CategoryKind.out);
+    await repo.remove('default-market');
+    final food = (await repo.categories(CategoryKind.out))
+        .firstWhere((c) => c.key == 'food');
+    expect([for (final s in food.subs) s.key], ['restaurant']);
+    expect([for (final s in food.formerSubs) s.key], ['market']);
+    expect(food.family, {
+      'default-food',
+      'default-restaurant',
+      'default-market',
+    });
+  });
+
+  test('every category, removed ones too, names what operations noted; '
+      'never the debts\'', () async {
+    await repo.categories(CategoryKind.out);
+    await repo.remove('default-outings');
+    final every = await repo.everyCategory(CategoryKind.out);
+    final outings = every.firstWhere((c) => c.key == 'outings');
+    expect(outings.removed, isTrue);
+    expect([
+      for (final c in await repo.categories(CategoryKind.out)) c.key,
+    ], isNot(contains('outings')));
+    await (db.into(db.categories)).insert(
+      CategoriesCompanion.insert(
+        id: 'default-debtOut',
+        version: 1,
+        deviceId: 'phone-1',
+        kind: 'out',
+        key: const Value('debtOut'),
+        icon: 'handCoins',
+        position: 0,
+        removed: const Value(true),
+      ),
+    );
+    expect([
+      for (final c in await repo.everyCategory(CategoryKind.out)) c.id,
+    ], isNot(contains('default-debtOut')));
   });
 
   test('removed provided categories never come back', () async {

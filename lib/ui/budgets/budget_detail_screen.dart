@@ -70,7 +70,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
       if (mounted) Navigator.of(context).pop(true);
       return;
     }
-    final ids = {line.category.id, for (final s in line.category.subs) s.id};
+    final ids = line.category.family;
     final all = await widget.loader.data.transactions.all();
     if (!mounted) return;
     final ops = [

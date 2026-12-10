@@ -15,7 +15,9 @@ Les cas limites, ceux que les données réelles finissent par trouver. Chacun re
 | Une sous-catégorie ne passe que dans une catégorie de son onglet : ni dans les revenus pour une dépense, ni sous une sous-catégorie, ni dans une catégorie retirée ; une catégorie ne devient pas une sous-catégorie | `test/data/category_repository_test.dart` « a subcategory moves only into a category of its own tab » |
 | « Annuler » remet la sous-catégorie à sa place d'avant, parmi celles de son ancienne catégorie | `test/data/category_repository_test.dart` « a subcategory moves to the end of another category, with its colour, and goes back to its place » |
 | L'ordre et une sous-catégorie déplacée reviennent avec une sauvegarde | `test/data/restore_test.dart` « the order of the categories and a moved subcategory come back » |
-| Une sous-catégorie retirée sort ses dépenses du budget de sa catégorie, mois passés compris (trouvé le 10 décembre 2026 ; défaut, hors de l'ordre des catégories) | à couvrir |
+| Une sous-catégorie retirée garde ses dépenses dans le budget de sa catégorie, mois passés compris (trouvé le 10 décembre 2026 : elles en sortaient) | `test/budgets_screen_test.dart` « a removed subcategory still counts in its category's budget » |
+| Dans l'Aperçu, une sous-catégorie retirée reste sous sa catégorie, et sa page la nomme (elle faisait une ligne « — ») | `test/overview_screen_test.dart` « a removed subcategory stays under its category » |
+| Une catégorie retirée garde son nom pour ce qu'elle a déjà dans l'Aperçu, jamais parmi les choix ; les catégories des dettes n'y entrent pas | `test/data/category_repository_test.dart` « every category, removed ones too, names what operations noted » |
 
 ## Comptes et soldes
 
