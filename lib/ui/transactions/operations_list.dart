@@ -308,7 +308,7 @@ class _OperationsScreenState extends State<OperationsScreen> {
   String? _topCategory(String? id) {
     if (id == null) return null;
     for (final c in _categoryChoices) {
-      if (c.id == id || c.subs.any((s) => s.id == id)) return c.id;
+      if (c.family.contains(id)) return c.id;
     }
     return id;
   }

@@ -42,7 +42,7 @@ class LineSource {
     Map<String, CategoryInfo> categories, {
     required bool out,
   }) {
-    final ids = {category.id, for (final s in category.subs) s.id};
+    final ids = category.family;
     final kind = out ? EntryKind.expense : EntryKind.income;
     return LineSource(
       name: categoryName(l, category),

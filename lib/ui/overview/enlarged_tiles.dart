@@ -986,7 +986,7 @@ class EnlargedTiles {
     final status = line.status;
     final level = SpentLevel.share(status.percent);
     final period = book.period;
-    final ids = {line.category.id, for (final s in line.category.subs) s.id};
+    final ids = line.category.family;
     final days = period.days;
     final first = period.first;
     final perDay = List.filled(days, 0);

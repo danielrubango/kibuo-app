@@ -99,7 +99,8 @@ class BudgetLoader {
     CurrencyInfo main,
     Map<String, ExchangeRate> rates,
   ) {
-    final ids = {category.id, for (final s in category.subs) s.id};
+    // Removed subcategories too: their operations keep them.
+    final ids = category.family;
     var spent = 0;
     var approximate = false;
     for (final t in ops) {
@@ -169,7 +170,7 @@ class BudgetLoader {
   /// the category's first expense, the last three at most.
   Future<Money?> average(CategoryInfo category) async {
     final base = await _base();
-    final ids = {category.id, for (final s in category.subs) s.id};
+    final ids = category.family;
     final dates = [
       for (final t in base.ops)
         if (t.kind == EntryKind.expense && ids.contains(t.categoryId))

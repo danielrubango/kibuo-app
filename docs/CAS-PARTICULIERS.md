@@ -6,6 +6,14 @@ Les cas limites, ceux que les données réelles finissent par trouver. Chacun re
 
 **Fuseaux horaires** : `tool/check.sh` lance toute la suite à l'heure de Lubumbashi (UTC+2, celle des utilisateurs), puis `test/domain` et `test/data` à l'heure de New York (UTC−5), de l'autre côté du temps universel. Le Mac est, lui, à l'heure de Dubaï (UTC+4) ; l'émulateur, comme le téléphone du propriétaire, à celle de Lubumbashi (`-timezone Africa/Lubumbashi` au lancement, depuis le 29 novembre 2026).
 
+## Catégories
+
+| Cas | Test |
+|---|---|
+| Une sous-catégorie retirée garde ses dépenses dans le budget de sa catégorie, mois passés compris (trouvé le 10 décembre 2026 : elles en sortaient) | `test/budgets_screen_test.dart` « a removed subcategory still counts in its category's budget » |
+| Dans l'Aperçu, une sous-catégorie retirée reste sous sa catégorie, et sa page la nomme (elle faisait une ligne « — ») | `test/overview_screen_test.dart` « a removed subcategory stays under its category » |
+| Une catégorie retirée garde son nom pour ce qu'elle a déjà dans l'Aperçu, jamais parmi les choix ; les catégories des dettes n'y entrent pas | `test/data/category_repository_test.dart` « every category, removed ones too, names what operations noted » |
+
 ## Comptes et soldes
 
 | Cas | Test |

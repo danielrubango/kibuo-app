@@ -237,6 +237,38 @@ void main() {
     },
   );
 
+  testWidgets('a removed subcategory stays under its category: Transport '
+      'keeps the taxi, and its page names it (found on 10 December 2026)', (
+    tester,
+  ) async {
+    await data.categories.categories(CategoryKind.out);
+    await data.categories.remove('default-taxi');
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.localesTestValue = const [Locale('fr')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: KibuoTheme.light(),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: appLanguages,
+        localeListResolutionCallback: (phone, _) => resolveAppLanguage(phone),
+        home: Scaffold(body: OverviewScreen(data: data)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Catégories'));
+    await tester.pumpAndSettle();
+    // The taxi's 500 $ under Transport, not on a line of its own.
+    expect(find.text('Transport'), findsOneWidget);
+    expect(textPlain('−500,00 \$'), findsOneWidget);
+
+    await tester.tap(find.text('Transport'));
+    await tester.pumpAndSettle();
+    expect(find.text('Taxi'), findsWidgets);
+  });
+
   testWidgets('I open Patrimoine: what I have, and what each account did', (
     tester,
   ) async {
