@@ -214,4 +214,126 @@ void main() {
       expect(food.name, isNull);
     });
   });
+
+  group('order and moves (PRODUCT, 10 December 2026)', () {
+    List<String?> keys(List<CategoryInfo> list) => [
+      for (final c in list) c.key,
+    ];
+
+    Future<int> version(String id) async => (await (db.select(
+      db.categories,
+    )..where((c) => c.id.equals(id))).getSingle()).version;
+
+    test('the categories keep the order they are given', () async {
+      final out = await repo.categories(CategoryKind.out);
+      final before = await version('default-groceries');
+      final ids = [for (final c in out) c.id]
+        ..remove('default-groceries')
+        ..insert(0, 'default-groceries');
+      await repo.reorder(ids);
+
+      final again = await repo.categories(CategoryKind.out);
+      expect(keys(again).take(3), ['groceries', 'food', 'transport']);
+      expect(again.length, out.length);
+      expect(
+        await version('default-groceries'),
+        greaterThan(before),
+        reason: 'a new version for the sync (ADR 0003)',
+      );
+      expect(keys(await repo.categories(CategoryKind.into)).first, 'salary');
+
+      // A new one still comes last.
+      final id = await repo.create(
+        kind: CategoryKind.out,
+        name: 'Église',
+        icon: 'church',
+      );
+      expect((await repo.categories(CategoryKind.out)).last.id, id);
+    });
+
+    test('the subcategories of a category keep theirs', () async {
+      await repo.categories(CategoryKind.out);
+      await repo.reorder([
+        'default-bus',
+        'default-taxi',
+        'default-motoTaxi',
+        'default-fuel',
+        'default-toll',
+      ]);
+      final transport = (await repo.categories(CategoryKind.out))
+          .firstWhere((c) => c.key == 'transport');
+      expect(keys(transport.subs), ['bus', 'taxi', 'motoTaxi', 'fuel', 'toll']);
+    });
+
+    test('only siblings are put in order together', () async {
+      await repo.categories(CategoryKind.out);
+      expect(
+        () => repo.reorder(['default-food', 'default-taxi']),
+        throwsArgumentError,
+      );
+      expect(
+        () => repo.reorder(['default-food', 'default-salary']),
+        throwsArgumentError,
+      );
+    });
+
+    test('a subcategory moves to the end of another category, with its '
+        'colour, and goes back to its place', () async {
+      await repo.categories(CategoryKind.out);
+      await repo.create(
+        kind: CategoryKind.out,
+        name: 'Pain',
+        icon: 'basket',
+        parentId: 'default-groceries',
+      );
+      final was = await repo.moveSub('default-market', 'default-groceries');
+
+      var out = await repo.categories(CategoryKind.out);
+      CategoryInfo named(String key) => out.firstWhere((c) => c.key == key);
+      expect(keys(named('food').subs), ['restaurant']);
+      expect(
+        [for (final s in named('groceries').subs) s.key ?? s.name],
+        ['Pain', 'market'],
+      );
+      expect(
+        (await repo.category('default-market'))!.color,
+        named('groceries').color,
+      );
+
+      await repo.moveSub(was.id, was.parentId, position: was.position);
+      out = await repo.categories(CategoryKind.out);
+      expect(keys(named('food').subs), ['restaurant', 'market']);
+      expect([for (final s in named('groceries').subs) s.name], ['Pain']);
+    });
+
+    test('a subcategory moves only into a category of its own tab', () async {
+      await repo.categories(CategoryKind.out);
+      await repo.categories(CategoryKind.into);
+      expect(
+        () => repo.moveSub('default-market', 'default-salary'),
+        throwsArgumentError,
+        reason: 'an expense among the income',
+      );
+      expect(
+        () => repo.moveSub('default-market', 'default-taxi'),
+        throwsArgumentError,
+        reason: 'one level of subcategories',
+      );
+      expect(
+        () => repo.moveSub('default-food', 'default-groceries'),
+        throwsArgumentError,
+        reason: 'a category does not become a subcategory',
+      );
+      await repo.remove('default-outings');
+      expect(
+        () => repo.moveSub('default-market', 'default-outings'),
+        throwsArgumentError,
+        reason: 'a removed category is out of the choices',
+      );
+      expect(keys((await repo.categories(CategoryKind.out)).first.subs), [
+        'restaurant',
+        'market',
+      ]);
+    });
+  });
 }
