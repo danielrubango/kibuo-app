@@ -32,6 +32,7 @@ Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 744 tests v
 - [28 nov.][0.2] : `v0.1.0-beta-1`, qui porte l'Aperçu
 - [29 nov.][retours] : `v0.1.0-beta-2`, qui porte les retours du propriétaire
 - [4 déc.][0.5] : `v0.1.0-beta-3`, qui porte les versions 0.3, 0.4 et 0.5
+- [10 déc.][0.5] : `v0.1.0-beta-4`, qui porte la fin de la 0.5
 
 ### 0.2 · Aperçu (fini, pas encore publié)
 
@@ -106,7 +107,6 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 ## Ensuite
 
 - **Prochaine case de la ROADMAP** : version 0.1, vérifier la marque « kibuo » et réserver le domaine ([BRAND.md](BRAND.md), `kibuo.com` à décider) ([détail][0.1]).
-- **La 0.5 est finie** : la `v0.1.0-beta-4` doit la porter tout entière ; numéro, nom et notes en français et en anglais à proposer au propriétaire avant de construire le paquet ([releases/](releases/README.md)).
 
 Pour publier la 0.1 :
 
@@ -116,7 +116,7 @@ Pour publier la 0.1 :
 
 À faire par le propriétaire :
 
-- Envoyer la `v0.1.0-beta-3` dans la Play Console (noté le 4 déc.) ([détail][0.5]).
+- Envoyer la `v0.1.0-beta-4` dans la Play Console, avec sa note ([releases/0.1.0.md](releases/0.1.0.md)) : paquet construit le 10 déc., `build/app/outputs/bundle/release/app-release.aab` ; il remplace la beta-3 si celle-ci n'est pas partie ([détail][0.5]).
 - Pousser `main` du dépôt du site : la phrase de l'export CSV, fusionnée le 29 nov., part alors en ligne ([détail][0.3]).
 
 À construire ou à corriger :
