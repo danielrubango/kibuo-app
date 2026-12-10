@@ -396,6 +396,9 @@ void main() {
   // The order of the categories (canvas OrdreA1 to OrdreAstuce): a line
   // held is drawn while the finger is still down.
   testWidgets('Ordre des catégories', (tester) async {
+    // The lifted line's shadow is what shows it lifted: drawn as on the
+    // phone, not as the flat block tests draw by default.
+    debugDisableShadows = false;
     late KibuoDatabase db;
     Future<CategoryRepository> fresh() async {
       db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'p');
@@ -458,6 +461,7 @@ void main() {
       CategoriesScreen(categories: repo, hints: HintStore(db)),
     );
     await snap(tester, 'OrdreAstuce');
+    debugDisableShadows = true;
   });
 
   testWidgets('Saisie', (tester) async {
