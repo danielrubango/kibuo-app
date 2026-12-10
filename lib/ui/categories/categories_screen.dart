@@ -609,14 +609,19 @@ class _CategoriesScreenState extends State<CategoriesScreen>
 
   /// The line held, lifted under the finger (canvas OrdreA1, OrdreA2).
   Widget _lifted(AppLocalizations l, _Held held) {
-    final stack = _box(_stackKey);
-    final top =
-        held.finger -
-        held.grab -
-        (stack?.localToGlobal(Offset.zero).dy ?? held.finger);
+    final stackTop = _box(_stackKey)?.localToGlobal(Offset.zero).dy ?? 0;
+    var top = held.finger - held.grab - stackTop;
+    // Above another category, it goes just under it, which stays in sight
+    // with its green edge (canvas OrdreA2).
+    final line = held.lines[held.onto?.id];
+    final viewTop = _viewTop();
+    if (line != null && viewTop != null) {
+      top = line.$2 - _scroll.offset + viewTop - stackTop - 6;
+    }
     final item = held.item;
     return Positioned(
-      left: 16,
+      // A subcategory a little in, as it sits under its category.
+      left: held.parent == null ? 16 : 40,
       right: 16,
       top: top,
       child: IgnorePointer(

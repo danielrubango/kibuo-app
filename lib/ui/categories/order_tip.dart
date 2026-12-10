@@ -50,59 +50,66 @@ class _OrderTipState extends State<OrderTip>
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Stack(
-      children: [
-        Positioned.fill(child: PageVeil(onTap: widget.onDone)),
-        Positioned(
-          left: 16,
-          right: 16,
-          bottom: MediaQuery.paddingOf(context).bottom + 96,
-          child: Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(
-              color: KibuoColors.surface,
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x590E1320),
-                  blurRadius: 50,
-                  offset: Offset(0, 20),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ExcludeSemantics(child: _HeldList(loop: _loop)),
-                const SizedBox(height: 14),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.categoriesOrderTipTitle,
-                        style: KibuoType.cardTitle,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        l.categoriesOrderTipText,
-                        style: KibuoType.body.copyWith(
-                          color: KibuoColors.inkSecondary,
-                          height: 20 / 14,
-                        ),
-                      ),
-                    ],
+    // Above the page's Scaffold: its texts need a Material of their own.
+    return Material(
+      type: MaterialType.transparency,
+      child: Stack(
+        children: [
+          Positioned.fill(child: PageVeil(onTap: widget.onDone)),
+          Positioned(
+            left: 16,
+            right: 16,
+            bottom: MediaQuery.paddingOf(context).bottom + 96,
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: KibuoColors.surface,
+                borderRadius: BorderRadius.circular(24),
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x590E1320),
+                    blurRadius: 50,
+                    offset: Offset(0, 20),
                   ),
-                ),
-                const SizedBox(height: 14),
-                KibuoButton(label: l.plusHoldTipDone, onPressed: widget.onDone),
-              ],
+                ],
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ExcludeSemantics(child: _HeldList(loop: _loop)),
+                  const SizedBox(height: 14),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.categoriesOrderTipTitle,
+                          style: KibuoType.cardTitle,
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          l.categoriesOrderTipText,
+                          style: KibuoType.body.copyWith(
+                            color: KibuoColors.inkSecondary,
+                            height: 20 / 14,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  KibuoButton(
+                    label: l.plusHoldTipDone,
+                    onPressed: widget.onDone,
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

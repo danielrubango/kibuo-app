@@ -12,6 +12,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter/gestures.dart' show kLongPressTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -23,6 +24,7 @@ import 'package:kibuo/data/category_repository.dart';
 import 'package:kibuo/data/currency_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/debt_repository.dart';
+import 'package:kibuo/data/hint_store.dart';
 import 'package:kibuo/data/key_vault.dart';
 import 'package:kibuo/data/project_repository.dart';
 import 'package:kibuo/data/recurring_repository.dart';
@@ -389,6 +391,73 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Repas'));
     await snap(tester, 'CatModif');
+  });
+
+  // The order of the categories (canvas OrdreA1 to OrdreAstuce): a line
+  // held is drawn while the finger is still down.
+  testWidgets('Ordre des catégories', (tester) async {
+    late KibuoDatabase db;
+    Future<CategoryRepository> fresh() async {
+      db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'p');
+      addTearDown(db.close);
+      return CategoryRepository(db);
+    }
+
+    Future<TestGesture> hold(String name, double dy) async {
+      final finger = await tester.startGesture(
+        tester.getCenter(find.text(name)),
+      );
+      await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
+      for (var i = 0; i < 8; i++) {
+        await finger.moveBy(Offset(0, dy / 8));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      return finger;
+    }
+
+    await show(tester, CategoriesScreen(categories: await fresh()));
+    var finger = await hold(
+      'Courses',
+      tester.getCenter(find.text('Repas')).dy -
+          tester.getCenter(find.text('Courses')).dy +
+          36,
+    );
+    await snap(tester, 'OrdreA1', settle: false);
+    await finger.up();
+    await tester.pumpAndSettle();
+
+    await show(tester, CategoriesScreen(categories: await fresh()));
+    await tester.tap(find.bySemanticsLabel('Repas · 2 sous-catégories'));
+    await tester.pumpAndSettle();
+    finger = await hold(
+      'Marché',
+      tester.getCenter(find.text('Courses')).dy -
+          tester.getCenter(find.text('Marché')).dy,
+    );
+    await snap(tester, 'OrdreA2', settle: false);
+    await finger.up();
+    await tester.pump(const Duration(milliseconds: 100));
+    await snap(tester, 'OrdreA3', settle: false);
+    await tester.pump(const Duration(seconds: 7));
+
+    await show(tester, CategoriesScreen(categories: await fresh()));
+    await tester.tap(find.bySemanticsLabel('Repas · 2 sous-catégories'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Marché'));
+    await snap(tester, 'OrdreDans');
+    await tester.tap(find.text('Repas').last);
+    await snap(tester, 'OrdreDansFeuille');
+
+    // Still, as for those who ask the phone for less motion.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final repo = await fresh();
+    await show(
+      tester,
+      CategoriesScreen(categories: repo, hints: HintStore(db)),
+    );
+    await snap(tester, 'OrdreAstuce');
   });
 
   testWidgets('Saisie', (tester) async {
