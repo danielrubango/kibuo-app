@@ -152,7 +152,7 @@ Commencée pendant le test fermé (26 novembre 2026). Le propriétaire a décid�
 - [x] Premier lancement qui accompagne la première configuration ([backlog/premier-lancement.md](backlog/premier-lancement.md))
 - [x] Aide et support ([backlog/aide.md](backlog/aide.md)) : les pages, les réponses et leur lien, « Nous écrire », puis les captures et les animations, fusionnées le 7 décembre 2026 ; « Noter kibuo » attend la publication (PRODUCT, redit par le propriétaire le 5 décembre 2026)
 - [x] Guide de réglage des notifications, générique pour Android (propriétaire, 7 décembre 2026 ; iOS avec iOS), fusionné le 9 décembre 2026 ([backlog/notifications-marques.md](backlog/notifications-marques.md))
-- [ ] Ordre des catégories et sous-catégories ([backlog/ordre-categories.md](backlog/ordre-categories.md))
+- [x] Ordre des catégories et sous-catégories ([backlog/ordre-categories.md](backlog/ordre-categories.md)) : appui long puis glisser, sur place (variante A), « Dans » et « Annuler », fusionné le 10 décembre 2026
 
 ## Plus tard, avant la 1.0
 

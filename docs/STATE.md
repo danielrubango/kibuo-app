@@ -1,12 +1,12 @@
 # État du projet
 
-Photographie au **10 décembre 2026**, branche `main` (dernière fusion : `fix/piece-fente`, au démarrage la pièce rejoint les bouts de la fente sans creux vert ; avant, `feat/icone-notification`, l'icône des notifications à la taille de celles d'Android, sur un rond vert kibuo ; avant, `docs/state-court`, STATE en photo courte, avec HISTORIQUE et PIEGES). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
+Photographie au **10 décembre 2026**, branche `main` (dernière fusion : `fix/sous-categorie-retiree`, une sous-catégorie retirée compte toujours avec sa catégorie ; avant, `feat/ordre-categories`, l'ordre des catégories et sous-catégories, dernière case de la 0.5 ; avant, `fix/piece-fente`, au démarrage la pièce rejoint les bouts de la fente sans creux vert). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
 
 ## Livré
 
 Toutes les phases sont livrées sur `main` et validées par le propriétaire, phase par phase. Dates de fusion d'après `git log --merges --first-parent main`.
 
-Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 730 tests verts à la dernière fusion, toute la suite à l'heure de Lubumbashi et les calculs aussi à celle de New York (`tool/check.sh`) (le tri des tests du 25 novembre les avait ramenés de 766 à 561 ; règle dans AGENTS.md et WORKING.md). Les captures de l'Aperçu avec une année d'opérations fictives : `flutter test --update-goldens tool/capture_screens_test.dart --plain-name 'Aperçu'`.
+Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 744 tests verts à la dernière fusion, toute la suite à l'heure de Lubumbashi et les calculs aussi à celle de New York (`tool/check.sh`) (le tri des tests du 25 novembre les avait ramenés de 766 à 561 ; règle dans AGENTS.md et WORKING.md). Les captures de l'Aperçu avec une année d'opérations fictives : `flutter test --update-goldens tool/capture_screens_test.dart --plain-name 'Aperçu'`.
 
 ### Phases 0 à 6
 
@@ -53,7 +53,7 @@ Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 730 tests v
 - [30 nov.][0.4] : la palette Nuit et le logo actuel pour les deux thèmes
 - [30 nov.][0.4] : toute l'app en Nuit, et Réglages › Apparence : Système, Clair ou Sombre
 
-### 0.5 · Accompagner (en cours)
+### 0.5 · Accompagner (finie, pas encore publiée)
 
 - [2 déc.][0.5] : premier lancement qui accompagne, livraison 1 : les autres comptes et le taux d'une autre devise
 - [3 déc.][0.5] : livraison 2 : la carte « Pour bien démarrer » sur l'accueil d'une app neuve
@@ -64,6 +64,8 @@ Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 730 tests v
 - [9 déc.][0.5] : le guide des notifications, « Recevoir les rappels », générique pour Android
 - [10 déc.][0.5] : l'icône des notifications remplit sa case ; derrière elle, un rond vert kibuo (Android 12 à 15)
 - [10 déc.][0.5] : au démarrage, la pièce rejoint les bouts de la fente sans creux vert
+- [10 déc.][0.5] : l'ordre des catégories : appui long puis glisser, « Dans », « Annuler » (variante A)
+- [10 déc.][0.5] : une sous-catégorie retirée compte toujours avec sa catégorie (budget, Aperçu)
 
 ### Hors plan
 
@@ -99,12 +101,12 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 
 ## En cours ou non fusionné
 
-- Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2, le 4 et le 10 décembre encore). Le `kibuo-essai` n° 15 vu le 7 décembre n'y était plus le 10 : seul le profil principal reste.
+- Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2, le 4 et le 10 décembre encore). Le `kibuo-essai` n° 15 vu le 7 décembre n'y était plus le 10 : seul le profil principal reste. Le 10 décembre, un `kibuo-essai` n° 10 pour la sous-catégorie retirée, supprimé après ; l'émulateur a planté à sa suppression, puis attendait la réponse à son rapport de plantage : relancé sans rien envoyer (PIEGES), données intactes. Le profil principal porte la version de profil de `feat/ordre-categories`, kibuo en anglais.
 
 ## Ensuite
 
 - **Prochaine case de la ROADMAP** : version 0.1, vérifier la marque « kibuo » et réserver le domaine ([BRAND.md](BRAND.md), `kibuo.com` à décider) ([détail][0.1]).
-- **Dernière case de la 0.5** : l'ordre des catégories et sous-catégories ([backlog/ordre-categories.md](backlog/ordre-categories.md)).
+- **La 0.5 est finie** : la `v0.1.0-beta-4` doit la porter tout entière ; numéro, nom et notes en français et en anglais à proposer au propriétaire avant de construire le paquet ([releases/](releases/README.md)).
 
 Pour publier la 0.1 :
 
@@ -128,6 +130,7 @@ Pas encore vu sur un vrai téléphone (celui du propriétaire porte la version d
 
 - Le démarrage : le passage depuis l'écran d'Android, l'écran noir filmé une fois (29 nov., cause non établie), Android 8 à 11 ([détail][0.4]) ; la pièce sans creux aux bouts de la fente (10 déc.) ([détail][0.5]).
 - Le premier lancement, sur une app neuve : « Pour bien démarrer », et la fin animée, aussi avec TalkBack ([détail][0.5]).
+- L'ordre des catégories : l'appui long et le glissement, l'astuce de la première visite ; « Monter » et « Descendre » avec TalkBack, vus seulement par un test (10 déc.) ([détail][0.5]).
 - Aide et support, et son e-mail dans une vraie messagerie ([détail][0.5]).
 - Le guide des notifications, sur un téléphone de marque (Xiaomi, Tecno…) ([détail][0.5]).
 - L'icône des notifications ; le rond vert qui l'entoure dans le volet d'Android 12 à 15 n'a été vu nulle part, les essais se faisant sur l'Android le plus récent ([détail][0.5]).
@@ -151,6 +154,7 @@ Toutes les décisions prises avec le propriétaire jusqu'au 24 novembre sont éc
 - Patrimoine : la page d'un compte (variante B), le jour marqué sur la courbe d'un trait léger et d'un point (J3, sur l'onglet comme sur la page), une › sur les comptes de la période : PRODUCT et DIRECTION, 27 et 28 novembre.
 - Derrière ce qui passe devant : le flou derrière une tuile agrandie, le voile de la feuille du + derrière une ligne ouverte, une astuce, un guide (`PageVeil` dans le kit) ; sur une tuile agrandie, les points seuls dans une pastille en bas, sans phrase d'aide : DIRECTION, 27 novembre.
 - Taille du téléphone : kibuo suit la police et l'affichage d'Android jusqu'à 115 % au total, plus petit il suit le téléphone ; ailleurs il réarrange au lieu de couper (serrer d'abord, puis réarranger ; côte à côte, toujours les mêmes lignes ; toutes les lignes d'une carte à la fois) : DIRECTION et PRODUCT, 4 décembre.
+- Ordre des catégories (10 décembre) : Q1 à Q6 « comme recommandé », puis la variante A sur place : PRODUCT, « Comptes et opérations » ; DIRECTION, « Ranger les catégories » ; la ligne soulevée en Nuit dans SYSTEM. Retirée, une sous-catégorie compte toujours avec sa catégorie : PRODUCT, même section.
 - La fenêtre des guides garde la même marge de 8 de chaque côté et entoure toute la carte du groupe montré ; la fenêtre et la carte du guide sont dans le kit (`GuideSpotlight`, `GuideCard`) : DIRECTION, « Guides », 26 novembre.
 
 ## Questions ouvertes (attendent le propriétaire)
