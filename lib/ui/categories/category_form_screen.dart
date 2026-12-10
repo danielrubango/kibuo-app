@@ -165,6 +165,7 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
       categories: _choices,
       current: _in?.id,
       withSubs: false,
+      colored: true,
     );
     if (picked != null && mounted) setState(() => _in = picked);
   }
