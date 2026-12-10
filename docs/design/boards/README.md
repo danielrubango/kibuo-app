@@ -128,7 +128,7 @@ Les captures PNG de la page « Revue de fidélité » (écran construit à côt�
 | [Lancement4](Lancement4.dc.html) | 4. Protection | retenue | start/first_launch.dart |
 | [RestauNeuf](RestauNeuf.dc.html) | « J’ai une sauvegarde » : contenu flouté et « Restaurer » grisé tant que le mot de passe n’est pas bon | retenue | backup/start_restore_sheet.dart |
 
-### Réglages (55)
+### Réglages (61)
 
 | Fichier | Écran | État | Code (`lib/ui/`) |
 |---|---|---|---|
@@ -166,6 +166,12 @@ Les captures PNG de la page « Revue de fidélité » (écran construit à côt�
 | [MontantsReglage](MontantsReglage.dc.html) | Réglages › Montants longs (validé le 17 novembre) | validée le 17 novembre | settings/long_amounts_sheet.dart |
 | [MontantsToujoursA](MontantsToujoursA.dc.html) | Toujours, dès 10 000 | retenue | settings/long_amounts_sheet.dart |
 | [NoterKibuo](NoterKibuo.dc.html) | Noter Kibuo : une feuille, les étoiles, puis le Play Store | retenue | pas encore construit |
+| [OrdreA1](OrdreA1.dc.html) | Ranger une catégorie : maintenue, elle se soulève ; les autres s'écartent, un cadre en pointillé montre sa place | validée le 10 décembre 2026 (variante A) | pas encore construit |
+| [OrdreA2](OrdreA2.dc.html) | Déplacer une sous-catégorie : tenue au-dessus d'une autre catégorie, celle-ci s'entoure de vert ; sa place d'origine reste pâle | validée le 10 décembre 2026 (variante A) | pas encore construit |
+| [OrdreA3](OrdreA3.dc.html) | Lâchée sur Courses : Courses s'ouvre sur Marché, et « Annuler » dans le message en bas | validée le 10 décembre 2026 (variante A) | pas encore construit |
+| [OrdreAstuce](OrdreAstuce.dc.html) | L'astuce de la première visite de Plus › Catégories : une ligne se soulève et glisse, en boucle ; « Compris » | validée le 10 décembre 2026 (variante A) | pas encore construit |
+| [OrdreDans](OrdreDans.dc.html) | Modifier la sous-catégorie : « Dans » se touche (˅) | validée le 10 décembre 2026 (variante A) | pas encore construit |
+| [OrdreDansFeuille](OrdreDansFeuille.dc.html) | « Dans » ouvre la feuille « Catégorie » de la saisie, sans les sous-catégories | validée le 10 décembre 2026 (variante A) | pas encore construit |
 | [PinAttenteC2](PinAttenteC2.dc.html) | Après 5 codes faux : attendre | retenue | lock/unlock_screen.dart |
 | [PinCreaC2](PinCreaC2.dc.html) | Créer le code (4 à 6 chiffres, puis « Valider ») | retenue | lock/create_pin_screen.dart |
 | [PinEmpreinte](PinEmpreinte.dc.html) | Proposer l’empreinte, juste après le code | retenue | lock/protect_sheet.dart |

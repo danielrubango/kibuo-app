@@ -10,6 +10,10 @@ import 'package:uuid/uuid.dart';
 export 'package:kibuo/domain/categories/category_color.dart';
 export 'package:kibuo/domain/categories/default_categories.dart';
 
+/// Where a subcategory sits: its category and its place among the others,
+/// so that « Annuler » puts it back (PRODUCT, 10 December 2026).
+typedef SubPlace = ({String id, String parentId, int position});
+
 /// A category as the screens show it, with its subcategories.
 class CategoryInfo {
   const CategoryInfo({
@@ -220,7 +224,11 @@ class CategoryRepository {
     final rows =
         await (_db.select(_db.categories)
               ..where((c) => c.deleted.not() & c.kind.equals(kind.stored))
-              ..orderBy([(c) => OrderingTerm.asc(c.position)]))
+              ..orderBy([
+                (c) => OrderingTerm.asc(c.position),
+                // Two at the same place keep one order on every phone.
+                (c) => OrderingTerm.asc(c.id),
+              ]))
             .get();
     final top = [
       for (final r in rows)
@@ -357,8 +365,75 @@ class CategoryRepository {
     ),
   );
 
-  /// Takes the category, and its subcategories, out of the choices. Their
-  /// operations keep them.
+  /// Puts the categories of one list, or the subcategories of one category,
+  /// in the order of [ids], first to last (PRODUCT, 10 December 2026). Only
+  /// those whose place changes are written.
+  Future<void> reorder(List<String> ids) => _db.transaction(() async {
+    final rows = await (_db.select(
+      _db.categories,
+    )..where((c) => c.id.isIn(ids))).get();
+    final byId = {for (final r in rows) r.id: r};
+    final first = ids.isEmpty ? null : byId[ids.first];
+    if (first == null ||
+        rows.length != ids.length ||
+        rows.any((r) => r.parentId != first.parentId || r.kind != first.kind)) {
+      throw ArgumentError.value(ids, 'ids', 'are not siblings');
+    }
+    for (final (i, id) in ids.indexed) {
+      if (byId[id]!.position == i + 1) continue;
+      await _write(
+        _db.categories.id.equals(id),
+        CategoriesCompanion(position: Value(i + 1)),
+      );
+    }
+  });
+
+  /// Moves the subcategory [id] into the category [parentId] of the same
+  /// list, last of its subcategories, or at [position] to put it back
+  /// (PRODUCT, 10 December 2026). Its operations, budgets and recurrences
+  /// follow it, as they find it by its id; it shows its new category's
+  /// colour. Returns where it was.
+  Future<SubPlace> moveSub(String id, String parentId, {int? position}) =>
+      _db.transaction(() async {
+        Future<CategoryRow?> read(String id) => (_db.select(
+          _db.categories,
+        )..where((c) => c.id.equals(id))).getSingleOrNull();
+        final sub = await read(id);
+        final to = await read(parentId);
+        if (sub == null || sub.deleted || sub.removed || sub.parentId == null) {
+          throw ArgumentError.value(id, 'id', 'is not a subcategory offered');
+        }
+        if (to == null ||
+            to.deleted ||
+            to.removed ||
+            to.parentId != null ||
+            to.kind != sub.kind) {
+          throw ArgumentError.value(
+            parentId,
+            'parentId',
+            'is not a category of its list',
+          );
+        }
+        final was = (id: id, parentId: sub.parentId!, position: sub.position);
+        if (to.id == sub.parentId && position == null) return was;
+        final last = _db.categories.position.max();
+        final end =
+            await (_db.selectOnly(_db.categories)
+                  ..addColumns([last])
+                  ..where(_db.categories.parentId.equals(parentId)))
+                .map((r) => r.read(last))
+                .getSingle() ??
+            0;
+        await _write(
+          _db.categories.id.equals(id),
+          CategoriesCompanion(
+            parentId: Value(parentId),
+            position: Value(position ?? end + 1),
+          ),
+        );
+        return was;
+      });
+
   /// The amount of [id]'s budget, said in the removal sheet.
   Future<Money?> budgetOf(String id) => BudgetRepository(_db).ofCategory(id);
 

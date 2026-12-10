@@ -31,6 +31,14 @@ class HintStore {
   /// again.
   Future<void> tipDone() => _write(_done, 'true');
 
+  static const _order = 'hint_categories_order_done';
+
+  /// Whether the long press of Plus › Catégories was already shown (PRODUCT,
+  /// 10 December 2026: on the first visit, like any hidden gesture).
+  Future<bool> categoriesOrderShown() async => await _read(_order) == 'true';
+
+  Future<void> categoriesOrderDone() => _write(_order, 'true');
+
   static const _swipe = 'hint_list_swipe_done';
 
   /// Whether the month swipe was already shown (DIRECTION: a hidden

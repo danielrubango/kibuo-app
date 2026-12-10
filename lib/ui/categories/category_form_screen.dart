@@ -12,11 +12,20 @@ import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/lock/protect_sheet.dart';
 import 'package:kibuo/ui/money/money_format.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
+import 'package:kibuo/ui/theme/kibuo_icons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
+import 'package:kibuo/ui/transactions/entry_sheets.dart';
+
+/// A subcategory that « Enregistrer » moved to another category, with
+/// where it was, for the message and its « Annuler » (PRODUCT, 10 December
+/// 2026).
+typedef SubMoved = ({CategoryInfo sub, CategoryInfo to, SubPlace was});
 
 /// « Nouvelle catégorie » or « Nouvelle sous-catégorie » under [parent]
 /// (canvas: CatNouvelle), or the editing of [category] (CatModif): name,
-/// icon, and « Retirer la catégorie ». Pops true when something changed.
+/// icon, and « Retirer la catégorie »; a subcategory's « Dans » moves it
+/// (canvas OrdreDans). Pops a [SubMoved] when it moved, else true when
+/// something changed.
 class CategoryFormScreen extends StatefulWidget {
   const CategoryFormScreen({
     super.key,
@@ -49,6 +58,11 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
   /// Saving touched without a name: it shows in red.
   bool _tried = false;
 
+  /// An edited subcategory's category, which « Dans » changes, and the
+  /// categories of its list to choose from.
+  CategoryInfo? _in;
+  List<CategoryInfo> _choices = const [];
+
   /// Something typed or chosen (DIRECTION, 25 November 2026).
   bool get _touched =>
       _name.text.trim().isNotEmpty ||
@@ -74,6 +88,16 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
   void initState() {
     super.initState();
     _name.addListener(() => setState(() {}));
+    final parentId = widget.category?.parentId;
+    if (parentId != null) {
+      widget.categories.categories(widget.kind).then((list) {
+        if (!mounted) return;
+        setState(() {
+          _choices = list;
+          _in = list.where((c) => c.id == parentId).firstOrNull;
+        });
+      });
+    }
     if (!_isSub) {
       final own = widget.category?.color;
       if (own != null) {
@@ -121,8 +145,29 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
         icon: _icon,
         color: _isSub ? null : _color,
       );
+      final to = _in;
+      if (to != null && to.id != category.parentId) {
+        final was = await widget.categories.moveSub(category.id, to.id);
+        final sub = await widget.categories.category(category.id);
+        if (mounted && sub != null) {
+          Navigator.of(context).pop<SubMoved>((sub: sub, to: to, was: was));
+          return;
+        }
+      }
     }
     if (mounted) Navigator.of(context).pop(true);
+  }
+
+  /// « Dans »: the categories of its list, without their subcategories.
+  Future<void> _chooseIn() async {
+    final picked = await pickCategory(
+      context,
+      categories: _choices,
+      current: _in?.id,
+      withSubs: false,
+      colored: true,
+    );
+    if (picked != null && mounted) setState(() => _in = picked);
   }
 
   /// « Supprimer Transport ? » (canvas ConfirmCategorie), then the code
@@ -177,6 +222,14 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
                   if (parent != null) ...[
                     FieldLabel(l.categoryIn),
                     _ParentRow(parent: parent, name: categoryName(l, parent)),
+                    const SizedBox(height: 16),
+                  ] else if (_in case final within?) ...[
+                    FieldLabel(l.categoryIn),
+                    _ParentRow(
+                      parent: within,
+                      name: categoryName(l, within),
+                      onTap: _chooseIn,
+                    ),
                     const SizedBox(height: 16),
                   ],
                   KibuoTextField(
@@ -250,29 +303,42 @@ class _CategoryFormScreenState extends State<CategoryFormScreen> {
   }
 }
 
+/// « Dans »: the category of a subcategory. Touched, it opens the
+/// categories to move it (canvas OrdreDans), when [onTap] is given.
 class _ParentRow extends StatelessWidget {
-  const _ParentRow({required this.parent, required this.name});
+  const _ParentRow({required this.parent, required this.name, this.onTap});
 
   final CategoryInfo parent;
   final String name;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: KibuoTheme.heightField,
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      decoration: BoxDecoration(
-        color: KibuoColors.surface,
-        borderRadius: BorderRadius.circular(KibuoTheme.radiusTile),
-      ),
-      child: Row(
-        children: [
-          CategoryTile(category: parent, colored: true),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(name, style: KibuoType.body.copyWith(fontSize: 16)),
+    return Material(
+      color: KibuoColors.surface,
+      borderRadius: BorderRadius.circular(KibuoTheme.radiusTile),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          height: KibuoTheme.heightField,
+          padding: EdgeInsets.fromLTRB(16, 0, onTap == null ? 16 : 12, 0),
+          child: Row(
+            children: [
+              CategoryTile(category: parent, colored: true),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(name, style: KibuoType.body.copyWith(fontSize: 16)),
+              ),
+              if (onTap != null)
+                Icon(
+                  KibuoIcons.caretDown,
+                  size: 20,
+                  color: KibuoColors.inkSecondary,
+                ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

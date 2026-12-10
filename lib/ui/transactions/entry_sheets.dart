@@ -468,11 +468,14 @@ class _FeesSheetState extends State<_FeesSheet> {
 ///
 /// For a budget, [withSubs] is false (only top-level categories) and
 /// [unavailable] greys those that already have one, with [unavailableNote].
+/// From Plus › Catégories, [colored] gives each tile its category's colour
+/// (canvas OrdreDansFeuille).
 Future<CategoryInfo?> pickCategory(
   BuildContext context, {
   required List<CategoryInfo> categories,
   String? current,
   bool withSubs = true,
+  bool colored = false,
   Set<String> unavailable = const {},
   String? unavailableNote,
 }) {
@@ -485,6 +488,7 @@ Future<CategoryInfo?> pickCategory(
       current: current,
       l: l,
       withSubs: withSubs,
+      colored: colored,
       unavailable: unavailable,
       unavailableNote: unavailableNote,
     ),
@@ -497,6 +501,7 @@ class _CategorySheet extends StatefulWidget {
     required this.current,
     required this.l,
     required this.withSubs,
+    required this.colored,
     required this.unavailable,
     required this.unavailableNote,
   });
@@ -505,6 +510,7 @@ class _CategorySheet extends StatefulWidget {
   final String? current;
   final AppLocalizations l;
   final bool withSubs;
+  final bool colored;
   final Set<String> unavailable;
   final String? unavailableNote;
 
@@ -562,7 +568,7 @@ class _CategorySheetState extends State<_CategorySheet> {
                         children: [
                           _Radio(on: c.id == widget.current),
                           const SizedBox(width: 12),
-                          CategoryTile(category: c),
+                          CategoryTile(category: c, colored: widget.colored),
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(

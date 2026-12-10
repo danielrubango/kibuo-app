@@ -5,6 +5,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/account_repository.dart';
 import 'package:kibuo/data/backup_file.dart';
+import 'package:kibuo/data/category_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/first_steps_store.dart';
 import 'package:kibuo/data/key_vault.dart';
@@ -96,6 +97,42 @@ void main() {
         .sublist(0, 15);
     expect(String.fromCharCodes(head), isNot('SQLite format 3'));
     expect(await vault.read(KeyVault.databaseKey), isNotNull);
+  });
+
+  test('the order of the categories and a moved subcategory come back '
+      '(PRODUCT, 10 December 2026)', () async {
+    final categories = CategoryRepository(db);
+    final out = await categories.categories(CategoryKind.out);
+    await categories.reorder([for (final c in out.reversed) c.id]);
+    await categories.moveSub('default-market', 'default-groceries');
+    final saved = await categories.categories(CategoryKind.out);
+    final contents = await backupNow();
+    // After the backup: the order changes again, Marché goes back.
+    await categories.reorder([for (final c in out) c.id]);
+    await categories.moveSub('default-market', 'default-food');
+    await db.close();
+
+    final result = await replaceWithBackup(
+      folder: folder,
+      contents: contents,
+      vault: vault,
+      inBackground: false,
+    );
+    db = (result as Opened).database;
+    final back = await CategoryRepository(db).categories(CategoryKind.out);
+    String names(List<CategoryInfo> list) => [
+      for (final c in list)
+        '${c.key}(${[for (final s in c.subs) s.key].join(' ')})',
+    ].join(' ');
+    expect(names(back), names(saved));
+    expect(back.first.key, 'adjustExpense');
+    expect(
+      [
+        for (final s in back.firstWhere((c) => c.key == 'groceries').subs)
+          s.key,
+      ],
+      ['market'],
+    );
   });
 
   test('a restored app is one already in use: no « Pour bien démarrer » '
