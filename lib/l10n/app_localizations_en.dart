@@ -1352,6 +1352,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoryIn => 'In';
 
   @override
+  String categoryMoved(String name, String category) {
+    return '$name is now in $category';
+  }
+
+  @override
+  String get categoryMoveUp => 'Move up';
+
+  @override
+  String get categoryMoveDown => 'Move down';
+
+  @override
+  String get categoriesOrderTipTitle => 'Arrange your categories';
+
+  @override
+  String get categoriesOrderTipText =>
+      'Hold a category, then drag it into place. A subcategory too.';
+
+  @override
   String get categoryNameLabel => 'Name';
 
   @override

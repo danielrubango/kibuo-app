@@ -101,6 +101,35 @@ void main() {
     expect(textPlain('restants sur 200,00 \$'), findsOneWidget);
     expect((await budgets.budgets()).length, 2);
   });
+
+  test('a moved subcategory takes its past expenses to its new budget '
+      '(PRODUCT, 10 December 2026)', () async {
+    final day = DateTime(now.year, now.month - 2, 10);
+    final past = periodOf(day).month;
+    for (final id in ['default-food', 'default-groceries']) {
+      await budgets.create(
+        categoryId: id,
+        amount: const Money(50000, 'USD'),
+        fromMonth: monthKey(past),
+      );
+    }
+    await data.transactions.create(
+      kind: EntryKind.expense,
+      accountId: (await data.accounts.accounts()).single.id,
+      categoryId: 'default-market',
+      paid: const Money(1200, 'USD'),
+      fees: 0,
+      date: day,
+    );
+    Future<Map<String?, int>> spent() async => {
+      for (final l in (await BudgetLoader(data, budgets).load(past)).lines)
+        l.category.key: l.status.spent.minor,
+    };
+    expect(await spent(), {'food': 1200, 'groceries': 0});
+
+    await data.categories.moveSub('default-market', 'default-groceries');
+    expect(await spent(), {'food': 0, 'groceries': 1200});
+  });
 }
 
 /// Database work happens outside the test's fake time.
