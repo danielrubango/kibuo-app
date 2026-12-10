@@ -430,27 +430,30 @@ def hint():
 BOARDS = [
     # (file, title, body, css, row, column)
     ('OrdreA1', 'A1 · Ranger une catégorie : maintenue, elle se soulève ; les autres s’écartent, un cadre en pointillé '
-     'montre où elle arrivera', a1, '', 0, 0),
+     'montre où elle arrivera (retenue)', a1, '', 0, 0),
     ('OrdreA2', 'A2 · Déplacer une sous-catégorie : posée sur une autre catégorie, celle-ci s’entoure de vert ; sa place '
-     'dans Repas reste pâle', a2, '', 0, 1),
-    ('OrdreA3', 'A3 · Lâchée sur Courses : Courses s’ouvre sur Marché, et « Annuler » pendant 6 secondes', a3, '', 0, 2),
-    ('OrdreB1', 'B1 · « Ranger » en haut à droite ; un appui long sur une ligne y mène aussi', b1, '', 1, 0),
-    ('OrdreB2', 'B2 · Le mode « Ranger » : tout est déplié, une poignée par ligne ; Marché glisse sous Courses', b2, '',
-     1, 1),
-    ('OrdreB3', 'B3 · Lâchée : Marché est sous Courses ; « Terminé » quitte le mode', b3, '', 1, 2),
+     'dans Repas reste pâle (retenue)', a2, '', 0, 1),
+    ('OrdreA3', 'A3 · Lâchée sur Courses : Courses s’ouvre sur Marché, et « Annuler » pendant 6 secondes '
+     '(retenue)', a3, '', 0, 2),
+    ('OrdreB1', 'B1 · « Ranger » en haut à droite ; un appui long sur une ligne y mène aussi (non retenue)', b1,
+     '', 1, 0),
+    ('OrdreB2', 'B2 · Le mode « Ranger » : tout est déplié, une poignée par ligne ; Marché glisse sous Courses '
+     '(non retenue)',
+     b2, '', 1, 1),
+    ('OrdreB3', 'B3 · Lâchée : Marché est sous Courses ; « Terminé » quitte le mode (non retenue)', b3, '', 1, 2),
     ('OrdreC1', 'C1 · Une sous-catégorie glisse dans sa catégorie seulement, les autres pâlissent ; une catégorie '
-     'glisse comme en A1. Pour changer de catégorie : « Dans », dans sa fiche', c1, '', 2, 0),
+     'glisse comme en A1. Pour changer de catégorie : « Dans », dans sa fiche (non retenue)', c1, '', 2, 0),
     ('OrdreDans', 'Pour toutes · « Modifier la sous-catégorie » : « Dans » se touche (˅) ; le reste du formulaire '
-     'comme aujourd’hui', form, '', 3, 0),
+     'comme aujourd’hui (retenue)', form, '', 3, 0),
     ('OrdreDansFeuille', 'Pour toutes · « Dans » ouvre la feuille des catégories de la saisie, sans les '
-     'sous-catégories ; toucher Courses y range Marché', sheet, '', 3, 1),
+     'sous-catégories ; toucher Courses y range Marché (retenue)', sheet, '', 3, 1),
     ('OrdreAstuce', 'A et C · L’astuce à la première visite : Courses se soulève et monte, puis redescend, en boucle '
-     '(3,2 s) ; « Compris »', hint, HINT_CSS, 3, 2),
+     '(3,2 s) ; « Compris » (retenue)', hint, HINT_CSS, 3, 2),
 ]
 
 ROWS = [
     ('ordreA', 'Ordre des catégories · A · sur place : maintenir, glisser ; une sous-catégorie posée sur une autre '
-     'catégorie y passe'),
+     'catégorie y passe · A retenue (10 décembre 2026)'),
     ('ordreB', 'B · un mode « Ranger » : tout se déplie, une poignée par ligne, « Terminé » pour finir'),
     ('ordreC', 'C · glisser dans sa catégorie seulement ; changer de catégorie par « Dans »'),
     ('ordreTous', 'Pour toutes : « Dans » se touche dans la fiche d’une sous-catégorie ; l’astuce (A et C)'),
