@@ -785,7 +785,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
         await push(RecurrencesScreen(data: data));
         _saved.value++;
       case PlusEntry.categories:
-        await push(CategoriesScreen(categories: CategoryRepository(db)));
+        await push(
+          CategoriesScreen(
+            categories: CategoryRepository(db),
+            hints: HintStore(db),
+          ),
+        );
       case PlusEntry.settings:
         await push(
           SettingsScreen(

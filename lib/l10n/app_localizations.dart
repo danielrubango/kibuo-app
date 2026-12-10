@@ -2330,6 +2330,36 @@ abstract class AppLocalizations {
   /// **'Dans'**
   String get categoryIn;
 
+  /// Categories: a subcategory moved to another category, the message
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est maintenant dans {category}'**
+  String categoryMoved(String name, String category);
+
+  /// Categories: TalkBack action on a category or subcategory
+  ///
+  /// In fr, this message translates to:
+  /// **'Monter'**
+  String get categoryMoveUp;
+
+  /// Categories: TalkBack action on a category or subcategory
+  ///
+  /// In fr, this message translates to:
+  /// **'Descendre'**
+  String get categoryMoveDown;
+
+  /// Categories: the hint of the first visit
+  ///
+  /// In fr, this message translates to:
+  /// **'Rangez vos catégories'**
+  String get categoriesOrderTipTitle;
+
+  /// Categories: the hint of the first visit
+  ///
+  /// In fr, this message translates to:
+  /// **'Maintenez une catégorie, puis glissez-la à sa place. Une sous-catégorie aussi.'**
+  String get categoriesOrderTipText;
+
   /// Categories: categoryNameLabel
   ///
   /// In fr, this message translates to:
