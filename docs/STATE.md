@@ -1,6 +1,6 @@
 # État du projet
 
-Photographie au **10 décembre 2026**, branche `main` (dernière fusion : `fix/sous-categorie-retiree`, une sous-catégorie retirée compte toujours avec sa catégorie ; avant, `feat/ordre-categories`, l'ordre des catégories et sous-catégories, dernière case de la 0.5 ; avant, `fix/piece-fente`, au démarrage la pièce rejoint les bouts de la fente sans creux vert). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
+Photographie au **12 décembre 2026**, branche `main` (dernière fusion : `chore/v0.1.0-beta-4`, le numéro du paquet de test `v0.1.0-beta-4`, construit le 10 décembre ; avant, `fix/sous-categorie-retiree`, une sous-catégorie retirée compte toujours avec sa catégorie ; avant, `feat/ordre-categories`, l'ordre des catégories et sous-catégories, dernière case de la 0.5). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
 
 ## Livré
 
@@ -32,7 +32,7 @@ Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 744 tests v
 - [28 nov.][0.2] : `v0.1.0-beta-1`, qui porte l'Aperçu
 - [29 nov.][retours] : `v0.1.0-beta-2`, qui porte les retours du propriétaire
 - [4 déc.][0.5] : `v0.1.0-beta-3`, qui porte les versions 0.3, 0.4 et 0.5
-- [10 déc.][0.5] : `v0.1.0-beta-4`, qui porte la fin de la 0.5
+- [12 déc.][0.5] : `v0.1.0-beta-4`, qui porte la fin de la 0.5 (paquet construit le 10 déc.)
 
 ### 0.2 · Aperçu (fini, pas encore publié)
 
