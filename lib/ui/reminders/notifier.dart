@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/backup/auto_backup_task.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
@@ -28,6 +29,15 @@ class Notice {
 /// (1000 to 4999) and the automatic backup's (7001).
 const testNoticeId = 8001;
 
+/// The reminders' channel, named in kibuo's language in Android's settings
+/// (owner, 12 December 2026); the guide's test notification shares it.
+AndroidNotificationChannel reminderChannel(AppLocalizations l) =>
+    AndroidNotificationChannel(
+      'reminders',
+      l.remindersChannel,
+      description: l.remindersChannelAbout,
+    );
+
 /// The phone's notifications, as kibuo uses them: asking leave, knowing
 /// it, and replacing everything scheduled. Fake in tests.
 abstract class Notifier {
@@ -51,10 +61,11 @@ abstract class Notifier {
 
   /// The test notification of the guide (PRODUCT, 7 December 2026), kept
   /// when the reminders are scheduled again.
-  Future<void> test(Notice notice);
+  Future<void> test(Notice notice, AppLocalizations l);
 
-  /// Everything scheduled before is replaced by [notices].
-  Future<void> replace(List<Notice> notices);
+  /// Everything scheduled before is replaced by [notices]; Android's
+  /// settings then name kibuo's channels in [l]'s language.
+  Future<void> replace(List<Notice> notices, AppLocalizations l);
 }
 
 /// The real one, on Android's notifications.
@@ -70,17 +81,39 @@ class LocalNotifier implements Notifier {
 
   // The icon and kibuo green, the circle behind it in the shade of Android
   // 12 to 15 (BRAND, « Icône des notifications »).
-  static final _details = NotificationDetails(
-    android: AndroidNotificationDetails(
-      'reminders',
-      'Rappels',
-      channelDescription: 'Rappels de saisie et échéances',
-      icon: 'ic_notification',
-      color: KibuoPalette.day.accent,
-      importance: Importance.defaultImportance,
-      priority: Priority.defaultPriority,
-    ),
-  );
+  static NotificationDetails _details(AppLocalizations l) {
+    final channel = reminderChannel(l);
+    return NotificationDetails(
+      android: AndroidNotificationDetails(
+        channel.id,
+        channel.name,
+        channelDescription: channel.description,
+        icon: 'ic_notification',
+        color: KibuoPalette.day.accent,
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+      ),
+    );
+  }
+
+  /// Android names a channel once, when its first notification shows: the
+  /// ones already there are named again, in case kibuo's language changed
+  /// since. Android then changes only their name and description.
+  Future<void> _name(AppLocalizations l) async {
+    final android = _android;
+    if (android == null) return;
+    final there = {
+      for (final c
+          in await android.getNotificationChannels() ??
+              const <AndroidNotificationChannel>[])
+        c.id,
+    };
+    for (final channel in [reminderChannel(l), backupChannel(l)]) {
+      if (there.contains(channel.id)) {
+        await android.createNotificationChannel(channel);
+      }
+    }
+  }
 
   @override
   Future<String?> start(void Function(String payload) onOpen) async {
@@ -154,12 +187,12 @@ class LocalNotifier implements Notifier {
   }
 
   @override
-  Future<void> test(Notice notice) async {
+  Future<void> test(Notice notice, AppLocalizations l) async {
     if (!_ready) return;
     await _plugin.zonedSchedule(
       id: testNoticeId,
       scheduledDate: tz.TZDateTime.from(notice.at, tz.local),
-      notificationDetails: _details,
+      notificationDetails: _details(l),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       title: notice.title,
       body: notice.body,
@@ -168,8 +201,9 @@ class LocalNotifier implements Notifier {
   }
 
   @override
-  Future<void> replace(List<Notice> notices) async {
+  Future<void> replace(List<Notice> notices, AppLocalizations l) async {
     if (!_ready) return;
+    await _name(l);
     // Everything but the guide's test notification, still to come, and a
     // failed automatic backup's notice, which stays until it is touched or
     // a backup works.
@@ -187,7 +221,7 @@ class LocalNotifier implements Notifier {
       await _plugin.zonedSchedule(
         id: n.id,
         scheduledDate: tz.TZDateTime.from(n.at, tz.local),
-        notificationDetails: _details,
+        notificationDetails: _details(l),
         // Inexact: no special permission. Android 12+ promises them within
         // the hour, often a few minutes; Doze and the battery saver can
         // hold them longer (docs/backlog/notifications-marques.md).

@@ -2596,6 +2596,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remindersTitle => 'Reminders and alerts';
 
   @override
+  String get remindersChannel => 'Reminders';
+
+  @override
+  String get remindersChannelAbout => 'Entries, due dates, debts and projects';
+
+  @override
   String get remindersEntryGroup => 'Entries';
 
   @override
@@ -4038,6 +4044,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoBackupChannel => 'Backups';
+
+  @override
+  String get autoBackupChannelAbout =>
+      'When an automatic backup could not be made';
 
   @override
   String get backupPasswordNone => 'None';

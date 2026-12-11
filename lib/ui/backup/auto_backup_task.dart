@@ -33,6 +33,15 @@ const autoBackupNoticeId = 7001;
 /// Touching it opens the Sauvegarde screen.
 const autoBackupPayload = 'backup';
 
+/// Its channel, named in kibuo's language in Android's settings (owner, 12
+/// December 2026); there once a first backup has failed.
+AndroidNotificationChannel backupChannel(AppLocalizations l) =>
+    AndroidNotificationChannel(
+      'backups',
+      l.autoBackupChannel,
+      description: l.autoBackupChannelAbout,
+    );
+
 /// Called by Android once a day, kibuo closed (AutoBackupWorker): backs up
 /// if a week has passed, and says a failure in a notification.
 Future<void> backUpInBackground() async {
@@ -87,6 +96,7 @@ Future<void> _backUp() async {
 
 Future<void> _notify(AppLocalizations l, String body) async {
   final plugin = FlutterLocalNotificationsPlugin();
+  final channel = backupChannel(l);
   await plugin.initialize(
     settings: const InitializationSettings(
       android: AndroidInitializationSettings('ic_notification'),
@@ -99,8 +109,9 @@ Future<void> _notify(AppLocalizations l, String body) async {
     payload: autoBackupPayload,
     notificationDetails: NotificationDetails(
       android: AndroidNotificationDetails(
-        'backups',
-        l.autoBackupChannel,
+        channel.id,
+        channel.name,
+        channelDescription: channel.description,
         icon: 'ic_notification',
         color: KibuoPalette.day.accent,
       ),

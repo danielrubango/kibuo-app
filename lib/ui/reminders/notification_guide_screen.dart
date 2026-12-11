@@ -81,6 +81,7 @@ class _NotificationGuideScreenState extends State<NotificationGuideScreen>
         body: l.guideTestBody,
         payload: ReminderPlanner.homePayload,
       ),
+      l,
     );
     if (mounted) showKibuoToast(context, l.guideTestPlanned);
     await _read();
