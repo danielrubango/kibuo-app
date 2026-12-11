@@ -111,8 +111,8 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 Pour publier la 0.1 :
 
 - Point ouvert : une app de budget exige-t-elle un compte d'organisation (« produits et services financiers ») ? À voir dans la Play Console ([détail][0.1]).
-- Fiche Google Play : restent le formulaire sur la sécurité des données et la classification du contenu ([détail][0.1]).
-- Puis, dans la ROADMAP : les captures qui accompagnent (vers fin décembre), le test fermé, la publication.
+- Le test fermé tourne sur Google Play depuis plusieurs jours (le propriétaire, 12 déc.) : la fiche et les formulaires de la Play Console ne le bloquent plus.
+- Puis, dans la ROADMAP : les captures qui accompagnent (vers fin décembre), la fin du test fermé (12 testeurs pendant 14 jours), la publication.
 
 À faire par le propriétaire :
 
