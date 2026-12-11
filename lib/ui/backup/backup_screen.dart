@@ -333,10 +333,12 @@ class _CardLine extends StatelessWidget {
             Text(label, style: KibuoType.rowLabel.weight(600)),
             const SizedBox(width: 12),
             Expanded(
+              // Two lines rather than cut (DIRECTION, « Quand ça ne tient
+              // pas »).
               child: Text(
                 value,
                 textAlign: TextAlign.right,
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style:
                     valueStyle ??

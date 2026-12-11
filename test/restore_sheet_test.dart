@@ -17,6 +17,7 @@ import 'package:kibuo/ui/backup/backup_files.dart';
 import 'package:kibuo/ui/backup/backup_folders.dart';
 import 'package:kibuo/ui/backup/backup_screen.dart';
 import 'package:kibuo/ui/backup/restore_sheet.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
 import 'support/memory_vault.dart';
@@ -166,7 +167,7 @@ void main() {
       'restaurées »', (tester) async {
     final (folders, replaced) = await open(tester, plain);
     expect(find.text('Revenir au 3 novembre ?'), findsOneWidget);
-    expect(find.text('kibuo-2026-11-03-2104.kibuo'), findsOneWidget);
+    expect(find.text(fileName('kibuo-2026-11-03-2104.kibuo')), findsOneWidget);
     // No operation yet: nothing to replace, a plain button.
     await tester.tap(find.text('Remplacer'));
     await settle(tester);

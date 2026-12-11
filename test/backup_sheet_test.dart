@@ -13,6 +13,7 @@ import 'package:kibuo/ui/backup/backup_folders.dart';
 import 'package:kibuo/ui/backup/backup_sheet.dart';
 import 'package:kibuo/ui/backup/share_file.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
 /// Keeps what kibuo would store, and writes nothing to disk.
@@ -189,7 +190,7 @@ void main() {
     expect(folders.wrote, 'kibuo-2026-11-24-2104.kibuo');
     expect(service.last, now);
     expect(find.text('Sauvegarde faite'), findsOneWidget);
-    expect(find.text('kibuo-2026-11-24-2104.kibuo'), findsOneWidget);
+    expect(find.text(fileName('kibuo-2026-11-24-2104.kibuo')), findsOneWidget);
     expect(find.bySemanticsLabel('Chiffrée'), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 10));
   });

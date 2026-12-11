@@ -1,4 +1,8 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart' show kToolbarHeight;
 import 'package:flutter/widgets.dart';
+import 'package:kibuo/ui/theme/kibuo_theme.dart';
 
 // When it does not fit (DIRECTION, « Quand ça ne tient pas »): kibuo
 // rearranges rather than cut, only where something would be cut, so a
@@ -55,6 +59,29 @@ bool textHolds(
   final holds = !painter.didExceedMaxLines;
   painter.dispose();
   return holds;
+}
+
+/// A file's [name], free to go to the next line after each « - » and « . »:
+/// one long word that would otherwise break anywhere (« kibuo-2026-12-12-
+/// 2104.kibuo »), on two lines rather than cut (DIRECTION, « Quand ça ne
+/// tient pas »).
+String fileName(String name) =>
+    name.replaceAllMapped(RegExp('[-.]'), (m) => '${m[0]}\u200B');
+
+/// A screen's bar for [title], [room] wide: Android's height while the
+/// title holds on one line; else taller, the title on two lines rather
+/// than cut (DIRECTION, « Quand ça ne tient pas »).
+double barHeight(BuildContext context, String title, double room) {
+  final painter = TextPainter(
+    text: TextSpan(text: title, style: KibuoType.screenTitle),
+    textDirection: Directionality.of(context),
+    textScaler: MediaQuery.textScalerOf(context),
+    maxLines: 2,
+  )..layout(maxWidth: math.max(room, 1));
+  final lines = painter.computeLineMetrics().length;
+  final height = painter.height;
+  painter.dispose();
+  return lines < 2 ? kToolbarHeight : math.max(kToolbarHeight, height + 16);
 }
 
 /// Two cards side by side, [gap] apart and the same height, or one under

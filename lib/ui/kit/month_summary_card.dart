@@ -73,8 +73,10 @@ class MonthSummaryCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: 28,
+              // Two lines rather than cut, the second after the « · »
+              // (DIRECTION, « Quand ça ne tient pas »).
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 28),
                 child: Row(
                   children: [
                     Icon(
@@ -89,7 +91,8 @@ class MonthSummaryCard extends StatelessWidget {
                           text: month,
                           children: [
                             TextSpan(
-                              text: ' · $detail',
+                              text:
+                                  '\u00A0· ${detail.replaceAll(' ', '\u00A0')}',
                               style: TextStyle(
                                 fontWeight: FontWeight.w500,
                                 fontVariations: [FontVariation.weight(500)],
@@ -98,7 +101,7 @@ class MonthSummaryCard extends StatelessWidget {
                             ),
                           ],
                         ),
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: KibuoType.body.copyWith(
                           fontWeight: FontWeight.w700,

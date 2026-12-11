@@ -12,6 +12,7 @@ import 'package:kibuo/ui/backup/share_file.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/confirm_sheet.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/operation_card.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
 import 'package:kibuo/ui/kit/toast.dart';
@@ -80,7 +81,7 @@ Future<bool> runBackup(
     context,
     title: l.backupDone,
     card: SavedLine(
-      title: done.name,
+      title: fileName(done.name),
       subtitle:
           '${folderLabel(l, done.folder)} · '
           '${operationWhen(context, done.at, now())}',
@@ -359,7 +360,7 @@ class _OptionsCard extends StatelessWidget {
           )
         : Text(
             folderLabel(l, folder),
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: KibuoType.body.weight(700),
           );

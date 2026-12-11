@@ -9,6 +9,7 @@ import 'package:kibuo/ui/kit/amount_sheet.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/confirm_sheet.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/hatched_bar.dart';
 import 'package:kibuo/ui/kit/icon_tile.dart';
@@ -366,32 +367,9 @@ class _MoneySheetState extends State<_MoneySheet> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Expanded(
-                    flex: 2,
-                    child: Text(
-                      _p.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.body.weight(700),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  // Tight, so its text reaches the right edge.
-                  Expanded(
-                    flex: 3,
-                    child: Text(
-                      projectWhen(l, lang, _p, widget.now(), left: false),
-                      textAlign: TextAlign.right,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.caption,
-                    ),
-                  ),
-                ],
+              _NameAndWhen(
+                name: _p.name,
+                when: projectWhen(l, lang, _p, widget.now(), left: false),
               ),
               const SizedBox(height: 10),
               HatchedBar(
@@ -693,6 +671,62 @@ Future<bool> reachedFlow(
 }
 
 /// A choice of « Objectif atteint »: its tile, title, what it does, ›.
+/// The project's name and its date on one line; when the name does not
+/// hold beside the date, the date goes under it, and the name takes two
+/// lines at most (DIRECTION, « Quand ça ne tient pas »).
+class _NameAndWhen extends StatelessWidget {
+  const _NameAndWhen({required this.name, required this.when});
+
+  final String name;
+  final String when;
+
+  static TextStyle get _name => KibuoType.body.weight(700);
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final date = Text(
+        when,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: KibuoType.caption,
+      );
+      final side =
+          textWidth(context, TextSpan(text: when), style: KibuoType.caption) +
+          8;
+      if (textHolds(
+        context,
+        TextSpan(text: name),
+        box.maxWidth - side,
+        style: _name,
+      )) {
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Expanded(child: Text(name, maxLines: 1, style: _name)),
+            const SizedBox(width: 8),
+            date,
+          ],
+        );
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            name,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: _name,
+          ),
+          const SizedBox(height: 2),
+          date,
+        ],
+      );
+    },
+  );
+}
+
 class _EndRow extends StatelessWidget {
   const _EndRow({
     required this.icon,

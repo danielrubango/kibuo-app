@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:kibuo/data/project_repository.dart';
@@ -8,6 +10,7 @@ import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/card_arrow.dart';
 import 'package:kibuo/ui/kit/cards.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/haptics.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
@@ -163,15 +166,33 @@ class _ProjectScreenState extends State<ProjectScreen> {
     if (p == null) return const Scaffold(body: SizedBox.shrink());
     final now = widget.now();
     final adding = p.running && !p.reached;
+    final editStyle = KibuoType.buttonSmall.copyWith(color: KibuoColors.accent);
+    // A long name takes two lines, the bar growing (DIRECTION, « Quand ça
+    // ne tient pas »): beside it, the back arrow, the tile and « Modifier »
+    // with its button's margins.
+    final room =
+        MediaQuery.sizeOf(context).width -
+        kToolbarHeight -
+        40 -
+        (p.running
+            ? textWidth(
+                    context,
+                    TextSpan(text: l.projectEdit),
+                    style: editStyle,
+                  ) +
+                  32
+            : 0) -
+        8;
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
+        toolbarHeight: barHeight(context, p.name, room),
         title: Row(
           children: [
             ProjectTile(icon: p.icon, size: 32),
             const SizedBox(width: 8),
             Expanded(
-              child: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+              child: Text(p.name, maxLines: 2, overflow: TextOverflow.ellipsis),
             ),
           ],
         ),
@@ -179,12 +200,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
           if (p.running)
             TextButton(
               onPressed: _edit,
-              child: Text(
-                l.projectEdit,
-                style: KibuoType.buttonSmall.copyWith(
-                  color: KibuoColors.accent,
-                ),
-              ),
+              child: Text(l.projectEdit, style: editStyle),
             ),
           const SizedBox(width: 8),
         ],
@@ -271,11 +287,12 @@ Future<bool> deleteProject(
         Expanded(
           child: Text(
             project.name,
-            maxLines: 1,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: KibuoType.itemName,
           ),
         ),
+        const SizedBox(width: 8),
         Text(money, style: KibuoType.cardTitle),
       ],
     ),
@@ -404,8 +421,10 @@ class _Hero extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            height: 22,
+          // Two lines rather than cut, the second after the « · »
+          // (DIRECTION, « Quand ça ne tient pas »).
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 22),
             child: Row(
               children: [
                 Expanded(
@@ -415,13 +434,13 @@ class _Hero extends StatelessWidget {
                       children: [
                         if (side != null)
                           TextSpan(
-                            text: ' · $side',
+                            text: '\u00A0· ${side.replaceAll(' ', '\u00A0')}',
                             style: TextStyle(color: KibuoColors.inkSecondary)
                                 .weight(500),
                           ),
                       ],
                     ),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: KibuoType.body.weight(600),
                   ),
@@ -496,7 +515,7 @@ class _Hero extends StatelessWidget {
                   constraints: const BoxConstraints(maxWidth: 140),
                   child: Text(
                     l.projectOn(p.account),
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.right,
                     style: small,
@@ -561,6 +580,23 @@ class _Plan extends StatelessWidget {
           : '${md.format(part.start)}–${md.format(part.end)}';
     }
 
+    final nameStyle = KibuoType.caption.weight(700);
+    final daysStyle = KibuoType.caption.copyWith(fontSize: 11);
+    // The tiles slide sideways: when a period's words do not hold in 96,
+    // they all widen together rather than cut (DIRECTION, « Quand ça ne
+    // tient pas »).
+    var tile = 96.0;
+    for (final (i, part) in parts.indexed) {
+      for (final (words, style) in [
+        (name(i), nameStyle),
+        (days(part), daysStyle),
+      ]) {
+        tile = math.max(
+          tile,
+          textWidth(context, TextSpan(text: words), style: style) + 24,
+        );
+      }
+    }
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 14, 14),
       decoration: BoxDecoration(
@@ -616,8 +652,10 @@ class _Plan extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
+          // 84 at the phone's normal text, growing with it: the words and
+          // the amount, inside their 24 of margins and border.
           SizedBox(
-            height: 84,
+            height: 24 + MediaQuery.textScalerOf(context).scale(60),
             child: ShaderMask(
               shaderCallback: (r) => const LinearGradient(
                 colors: [Colors.black, Colors.black, Colors.transparent],
@@ -631,7 +669,7 @@ class _Plan extends StatelessWidget {
                 itemBuilder: (context, i) {
                   final now = i == 0;
                   return Container(
-                    width: 96,
+                    width: tile,
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
                       color: now ? KibuoColors.surface : KibuoColors.background,
@@ -650,20 +688,17 @@ class _Plan extends StatelessWidget {
                           name(i),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: KibuoType.caption
-                              .copyWith(
-                                color: now
-                                    ? KibuoColors.projectInk
-                                    : KibuoColors.inkSecondary,
-                              )
-                              .weight(700),
+                          style: nameStyle.copyWith(
+                            color: now
+                                ? KibuoColors.projectInk
+                                : KibuoColors.inkSecondary,
+                          ),
                         ),
                         Text(
                           days(parts[i]),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: KibuoType.caption.copyWith(
-                            fontSize: 11,
+                          style: daysStyle.copyWith(
                             color: KibuoColors.inkMuted,
                           ),
                         ),
