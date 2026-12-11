@@ -221,7 +221,7 @@ class _DraftLine extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              draftName(t, labels),
+                              labels.title,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: bold(KibuoType.rowLabel),

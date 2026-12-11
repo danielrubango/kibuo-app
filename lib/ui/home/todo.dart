@@ -39,7 +39,6 @@ import 'package:kibuo/ui/settings/currency_screens.dart';
 import 'package:kibuo/ui/theme/kibuo_colors.dart';
 import 'package:kibuo/ui/theme/kibuo_icons.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
-import 'package:kibuo/ui/transactions/draft_screen.dart';
 import 'package:kibuo/ui/transactions/entry_flow.dart';
 import 'package:kibuo/ui/transactions/entry_screen.dart';
 
@@ -443,9 +442,8 @@ class TodoLook {
           tint: KibuoColors.fillSoft,
           ink: KibuoColors.inkSecondary,
           title: title,
-          subtitle: [
-            for (final (t, labels) in item.drafts) draftName(t, labels),
-          ].join(', '),
+          subtitle: [for (final (_, labels) in item.drafts) labels.title]
+              .join(', '),
           action: l.todoValidate,
           name: title,
           dashed: true,
