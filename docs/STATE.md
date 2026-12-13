@@ -1,6 +1,6 @@
 # État du projet
 
-Photographie au **13 décembre 2026**, branche `main` (dernières fusions, le 13 décembre : `fix/canal-rappels`, les canaux de notification dans la langue de kibuo ; `fix/nom-detail`, le nom d'une opération dans son détail, et d'une récurrence ; `fix/feuilles-115`, les feuilles qui restaient à 115 % ; avant, `chore/v0.1.0-beta-4`, le numéro du paquet de test `v0.1.0-beta-4`, construit le 10 décembre). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
+Photographie au **13 décembre 2026**, branche `main` (dernières fusions, le 13 décembre : `fix/canal-rappels`, les canaux de notification dans la langue de kibuo ; `fix/nom-detail`, le nom d'une opération dans son détail, et d'une récurrence ; `fix/feuilles-115`, les feuilles qui restaient à 115 % ; `fix/espaces-insecables`, les espaces insécables du français ; avant, `chore/v0.1.0-beta-4`, le numéro du paquet de test `v0.1.0-beta-4`, construit le 10 décembre). À tenir à jour à chaque fusion : une ligne datée par livraison, son détail dans [HISTORIQUE.md](HISTORIQUE.md) ; les pièges sont dans [PIEGES.md](PIEGES.md), les cases de la roadmap dans [ROADMAP.md](ROADMAP.md).
 
 ## Livré
 
@@ -86,6 +86,7 @@ Schéma de la base : **version 15** (`KibuoDatabase.currentSchema`). 744 tests v
 - [9 déc.][rétro] : STATE en photo courte ; le détail dans HISTORIQUE, les pièges dans PIEGES
 - [13 déc.][note vocale] : le nom d'une opération en titre de son détail et dans « Supprimer » ; une récurrence et un brouillon, par la première ligne de leur note
 - [13 déc.][taille] : à 115 %, les projets et leurs feuilles, Budgets avec des budgets, la sauvegarde et la restauration, « Mobile money »
+- [13 déc.][taille] : en français, une espace insécable avant ? ! : ; » et %, et après «
 
 [phases]: HISTORIQUE.md#phases-0-à-6
 [0.1]: HISTORIQUE.md#version-01--première-publication
@@ -105,8 +106,7 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 
 ## En cours ou non fusionné
 
-- Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2, le 4 et le 10 décembre encore). Le `kibuo-essai` n° 15 vu le 7 décembre n'y était plus le 10 : seul le profil principal reste. Le 10 décembre, un `kibuo-essai` n° 10 pour la sous-catégorie retirée, supprimé après ; l'émulateur a planté à sa suppression, puis attendait la réponse à son rapport de plantage : relancé sans rien envoyer (PIEGES), données intactes. Les 12 et 13 décembre, aucun utilisateur d'essai : le profil principal porte la version de profil de `main` du 13 décembre (les trois corrections), kibuo en anglais.
-- Les espaces insécables du français, avant ? ! : ; » et après « (« Sauvegarder maintenant » puis « ? » seul sur sa ligne à 115 %) : accepté le 13 décembre, comme recommandé, dans sa propre branche `fix/espaces-insecables` ([détail][taille]).
+- Sur l'émulateur : plus d'utilisateur d'essai (`kibuo-essai` supprimé le 25 novembre, accord du propriétaire, pour libérer l'émulateur ; un utilisateur créé pour chaque livraison du premier lancement, supprimé après, le 2, le 4 et le 10 décembre encore). Le `kibuo-essai` n° 15 vu le 7 décembre n'y était plus le 10 : seul le profil principal reste. Le 10 décembre, un `kibuo-essai` n° 10 pour la sous-catégorie retirée, supprimé après ; l'émulateur a planté à sa suppression, puis attendait la réponse à son rapport de plantage : relancé sans rien envoyer (PIEGES), données intactes. Les 12 et 13 décembre, aucun utilisateur d'essai : le profil principal porte une version de profil du 13 décembre au même code que `main` (les trois corrections et les espaces insécables), kibuo en anglais.
 
 ## Ensuite
 
@@ -157,7 +157,7 @@ Toutes les décisions prises avec le propriétaire jusqu'au 24 novembre sont éc
 - Derrière ce qui passe devant : le flou derrière une tuile agrandie, le voile de la feuille du + derrière une ligne ouverte, une astuce, un guide (`PageVeil` dans le kit) ; sur une tuile agrandie, les points seuls dans une pastille en bas, sans phrase d'aide : DIRECTION, 27 novembre.
 - Taille du téléphone : kibuo suit la police et l'affichage d'Android jusqu'à 115 % au total, plus petit il suit le téléphone ; ailleurs il réarrange au lieu de couper (serrer d'abord, puis réarranger ; côte à côte, toujours les mêmes lignes ; toutes les lignes d'une carte à la fois) : DIRECTION et PRODUCT, 4 décembre.
 - Ordre des catégories (10 décembre) : Q1 à Q6 « comme recommandé », puis la variante A sur place : PRODUCT, « Comptes et opérations » ; DIRECTION, « Ranger les catégories » ; la ligne soulevée en Nuit dans SYSTEM. Retirée, une sous-catégorie compte toujours avec sa catégorie : PRODUCT, même section.
-- Les corrections du 12 et du 13 décembre (Q1 à Q9, « comme recommandé ») : PRODUCT, « Rappels et alertes » (les canaux) et « Comptes et opérations » (le nom d'une opération, d'un brouillon, d'une récurrence) ; DIRECTION, « Relevé le 12 décembre 2026 ». Q10 : les espaces insécables du français, dans sa propre branche.
+- Les corrections du 12 et du 13 décembre (Q1 à Q9, « comme recommandé ») : PRODUCT, « Rappels et alertes » (les canaux) et « Comptes et opérations » (le nom d'une opération, d'un brouillon, d'une récurrence) ; DIRECTION, « Relevé le 12 décembre 2026 ». Q10 : une espace insécable avant ? ! : ; » et %, et après « ; SYSTEM, « Le ton des textes », et AGENTS.md, « Languages ».
 - La fenêtre des guides garde la même marge de 8 de chaque côté et entoure toute la carte du groupe montré ; la fenêtre et la carte du guide sont dans le kit (`GuideSpotlight`, `GuideCard`) : DIRECTION, « Guides », 26 novembre.
 
 ## Questions ouvertes (attendent le propriétaire)
@@ -167,7 +167,7 @@ Toutes les décisions prises avec le propriétaire jusqu'au 24 novembre sont éc
 
 ## Défauts connus et dettes
 
-- **Pas vu sur un vrai téléphone** : ouvrir kibuo en touchant un `.kibuo` dans Fichiers ou WhatsApp (simulé sur l'émulateur par une intention `VIEW`, à vérifier sur le Poco X3) ; le plafond à 115 % et les mises en page qui s'adaptent (fusionnés sans essai à la demande du propriétaire, le 4 décembre : à regarder sur le Poco X3 avec la police et l'affichage au plus grand), et les feuilles relevées le 13 décembre.
+- **Pas vu sur un vrai téléphone** : ouvrir kibuo en touchant un `.kibuo` dans Fichiers ou WhatsApp (simulé sur l'émulateur par une intention `VIEW`, à vérifier sur le Poco X3) ; le plafond à 115 % et les mises en page qui s'adaptent (fusionnés sans essai à la demande du propriétaire, le 4 décembre : à regarder sur le Poco X3 avec la police et l'affichage au plus grand), et les feuilles relevées le 13 décembre, avec les espaces insécables du français.
 - **Vu seulement par les tests** : le code des actions importantes pour changer ou retirer le mot de passe des sauvegardes ; une restauration qui ouvre une sauvegarde chiffrée avec le mot de passe retenu sans le demander, et la copie d'avant chiffrée ; la langue rendue par une restauration ; la feuille de départ avec une sauvegarde chiffrée ; « J'ai une sauvegarde » sur l'écran des données illisibles ; une sauvegarde automatique due faite kibuo fermé (la sauvegarde à l'ouverture a, elle, été vue le 25 novembre sur le profil d'essai), et sa notification d'échec (l'émulateur refuse d'avancer l'horloge par adb ; le moteur de fond a été lancé et s'arrête proprement quand rien n'est dû) ; deux sauvegardes à la fois, l'une manuelle ou la copie d'avant restauration, l'autre automatique (2 décembre).
 - **À surveiller sur le Poco X3** : que la tâche de fond de Xiaomi produise bien un `kibuo-auto-…` au bout d'une semaine sans ouvrir kibuo (installé le 24 novembre).
 - **À confirmer par le propriétaire** : le texte de la politique de confidentialité (rédigé le 25 novembre, à relire), et l'aide de la langue réduite à « Les nombres et les dates suivent la langue. ».
