@@ -7,6 +7,7 @@ import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/domain/reminders/due_reminder.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/categories/category_labels.dart';
+import 'package:kibuo/ui/transactions/entry_flow.dart';
 import 'package:kibuo/ui/transactions/entry_screen.dart';
 
 /// A recurrence's date to come, with what it does to its account and
@@ -99,8 +100,8 @@ Future<List<DueItem>> dueForecast(
   ];
 }
 
-/// A recurrence's name, as its list shows it: its note, or its category,
-/// or « vers Épargne » for a transfer.
+/// A recurrence's name, as its list shows it: its note's first line, or
+/// its category, or « vers Épargne » for a transfer.
 Future<String Function(DueItem)> dueNames(
   EntryData data,
   AppLocalizations l,
@@ -120,8 +121,7 @@ Future<String Function(DueItem)> dueNames(
   };
   return (DueItem item) {
     final rule = item.planned.rule;
-    final note = rule.note?.trim() ?? '';
-    if (note.isNotEmpty) return note;
+    if (noteName(rule.note) case final name?) return name;
     if (rule.kind == EntryKind.transfer) {
       return l.recurrenceToAccount(accounts[rule.toAccountId] ?? '');
     }

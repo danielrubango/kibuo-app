@@ -22,6 +22,14 @@ import 'package:kibuo/ui/theme/kibuo_theme.dart';
 import 'package:kibuo/ui/transactions/entry_screen.dart';
 import 'package:kibuo/ui/usage/usage_measure.dart';
 
+/// The name a note gives an operation or a recurrence: its first line;
+/// none when that line is empty (PRODUCT, 28 November and 13 December
+/// 2026).
+String? noteName(String? note) {
+  final line = note?.split('\n').first.trim() ?? '';
+  return line.isEmpty ? null : line;
+}
+
 /// What the screens show of an operation: its names, ready to read.
 class OperationLabels {
   const OperationLabels({
@@ -79,11 +87,11 @@ class OperationLabels {
     final account = accounts.where((a) => a.id == t.accountId).firstOrNull;
     final to = accounts.where((a) => a.id == t.toAccountId).firstOrNull;
     final name = category == null ? '' : categoryName(l, category);
-    final firstLine = t.note?.split('\n').first.trim() ?? '';
+    final firstLine = noteName(t.note);
     return OperationLabels(
       // A note that only says its category again names nothing new.
       name:
-          firstLine.isEmpty ||
+          firstLine == null ||
               debtOweOf(category?.key) != null ||
               firstLine.toLowerCase() == name.toLowerCase()
           ? null
