@@ -168,9 +168,17 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
   bool _choiceRead = false;
 
+  /// kibuo's language when the reminders were last scheduled.
+  Locale? _language;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    // Another language in Réglages: the reminders and Android's names for
+    // them follow at once (owner, 12 December 2026).
+    final language = Localizations.localeOf(context);
+    if (_language != null && language != _language) _reschedule();
+    _language = language;
     // « Montants longs », once at start.
     final db = KibuoData.maybeOf(context);
     if (_choiceRead || db == null) return;

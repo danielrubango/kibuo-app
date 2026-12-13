@@ -74,7 +74,7 @@ class ReminderPlanner {
       notices.addAll(await _debts(data, l, now));
       notices.addAll(await _projects(data, l, now));
     }
-    await notifier.replace(notices);
+    await notifier.replace(notices, l);
   }
 
   /// Each debt's own reminder, at its delay; « Par défaut » follows the

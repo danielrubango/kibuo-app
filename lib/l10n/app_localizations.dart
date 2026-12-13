@@ -4249,6 +4249,18 @@ abstract class AppLocalizations {
   /// **'Rappels et alertes'**
   String get remindersTitle;
 
+  /// Reminders: their notification channel, as Android's settings name it.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappels'**
+  String get remindersChannel;
+
+  /// Reminders: the description of their notification channel, in Android's settings (owner, 12 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Saisie, échéances, dettes et projets'**
+  String get remindersChannelAbout;
+
   /// Reminders.
   ///
   /// In fr, this message translates to:
@@ -6318,6 +6330,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Sauvegardes'**
   String get autoBackupChannel;
+
+  /// Automatic backup: the description of its notification channel, in Android's settings (owner, 12 December 2026).
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand une sauvegarde automatique n’a pas pu se faire'**
+  String get autoBackupChannelAbout;
 
   /// Remembered backup password.
   ///

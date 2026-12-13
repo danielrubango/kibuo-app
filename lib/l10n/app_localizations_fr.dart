@@ -2629,6 +2629,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get remindersTitle => 'Rappels et alertes';
 
   @override
+  String get remindersChannel => 'Rappels';
+
+  @override
+  String get remindersChannelAbout => 'Saisie, échéances, dettes et projets';
+
+  @override
   String get remindersEntryGroup => 'Saisie';
 
   @override
@@ -4078,6 +4084,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get autoBackupChannel => 'Sauvegardes';
+
+  @override
+  String get autoBackupChannelAbout =>
+      'Quand une sauvegarde automatique n’a pas pu se faire';
 
   @override
   String get backupPasswordNone => 'Aucun';

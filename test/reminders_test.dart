@@ -7,6 +7,7 @@ import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/reminder_store.dart';
 import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/money.dart';
+import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/reminders/notifier.dart';
 import 'package:kibuo/ui/reminders/reminder_planner.dart';
@@ -45,10 +46,11 @@ class FakeNotifier implements Notifier {
   Future<void> openBatterySettings() async => batteryOpened++;
 
   @override
-  Future<void> test(Notice notice) async => tested = notice;
+  Future<void> test(Notice notice, AppLocalizations l) async => tested = notice;
 
   @override
-  Future<void> replace(List<Notice> notices) async => scheduled = notices;
+  Future<void> replace(List<Notice> notices, AppLocalizations l) async =>
+      scheduled = notices;
 }
 
 void main() {
