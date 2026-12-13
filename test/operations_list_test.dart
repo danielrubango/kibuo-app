@@ -13,6 +13,7 @@ import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/domain/transactions/budget_period.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/kit/choice_menu.dart';
 import 'package:kibuo/ui/month_start.dart';
@@ -132,6 +133,28 @@ void main() {
     expect(find.textContaining('Abonnement'), findsNothing);
     // Without a note, the category stays the title.
     expect(find.text('Taxi'), findsOneWidget);
+
+    // Its detail and « Supprimer cette dépense ? » take the name too, the
+    // category staying in its field and on the grey line (owner, 12
+    // December 2026).
+    await tester.tap(find.text('Netflix'));
+    await tester.pumpAndSettle();
+    expect(find.text('Netflix'), findsOneWidget);
+    expect(find.text('Transport › Taxi'), findsOneWidget);
+    await tester.tap(find.text(AppLocalizationsFr().entryDeleteOperation));
+    await tester.pumpAndSettle();
+    final sheet = find.byType(BottomSheet);
+    expect(
+      find.descendant(of: sheet, matching: find.text('Netflix')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: sheet,
+        matching: find.textContaining('Taxi · M-Pesa'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the month: entries, exits, share spent, what is left', (

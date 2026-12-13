@@ -48,9 +48,9 @@ class _Names {
   String account(String? id) =>
       accounts.where((a) => a.id == id).firstOrNull?.name ?? '';
 
-  /// Its note, or its category, or where a transfer goes.
+  /// Its note's first line, or its category, or where a transfer goes.
   String title(AppLocalizations l, RecurringInfo r) {
-    if (r.note != null) return r.note!;
+    if (noteName(r.note) case final name?) return name;
     final c = category(r.categoryId);
     if (c != null) return categoryName(l, c);
     return l.recurrenceToAccount(account(r.toAccountId));
@@ -572,7 +572,12 @@ class _RecurrenceScreenState extends State<RecurrenceScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(names.title(l, rule), style: KibuoType.itemName),
+                    Text(
+                      names.title(l, rule),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: KibuoType.itemName,
+                    ),
                     Text(
                       rhythmText(l, lang, rule.schedule),
                       style: KibuoType.help.copyWith(color: colors.ink),

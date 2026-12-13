@@ -26,12 +26,6 @@ bool waitsForRate(TransactionInfo t, OperationLabels labels) =>
     t.rate == null &&
     t.paid.currency != labels.accountCurrency;
 
-/// What a toast names: the note, or the category.
-String draftName(TransactionInfo t, OperationLabels labels) {
-  final note = t.note?.trim() ?? '';
-  return note.isNotEmpty ? note : labels.categoryPath.split(' › ').last;
-}
-
 /// « Valider » on a draft in a list: at once, with a toast, unless a rate
 /// is missing or the account would go below its floor; then the draft's
 /// card opens and says so (PRODUCT).
@@ -54,7 +48,7 @@ Future<void> validateFromList(
   if (blocked) return openDraft(context, data, t);
   await data.transactions.validate(t.id);
   if (context.mounted) {
-    showKibuoToast(context, l.draftValidated(draftName(t, labels)));
+    showKibuoToast(context, l.draftValidated(labels.title));
   }
 }
 
@@ -68,7 +62,7 @@ Future<void> ignoreFromList(
   final l = AppLocalizations.of(context);
   await data.transactions.ignore(t.id);
   if (context.mounted) {
-    showKibuoToast(context, l.draftIgnoredToast(draftName(t, labels)));
+    showKibuoToast(context, l.draftIgnoredToast(labels.title));
   }
 }
 
@@ -138,7 +132,7 @@ class _DraftScreenState extends State<DraftScreen> {
     final l = AppLocalizations.of(context);
     await widget.data.transactions.validate(_t!.id);
     if (!mounted) return;
-    showKibuoToast(context, l.draftValidated(draftName(_t!, _labels!)));
+    showKibuoToast(context, l.draftValidated(_labels!.title));
     Navigator.of(context).pop();
   }
 
@@ -146,7 +140,7 @@ class _DraftScreenState extends State<DraftScreen> {
     final l = AppLocalizations.of(context);
     await widget.data.transactions.ignore(_t!.id);
     if (!mounted) return;
-    showKibuoToast(context, l.draftIgnoredToast(draftName(_t!, _labels!)));
+    showKibuoToast(context, l.draftIgnoredToast(_labels!.title));
     Navigator.of(context).pop();
   }
 
@@ -154,7 +148,6 @@ class _DraftScreenState extends State<DraftScreen> {
   Future<void> _change() async {
     final l = AppLocalizations.of(context);
     final before = _t!;
-    final labels = _labels!;
     await runEntry(
       context,
       widget.data,
@@ -165,7 +158,10 @@ class _DraftScreenState extends State<DraftScreen> {
     final after = await widget.data.transactions.get(before.id);
     if (!mounted) return;
     if (after != null && after.counts) {
-      showKibuoToast(context, l.draftValidated(draftName(after, labels)));
+      // Named as saved: its note may have changed.
+      final saved = await OperationLabels.of(context, widget.data, after);
+      if (!mounted) return;
+      showKibuoToast(context, l.draftValidated(saved.title));
       Navigator.of(context).pop();
       return;
     }
@@ -232,7 +228,7 @@ class _DraftScreenState extends State<DraftScreen> {
               size: 44,
               muted: ignored,
             ),
-            title: draftName(t, labels),
+            title: labels.title,
             status: l.draftStatus(t.status, unit),
             statusColor: ignored ? KibuoColors.inkSecondary : ink,
             amount: signedTotal(context, t),

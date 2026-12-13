@@ -133,16 +133,25 @@ class _OperationDetailScreenState extends State<OperationDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Named like its row in the list (board NomLigneA,
+                      // owner, 12 December 2026): its name, then its
+                      // category on the grey line.
                       Text(
-                        labels.categoryPath.split(' › ').last,
+                        labels.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: KibuoType.rowLabel.copyWith(
                           fontWeight: FontWeight.w600,
                           fontVariations: const [FontVariation.weight(600)],
                         ),
                       ),
                       Text(
-                        '${labels.account} · '
-                        '${operationWhen(context, saved.date, DateTime.now())}',
+                        labels.grey(
+                          '${labels.account} · '
+                          '${operationWhen(context, saved.date, DateTime.now())}',
+                        ),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: KibuoType.caption,
                       ),
                     ],
@@ -299,8 +308,12 @@ class _OperationDetailScreenState extends State<OperationDetailScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          // Its name, two lines at most: the whole note
+                          // is below (owner, 12 December 2026).
                           Text(
-                            labels.categoryPath.split(' › ').last,
+                            labels.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: KibuoType.cardTitle,
                           ),
                           Text(switch (t.kind) {

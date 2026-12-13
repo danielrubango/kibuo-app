@@ -66,8 +66,12 @@ class OperationHero extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // A name: two lines at most (DIRECTION, « Quand ça
+                      // ne tient pas »).
                       Text(
                         title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: KibuoType.body
                             .weight(600)
                             .copyWith(fontSize: 18),

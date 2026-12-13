@@ -65,7 +65,8 @@ void main() {
         accountId: mpesa,
         categoryId: 'default-rent',
         amount: Money(minor, 'USD'),
-        note: 'Loyer',
+        // Only its first line names it (PRODUCT, 13 December 2026).
+        note: 'Loyer\nAppartement du centre',
         unit: RepeatUnit.month,
         start: today.add(Duration(days: inDays)),
       );
