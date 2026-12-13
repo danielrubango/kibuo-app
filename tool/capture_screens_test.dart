@@ -19,6 +19,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/data/account_repository.dart';
 import 'package:kibuo/data/attachment_repository.dart';
+import 'package:kibuo/data/backup_file.dart';
+import 'package:kibuo/data/backup_service.dart';
 import 'package:kibuo/data/budget_repository.dart';
 import 'package:kibuo/data/category_repository.dart';
 import 'package:kibuo/data/currency_repository.dart';
@@ -26,16 +28,27 @@ import 'package:kibuo/data/database.dart';
 import 'package:kibuo/data/debt_repository.dart';
 import 'package:kibuo/data/hint_store.dart';
 import 'package:kibuo/data/key_vault.dart';
+import 'package:kibuo/data/open_database.dart';
+import 'package:kibuo/data/preference_store.dart';
 import 'package:kibuo/data/project_repository.dart';
 import 'package:kibuo/data/recurring_repository.dart';
 import 'package:kibuo/data/transaction_repository.dart';
+import 'package:kibuo/domain/budgets/budget_status.dart';
 import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/domain/recurrences/schedule.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
 import 'package:kibuo/ui/accounts/accounts_screen.dart';
 import 'package:kibuo/ui/app_language.dart';
+import 'package:kibuo/ui/backup/backup_files.dart';
+import 'package:kibuo/ui/backup/backup_folders.dart';
+import 'package:kibuo/ui/backup/backup_screen.dart';
+import 'package:kibuo/ui/backup/backup_sheet.dart';
+import 'package:kibuo/ui/backup/password_sheet.dart';
+import 'package:kibuo/ui/backup/restore_sheet.dart';
+import 'package:kibuo/ui/backup/start_restore_sheet.dart';
 import 'package:kibuo/ui/budgets/budget_book.dart';
+import 'package:kibuo/ui/budgets/budgets_screen.dart';
 import 'package:kibuo/ui/categories/categories_screen.dart';
 import 'package:kibuo/ui/home/home_screen.dart';
 import 'package:kibuo/ui/kit/design_system_screen.dart';
@@ -43,8 +56,11 @@ import 'package:kibuo/ui/lock/create_pin_screen.dart';
 import 'package:kibuo/ui/lock/lock_controller.dart';
 import 'package:kibuo/ui/lock/recovery_screens.dart';
 import 'package:kibuo/ui/lock/unlock_screen.dart';
+import 'package:kibuo/ui/month_start.dart';
 import 'package:kibuo/ui/overview/categories_card.dart';
 import 'package:kibuo/ui/overview/overview_screen.dart';
+import 'package:kibuo/ui/projects/new_project_screen.dart';
+import 'package:kibuo/ui/projects/project_screen.dart';
 import 'package:kibuo/ui/settings/currency_screens.dart';
 import 'package:kibuo/ui/settings/security_screens.dart';
 import 'package:kibuo/ui/shell/app_shell.dart';
@@ -1064,6 +1080,447 @@ void main() {
     await tester.tap(find.text('Continuer'));
     await snap(tester, 'lancement_4');
   });
+
+  // The sheets not seen at 115 % on 4 December 2026: projects, budgets with
+  // their numbers, backup (DIRECTION, « Quand ça ne tient pas »). Long
+  // names and seven-figure amounts, the worst the screens meet.
+
+  /// Database work happens outside the test's fake time.
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 10; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> closeSheet(WidgetTester tester) async {
+    await tester.tap(find.byTooltip('Fermer').last);
+    await settle(tester);
+  }
+
+  testWidgets('Projets, ses feuilles', (tester) async {
+    final db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'projets');
+    addTearDown(db.close);
+    final projects = ProjectRepository(db);
+    final data = EntryData(
+      accounts: AccountRepository(db),
+      categories: CategoryRepository(db),
+      currencies: CurrencyRepository(db),
+      transactions: TransactionRepository(db),
+      attachments: AttachmentRepository.withFiles(db, MemoryFiles()),
+      projects: projects,
+    );
+    final now = DateTime(2026, 12, 12, 10);
+    final id = (await tester.runAsync(() async {
+      await data.currencies.ensurePrimaryCurrency('CD');
+      final cca = await data.accounts.create(
+        name: 'CCa',
+        type: AccountType.mobile,
+        opening: const Money(48400000, 'CDF'),
+        openingDate: DateTime.utc(2026, 11, 1),
+      );
+      await data.accounts.create(
+        name: 'Rawbank Épargne',
+        type: AccountType.bank,
+        opening: const Money(150000000, 'CDF'),
+        openingDate: DateTime.utc(2026, 11, 1),
+      );
+      final id = await projects.create(
+        name: 'Rentrée scolaire des enfants',
+        icon: 'airplane',
+        accountId: cca,
+        goal: 125000000,
+        startedOn: DateTime(2026, 11, 1),
+        due: DateTime(2027, 9, 1),
+      );
+      await projects.putAside(id, amount: 4150000, date: DateTime(2026, 11, 2));
+      return id;
+    }))!;
+    await show(
+      tester,
+      ProjectScreen(data: data, projects: projects, id: id, now: () => now),
+    );
+    await settle(tester);
+    await snap(tester, 'Projet_fiche');
+    await tester.tap(find.text('Mettre de côté'));
+    await settle(tester);
+    await snap(tester, 'Projet_mettre');
+    await tester.tap(find.text('Pris sur'));
+    await settle(tester);
+    await snap(tester, 'Projet_mettre_compte');
+    await tester.tap(find.text('Rawbank Épargne').last);
+    await settle(tester);
+    await snap(tester, 'Projet_mettre_autre');
+    await tester.tap(find.text('Mettre de côté').last);
+    // « Mis de côté » closes by itself after a while: no settling.
+    for (var i = 0; i < 8; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await snap(tester, 'Projet_mis_de_cote', settle: false);
+    await tester.tap(find.text('Annuler').last);
+    await settle(tester);
+    await tester.scrollUntilVisible(
+      find.text('Reprendre de l’argent'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Reprendre de l’argent'));
+    await settle(tester);
+    await snap(tester, 'Projet_reprendre');
+    await closeSheet(tester);
+    // All that is missing: « Objectif atteint ».
+    await tester.tap(find.text('Mettre de côté').last);
+    await settle(tester);
+    await tester.tap(find.text('Pris sur'));
+    await settle(tester);
+    await tester.tap(find.text('Rawbank Épargne').last);
+    await settle(tester);
+    await tester.tap(find.text('ce qui manque'));
+    await settle(tester);
+    await tester.tap(find.text('Mettre de côté').last);
+    await settle(tester);
+    await snap(tester, 'Projet_atteint');
+  });
+
+  testWidgets('Projets, nouveau et modifier', (tester) async {
+    final db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'projet2');
+    addTearDown(db.close);
+    final projects = ProjectRepository(db);
+    final data = EntryData(
+      accounts: AccountRepository(db),
+      categories: CategoryRepository(db),
+      currencies: CurrencyRepository(db),
+      transactions: TransactionRepository(db),
+      attachments: AttachmentRepository.withFiles(db, MemoryFiles()),
+      projects: projects,
+    );
+    final now = DateTime(2026, 12, 12, 10);
+    final id = (await tester.runAsync(() async {
+      await data.currencies.ensurePrimaryCurrency('CD');
+      final cca = await data.accounts.create(
+        name: 'CCa',
+        type: AccountType.mobile,
+        opening: const Money(48400000, 'CDF'),
+        openingDate: DateTime.utc(2026, 11, 1),
+      );
+      final id = await projects.create(
+        name: 'Rentrée scolaire des enfants',
+        icon: 'airplane',
+        accountId: cca,
+        goal: 125000000,
+        startedOn: DateTime(2026, 11, 1),
+        due: DateTime(2027, 9, 1),
+      );
+      await projects.putAside(id, amount: 4150000, date: DateTime(2026, 11, 2));
+      return id;
+    }))!;
+    await show(
+      tester,
+      NewProjectScreen(data: data, projects: projects, now: () => now),
+    );
+    await settle(tester);
+    await snap(tester, 'Projet_nouveau');
+    await show(
+      tester,
+      ProjectScreen(data: data, projects: projects, id: id, now: () => now),
+    );
+    await settle(tester);
+    await tester.tap(find.text('Modifier'));
+    await settle(tester);
+    await snap(tester, 'Projet_modifier');
+    await tester.scrollUntilVisible(
+      find.text('Supprimer le projet'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Supprimer le projet'));
+    await settle(tester);
+    await snap(tester, 'Projet_supprimer');
+  });
+
+  testWidgets('Budgets, avec des budgets', (tester) async {
+    final db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'budgets');
+    addTearDown(db.close);
+    final data = EntryData(
+      accounts: AccountRepository(db),
+      categories: CategoryRepository(db),
+      currencies: CurrencyRepository(db),
+      transactions: TransactionRepository(db),
+      attachments: AttachmentRepository.withFiles(db, MemoryFiles()),
+    );
+    final budgets = BudgetRepository(db);
+    final today = DateTime.now();
+    final day = DateTime(today.year, today.month, today.day);
+    await tester.runAsync(() async {
+      await data.currencies.ensurePrimaryCurrency('CD');
+      final cca = await data.accounts.create(
+        name: 'CCa',
+        type: AccountType.mobile,
+        opening: const Money(148400000, 'CDF'),
+        openingDate: DateTime.utc(today.year - 1),
+      );
+      await data.categories.categories(CategoryKind.out);
+      final month = monthKey(periodOf(day).month);
+      for (final (category, budget, spent) in [
+        ('default-food', 45000000, 41250000),
+        ('default-transport', 12000000, 13850000),
+        ('default-outings', 25000000, 3000000),
+        ('default-communication', 8000000, 0),
+      ]) {
+        await budgets.create(
+          categoryId: category,
+          amount: Money(budget, 'CDF'),
+          fromMonth: month,
+        );
+        if (spent == 0) continue;
+        await data.transactions.create(
+          kind: EntryKind.expense,
+          accountId: cca,
+          categoryId: category,
+          paid: Money(spent, 'CDF'),
+          fees: 0,
+          date: day,
+        );
+      }
+    });
+    await show(
+      tester,
+      BudgetsScreen(
+        loader: BudgetLoader(data, budgets),
+        prefs: PreferenceStore(db),
+      ),
+    );
+    await settle(tester);
+    await snap(tester, 'Budgets_donnees');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -600));
+    await settle(tester);
+    await snap(tester, 'Budgets_donnees_bas');
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 1200));
+    await settle(tester);
+    await tester.tap(find.text('Transport').first);
+    await settle(tester);
+    await snap(tester, 'Budget_detail');
+  });
+
+  testWidgets('Sauvegarde, ses feuilles', (tester) async {
+    final db = KibuoDatabase(NativeDatabase.memory(), deviceId: 'sauve');
+    addTearDown(db.close);
+    final service = _BackupService(db);
+    final folders = _BackupFolders();
+    await show(
+      tester,
+      Scaffold(
+        body: Builder(
+          builder: (context) => Center(
+            child: TextButton(
+              onPressed: () => runBackup(
+                context,
+                service,
+                folders: folders,
+                now: () => DateTime(2026, 12, 12, 21, 4),
+                share: (file, {required type}) async => false,
+              ),
+              child: const Text('sauvegarder'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('sauvegarder'));
+    await settle(tester);
+    await snap(tester, 'Sauvegarde_feuille');
+    await tester.tap(find.text('Sauvegarder').last);
+    // « Sauvegarde faite » closes by itself after a while: no settling.
+    for (var i = 0; i < 8; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    await snap(tester, 'Sauvegarde_faite', settle: false);
+  });
+
+  testWidgets('Sauvegarde, restaurer et mot de passe', (tester) async {
+    final dir = Directory.systemTemp.createTempSync('kibuo_capture_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final vault = _Vault();
+    final (db, file) = (await tester.runAsync(() async {
+      final db = ((await openKibuoDatabase(
+        folder: dir,
+        vault: vault,
+        inBackground: false,
+      )) as Opened).database;
+      for (final name in ['CCa', 'Rawbank Épargne', 'Poche']) {
+        await AccountRepository(db).create(
+          name: name,
+          type: AccountType.mobile,
+          opening: const Money(100000, 'USD'),
+          openingDate: DateTime.utc(2026, 11, 1),
+        );
+      }
+      final file = File('${dir.path}/kibuo-2026-11-03-2104.kibuo');
+      await writeBackup(
+        db,
+        appFolder: dir,
+        out: file,
+        createdAt: DateTime(2026, 11, 3, 21, 4),
+        rounds: 1000,
+      );
+      return (db, file);
+    }))!;
+    addTearDown(() => tester.runAsync(db.close));
+    final service = BackupService(
+      db: db,
+      appFolder: () async => dir,
+      vault: vault,
+      rounds: 1000,
+    );
+    await tester.runAsync(
+      () => service.setFolder(
+        const BackupFolder(
+          uri: 'content://tree/dl',
+          name: 'Téléchargements/kibuo sauvegardes du téléphone',
+        ),
+      ),
+    );
+    final now = DateTime(2026, 12, 12, 17, 23);
+    await show(
+      tester,
+      BackupScreen(
+        service: service,
+        now: () => now,
+        folders: _BackupFolders(),
+        files: _BackupFiles(
+          PickedBackup(file: file, name: file.uri.pathSegments.last),
+        ),
+        restore: RestoreTools(
+          service: service,
+          transactions: TransactionRepository(db),
+          folders: _BackupFolders(),
+          now: () => now,
+          replace: (contents) async {},
+        ),
+        schedule: ({required on}) async {},
+      ),
+    );
+    await settle(tester);
+    await snap(tester, 'Sauvegarde_ecran');
+    await tester.tap(find.text('Choisir un fichier'));
+    await settle(tester);
+    await snap(tester, 'Restauration_feuille');
+    await tester.tap(find.text('Remplacer'));
+    await settle(tester);
+    await settle(tester);
+    await snap(tester, 'Restauration_faite');
+    await show(
+      tester,
+      Scaffold(
+        body: Builder(
+          builder: (context) => Center(
+            child: TextButton(
+              onPressed: () => showBackupPasswordSheet(context, service),
+              child: const Text('mot de passe'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('mot de passe'));
+    await settle(tester);
+    await snap(tester, 'Sauvegarde_mot_de_passe', settle: false);
+    await show(
+      tester,
+      Scaffold(
+        body: Builder(
+          builder: (context) => Center(
+            child: TextButton(
+              onPressed: () => runStartRestore(
+                context,
+                PickedBackup(file: file, name: file.uri.pathSegments.last),
+                replace: (contents) async {},
+              ),
+              child: const Text('j’ai une sauvegarde'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('j’ai une sauvegarde'));
+    await settle(tester);
+    await snap(tester, 'Restauration_depart');
+  });
+}
+
+class _BackupFiles implements BackupFiles {
+  _BackupFiles(this.picked);
+
+  final PickedBackup picked;
+
+  @override
+  Future<PickedBackup?> pick() async => picked;
+
+  @override
+  Future<PickedBackup?> takeOpened() async => null;
+
+  @override
+  Listenable get opened => ValueNotifier(0);
+}
+
+/// The backup as kibuo would make it, without writing anything.
+class _BackupService extends BackupService {
+  _BackupService(KibuoDatabase db)
+    : super(db: db, appFolder: () async => Directory.systemTemp);
+
+  @override
+  Future<BackupState> state() async => BackupState(
+    folder: const BackupFolder(
+      uri: 'content://tree/dl',
+      name: 'Download/kibuo sauvegardes du téléphone',
+    ),
+    last: DateTime(2026, 12, 5, 20, 41),
+    hasPassword: false,
+  );
+
+  @override
+  Future<String?> rememberedPassword() async => null;
+
+  @override
+  Future<File> write({
+    required DateTime now,
+    String? password,
+    String? language,
+  }) async {
+    // In a folder of its own, which kibuo removes after.
+    final out = Directory.systemTemp.createTempSync('kibuo_out_');
+    return File('${out.path}/kibuo-2026-12-12-2104.kibuo')
+      ..writeAsStringSync('kibuo');
+  }
+
+  @override
+  Future<void> done(DateTime at) async {}
+}
+
+class _BackupFolders implements BackupFolders {
+  @override
+  Future<BackupFolder?> pick() async => null;
+
+  @override
+  Future<bool> reachable(BackupFolder folder) async => true;
+
+  @override
+  Future<bool> write(BackupFolder folder, String name, File file) async => true;
+
+  @override
+  Future<List<String>> list(BackupFolder folder) async => const [];
+
+  @override
+  Future<void> delete(BackupFolder folder, String name) async {}
 }
 
 /// Prints every text drawn shorter than it is: cut by « … », or by the edge.

@@ -11,6 +11,7 @@ import 'package:kibuo/ui/backup/backup_files.dart';
 import 'package:kibuo/ui/backup/restore_sheet.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/fields.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/icon_tile.dart';
 import 'package:kibuo/ui/kit/operation_card.dart';
 import 'package:kibuo/ui/kit/sheet.dart';
@@ -202,9 +203,11 @@ class _StartSheetState extends State<_StartSheet> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            // Two lines each rather than cut (DIRECTION,
+                            // « Quand ça ne tient pas »).
                             Text(
-                              widget.picked.name,
-                              maxLines: 1,
+                              fileName(widget.picked.name),
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: KibuoType.body.weight(700),
                             ),
@@ -213,7 +216,7 @@ class _StartSheetState extends State<_StartSheet> {
                                 DateFormat.MMMMd(lang).format(at),
                                 DateFormat.Hm(lang).format(at),
                               ),
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: KibuoType.caption.copyWith(fontSize: 13),
                             ),
@@ -260,7 +263,7 @@ class _StartSheetState extends State<_StartSheet> {
                             imageFilter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
                             child: Text(
                               counts,
-                              maxLines: 1,
+                              maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               textAlign: TextAlign.right,
                               style: KibuoType.body

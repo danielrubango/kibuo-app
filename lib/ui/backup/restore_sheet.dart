@@ -16,6 +16,7 @@ import 'package:kibuo/ui/backup/backup_folders.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/fields.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/hatched_bar.dart';
 import 'package:kibuo/ui/kit/hold_button.dart';
 import 'package:kibuo/ui/kit/icon_tile.dart';
@@ -315,15 +316,17 @@ class _RestoreSheetState extends State<_RestoreSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // Two lines each rather than cut (DIRECTION,
+                      // « Quand ça ne tient pas »).
                       Text(
-                        widget.picked.name,
-                        maxLines: 1,
+                        fileName(widget.picked.name),
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: KibuoType.body.weight(700),
                       ),
                       Text(
                         l.restoreSavedOn(day, DateFormat.Hm(lang).format(at)),
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: KibuoType.caption.copyWith(fontSize: 13),
                       ),
@@ -662,8 +665,8 @@ class _DoneSheet extends StatelessWidget {
                           style: KibuoType.caption,
                         ),
                         Text(
-                          copy,
-                          maxLines: 1,
+                          fileName(copy),
+                          maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: KibuoType.body.weight(700),
                         ),

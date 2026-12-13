@@ -17,6 +17,7 @@ import 'package:kibuo/ui/device_country.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/fields.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/form_top_bar.dart';
 import 'package:kibuo/ui/kit/icon_tile.dart';
 import 'package:kibuo/ui/kit/keypad.dart';
@@ -974,13 +975,26 @@ class _TypeChip extends StatelessWidget {
                 children: [
                   Icon(icon, size: 20, color: fg),
                   const SizedBox(width: 8),
-                  // Two lines in its 44 rather than cut (« Mobile money »).
+                  // Two lines in its 44 rather than cut (« Mobile money »),
+                  // closer together, so both hold at 115 % (owner, 12
+                  // December 2026).
                   Expanded(
-                    child: Text(
-                      label,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.rowLabel.copyWith(color: fg),
+                    child: LayoutBuilder(
+                      builder: (context, box) {
+                        final style = KibuoType.rowLabel.copyWith(color: fg);
+                        final one = textHolds(
+                          context,
+                          TextSpan(text: label),
+                          box.maxWidth,
+                          style: style,
+                        );
+                        return Text(
+                          label,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: one ? style : style.copyWith(height: 1.05),
+                        );
+                      },
                     ),
                   ),
                 ],

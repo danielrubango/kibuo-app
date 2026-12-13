@@ -109,16 +109,18 @@ class SavedLine extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Two lines each rather than cut (DIRECTION, « Quand ça ne
+            // tient pas »).
             Text(
               title,
               style: KibuoType.itemName,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
             Text(
               subtitle,
               style: KibuoType.caption,
-              maxLines: 1,
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
           ],

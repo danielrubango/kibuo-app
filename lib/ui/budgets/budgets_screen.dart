@@ -12,6 +12,7 @@ import 'package:kibuo/ui/categories/category_labels.dart';
 import 'package:kibuo/ui/kit/buttons.dart';
 import 'package:kibuo/ui/kit/cards.dart';
 import 'package:kibuo/ui/kit/empty_card.dart';
+import 'package:kibuo/ui/kit/fitting.dart';
 import 'package:kibuo/ui/kit/group_title.dart';
 import 'package:kibuo/ui/kit/month_picker.dart';
 import 'package:kibuo/ui/kit/month_summary_card.dart';
@@ -314,7 +315,22 @@ class _BudgetsScreenState extends State<BudgetsScreen> {
     final mine = _order == _Order.mine;
     return LayoutBuilder(
       builder: (context, box) {
-        final width = (box.maxWidth - 8) / 2;
+        // When a name does not hold beside its share (DIRECTION, « Quand
+        // ça ne tient pas »): first every share goes under its name, the
+        // tiles staying two by two, like the details of Plus › Catégories;
+        // if a name still does not hold, the whole grid goes on one
+        // column, like the followed points.
+        final half = (box.maxWidth - 8) / 2;
+        bool all(bool Function(BudgetLine line, String name) holds) =>
+            lines.every((line) => holds(line, categoryName(l, line.category)));
+        final beside = all(
+          (line, name) =>
+              _BudgetTile.holds(context, name, line.status.percent, half),
+        );
+        final under =
+            !beside &&
+            all((line, name) => _BudgetTile.holds(context, name, null, half));
+        final width = beside || under ? half : box.maxWidth;
         Widget tile(BudgetLine line) => SizedBox(
           width: width,
           child: _BudgetTile(
@@ -322,6 +338,7 @@ class _BudgetsScreenState extends State<BudgetsScreen> {
             name: categoryName(l, line.category),
             money: _money,
             today: _current ? (DateTime.now(), _book!.period) : null,
+            shareUnder: under,
             onTap: () => _detail(line),
           ),
         );
@@ -456,6 +473,7 @@ class _BudgetTile extends StatelessWidget {
     required this.money,
     required this.today,
     required this.onTap,
+    this.shareUnder = false,
   });
 
   final BudgetLine line;
@@ -463,6 +481,45 @@ class _BudgetTile extends StatelessWidget {
   final String Function(Money, {bool short}) money;
   final (DateTime, BudgetPeriod)? today;
   final VoidCallback onTap;
+
+  /// The share under the name rather than in the corner, like every tile
+  /// of the grid.
+  final bool shareUnder;
+
+  static TextStyle get _name => KibuoType.body.copyWith(
+    fontWeight: FontWeight.w600,
+    fontVariations: const [FontVariation.weight(600)],
+  );
+
+  static TextStyle get _share => KibuoType.caption.copyWith(
+    fontWeight: FontWeight.w700,
+    fontVariations: const [FontVariation.weight(700)],
+  );
+
+  /// Whether [name] holds on one line beside its icon and its [percent],
+  /// or its icon alone without one, in a tile [width] wide.
+  static bool holds(
+    BuildContext context,
+    String name,
+    int? percent,
+    double width,
+  ) => textHolds(
+    context,
+    TextSpan(text: name),
+    width -
+        24 -
+        28 -
+        8 -
+        (percent == null
+            ? 0
+            : 4 +
+                  textWidth(
+                    context,
+                    TextSpan(text: '$percent %'),
+                    style: _share,
+                  )),
+    style: _name,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -486,25 +543,36 @@ class _BudgetTile extends StatelessWidget {
                   _IconTile(icon: categoryIcon(line.category), size: 28),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
-                      name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: KibuoType.body.copyWith(
-                        fontWeight: FontWeight.w600,
-                        fontVariations: const [FontVariation.weight(600)],
-                      ),
-                    ),
+                    child: shareUnder
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: _name,
+                              ),
+                              Text(
+                                '${s.percent} %',
+                                style: _share.copyWith(color: look.share),
+                              ),
+                            ],
+                          )
+                        : Text(
+                            name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: _name,
+                          ),
                   ),
-                  const SizedBox(width: 4),
-                  Text(
-                    '${s.percent} %',
-                    style: KibuoType.caption.copyWith(
-                      color: look.share,
-                      fontWeight: FontWeight.w700,
-                      fontVariations: const [FontVariation.weight(700)],
+                  if (!shareUnder) ...[
+                    const SizedBox(width: 4),
+                    Text(
+                      '${s.percent} %',
+                      style: _share.copyWith(color: look.share),
                     ),
-                  ),
+                  ],
                 ],
               ),
               const SizedBox(height: 8),

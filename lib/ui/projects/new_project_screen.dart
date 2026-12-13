@@ -331,9 +331,11 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(label, style: KibuoType.caption),
+                  // Two lines rather than cut (DIRECTION, « Quand ça ne
+                  // tient pas »).
                   Text(
                     value,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: KibuoType.rowLabel.weight(600),
                   ),
@@ -474,6 +476,9 @@ class _NewProjectScreenState extends State<NewProjectScreen> {
                                   border: InputBorder.none,
                                   contentPadding: EdgeInsets.zero,
                                   hintText: l.projectNameHint,
+                                  // Two lines rather than cut (DIRECTION,
+                                  // « Quand ça ne tient pas »).
+                                  hintMaxLines: 2,
                                   hintStyle: KibuoType.itemName.copyWith(
                                     fontSize: 18,
                                     color: KibuoColors.inkMuted,
