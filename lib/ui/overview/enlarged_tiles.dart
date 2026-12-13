@@ -241,7 +241,7 @@ class EnlargedTiles {
           ),
           const SizedBox(width: 4),
           Text(
-            '${change.percent} %',
+            '${change.percent}\u00A0%',
             style: KibuoType.caption.copyWith(
               fontSize: 13,
               fontWeight: FontWeight.w600,
@@ -531,7 +531,7 @@ class EnlargedTiles {
           if (share != null)
             landmark(
               l.enlSavedShare,
-              '$share %',
+              '$share\u00A0%',
               l.enlOfEntriesShort,
               lead: MiniRing(share: share / 100),
             ),
@@ -711,7 +711,7 @@ class EnlargedTiles {
                 (
                   name: nameOf(c),
                   value: signed(-c.amount),
-                  sub: '${c.share} %',
+                  sub: '${c.share}\u00A0%',
                   share: top.first.amount == 0
                       ? 0
                       : c.amount / top.first.amount,
@@ -1022,7 +1022,7 @@ class EnlargedTiles {
         : level.bar;
     return EnlargedCard(
       title: '${l.followedBudgetNamed(name)} · ${p.label}',
-      figure: '${status.percent} %',
+      figure: '${status.percent}\u00A0%',
       figureColor: level.ink,
       line: CardNote(
         left < 0
@@ -1176,7 +1176,7 @@ class EnlargedTiles {
               for (final x in projects.take(5))
                 (
                   name: x.name,
-                  value: '${(x.share * 100).round()} %',
+                  value: '${(x.share * 100).round()}\u00A0%',
                   sub: money(x.saved.minor, code: x.saved.currency),
                   share: x.share,
                 ),
@@ -1234,7 +1234,7 @@ class EnlargedTiles {
         : l.enlOverPeriod(signed(moved, code: code));
     return EnlargedCard(
       title: '${l.followedProjectNamed(project.name)} · ${p.label}',
-      figure: '${(project.share * 100).round()} %',
+      figure: '${(project.share * 100).round()}\u00A0%',
       figureColor: KibuoColors.projectInk,
       line: CardNote(
         [
@@ -1343,7 +1343,7 @@ class EnlargedTiles {
               color: shades[i % shades.length],
               name: a.name,
               value: a.balance < 0 ? '−${money(-a.balance)}' : money(a.balance),
-              sub: '${(share(a.balance) * 100).round()} %',
+              sub: '${(share(a.balance) * 100).round()}\u00A0%',
             ),
         ]),
       ],

@@ -110,7 +110,7 @@ void main() {
   testWidgets('a backup in clear: its content, « Restaurer », then the '
       'code offered', (tester) async {
     final (replaced, after) = await open(tester, plain);
-    expect(find.text('Restaurer cette sauvegarde ?'), findsOneWidget);
+    expect(find.text(AppLocalizationsFr().startRestoreTitle), findsOneWidget);
     expect(find.text('2 comptes · aucune opération'), findsOneWidget);
     await tester.tap(find.text('Restaurer'));
     await settle(tester);

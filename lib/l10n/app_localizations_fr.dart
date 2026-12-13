@@ -42,7 +42,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get longAmountsAlways => 'Toujours';
 
   @override
-  String get longAmountsAlwaysHelp => 'Dès 10 000 : 1,2 M au lieu de 1 245 000';
+  String get longAmountsAlwaysHelp => 'Dès 10 000 : 1,2 M au lieu de 1 245 000';
 
   @override
   String get longAmountsNever => 'Jamais';
@@ -212,7 +212,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String budgetDeleteTitle(String category) {
-    return 'Supprimer le budget $category ?';
+    return 'Supprimer le budget $category ?';
   }
 
   @override
@@ -457,7 +457,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get repeatEndCountHelp =>
-      'Utile pour un crédit ou des mensualités : elle s’arrête toute seule.';
+      'Utile pour un crédit ou des mensualités : elle s’arrête toute seule.';
 
   @override
   String get repeatEndDateHelp =>
@@ -465,7 +465,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String repeatNext(String dates) {
-    return 'Prochaines dates : $dates';
+    return 'Prochaines dates : $dates';
   }
 
   @override
@@ -520,7 +520,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recurrencesEmptyHelp =>
-      'Loyer, salaire, abonnements : notez-les une fois, kibuo s’en souvient.';
+      'Loyer, salaire, abonnements : notez-les une fois, kibuo s’en souvient.';
 
   @override
   String get recurrenceToValidate => 'À valider';
@@ -553,12 +553,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String recurrenceStopTitle(String name) {
-    return 'Arrêter la récurrence $name ?';
+    return 'Arrêter la récurrence $name ?';
   }
 
   @override
   String get recurrenceStopText =>
-      'Ce qui a déjà été créé reste ; les brouillons en attente sont supprimés.';
+      'Ce qui a déjà été créé reste ; les brouillons en attente sont supprimés.';
 
   @override
   String get recurrenceStopAction => 'Arrêter';
@@ -740,13 +740,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lockUseFingerprint => 'Utiliser l’empreinte';
 
   @override
-  String get lockForgot => 'Code oublié ?';
+  String get lockForgot => 'Code oublié ?';
 
   @override
   String get keypadDelete => 'Effacer';
 
   @override
-  String get fingerprintOfferTitle => 'Ouvrir kibuo avec votre empreinte ?';
+  String get fingerprintOfferTitle => 'Ouvrir kibuo avec votre empreinte ?';
 
   @override
   String get fingerprintOfferBody =>
@@ -813,7 +813,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lockShuffleHelp =>
-      'Le clavier mélangé change la place des chiffres à chaque fois : un regard par-dessus l’épaule ne suffit pas à deviner le code.';
+      'Le clavier mélangé change la place des chiffres à chaque fois : un regard par-dessus l’épaule ne suffit pas à deviner le code.';
 
   @override
   String get lockAfter => 'Verrouiller après une absence de';
@@ -881,7 +881,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recoveryShowWarning =>
-      'kibuo ne le garde pas : il ne pourra plus vous le montrer.';
+      'kibuo ne le garde pas : il ne pourra plus vous le montrer.';
 
   @override
   String get recoveryCopy => 'Copier le code';
@@ -926,7 +926,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get recoveryNotKept =>
-      'kibuo ne le garde pas : vous seul le connaissez.';
+      'kibuo ne le garde pas : vous seul le connaissez.';
 
   @override
   String get recoveryNew => 'Obtenir un nouveau code';
@@ -1043,7 +1043,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String rateBefore(String rate, String date) {
-    return 'Avant : $rate · $date';
+    return 'Avant : $rate · $date';
   }
 
   @override
@@ -1135,12 +1135,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String accountRateNote(String name, String code) {
-    return 'Pour compter $name dans vos totaux en $code. Facultatif : vous pourrez le donner plus tard.';
+    return 'Pour compter $name dans vos totaux en $code. Facultatif : vous pourrez le donner plus tard.';
   }
 
   @override
   String accountRateNoteUnnamed(String code) {
-    return 'Pour compter ce compte dans vos totaux en $code. Facultatif : vous pourrez le donner plus tard.';
+    return 'Pour compter ce compte dans vos totaux en $code. Facultatif : vous pourrez le donner plus tard.';
   }
 
   @override
@@ -1206,7 +1206,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get accountArchiveHelp =>
-      'Un compte archivé quitte les listes et les totaux ; ses opérations restent.';
+      'Un compte archivé quitte les listes et les totaux ; ses opérations restent.';
 
   @override
   String get keypadDone => 'Terminé';
@@ -1429,7 +1429,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get categoryRemoveHelp =>
-      'Elle disparaît des choix ; ses opérations la gardent.';
+      'Elle disparaît des choix ; ses opérations la gardent.';
 
   @override
   String categoryRemoveSubsToo(int count) {
@@ -1497,7 +1497,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get entryNote => 'Note';
 
   @override
-  String get entryNoteHint => 'Ex. : Netflix, loyer de la maison…';
+  String get entryNoteHint => 'Ex. : Netflix, loyer de la maison…';
 
   @override
   String get entryToday => 'Aujourd’hui';
@@ -1620,11 +1620,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get entryFirstAccountExpense =>
-      'Chaque dépense sort d’un compte, et chaque revenu y arrive : votre poche, votre mobile money, votre banque. Créez le premier, puis notez votre dépense.';
+      'Chaque dépense sort d’un compte, et chaque revenu y arrive : votre poche, votre mobile money, votre banque. Créez le premier, puis notez votre dépense.';
 
   @override
   String get entryFirstAccountIncome =>
-      'Chaque dépense sort d’un compte, et chaque revenu y arrive : votre poche, votre mobile money, votre banque. Créez le premier, puis notez votre revenu.';
+      'Chaque dépense sort d’un compte, et chaque revenu y arrive : votre poche, votre mobile money, votre banque. Créez le premier, puis notez votre revenu.';
 
   @override
   String get entryFirstAccountAction => 'Créer mon premier compte';
@@ -1634,11 +1634,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get entryFirstCategoryExpense =>
-      'Chaque dépense se range dans une catégorie : repas, transport, loyer… Créez-en une, puis notez votre dépense.';
+      'Chaque dépense se range dans une catégorie : repas, transport, loyer… Créez-en une, puis notez votre dépense.';
 
   @override
   String get entryFirstCategoryIncome =>
-      'Chaque revenu se range dans une catégorie : salaire, ventes… Créez-en une, puis notez votre revenu.';
+      'Chaque revenu se range dans une catégorie : salaire, ventes… Créez-en une, puis notez votre revenu.';
 
   @override
   String get entryFirstCategoryAction => 'Créer une catégorie';
@@ -1650,10 +1650,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get entryDeleteOperation => 'Supprimer l’opération';
 
   @override
-  String get entryDeleteExpenseTitle => 'Supprimer cette dépense ?';
+  String get entryDeleteExpenseTitle => 'Supprimer cette dépense ?';
 
   @override
-  String get entryDeleteIncomeTitle => 'Supprimer ce revenu ?';
+  String get entryDeleteIncomeTitle => 'Supprimer ce revenu ?';
 
   @override
   String entryDeleteExpenseHelp(String account, String amount) {
@@ -1700,7 +1700,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get attachTooBig =>
-      'Ce fichier dépasse 10 Mo : choisissez-en un plus léger.';
+      'Ce fichier dépasse 10 Mo : choisissez-en un plus léger.';
 
   @override
   String attachChosen(int count) {
@@ -1751,7 +1751,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get transferTo => 'Vers';
 
   @override
-  String get transferToQuestion => 'Vers quel compte ?';
+  String get transferToQuestion => 'Vers quel compte ?';
 
   @override
   String get transferSent => 'Envoyé';
@@ -1790,7 +1790,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get transferFirstAccountText =>
-      'Un transfert déplace de l’argent entre deux de vos comptes : votre poche, votre mobile money, votre banque. Créez le premier, puis un deuxième.';
+      'Un transfert déplace de l’argent entre deux de vos comptes : votre poche, votre mobile money, votre banque. Créez le premier, puis un deuxième.';
 
   @override
   String get transferSecondTitle => 'D’abord, un deuxième compte';
@@ -1803,7 +1803,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get transferSecondAction => 'Créer un compte';
 
   @override
-  String get entryDeleteTransferTitle => 'Supprimer ce transfert ?';
+  String get entryDeleteTransferTitle => 'Supprimer ce transfert ?';
 
   @override
   String entryDeleteTransferHelp(
@@ -1812,7 +1812,7 @@ class AppLocalizationsFr extends AppLocalizations {
     String to,
     String arrived,
   ) {
-    return 'Il disparaît de la liste : $from reprend $withdrawn et $to perd $arrived.';
+    return 'Il disparaît de la liste : $from reprend $withdrawn et $to perd $arrived.';
   }
 
   @override
@@ -1828,14 +1828,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get overdraftUpTo => 'Jusqu’à';
 
   @override
-  String get overdraftNoLimitHelp => 'Vide ou 0 : sans limite.';
+  String get overdraftNoLimitHelp => 'Vide ou 0 : sans limite.';
 
   @override
   String get overdraftNoLimit => 'Sans limite';
 
   @override
   String overdraftBelowZero(String account, String balance) {
-    return '$account est à $balance : aucune sortie ne passera tant qu’il ne sera pas remonté. Les entrées restent possibles.';
+    return '$account est à $balance : aucune sortie ne passera tant qu’il ne sera pas remonté. Les entrées restent possibles.';
   }
 
   @override
@@ -1864,12 +1864,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String accountCurrentHelp(String balance) {
-    return 'Dans kibuo aujourd’hui : $balance. Tapez ce que contient vraiment le compte.';
+    return 'Dans kibuo aujourd’hui : $balance. Tapez ce que contient vraiment le compte.';
   }
 
   @override
   String adjustTitle(String account) {
-    return 'Corriger le solde de $account ?';
+    return 'Corriger le solde de $account ?';
   }
 
   @override
@@ -1884,7 +1884,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String adjustNote(String before, String after) {
-    return 'Solde corrigé : $before → $after';
+    return 'Solde corrigé : $before → $after';
   }
 
   @override
@@ -1935,7 +1935,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String confirmArchiveTitle(String name) {
-    return 'Archiver $name ?';
+    return 'Archiver $name ?';
   }
 
   @override
@@ -1948,7 +1948,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String confirmCategoryTitle(String name) {
-    return 'Supprimer $name ?';
+    return 'Supprimer $name ?';
   }
 
   @override
@@ -1973,8 +1973,8 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Retirer $count devises ?',
-      one: 'Retirer une devise ?',
+      other: 'Retirer $count devises ?',
+      one: 'Retirer une devise ?',
     );
     return '$_temp0';
   }
@@ -2000,14 +2000,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get confirmCurrenciesAction => 'Retirer';
 
   @override
-  String get accountMinusHint => 'Maintenez « , » pour un solde négatif.';
+  String get accountMinusHint => 'Maintenez « , » pour un solde négatif.';
 
   @override
   String get addRedo => 'Refaire';
 
   @override
   String get plusHoldTip =>
-      'Astuce : maintenez + puis glissez vers un choix, sans lever le doigt.';
+      'Astuce : maintenez + puis glissez vers un choix, sans lever le doigt.';
 
   @override
   String get plusHoldTipDone => 'Compris';
@@ -2020,7 +2020,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String listSpent(int percent) {
-    return '$percent % dépensés';
+    return '$percent % dépensés';
   }
 
   @override
@@ -2130,7 +2130,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchHelp =>
-      'La recherche porte sur tous les mois : libellé, catégorie, compte, note et montant.';
+      'La recherche porte sur tous les mois : libellé, catégorie, compte, note et montant.';
 
   @override
   String searchResults(int count) {
@@ -2175,12 +2175,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String searchNothingInMonth(String month, String query) {
-    return 'Rien en $month pour « $query ».';
+    return 'Rien en $month pour « $query ».';
   }
 
   @override
   String searchNoResultTitle(String query) {
-    return 'Aucun résultat pour « $query »';
+    return 'Aucun résultat pour « $query »';
   }
 
   @override
@@ -2270,12 +2270,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String draftValidated(String name) {
-    return 'Validé : $name, compté dans le mois';
+    return 'Validé : $name, compté dans le mois';
   }
 
   @override
   String draftIgnoredToast(String name) {
-    return 'Ignoré : $name. Validez-le depuis son détail.';
+    return 'Ignoré : $name. Validez-le depuis son détail.';
   }
 
   @override
@@ -2324,7 +2324,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get ignoredNotice =>
-      'Vous l’avez ignorée pour cette fois : elle ne compte pas dans le compte. Si elle a bien eu lieu, validez-la ici.';
+      'Vous l’avez ignorée pour cette fois : elle ne compte pas dans le compte. Si elle a bien eu lieu, validez-la ici.';
 
   @override
   String get draftValidateAction => 'Valider l’opération';
@@ -2337,7 +2337,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String draftNoRate(String currency) {
-    return 'Il manque le taux du $currency : donnez-le avec « Changer le montant ».';
+    return 'Il manque le taux du $currency : donnez-le avec « Changer le montant ».';
   }
 
   @override
@@ -2377,7 +2377,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get displayPlanned => 'Opérations prévues ce mois-ci';
 
   @override
-  String get displayPlannedHelp => 'En pointillés, marquées « Prévu ».';
+  String get displayPlannedHelp => 'En pointillés, marquées « Prévu ».';
 
   @override
   String get displayHidden => 'Masquées';
@@ -2412,7 +2412,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get displayPlannedLong =>
-      'Elles restent au jour prévu, en pointillés, marquées « Prévu ».';
+      'Elles restent au jour prévu, en pointillés, marquées « Prévu ».';
 
   @override
   String get displayHiddenLong =>
@@ -2514,7 +2514,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String todoPutOff(String name) {
-    return 'Reporté à demain : $name';
+    return 'Reporté à demain : $name';
   }
 
   @override
@@ -2532,7 +2532,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count brouillons à valider',
-      one: 'Valider ce brouillon ?',
+      one: 'Valider ce brouillon ?',
     );
     return '$_temp0';
   }
@@ -2560,10 +2560,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get draftsSheetLater => 'Plus tard';
 
   @override
-  String get draftsSheetNoRate => 'Taux manquant : à valider seul';
+  String get draftsSheetNoRate => 'Taux manquant : à valider seul';
 
   @override
-  String get draftsSheetFloor => 'Passerait sous le plancher : à valider seul';
+  String get draftsSheetFloor => 'Passerait sous le plancher : à valider seul';
 
   @override
   String draftsSheetLine(String kind, String day, String account) {
@@ -2604,20 +2604,20 @@ class AppLocalizationsFr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count comptes sont de ce type : changez-les d’abord.',
-      one: '1 compte est de ce type : changez-le d’abord.',
+      other: '$count comptes sont de ce type : changez-les d’abord.',
+      one: '1 compte est de ce type : changez-le d’abord.',
     );
     return '$_temp0';
   }
 
   @override
   String typeDeleteTitle(String name) {
-    return 'Supprimer le type $name ?';
+    return 'Supprimer le type $name ?';
   }
 
   @override
   String get typeDeleteText =>
-      'Il disparaît de la liste des types ; aucun compte ne l’utilise.';
+      'Il disparaît de la liste des types ; aucun compte ne l’utilise.';
 
   @override
   String get typeDeleteAction => 'Supprimer';
@@ -2668,7 +2668,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reminderEntryBody =>
-      'Rien n’est noté aujourd’hui. Une dépense, un revenu ?';
+      'Rien n’est noté aujourd’hui. Une dépense, un revenu ?';
 
   @override
   String reminderDueSoon(String amount, int days, String account) {
@@ -2689,7 +2689,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$days jours',
       one: '1 jour',
     );
-    return 'Dans $_temp0 : il manque $missing sur $account';
+    return 'Dans $_temp0 : il manque $missing sur $account';
   }
 
   @override
@@ -2699,7 +2699,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String reminderDueTodayShort(String missing, String account) {
-    return 'Aujourd’hui : il manque $missing sur $account';
+    return 'Aujourd’hui : il manque $missing sur $account';
   }
 
   @override
@@ -2768,7 +2768,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String entryPlannedToast(String date) {
-    return 'Prévue le $date : elle arrivera ce jour-là.';
+    return 'Prévue le $date : elle arrivera ce jour-là.';
   }
 
   @override
@@ -2788,34 +2788,34 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get plannedNotice =>
-      'Elle ne compte pas encore. Le jour venu, elle arrivera comme les autres : comptée, ou en brouillon à valider.';
+      'Elle ne compte pas encore. Le jour venu, elle arrivera comme les autres : comptée, ou en brouillon à valider.';
 
   @override
   String get plannedCancel => 'Annuler l’opération prévue';
 
   @override
-  String get plannedCancelTitle => 'Annuler l’opération prévue ?';
+  String get plannedCancelTitle => 'Annuler l’opération prévue ?';
 
   @override
   String get plannedCancelText =>
-      'Elle disparaît des opérations prévues ; rien n’a encore été compté.';
+      'Elle disparaît des opérations prévues ; rien n’a encore été compté.';
 
   @override
   String get plannedCancelAction => 'Annuler l’opération';
 
   @override
   String plannedCancelled(String name) {
-    return 'Opération prévue annulée : $name';
+    return 'Opération prévue annulée : $name';
   }
 
   @override
   String budgetAlertNear(String name, String percent, String left) {
-    return '$name à $percent % du budget · $left restants';
+    return '$name à $percent % du budget · $left restants';
   }
 
   @override
   String budgetAlertFull(String name) {
-    return '$name à 100 % du budget';
+    return '$name à 100 % du budget';
   }
 
   @override
@@ -2830,10 +2830,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get remindersBudgetGroup => 'Budgets';
 
   @override
-  String get remindersAt80 => 'À 80 % du budget';
+  String get remindersAt80 => 'À 80 % du budget';
 
   @override
-  String get remindersAt100 => 'À 100 % du budget';
+  String get remindersAt100 => 'À 100 % du budget';
 
   @override
   String get remindersBudgetHelp => 'Une alerte par catégorie';
@@ -2914,17 +2914,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String debtDueLine(String date) {
-    return 'Échéance : $date';
+    return 'Échéance : $date';
   }
 
   @override
   String debtDueTodayLine(String date) {
-    return 'Échéance : aujourd’hui, $date';
+    return 'Échéance : aujourd’hui, $date';
   }
 
   @override
   String debtDueLateLine(String date) {
-    return 'Échéance dépassée : $date';
+    return 'Échéance dépassée : $date';
   }
 
   @override
@@ -3012,14 +3012,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get debtsPaidInlineHelp =>
-      'Avec les autres, à leur date. Sans date : dans « Sans échéance ».';
+      'Avec les autres, à leur date. Sans date : dans « Sans échéance ».';
 
   @override
   String get debtsPaidBottom => 'Regroupées en bas';
 
   @override
   String get debtsPaidBottomHelp =>
-      'Un bloc « soldées » à part, qui se déplie.';
+      'Un bloc « soldées » à part, qui se déplie.';
 
   @override
   String get debtsPaidHidden => 'Masquées';
@@ -3058,7 +3058,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get debtLinkOffHelp =>
-      'Une dette ancienne : seul le reste dû est noté';
+      'Une dette ancienne : seul le reste dû est noté';
 
   @override
   String get debtSavedOwe => 'Dette enregistrée';
@@ -3234,7 +3234,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other:
           'Ses $count opérations seront aussi supprimées, et les soldes de leurs comptes reviendront comme avant.',
       one: 'Son opération sera aussi supprimée, et le solde de son compte reviendra comme avant.',
-      zero: 'Rien n’a bougé sur vos comptes : seule la ligne disparaît.',
+      zero: 'Rien n’a bougé sur vos comptes : seule la ligne disparaît.',
     );
     return '$_temp0';
   }
@@ -3277,7 +3277,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String accountBalanceLine(String amount) {
-    return 'Solde : $amount';
+    return 'Solde : $amount';
   }
 
   @override
@@ -3325,17 +3325,17 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String debtForgivenOn(String date, String amount) {
-    return 'Soldée sans paiement le $date : $amount abandonnés';
+    return 'Soldée sans paiement le $date : $amount abandonnés';
   }
 
   @override
   String debtForgivenNote(String date, String amount) {
-    return 'Soldée sans paiement le $date, reste abandonné : $amount';
+    return 'Soldée sans paiement le $date, reste abandonné : $amount';
   }
 
   @override
   String get debtNoRepaymentForgiven =>
-      'Aucun remboursement : soldée sans paiement.';
+      'Aucun remboursement : soldée sans paiement.';
 
   @override
   String debtsCountOwe(int count) {
@@ -3377,12 +3377,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String debtClaimMessage(String name, String amount) {
-    return 'Bonjour $name, petit rappel pour les $amount que tu me dois. Merci !';
+    return 'Bonjour $name, petit rappel pour les $amount que tu me dois. Merci !';
   }
 
   @override
   String debtClaimMessageDue(String name, String amount, String date) {
-    return 'Bonjour $name, petit rappel pour les $amount que tu devais me rendre le $date. Merci !';
+    return 'Bonjour $name, petit rappel pour les $amount que tu devais me rendre le $date. Merci !';
   }
 
   @override
@@ -3403,7 +3403,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String reminderDebtOwe(String name, String amount, String day) {
-    return 'Rembourser $name : $amount, échéance $day';
+    return 'Rembourser $name : $amount, échéance $day';
   }
 
   @override
@@ -3433,7 +3433,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get projectsEmptyHelp =>
-      'Mettez de l’argent de côté pour un but : un voyage, un achat, une réserve.';
+      'Mettez de l’argent de côté pour un but : un voyage, un achat, une réserve.';
 
   @override
   String get projectsMarkLegend =>
@@ -3466,7 +3466,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String projectsLeft(String amount) {
-    return 'Reste à mettre : $amount';
+    return 'Reste à mettre : $amount';
   }
 
   @override
@@ -3703,7 +3703,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get projectWhatNow => 'Et maintenant ?';
+  String get projectWhatNow => 'Et maintenant ?';
 
   @override
   String projectEndedOn(String date) {
@@ -3736,7 +3736,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String projectDeleteTitle(String name) {
-    return 'Supprimer $name ?';
+    return 'Supprimer $name ?';
   }
 
   @override
@@ -3810,7 +3810,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String projectTakeBackNote(String amount, String account) {
-    return 'Aucune opération : les $amount redeviennent libres sur $account.';
+    return 'Aucune opération : les $amount redeviennent libres sur $account.';
   }
 
   @override
@@ -3939,13 +3939,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get reminderProjectFreeWeek => 'Un peu de côté cette semaine ?';
+  String get reminderProjectFreeWeek => 'Un peu de côté cette semaine ?';
 
   @override
-  String get reminderProjectFreeFortnight => 'Un peu de côté cette quinzaine ?';
+  String get reminderProjectFreeFortnight => 'Un peu de côté cette quinzaine ?';
 
   @override
-  String get reminderProjectFreeMonth => 'Un peu de côté ce mois-ci ?';
+  String get reminderProjectFreeMonth => 'Un peu de côté ce mois-ci ?';
 
   @override
   String get projectRemindShort => 'Me le rappeler';
@@ -3984,7 +3984,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get backupNoFolder => 'Aucun dossier choisi';
 
   @override
-  String get backupSheetTitle => 'Sauvegarder maintenant ?';
+  String get backupSheetTitle => 'Sauvegarder maintenant ?';
 
   @override
   String get backupFirstTitle => 'Première sauvegarde';
@@ -4044,7 +4044,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupEverything =>
-      'Toutes vos données sont sauvegardées : comptes, opérations, projets, dettes et réglages.';
+      'Toutes vos données sont sauvegardées : comptes, opérations, projets, dettes et réglages.';
 
   @override
   String get backupSave => 'Sauvegarder';
@@ -4263,7 +4263,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String restoreSheetTitle(String date) {
-    return 'Revenir au $date ?';
+    return 'Revenir au $date ?';
   }
 
   @override
@@ -4338,7 +4338,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get restoreCopyFailed =>
-      'La copie d’avant n’a pas pu être faite : rien n’a été remplacé.';
+      'La copie d’avant n’a pas pu être faite : rien n’a été remplacé.';
 
   @override
   String get restoreDoneTitle => 'Données restaurées';
@@ -4373,7 +4373,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get startRestoreLink => 'J’ai une sauvegarde';
 
   @override
-  String get startRestoreTitle => 'Restaurer cette sauvegarde ?';
+  String get startRestoreTitle => 'Restaurer cette sauvegarde ?';
 
   @override
   String get startRestoreContent => 'Contenu';
@@ -4401,7 +4401,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get startRestoreNote =>
-      'Vous retrouvez la langue, la devise et les réglages de la sauvegarde ; les étapes suivantes sont sautées.';
+      'Vous retrouvez la langue, la devise et les réglages de la sauvegarde ; les étapes suivantes sont sautées.';
 
   @override
   String get startRestoreAction => 'Restaurer';
@@ -4429,11 +4429,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get helpFootnote =>
-      'Votre message part depuis votre téléphone. kibuo n’envoie aucune de vos données ; joignez une capture si elle aide.';
+      'Votre message part depuis votre téléphone. kibuo n’envoie aucune de vos données ; joignez une capture si elle aide.';
 
   @override
   String helpOther(String email) {
-    return 'Une autre question ? Écrivez-nous à $email.';
+    return 'Une autre question ? Écrivez-nous à $email.';
   }
 
   @override
@@ -4460,120 +4460,120 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpThemeSecurity => 'Code et sécurité';
 
   @override
-  String get helpQAvailable => 'Que veut dire « Disponible » ?';
+  String get helpQAvailable => 'Que veut dire « Disponible » ?';
 
   @override
-  String get helpQOffline => 'Faut-il internet pour utiliser kibuo ?';
+  String get helpQOffline => 'Faut-il internet pour utiliser kibuo ?';
 
   @override
-  String get helpQPrivacy => 'Mes données sont-elles envoyées quelque part ?';
+  String get helpQPrivacy => 'Mes données sont-elles envoyées quelque part ?';
 
   @override
   String get helpQFixBalance =>
-      'Mon solde n’est pas juste : comment le corriger ?';
+      'Mon solde n’est pas juste : comment le corriger ?';
 
   @override
-  String get helpQRate => 'Comment changer un taux de change ?';
+  String get helpQRate => 'Comment changer un taux de change ?';
 
   @override
-  String get helpQRepeat => 'Comment répéter une opération chaque mois ?';
+  String get helpQRepeat => 'Comment répéter une opération chaque mois ?';
 
   @override
-  String get helpQDraft => 'Qu’est-ce qu’un brouillon ?';
+  String get helpQDraft => 'Qu’est-ce qu’un brouillon ?';
 
   @override
-  String get helpQBudget => 'Comment marche un budget ?';
+  String get helpQBudget => 'Comment marche un budget ?';
 
   @override
-  String get helpQMonthStart => 'Comment changer le début du mois ?';
+  String get helpQMonthStart => 'Comment changer le début du mois ?';
 
   @override
   String get helpQDebt =>
-      'Comment noter une dette, ou l’argent qu’on me doit ?';
+      'Comment noter une dette, ou l’argent qu’on me doit ?';
 
   @override
   String get helpQProject =>
-      'Comment mettre de l’argent de côté pour un projet ?';
+      'Comment mettre de l’argent de côté pour un projet ?';
 
   @override
-  String get helpQNewPhone => 'Comment changer de téléphone sans rien perdre ?';
+  String get helpQNewPhone => 'Comment changer de téléphone sans rien perdre ?';
 
   @override
   String get helpQBackupPassword =>
-      'J’ai changé le mot de passe des sauvegardes : et les anciennes ?';
+      'J’ai changé le mot de passe des sauvegardes : et les anciennes ?';
 
   @override
-  String get helpQUninstall => 'Que se passe-t-il si je désinstalle kibuo ?';
+  String get helpQUninstall => 'Que se passe-t-il si je désinstalle kibuo ?';
 
   @override
-  String get helpQExport => 'Comment exporter mes opérations vers un tableur ?';
+  String get helpQExport => 'Comment exporter mes opérations vers un tableur ?';
 
   @override
-  String get helpQForgotPin => 'J’ai oublié mon code : que faire ?';
+  String get helpQForgotPin => 'J’ai oublié mon code : que faire ?';
 
   @override
   String get helpAAvailable =>
-      'Disponible, en haut de l’Accueil, c’est ce que vous pouvez dépenser librement : l’argent de tous vos comptes, moins ce que vous avez mis de côté pour vos projets.\n\nIl est en devise principale ; un compte dans une devise sans taux n’y entre pas. Vos dettes n’en sont pas retirées. Touchez-le pour voir vos comptes.';
+      'Disponible, en haut de l’Accueil, c’est ce que vous pouvez dépenser librement : l’argent de tous vos comptes, moins ce que vous avez mis de côté pour vos projets.\n\nIl est en devise principale ; un compte dans une devise sans taux n’y entre pas. Vos dettes n’en sont pas retirées. Touchez-le pour voir vos comptes.';
 
   @override
   String get helpAOffline =>
-      'Non. kibuo marche entièrement sans internet : vos comptes, vos opérations et vos rappels restent sur ce téléphone. Les taux de change ne se téléchargent pas : vous les tapez dans Plus › Réglages › Devises.\n\nInternet ne sert que si vous le choisissez : envoyer une sauvegarde ou un export, nous écrire, ou aider à améliorer kibuo.';
+      'Non. kibuo marche entièrement sans internet : vos comptes, vos opérations et vos rappels restent sur ce téléphone. Les taux de change ne se téléchargent pas : vous les tapez dans Plus › Réglages › Devises.\n\nInternet ne sert que si vous le choisissez : envoyer une sauvegarde ou un export, nous écrire, ou aider à améliorer kibuo.';
 
   @override
   String get helpAPrivacy =>
-      'Vos données restent sur ce téléphone, dans une base chiffrée : kibuo n’envoie rien sans votre accord.\n\nSi vous avez accepté « Aider à améliorer kibuo », il envoie les écrans ouverts, les actions faites et les erreurs, avec un numéro tiré au sort : jamais vos montants, vos noms ni vos notes. Vous pouvez arrêter dans Plus › Réglages › Confidentialité.\n\nAvec un code de récupération, Android peut aussi copier kibuo dans la sauvegarde Google du téléphone, chiffré : seul ce code l’ouvre.';
+      'Vos données restent sur ce téléphone, dans une base chiffrée : kibuo n’envoie rien sans votre accord.\n\nSi vous avez accepté « Aider à améliorer kibuo », il envoie les écrans ouverts, les actions faites et les erreurs, avec un numéro tiré au sort : jamais vos montants, vos noms ni vos notes. Vous pouvez arrêter dans Plus › Réglages › Confidentialité.\n\nAvec un code de récupération, Android peut aussi copier kibuo dans la sauvegarde Google du téléphone, chiffré : seul ce code l’ouvre.';
 
   @override
   String get helpAFixBalance =>
-      'Ouvrez Plus › Comptes et touchez le compte. Dans « Solde actuel », tapez ce qu’il contient vraiment, puis touchez « Enregistrer » et « Ajouter la régularisation ».\n\nLa différence devient une dépense ou un revenu dans la catégorie « Régularisation », que vous pourrez modifier comme toute opération.\n\nSi l’écart vient d’une opération mal notée, corrigez-la plutôt : touchez-la dans Opérations, puis « Modifier ».';
+      'Ouvrez Plus › Comptes et touchez le compte. Dans « Solde actuel », tapez ce qu’il contient vraiment, puis touchez « Enregistrer » et « Ajouter la régularisation ».\n\nLa différence devient une dépense ou un revenu dans la catégorie « Régularisation », que vous pourrez modifier comme toute opération.\n\nSi l’écart vient d’une opération mal notée, corrigez-la plutôt : touchez-la dans Opérations, puis « Modifier ».';
 
   @override
   String get helpARate =>
-      'Ouvrez Plus › Réglages › Devises, puis touchez la devise.\n\nTapez le nouveau taux, puis touchez « Enregistrer le taux ».\n\nLes opérations déjà enregistrées gardent leur taux ; les suivantes prennent le nouveau.';
+      'Ouvrez Plus › Réglages › Devises, puis touchez la devise.\n\nTapez le nouveau taux, puis touchez « Enregistrer le taux ».\n\nLes opérations déjà enregistrées gardent leur taux ; les suivantes prennent le nouveau.';
 
   @override
   String get helpARepeat =>
-      'En notant l’opération, touchez « Répéter » : « Mois » est déjà choisi. Touchez « Enregistrer », puis enregistrez l’opération. kibuo l’ajoutera ensuite chaque mois, à la même date.\n\nDéjà notée ce mois-ci ? Faites de même dans Plus › Récurrences › « Nouvelle récurrence », avec la « Première fois » le mois prochain.\n\nSi le montant varie, choisissez « Préparer un brouillon » sous « À chaque échéance » : il attendra votre accord.';
+      'En notant l’opération, touchez « Répéter » : « Mois » est déjà choisi. Touchez « Enregistrer », puis enregistrez l’opération. kibuo l’ajoutera ensuite chaque mois, à la même date.\n\nDéjà notée ce mois-ci ? Faites de même dans Plus › Récurrences › « Nouvelle récurrence », avec la « Première fois » le mois prochain.\n\nSi le montant varie, choisissez « Préparer un brouillon » sous « À chaque échéance » : il attendra votre accord.';
 
   @override
   String get helpADraft =>
-      'Un brouillon est une opération préparée par une récurrence, qui attend votre accord : une facture dont le montant varie, par exemple. Tant qu’il n’est pas validé, il ne compte ni dans vos soldes ni dans les totaux.\n\nVous le trouvez dans Opérations et dans « À traiter », sur l’Accueil. Vérifiez le montant, puis touchez « Valider ». « Ignorer » le laisse de côté, sans le compter.';
+      'Un brouillon est une opération préparée par une récurrence, qui attend votre accord : une facture dont le montant varie, par exemple. Tant qu’il n’est pas validé, il ne compte ni dans vos soldes ni dans les totaux.\n\nVous le trouvez dans Opérations et dans « À traiter », sur l’Accueil. Vérifiez le montant, puis touchez « Valider ». « Ignorer » le laisse de côté, sans le compter.';
 
   @override
   String get helpABudget =>
-      'Un budget fixe ce que vous voulez dépenser chaque mois dans une catégorie, sous-catégories comprises. Créez-le dans Plus › Budgets › « Ajouter un budget » : la catégorie, puis le montant par mois.\n\nChaque dépense de cette catégorie s’y ajoute, et kibuo vous prévient à 80 % puis à 100 %. Chaque mois repart de zéro : le reste ne se reporte pas.';
+      'Un budget fixe ce que vous voulez dépenser chaque mois dans une catégorie, sous-catégories comprises. Créez-le dans Plus › Budgets › « Ajouter un budget » : la catégorie, puis le montant par mois.\n\nChaque dépense de cette catégorie s’y ajoute, et kibuo vous prévient à 80 % puis à 100 %. Chaque mois repart de zéro : le reste ne se reporte pas.';
 
   @override
   String get helpAMonthStart =>
-      'Ouvrez Plus › Réglages › Début du mois, choisissez le jour où votre mois commence, par exemple celui de la paie, puis touchez « Enregistrer ».\n\nUn mois porte le nom de celui où il se termine : avec le 25, il va du 25 du mois précédent au 24. La liste des opérations, l’Accueil et les budgets suivent aussitôt ; aucune opération ne bouge.';
+      'Ouvrez Plus › Réglages › Début du mois, choisissez le jour où votre mois commence, par exemple celui de la paie, puis touchez « Enregistrer ».\n\nUn mois porte le nom de celui où il se termine : avec le 25, il va du 25 du mois précédent au 24. La liste des opérations, l’Accueil et les budgets suivent aussitôt ; aucune opération ne bouge.';
 
   @override
   String get helpADebt =>
-      'Ouvrez Plus › Dettes et créances, choisissez « Je dois » ou « On me doit », puis touchez « Nouvelle dette » ou « Nouvelle créance ».\n\nNotez le nom, le montant et, si vous voulez, une échéance. Le solde du compte choisi est mis à jour ; pour une dette ancienne, éteignez l’interrupteur du compte.\n\nÀ chaque paiement, touchez la ligne, puis « Rembourser » ou « Encaisser ».';
+      'Ouvrez Plus › Dettes et créances, choisissez « Je dois » ou « On me doit », puis touchez « Nouvelle dette » ou « Nouvelle créance ».\n\nNotez le nom, le montant et, si vous voulez, une échéance. Le solde du compte choisi est mis à jour ; pour une dette ancienne, éteignez l’interrupteur du compte.\n\nÀ chaque paiement, touchez la ligne, puis « Rembourser » ou « Encaisser ».';
 
   @override
   String get helpAProject =>
-      'Créez le projet dans Plus › Projets : son nom, son objectif et le compte qui garde l’argent. La date est facultative.\n\nPuis touchez « Mettre de côté » sur sa carte. L’argent reste sur le compte, mais il est réservé au projet : il ne compte plus dans Disponible.\n\nAvec une date, kibuo vous propose un plan, une part par semaine, quinzaine ou mois, et vous le rappelle.';
+      'Créez le projet dans Plus › Projets : son nom, son objectif et le compte qui garde l’argent. La date est facultative.\n\nPuis touchez « Mettre de côté » sur sa carte. L’argent reste sur le compte, mais il est réservé au projet : il ne compte plus dans Disponible.\n\nAvec une date, kibuo vous propose un plan, une part par semaine, quinzaine ou mois, et vous le rappelle.';
 
   @override
   String get helpANewPhone =>
-      'Sur l’ancien téléphone, ouvrez Plus › Sauvegarde et export, touchez « Sauvegarder maintenant », puis « Sauvegarder ». Touchez ensuite « Envoyer une copie » pour l’envoyer au nouveau (WhatsApp, Drive, e-mail…).\n\nSur le nouveau, installez kibuo, touchez « J’ai une sauvegarde » au premier écran, choisissez le fichier et, s’il en a un, tapez son mot de passe.\n\nVotre code et l’empreinte ne suivent pas : kibuo vous proposera un nouveau code.';
+      'Sur l’ancien téléphone, ouvrez Plus › Sauvegarde et export, touchez « Sauvegarder maintenant », puis « Sauvegarder ». Touchez ensuite « Envoyer une copie » pour l’envoyer au nouveau (WhatsApp, Drive, e-mail…).\n\nSur le nouveau, installez kibuo, touchez « J’ai une sauvegarde » au premier écran, choisissez le fichier et, s’il en a un, tapez son mot de passe.\n\nVotre code et l’empreinte ne suivent pas : kibuo vous proposera un nouveau code.';
 
   @override
   String get helpABackupPassword =>
-      'Les sauvegardes déjà faites gardent l’ancien mot de passe : le nouveau ne les ouvre pas. Seules les suivantes prennent le nouveau.\n\nGardez donc l’ancien. Pour restaurer une ancienne sauvegarde, choisissez-la dans Plus › Sauvegarde et export › « Choisir un fichier » : kibuo demande son mot de passe, tapez l’ancien. kibuo ne peut pas retrouver un mot de passe oublié.';
+      'Les sauvegardes déjà faites gardent l’ancien mot de passe : le nouveau ne les ouvre pas. Seules les suivantes prennent le nouveau.\n\nGardez donc l’ancien. Pour restaurer une ancienne sauvegarde, choisissez-la dans Plus › Sauvegarde et export › « Choisir un fichier » : kibuo demande son mot de passe, tapez l’ancien. kibuo ne peut pas retrouver un mot de passe oublié.';
 
   @override
   String get helpAUninstall =>
-      'Android efface kibuo et tout ce qu’il garde sur ce téléphone. Vos sauvegardes, elles, restent dans le dossier où vous les avez rangées.\n\nFaites-en donc une juste avant. Après avoir réinstallé kibuo, touchez « J’ai une sauvegarde » au premier écran pour retrouver vos données.\n\nAvec un code de récupération, Android peut aussi en garder une copie, qui s’ouvre avec ce code.';
+      'Android efface kibuo et tout ce qu’il garde sur ce téléphone. Vos sauvegardes, elles, restent dans le dossier où vous les avez rangées.\n\nFaites-en donc une juste avant. Après avoir réinstallé kibuo, touchez « J’ai une sauvegarde » au premier écran pour retrouver vos données.\n\nAvec un code de récupération, Android peut aussi en garder une copie, qui s’ouvre avec ce code.';
 
   @override
   String get helpAExport =>
-      'Ouvrez Plus › Sauvegarde et export, puis touchez « Exporter en CSV », en bas de l’écran. Choisissez la période et les comptes : le bouton « Exporter » dit combien d’opérations partent.\n\nLe menu de partage du téléphone s’ouvre : envoyez le fichier où vous voulez, puis ouvrez-le dans Excel ou Google Sheets. Il n’est pas chiffré, et ne se restaure pas.';
+      'Ouvrez Plus › Sauvegarde et export, puis touchez « Exporter en CSV », en bas de l’écran. Choisissez la période et les comptes : le bouton « Exporter » dit combien d’opérations partent.\n\nLe menu de partage du téléphone s’ouvre : envoyez le fichier où vous voulez, puis ouvrez-le dans Excel ou Google Sheets. Il n’est pas chiffré, et ne se restaure pas.';
 
   @override
   String get helpAForgotPin =>
-      'Sur l’écran « Entrez votre code », touchez « Code oublié ? ». « Utiliser l’empreinte » ouvre kibuo si elle est activée ; « Utiliser le code de récupération » l’ouvre aussi, puis vous propose un nouveau code.\n\nAprès l’empreinte, choisissez un nouveau code dans Plus › Réglages › Verrouillage.\n\nSans l’un ni l’autre, il reste « Effacer et repartir de zéro », puis restaurer une sauvegarde. Créez donc un code de récupération à l’avance.';
+      'Sur l’écran « Entrez votre code », touchez « Code oublié ? ». « Utiliser l’empreinte » ouvre kibuo si elle est activée ; « Utiliser le code de récupération » l’ouvre aussi, puis vous propose un nouveau code.\n\nAprès l’empreinte, choisissez un nouveau code dans Plus › Réglages › Verrouillage.\n\nSans l’un ni l’autre, il reste « Effacer et repartir de zéro », puis restaurer une sauvegarde. Créez donc un code de récupération à l’avance.';
 
   @override
   String get helpLinkAccounts => 'Ouvrir les comptes';
@@ -4649,7 +4649,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyKeepsBody =>
-      'Ce que vous y notez : comptes, opérations et leurs pièces jointes, catégories, budgets, récurrences, dettes et créances, projets, devises et taux, rappels, et vos réglages. kibuo ne demande ni votre nom, ni votre numéro, ni votre position, et ne lit ni vos contacts ni vos SMS.';
+      'Ce que vous y notez : comptes, opérations et leurs pièces jointes, catégories, budgets, récurrences, dettes et créances, projets, devises et taux, rappels, et vos réglages. kibuo ne demande ni votre nom, ni votre numéro, ni votre position, et ne lit ni vos contacts ni vos SMS.';
 
   @override
   String get privacyWhereTitle => 'Où';
@@ -4670,28 +4670,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyBackupsBody =>
-      'Une sauvegarde est un fichier que vous rangez où vous voulez. Avec un mot de passe, elle est chiffrée ; sans mot de passe, quiconque a le fichier peut la lire. Rangée dans un service en ligne ou partagée, elle suit les règles de ce service. Un export CSV n’est jamais chiffré : quiconque a le fichier peut le lire.';
+      'Une sauvegarde est un fichier que vous rangez où vous voulez. Avec un mot de passe, elle est chiffrée ; sans mot de passe, quiconque a le fichier peut la lire. Rangée dans un service en ligne ou partagée, elle suit les règles de ce service. Un export CSV n’est jamais chiffré : quiconque a le fichier peut le lire.';
 
   @override
   String get privacyCopyTitle => 'La copie par le système';
 
   @override
   String get privacyCopyBody =>
-      'Une fois le code de récupération créé, le système de votre appareil peut copier les données de kibuo dans sa sauvegarde en ligne ou vers un nouvel appareil. Elles y restent chiffrées et ne s’ouvrent qu’avec le code de récupération. Vous pouvez l’empêcher dans Réglages › Code de récupération.\n\nSur Android : la sauvegarde Google du téléphone, et le transfert vers un nouveau téléphone.';
+      'Une fois le code de récupération créé, le système de votre appareil peut copier les données de kibuo dans sa sauvegarde en ligne ou vers un nouvel appareil. Elles y restent chiffrées et ne s’ouvrent qu’avec le code de récupération. Vous pouvez l’empêcher dans Réglages › Code de récupération.\n\nSur Android : la sauvegarde Google du téléphone, et le transfert vers un nouveau téléphone.';
 
   @override
   String get privacyDeviceTitle => 'Empreinte et photos';
 
   @override
   String get privacyDeviceBody =>
-      'L’empreinte ou le visage sont vérifiés par le système de l’appareil : kibuo ne les voit jamais. L’appareil photo et la galerie ne servent que lorsque vous ajoutez une pièce jointe.';
+      'L’empreinte ou le visage sont vérifiés par le système de l’appareil : kibuo ne les voit jamais. L’appareil photo et la galerie ne servent que lorsque vous ajoutez une pièce jointe.';
 
   @override
   String get privacyEraseTitle => 'Effacer vos données';
 
   @override
   String get privacyEraseBody =>
-      'Désinstaller kibuo, ou effacer ses données dans les réglages du système, efface tout ce qu’il garde sur l’appareil. Vos sauvegardes restent là où vous les avez rangées.\n\nSur Android : appui long sur l’icône de kibuo › Désinstaller, ou Paramètres › Applications › kibuo › Stockage, puis effacer les données (les noms varient selon les téléphones).';
+      'Désinstaller kibuo, ou effacer ses données dans les réglages du système, efface tout ce qu’il garde sur l’appareil. Vos sauvegardes restent là où vous les avez rangées.\n\nSur Android : appui long sur l’icône de kibuo › Désinstaller, ou Paramètres › Applications › kibuo › Stockage, puis effacer les données (les noms varient selon les téléphones).';
 
   @override
   String get privacyPublisherTitle => 'Qui publie kibuo';
@@ -4702,7 +4702,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get usageTitle => 'Aider à améliorer kibuo ?';
+  String get usageTitle => 'Aider à améliorer kibuo ?';
 
   @override
   String get usageIntro =>
@@ -4746,7 +4746,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyStatsBody =>
-      'Si vous acceptez « Aider à améliorer kibuo », kibuo envoie des données d’analyse qui nous permettent d’améliorer l’application : les écrans ouverts, les actions faites (sans leur contenu), les erreurs, et une description de l’appareil (modèle, système et sa version, langue, pays, devise principale). Elles portent un numéro tiré au sort, sans lien avec vous ni avec l’appareil. Jamais vos montants, vos noms, vos notes ni votre position, et votre adresse IP n’est pas gardée.\n\nCes données sont stockées en Europe, le temps de leur analyse, un an environ. Vous pouvez arrêter à tout moment dans Réglages › Confidentialité : le numéro et ce qui attendait d’être envoyé sont alors oubliés.';
+      'Si vous acceptez « Aider à améliorer kibuo », kibuo envoie des données d’analyse qui nous permettent d’améliorer l’application : les écrans ouverts, les actions faites (sans leur contenu), les erreurs, et une description de l’appareil (modèle, système et sa version, langue, pays, devise principale). Elles portent un numéro tiré au sort, sans lien avec vous ni avec l’appareil. Jamais vos montants, vos noms, vos notes ni votre position, et votre adresse IP n’est pas gardée.\n\nCes données sont stockées en Europe, le temps de leur analyse, un an environ. Vous pouvez arrêter à tout moment dans Réglages › Confidentialité : le numéro et ce qui attendait d’être envoyé sont alors oubliés.';
 
   @override
   String get overviewEvolution => 'Évolution';
@@ -4894,7 +4894,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get worthProjected =>
-      'En pointillés : ce qui est prévu jusqu’à la fin de la période.';
+      'En pointillés : ce qui est prévu jusqu’à la fin de la période.';
 
   @override
   String get worthMadeOf => 'De quoi c’est fait';
@@ -4932,7 +4932,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String overviewFeesOf(String amount) {
-    return 'frais : $amount';
+    return 'frais : $amount';
   }
 
   @override
@@ -4964,7 +4964,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count opérations',
       one: '1 opération',
     );
-    return '$share % des sorties · $_temp0';
+    return '$share % des sorties · $_temp0';
   }
 
   @override
@@ -4975,7 +4975,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count opérations',
       one: '1 opération',
     );
-    return '$share % des entrées · $_temp0';
+    return '$share % des entrées · $_temp0';
   }
 
   @override
@@ -5092,12 +5092,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String followedAverageDayDetail(String amount) {
-    return 'jour moyen : $amount';
+    return 'jour moyen : $amount';
   }
 
   @override
   String followedPerDay(String amount) {
-    return 'par jour : $amount';
+    return 'par jour : $amount';
   }
 
   @override
@@ -5122,12 +5122,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String followedPriciestOf(String name) {
-    return 'le plus cher : $name';
+    return 'le plus cher : $name';
   }
 
   @override
   String followedAmountShare(String amount, int share) {
-    return '$amount · $share %';
+    return '$amount · $share %';
   }
 
   @override
@@ -5233,7 +5233,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get followSheetHelp =>
-      'Chaque tuile s’adapte à la période choisie. Les 4 premières s’affichent, les autres sous « Voir les autres ».';
+      'Chaque tuile s’adapte à la période choisie. Les 4 premières s’affichent, les autres sous « Voir les autres ».';
 
   @override
   String get followMoney => 'Argent';
@@ -5249,7 +5249,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get followSpentHelp =>
-      'Comparé à la période choisie ; pour un jour, à une journée moyenne';
+      'Comparé à la période choisie ; pour un jour, à une journée moyenne';
 
   @override
   String get followReceivedHelp => 'Les entrées, avec leur écart';
@@ -5296,17 +5296,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get followDone => 'Terminé';
 
   @override
-  String get followWhichBudget => 'Quel budget suivre ?';
+  String get followWhichBudget => 'Quel budget suivre ?';
 
   @override
-  String get followWhichProject => 'Quel projet suivre ?';
+  String get followWhichProject => 'Quel projet suivre ?';
 
   @override
   String get followSheetTitle => 'Points suivis';
 
   @override
   String enlAtThisDate(String period, String amount) {
-    return '$period à cette date : $amount';
+    return '$period à cette date : $amount';
   }
 
   @override
@@ -5323,7 +5323,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String enlOfEntries(int share) {
-    return '$share % des entrées';
+    return '$share % des entrées';
   }
 
   @override
@@ -5331,7 +5331,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String enlKept(int share) {
-    return '$share % gardés';
+    return '$share % gardés';
   }
 
   @override
@@ -5386,12 +5386,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String enlPeriodValue(String period, String amount) {
-    return '$period : $amount';
+    return '$period : $amount';
   }
 
   @override
   String enlOfExits(String amount, int share) {
-    return '$amount · $share % des sorties';
+    return '$amount · $share % des sorties';
   }
 
   @override
@@ -5402,7 +5402,7 @@ class AppLocalizationsFr extends AppLocalizations {
       other: '$count catégories',
       one: '1 catégorie',
     );
-    return 'Le reste : $share % dans $_temp0';
+    return 'Le reste : $share % dans $_temp0';
   }
 
   @override
@@ -5443,7 +5443,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'year': 'de l’année',
       'other': 'de la période',
     });
-    return '$amount · $share % $_temp0';
+    return '$amount · $share % $_temp0';
   }
 
   @override
@@ -5464,7 +5464,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'month': 'mois',
       'other': 'jour',
     });
-    return '$period : $amount par $_temp0';
+    return '$period : $amount par $_temp0';
   }
 
   @override
@@ -5562,12 +5562,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String enlRepaid(int share) {
-    return '$share % déjà remboursé';
+    return '$share % déjà remboursé';
   }
 
   @override
   String enlRecovered(int share) {
-    return '$share % déjà récupéré';
+    return '$share % déjà récupéré';
   }
 
   @override
@@ -5608,7 +5608,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String enlPlanMark(String amount) {
-    return 'plan : $amount';
+    return 'plan : $amount';
   }
 
   @override
@@ -5718,7 +5718,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportDrafts => 'Les brouillons';
 
   @override
-  String get exportDraftsHelp => 'Marqués « Brouillon » dans le fichier';
+  String get exportDraftsHelp => 'Marqués « Brouillon » dans le fichier';
 
   @override
   String get exportNotes => 'Les notes';
@@ -5728,7 +5728,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exportInfo =>
-      'Un fichier .csv qui s’ouvre dans Excel ou Google Sheets. Il ne sert pas à restaurer : pour cela, faites une sauvegarde.';
+      'Un fichier .csv qui s’ouvre dans Excel ou Google Sheets. Il ne sert pas à restaurer : pour cela, faites une sauvegarde.';
 
   @override
   String exportButton(int count) {
@@ -5867,7 +5867,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideStep2Text =>
-      'Pour kibuo, choisissez « Sans restriction » ou « Ne pas optimiser ».';
+      'Pour kibuo, choisissez « Sans restriction » ou « Ne pas optimiser ».';
 
   @override
   String get guideStep2Action => 'Ouvrir la batterie';
@@ -5887,7 +5887,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideTestNote =>
-      'Elle arrive dans une à deux minutes. Verrouillez le téléphone : si elle sonne, vos rappels passeront aussi.';
+      'Elle arrive dans une à deux minutes. Verrouillez le téléphone : si elle sonne, vos rappels passeront aussi.';
 
   @override
   String get guideTestPlanned =>
@@ -5895,7 +5895,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guideTestBlocked =>
-      'Les notifications sont bloquées : autorisez-les d’abord.';
+      'Les notifications sont bloquées : autorisez-les d’abord.';
 
   @override
   String get guideTestTitle => 'Notification d’essai';
@@ -5904,7 +5904,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideTestBody => 'Vos rappels arrivent bien sur ce téléphone.';
 
   @override
-  String get remindersGuideLink => 'Les rappels n’arrivent pas ?';
+  String get remindersGuideLink => 'Les rappels n’arrivent pas ?';
 
   @override
   String get remindersGuideCard =>
@@ -5914,7 +5914,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get remindersGuideCardLink => 'Voir comment régler';
 
   @override
-  String get helpQReminders => 'Mes rappels n’arrivent pas : que faire ?';
+  String get helpQReminders => 'Mes rappels n’arrivent pas : que faire ?';
 
   @override
   String get helpLinkGuide => 'Ouvrir le guide';

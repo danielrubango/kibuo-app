@@ -161,7 +161,7 @@ abstract class AppLocalizations {
   /// Long amounts: under Toujours.
   ///
   /// In fr, this message translates to:
-  /// **'Dès 10 000 : 1,2 M au lieu de 1 245 000'**
+  /// **'Dès 10 000 : 1,2 M au lieu de 1 245 000'**
   String get longAmountsAlwaysHelp;
 
   /// Long amounts: always whole.
@@ -443,7 +443,7 @@ abstract class AppLocalizations {
   /// Delete budget sheet title.
   ///
   /// In fr, this message translates to:
-  /// **'Supprimer le budget {category} ?'**
+  /// **'Supprimer le budget {category} ?'**
   String budgetDeleteTitle(String category);
 
   /// Delete budget sheet: the consequence.
@@ -791,7 +791,7 @@ abstract class AppLocalizations {
   /// Recurrence form.
   ///
   /// In fr, this message translates to:
-  /// **'Utile pour un crédit ou des mensualités : elle s’arrête toute seule.'**
+  /// **'Utile pour un crédit ou des mensualités : elle s’arrête toute seule.'**
   String get repeatEndCountHelp;
 
   /// Recurrence form.
@@ -803,7 +803,7 @@ abstract class AppLocalizations {
   /// Recurrence form.
   ///
   /// In fr, this message translates to:
-  /// **'Prochaines dates : {dates}'**
+  /// **'Prochaines dates : {dates}'**
   String repeatNext(String dates);
 
   /// Recurrence form.
@@ -905,7 +905,7 @@ abstract class AppLocalizations {
   /// Recurrences page and card.
   ///
   /// In fr, this message translates to:
-  /// **'Loyer, salaire, abonnements : notez-les une fois, kibuo s’en souvient.'**
+  /// **'Loyer, salaire, abonnements : notez-les une fois, kibuo s’en souvient.'**
   String get recurrencesEmptyHelp;
 
   /// Recurrences page and card.
@@ -965,13 +965,13 @@ abstract class AppLocalizations {
   /// Recurrences page and card.
   ///
   /// In fr, this message translates to:
-  /// **'Arrêter la récurrence {name} ?'**
+  /// **'Arrêter la récurrence {name} ?'**
   String recurrenceStopTitle(String name);
 
   /// Recurrences page and card.
   ///
   /// In fr, this message translates to:
-  /// **'Ce qui a déjà été créé reste ; les brouillons en attente sont supprimés.'**
+  /// **'Ce qui a déjà été créé reste ; les brouillons en attente sont supprimés.'**
   String get recurrenceStopText;
 
   /// Recurrences page and card.
@@ -1319,7 +1319,7 @@ abstract class AppLocalizations {
   /// Link under the code boxes, and title of its sheet.
   ///
   /// In fr, this message translates to:
-  /// **'Code oublié ?'**
+  /// **'Code oublié ?'**
   String get lockForgot;
 
   /// Screen-reader label of the keypad’s delete key.
@@ -1331,7 +1331,7 @@ abstract class AppLocalizations {
   /// Offered right after creating the code.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvrir kibuo avec votre empreinte ?'**
+  /// **'Ouvrir kibuo avec votre empreinte ?'**
   String get fingerprintOfferTitle;
 
   /// Under the fingerprint offer.
@@ -1457,7 +1457,7 @@ abstract class AppLocalizations {
   /// Help under the switches.
   ///
   /// In fr, this message translates to:
-  /// **'Le clavier mélangé change la place des chiffres à chaque fois : un regard par-dessus l’épaule ne suffit pas à deviner le code.'**
+  /// **'Le clavier mélangé change la place des chiffres à chaque fois : un regard par-dessus l’épaule ne suffit pas à deviner le code.'**
   String get lockShuffleHelp;
 
   /// Title above the delay choices.
@@ -1571,7 +1571,7 @@ abstract class AppLocalizations {
   /// Warning under the new code.
   ///
   /// In fr, this message translates to:
-  /// **'kibuo ne le garde pas : il ne pourra plus vous le montrer.'**
+  /// **'kibuo ne le garde pas : il ne pourra plus vous le montrer.'**
   String get recoveryShowWarning;
 
   /// Copies the recovery code.
@@ -1649,7 +1649,7 @@ abstract class AppLocalizations {
   /// On the recovery settings page.
   ///
   /// In fr, this message translates to:
-  /// **'kibuo ne le garde pas : vous seul le connaissez.'**
+  /// **'kibuo ne le garde pas : vous seul le connaissez.'**
   String get recoveryNotKept;
 
   /// Replaces the recovery code.
@@ -1847,7 +1847,7 @@ abstract class AppLocalizations {
   /// Previous rate and its date.
   ///
   /// In fr, this message translates to:
-  /// **'Avant : {rate} · {date}'**
+  /// **'Avant : {rate} · {date}'**
   String rateBefore(String rate, String date);
 
   /// Hint of the currency search field.
@@ -1997,13 +1997,13 @@ abstract class AppLocalizations {
   /// Under the rate of a new account in another currency than the main one (PRODUCT: Premier lancement qui accompagne).
   ///
   /// In fr, this message translates to:
-  /// **'Pour compter {name} dans vos totaux en {code}. Facultatif : vous pourrez le donner plus tard.'**
+  /// **'Pour compter {name} dans vos totaux en {code}. Facultatif : vous pourrez le donner plus tard.'**
   String accountRateNote(String name, String code);
 
   /// accountRateNote while the account has no name yet.
   ///
   /// In fr, this message translates to:
-  /// **'Pour compter ce compte dans vos totaux en {code}. Facultatif : vous pourrez le donner plus tard.'**
+  /// **'Pour compter ce compte dans vos totaux en {code}. Facultatif : vous pourrez le donner plus tard.'**
   String accountRateNoteUnnamed(String code);
 
   /// First launch, step 3: the accounts added besides the first one (canvas LancementComptesB).
@@ -2123,7 +2123,7 @@ abstract class AppLocalizations {
   /// Accounts: accountArchiveHelp
   ///
   /// In fr, this message translates to:
-  /// **'Un compte archivé quitte les listes et les totaux ; ses opérations restent.'**
+  /// **'Un compte archivé quitte les listes et les totaux ; ses opérations restent.'**
   String get accountArchiveHelp;
 
   /// Accounts: keypadDone
@@ -2417,7 +2417,7 @@ abstract class AppLocalizations {
   /// Categories: categoryRemoveHelp
   ///
   /// In fr, this message translates to:
-  /// **'Elle disparaît des choix ; ses opérations la gardent.'**
+  /// **'Elle disparaît des choix ; ses opérations la gardent.'**
   String get categoryRemoveHelp;
 
   /// Categories: categoryRemoveSubsToo
@@ -2537,7 +2537,7 @@ abstract class AppLocalizations {
   /// Entry: an example in the empty note; its first line names the operation (PRODUCT, 28 November 2026).
   ///
   /// In fr, this message translates to:
-  /// **'Ex. : Netflix, loyer de la maison…'**
+  /// **'Ex. : Netflix, loyer de la maison…'**
   String get entryNoteHint;
 
   /// Entry: entryToday
@@ -2759,13 +2759,13 @@ abstract class AppLocalizations {
   /// Entry: entryFirstAccountExpense
   ///
   /// In fr, this message translates to:
-  /// **'Chaque dépense sort d’un compte, et chaque revenu y arrive : votre poche, votre mobile money, votre banque. Créez le premier, puis notez votre dépense.'**
+  /// **'Chaque dépense sort d’un compte, et chaque revenu y arrive : votre poche, votre mobile money, votre banque. Créez le premier, puis notez votre dépense.'**
   String get entryFirstAccountExpense;
 
   /// Entry: entryFirstAccountIncome
   ///
   /// In fr, this message translates to:
-  /// **'Chaque dépense sort d’un compte, et chaque revenu y arrive : votre poche, votre mobile money, votre banque. Créez le premier, puis notez votre revenu.'**
+  /// **'Chaque dépense sort d’un compte, et chaque revenu y arrive : votre poche, votre mobile money, votre banque. Créez le premier, puis notez votre revenu.'**
   String get entryFirstAccountIncome;
 
   /// Entry: entryFirstAccountAction
@@ -2783,13 +2783,13 @@ abstract class AppLocalizations {
   /// Entry: entryFirstCategoryExpense
   ///
   /// In fr, this message translates to:
-  /// **'Chaque dépense se range dans une catégorie : repas, transport, loyer… Créez-en une, puis notez votre dépense.'**
+  /// **'Chaque dépense se range dans une catégorie : repas, transport, loyer… Créez-en une, puis notez votre dépense.'**
   String get entryFirstCategoryExpense;
 
   /// Entry: entryFirstCategoryIncome
   ///
   /// In fr, this message translates to:
-  /// **'Chaque revenu se range dans une catégorie : salaire, ventes… Créez-en une, puis notez votre revenu.'**
+  /// **'Chaque revenu se range dans une catégorie : salaire, ventes… Créez-en une, puis notez votre revenu.'**
   String get entryFirstCategoryIncome;
 
   /// Entry: entryFirstCategoryAction
@@ -2813,13 +2813,13 @@ abstract class AppLocalizations {
   /// Entry: entryDeleteExpenseTitle
   ///
   /// In fr, this message translates to:
-  /// **'Supprimer cette dépense ?'**
+  /// **'Supprimer cette dépense ?'**
   String get entryDeleteExpenseTitle;
 
   /// Entry: entryDeleteIncomeTitle
   ///
   /// In fr, this message translates to:
-  /// **'Supprimer ce revenu ?'**
+  /// **'Supprimer ce revenu ?'**
   String get entryDeleteIncomeTitle;
 
   /// Entry: entryDeleteExpenseHelp
@@ -2903,7 +2903,7 @@ abstract class AppLocalizations {
   /// Attachments: attachTooBig
   ///
   /// In fr, this message translates to:
-  /// **'Ce fichier dépasse 10 Mo : choisissez-en un plus léger.'**
+  /// **'Ce fichier dépasse 10 Mo : choisissez-en un plus léger.'**
   String get attachTooBig;
 
   /// Attachments: attachChosen
@@ -2981,7 +2981,7 @@ abstract class AppLocalizations {
   /// Transfer: account sheet help
   ///
   /// In fr, this message translates to:
-  /// **'Vers quel compte ?'**
+  /// **'Vers quel compte ?'**
   String get transferToQuestion;
 
   /// Transfer: amount sent
@@ -3041,7 +3041,7 @@ abstract class AppLocalizations {
   /// Transfer: no account yet
   ///
   /// In fr, this message translates to:
-  /// **'Un transfert déplace de l’argent entre deux de vos comptes : votre poche, votre mobile money, votre banque. Créez le premier, puis un deuxième.'**
+  /// **'Un transfert déplace de l’argent entre deux de vos comptes : votre poche, votre mobile money, votre banque. Créez le premier, puis un deuxième.'**
   String get transferFirstAccountText;
 
   /// Transfer: one account only
@@ -3065,13 +3065,13 @@ abstract class AppLocalizations {
   /// Delete sheet title
   ///
   /// In fr, this message translates to:
-  /// **'Supprimer ce transfert ?'**
+  /// **'Supprimer ce transfert ?'**
   String get entryDeleteTransferTitle;
 
   /// Delete sheet help
   ///
   /// In fr, this message translates to:
-  /// **'Il disparaît de la liste : {from} reprend {withdrawn} et {to} perd {arrived}.'**
+  /// **'Il disparaît de la liste : {from} reprend {withdrawn} et {to} perd {arrived}.'**
   String entryDeleteTransferHelp(
     String from,
     String withdrawn,
@@ -3106,7 +3106,7 @@ abstract class AppLocalizations {
   /// Account form: limit help
   ///
   /// In fr, this message translates to:
-  /// **'Vide ou 0 : sans limite.'**
+  /// **'Vide ou 0 : sans limite.'**
   String get overdraftNoLimitHelp;
 
   /// Account form: limit placeholder
@@ -3118,7 +3118,7 @@ abstract class AppLocalizations {
   /// Account form: overdraft off while below zero
   ///
   /// In fr, this message translates to:
-  /// **'{account} est à {balance} : aucune sortie ne passera tant qu’il ne sera pas remonté. Les entrées restent possibles.'**
+  /// **'{account} est à {balance} : aucune sortie ne passera tant qu’il ne sera pas remonté. Les entrées restent possibles.'**
   String overdraftBelowZero(String account, String balance);
 
   /// Accounts list caption
@@ -3160,13 +3160,13 @@ abstract class AppLocalizations {
   /// Account form: under Solde actuel
   ///
   /// In fr, this message translates to:
-  /// **'Dans kibuo aujourd’hui : {balance}. Tapez ce que contient vraiment le compte.'**
+  /// **'Dans kibuo aujourd’hui : {balance}. Tapez ce que contient vraiment le compte.'**
   String accountCurrentHelp(String balance);
 
   /// Adjustment sheet title
   ///
   /// In fr, this message translates to:
-  /// **'Corriger le solde de {account} ?'**
+  /// **'Corriger le solde de {account} ?'**
   String adjustTitle(String account);
 
   /// Adjustment sheet: balance before
@@ -3190,7 +3190,7 @@ abstract class AppLocalizations {
   /// Note of an adjustment
   ///
   /// In fr, this message translates to:
-  /// **'Solde corrigé : {before} → {after}'**
+  /// **'Solde corrigé : {before} → {after}'**
   String adjustNote(String before, String after);
 
   /// Adjustment sheet button
@@ -3256,7 +3256,7 @@ abstract class AppLocalizations {
   /// Confirm sheet
   ///
   /// In fr, this message translates to:
-  /// **'Archiver {name} ?'**
+  /// **'Archiver {name} ?'**
   String confirmArchiveTitle(String name);
 
   /// Confirm sheet
@@ -3274,7 +3274,7 @@ abstract class AppLocalizations {
   /// Confirm sheet
   ///
   /// In fr, this message translates to:
-  /// **'Supprimer {name} ?'**
+  /// **'Supprimer {name} ?'**
   String confirmCategoryTitle(String name);
 
   /// Confirm sheet
@@ -3292,7 +3292,7 @@ abstract class AppLocalizations {
   /// Confirm sheet
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{Retirer une devise ?} other{Retirer {count} devises ?}}'**
+  /// **'{count, plural, =1{Retirer une devise ?} other{Retirer {count} devises ?}}'**
   String confirmCurrenciesTitle(int count);
 
   /// Confirm sheet
@@ -3310,7 +3310,7 @@ abstract class AppLocalizations {
   /// Account form: how to type a negative balance
   ///
   /// In fr, this message translates to:
-  /// **'Maintenez « , » pour un solde négatif.'**
+  /// **'Maintenez « , » pour un solde négatif.'**
   String get accountMinusHint;
 
   /// + sheet: the latest operations to do again
@@ -3322,7 +3322,7 @@ abstract class AppLocalizations {
   /// Tip bubble over + after a few openings
   ///
   /// In fr, this message translates to:
-  /// **'Astuce : maintenez + puis glissez vers un choix, sans lever le doigt.'**
+  /// **'Astuce : maintenez + puis glissez vers un choix, sans lever le doigt.'**
   String get plusHoldTip;
 
   /// Tip bubble button
@@ -3346,7 +3346,7 @@ abstract class AppLocalizations {
   /// Operations list
   ///
   /// In fr, this message translates to:
-  /// **'{percent} % dépensés'**
+  /// **'{percent} % dépensés'**
   String listSpent(int percent);
 
   /// Operations list
@@ -3538,7 +3538,7 @@ abstract class AppLocalizations {
   /// Operations search
   ///
   /// In fr, this message translates to:
-  /// **'La recherche porte sur tous les mois : libellé, catégorie, compte, note et montant.'**
+  /// **'La recherche porte sur tous les mois : libellé, catégorie, compte, note et montant.'**
   String get searchHelp;
 
   /// Operations search
@@ -3586,13 +3586,13 @@ abstract class AppLocalizations {
   /// Operations search
   ///
   /// In fr, this message translates to:
-  /// **'Rien en {month} pour « {query} ».'**
+  /// **'Rien en {month} pour « {query} ».'**
   String searchNothingInMonth(String month, String query);
 
   /// Operations search
   ///
   /// In fr, this message translates to:
-  /// **'Aucun résultat pour « {query} »'**
+  /// **'Aucun résultat pour « {query} »'**
   String searchNoResultTitle(String query);
 
   /// Operations search
@@ -3748,13 +3748,13 @@ abstract class AppLocalizations {
   /// Drafts in the list and their card.
   ///
   /// In fr, this message translates to:
-  /// **'Validé : {name}, compté dans le mois'**
+  /// **'Validé : {name}, compté dans le mois'**
   String draftValidated(String name);
 
   /// Drafts in the list and their card.
   ///
   /// In fr, this message translates to:
-  /// **'Ignoré : {name}. Validez-le depuis son détail.'**
+  /// **'Ignoré : {name}. Validez-le depuis son détail.'**
   String draftIgnoredToast(String name);
 
   /// Drafts in the list and their card.
@@ -3802,7 +3802,7 @@ abstract class AppLocalizations {
   /// Drafts in the list and their card.
   ///
   /// In fr, this message translates to:
-  /// **'Vous l’avez ignorée pour cette fois : elle ne compte pas dans le compte. Si elle a bien eu lieu, validez-la ici.'**
+  /// **'Vous l’avez ignorée pour cette fois : elle ne compte pas dans le compte. Si elle a bien eu lieu, validez-la ici.'**
   String get ignoredNotice;
 
   /// Drafts in the list and their card.
@@ -3826,7 +3826,7 @@ abstract class AppLocalizations {
   /// Drafts in the list and their card.
   ///
   /// In fr, this message translates to:
-  /// **'Il manque le taux du {currency} : donnez-le avec « Changer le montant ».'**
+  /// **'Il manque le taux du {currency} : donnez-le avec « Changer le montant ».'**
   String draftNoRate(String currency);
 
   /// Drafts in the list and their card.
@@ -3904,7 +3904,7 @@ abstract class AppLocalizations {
   /// Drafts in the list and their card.
   ///
   /// In fr, this message translates to:
-  /// **'En pointillés, marquées « Prévu ».'**
+  /// **'En pointillés, marquées « Prévu ».'**
   String get displayPlannedHelp;
 
   /// Drafts in the list and their card.
@@ -3964,7 +3964,7 @@ abstract class AppLocalizations {
   /// Recurrences and drafts settings.
   ///
   /// In fr, this message translates to:
-  /// **'Elles restent au jour prévu, en pointillés, marquées « Prévu ».'**
+  /// **'Elles restent au jour prévu, en pointillés, marquées « Prévu ».'**
   String get displayPlannedLong;
 
   /// Recurrences and drafts settings.
@@ -4102,7 +4102,7 @@ abstract class AppLocalizations {
   /// Home: À traiter, À venir, drafts sheet.
   ///
   /// In fr, this message translates to:
-  /// **'Reporté à demain : {name}'**
+  /// **'Reporté à demain : {name}'**
   String todoPutOff(String name);
 
   /// Home: À traiter, À venir, drafts sheet.
@@ -4126,7 +4126,7 @@ abstract class AppLocalizations {
   /// Home: À traiter, À venir, drafts sheet.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{Valider ce brouillon ?} other{{count} brouillons à valider}}'**
+  /// **'{count, plural, =1{Valider ce brouillon ?} other{{count} brouillons à valider}}'**
   String draftsSheetTitle(int count);
 
   /// Home: À traiter, À venir, drafts sheet.
@@ -4156,13 +4156,13 @@ abstract class AppLocalizations {
   /// Home: À traiter, À venir, drafts sheet.
   ///
   /// In fr, this message translates to:
-  /// **'Taux manquant : à valider seul'**
+  /// **'Taux manquant : à valider seul'**
   String get draftsSheetNoRate;
 
   /// Home: À traiter, À venir, drafts sheet.
   ///
   /// In fr, this message translates to:
-  /// **'Passerait sous le plancher : à valider seul'**
+  /// **'Passerait sous le plancher : à valider seul'**
   String get draftsSheetFloor;
 
   /// Home: À traiter, À venir, drafts sheet.
@@ -4216,19 +4216,19 @@ abstract class AppLocalizations {
   /// Account types management.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =1{1 compte est de ce type : changez-le d’abord.} other{{count} comptes sont de ce type : changez-les d’abord.}}'**
+  /// **'{count, plural, =1{1 compte est de ce type : changez-le d’abord.} other{{count} comptes sont de ce type : changez-les d’abord.}}'**
   String typeInUse(int count);
 
   /// Account types management.
   ///
   /// In fr, this message translates to:
-  /// **'Supprimer le type {name} ?'**
+  /// **'Supprimer le type {name} ?'**
   String typeDeleteTitle(String name);
 
   /// Account types management.
   ///
   /// In fr, this message translates to:
-  /// **'Il disparaît de la liste des types ; aucun compte ne l’utilise.'**
+  /// **'Il disparaît de la liste des types ; aucun compte ne l’utilise.'**
   String get typeDeleteText;
 
   /// Account types management.
@@ -4324,7 +4324,7 @@ abstract class AppLocalizations {
   /// Reminders.
   ///
   /// In fr, this message translates to:
-  /// **'Rien n’est noté aujourd’hui. Une dépense, un revenu ?'**
+  /// **'Rien n’est noté aujourd’hui. Une dépense, un revenu ?'**
   String get reminderEntryBody;
 
   /// Due-date reminders.
@@ -4336,7 +4336,7 @@ abstract class AppLocalizations {
   /// Due-date reminders.
   ///
   /// In fr, this message translates to:
-  /// **'Dans {days, plural, =1{1 jour} other{{days} jours}} : il manque {missing} sur {account}'**
+  /// **'Dans {days, plural, =1{1 jour} other{{days} jours}} : il manque {missing} sur {account}'**
   String reminderDueShort(int days, String missing, String account);
 
   /// Due-date reminders.
@@ -4348,7 +4348,7 @@ abstract class AppLocalizations {
   /// Due-date reminders.
   ///
   /// In fr, this message translates to:
-  /// **'Aujourd’hui : il manque {missing} sur {account}'**
+  /// **'Aujourd’hui : il manque {missing} sur {account}'**
   String reminderDueTodayShort(String missing, String account);
 
   /// Due-date reminders.
@@ -4432,7 +4432,7 @@ abstract class AppLocalizations {
   /// Entry dated later.
   ///
   /// In fr, this message translates to:
-  /// **'Prévue le {date} : elle arrivera ce jour-là.'**
+  /// **'Prévue le {date} : elle arrivera ce jour-là.'**
   String entryPlannedToast(String date);
 
   /// A planned operation's card.
@@ -4450,7 +4450,7 @@ abstract class AppLocalizations {
   /// A planned operation's card.
   ///
   /// In fr, this message translates to:
-  /// **'Elle ne compte pas encore. Le jour venu, elle arrivera comme les autres : comptée, ou en brouillon à valider.'**
+  /// **'Elle ne compte pas encore. Le jour venu, elle arrivera comme les autres : comptée, ou en brouillon à valider.'**
   String get plannedNotice;
 
   /// A planned operation's card.
@@ -4462,13 +4462,13 @@ abstract class AppLocalizations {
   /// A planned operation's card.
   ///
   /// In fr, this message translates to:
-  /// **'Annuler l’opération prévue ?'**
+  /// **'Annuler l’opération prévue ?'**
   String get plannedCancelTitle;
 
   /// A planned operation's card.
   ///
   /// In fr, this message translates to:
-  /// **'Elle disparaît des opérations prévues ; rien n’a encore été compté.'**
+  /// **'Elle disparaît des opérations prévues ; rien n’a encore été compté.'**
   String get plannedCancelText;
 
   /// A planned operation's card.
@@ -4480,19 +4480,19 @@ abstract class AppLocalizations {
   /// A planned operation's card.
   ///
   /// In fr, this message translates to:
-  /// **'Opération prévue annulée : {name}'**
+  /// **'Opération prévue annulée : {name}'**
   String plannedCancelled(String name);
 
   /// Budget alerts.
   ///
   /// In fr, this message translates to:
-  /// **'{name} à {percent} % du budget · {left} restants'**
+  /// **'{name} à {percent} % du budget · {left} restants'**
   String budgetAlertNear(String name, String percent, String left);
 
   /// Budget alerts.
   ///
   /// In fr, this message translates to:
-  /// **'{name} à 100 % du budget'**
+  /// **'{name} à 100 % du budget'**
   String budgetAlertFull(String name);
 
   /// Budget alerts.
@@ -4516,13 +4516,13 @@ abstract class AppLocalizations {
   /// Budget alerts.
   ///
   /// In fr, this message translates to:
-  /// **'À 80 % du budget'**
+  /// **'À 80 % du budget'**
   String get remindersAt80;
 
   /// Budget alerts.
   ///
   /// In fr, this message translates to:
-  /// **'À 100 % du budget'**
+  /// **'À 100 % du budget'**
   String get remindersAt100;
 
   /// Budget alerts.
@@ -4618,19 +4618,19 @@ abstract class AppLocalizations {
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'Échéance : {date}'**
+  /// **'Échéance : {date}'**
   String debtDueLine(String date);
 
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'Échéance : aujourd’hui, {date}'**
+  /// **'Échéance : aujourd’hui, {date}'**
   String debtDueTodayLine(String date);
 
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'Échéance dépassée : {date}'**
+  /// **'Échéance dépassée : {date}'**
   String debtDueLateLine(String date);
 
   /// Debts and receivables.
@@ -4750,7 +4750,7 @@ abstract class AppLocalizations {
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'Avec les autres, à leur date. Sans date : dans « Sans échéance ».'**
+  /// **'Avec les autres, à leur date. Sans date : dans « Sans échéance ».'**
   String get debtsPaidInlineHelp;
 
   /// Debts and receivables.
@@ -4762,7 +4762,7 @@ abstract class AppLocalizations {
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'Un bloc « soldées » à part, qui se déplie.'**
+  /// **'Un bloc « soldées » à part, qui se déplie.'**
   String get debtsPaidBottomHelp;
 
   /// Debts and receivables.
@@ -4834,7 +4834,7 @@ abstract class AppLocalizations {
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'Une dette ancienne : seul le reste dû est noté'**
+  /// **'Une dette ancienne : seul le reste dû est noté'**
   String get debtLinkOffHelp;
 
   /// Debts and receivables.
@@ -5116,7 +5116,7 @@ abstract class AppLocalizations {
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'{count, plural, =0{Rien n’a bougé sur vos comptes : seule la ligne disparaît.} =1{Son opération sera aussi supprimée, et le solde de son compte reviendra comme avant.} other{Ses {count} opérations seront aussi supprimées, et les soldes de leurs comptes reviendront comme avant.}}'**
+  /// **'{count, plural, =0{Rien n’a bougé sur vos comptes : seule la ligne disparaît.} =1{Son opération sera aussi supprimée, et le solde de son compte reviendra comme avant.} other{Ses {count} opérations seront aussi supprimées, et les soldes de leurs comptes reviendront comme avant.}}'**
   String debtDeleteText(int count);
 
   /// Debts and receivables.
@@ -5182,7 +5182,7 @@ abstract class AppLocalizations {
   /// Account choice and debt operation titles.
   ///
   /// In fr, this message translates to:
-  /// **'Solde : {amount}'**
+  /// **'Solde : {amount}'**
   String accountBalanceLine(String amount);
 
   /// Account choice and debt operation titles.
@@ -5242,19 +5242,19 @@ abstract class AppLocalizations {
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'Soldée sans paiement le {date} : {amount} abandonnés'**
+  /// **'Soldée sans paiement le {date} : {amount} abandonnés'**
   String debtForgivenOn(String date, String amount);
 
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'Soldée sans paiement le {date}, reste abandonné : {amount}'**
+  /// **'Soldée sans paiement le {date}, reste abandonné : {amount}'**
   String debtForgivenNote(String date, String amount);
 
   /// Debts and receivables.
   ///
   /// In fr, this message translates to:
-  /// **'Aucun remboursement : soldée sans paiement.'**
+  /// **'Aucun remboursement : soldée sans paiement.'**
   String get debtNoRepaymentForgiven;
 
   /// Debts on the home screen.
@@ -5296,13 +5296,13 @@ abstract class AppLocalizations {
   /// Claiming money owed.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour {name}, petit rappel pour les {amount} que tu me dois. Merci !'**
+  /// **'Bonjour {name}, petit rappel pour les {amount} que tu me dois. Merci !'**
   String debtClaimMessage(String name, String amount);
 
   /// Claiming money owed.
   ///
   /// In fr, this message translates to:
-  /// **'Bonjour {name}, petit rappel pour les {amount} que tu devais me rendre le {date}. Merci !'**
+  /// **'Bonjour {name}, petit rappel pour les {amount} que tu devais me rendre le {date}. Merci !'**
   String debtClaimMessageDue(String name, String amount, String date);
 
   /// Claiming money owed.
@@ -5332,7 +5332,7 @@ abstract class AppLocalizations {
   /// Debt reminders.
   ///
   /// In fr, this message translates to:
-  /// **'Rembourser {name} : {amount}, échéance {day}'**
+  /// **'Rembourser {name} : {amount}, échéance {day}'**
   String reminderDebtOwe(String name, String amount, String day);
 
   /// Debt reminders.
@@ -5368,7 +5368,7 @@ abstract class AppLocalizations {
   /// Projects.
   ///
   /// In fr, this message translates to:
-  /// **'Mettez de l’argent de côté pour un but : un voyage, un achat, une réserve.'**
+  /// **'Mettez de l’argent de côté pour un but : un voyage, un achat, une réserve.'**
   String get projectsEmptyHelp;
 
   /// Projects.
@@ -5410,7 +5410,7 @@ abstract class AppLocalizations {
   /// Projects.
   ///
   /// In fr, this message translates to:
-  /// **'Reste à mettre : {amount}'**
+  /// **'Reste à mettre : {amount}'**
   String projectsLeft(String amount);
 
   /// Projects.
@@ -5770,7 +5770,7 @@ abstract class AppLocalizations {
   /// Projects.
   ///
   /// In fr, this message translates to:
-  /// **'Et maintenant ?'**
+  /// **'Et maintenant ?'**
   String get projectWhatNow;
 
   /// Projects.
@@ -5812,7 +5812,7 @@ abstract class AppLocalizations {
   /// Projects.
   ///
   /// In fr, this message translates to:
-  /// **'Supprimer {name} ?'**
+  /// **'Supprimer {name} ?'**
   String projectDeleteTitle(String name);
 
   /// Projects.
@@ -5914,7 +5914,7 @@ abstract class AppLocalizations {
   /// Projects.
   ///
   /// In fr, this message translates to:
-  /// **'Aucune opération : les {amount} redeviennent libres sur {account}.'**
+  /// **'Aucune opération : les {amount} redeviennent libres sur {account}.'**
   String projectTakeBackNote(String amount, String account);
 
   /// Projects.
@@ -6088,19 +6088,19 @@ abstract class AppLocalizations {
   /// Reminders.
   ///
   /// In fr, this message translates to:
-  /// **'Un peu de côté cette semaine ?'**
+  /// **'Un peu de côté cette semaine ?'**
   String get reminderProjectFreeWeek;
 
   /// Reminders.
   ///
   /// In fr, this message translates to:
-  /// **'Un peu de côté cette quinzaine ?'**
+  /// **'Un peu de côté cette quinzaine ?'**
   String get reminderProjectFreeFortnight;
 
   /// Reminders.
   ///
   /// In fr, this message translates to:
-  /// **'Un peu de côté ce mois-ci ?'**
+  /// **'Un peu de côté ce mois-ci ?'**
   String get reminderProjectFreeMonth;
 
   /// Projects.
@@ -6178,7 +6178,7 @@ abstract class AppLocalizations {
   /// Backup.
   ///
   /// In fr, this message translates to:
-  /// **'Sauvegarder maintenant ?'**
+  /// **'Sauvegarder maintenant ?'**
   String get backupSheetTitle;
 
   /// Backup.
@@ -6256,7 +6256,7 @@ abstract class AppLocalizations {
   /// Backup.
   ///
   /// In fr, this message translates to:
-  /// **'Toutes vos données sont sauvegardées : comptes, opérations, projets, dettes et réglages.'**
+  /// **'Toutes vos données sont sauvegardées : comptes, opérations, projets, dettes et réglages.'**
   String get backupEverything;
 
   /// Backup.
@@ -6628,7 +6628,7 @@ abstract class AppLocalizations {
   /// Restore.
   ///
   /// In fr, this message translates to:
-  /// **'Revenir au {date} ?'**
+  /// **'Revenir au {date} ?'**
   String restoreSheetTitle(String date);
 
   /// Restore.
@@ -6724,7 +6724,7 @@ abstract class AppLocalizations {
   /// Restore.
   ///
   /// In fr, this message translates to:
-  /// **'La copie d’avant n’a pas pu être faite : rien n’a été remplacé.'**
+  /// **'La copie d’avant n’a pas pu être faite : rien n’a été remplacé.'**
   String get restoreCopyFailed;
 
   /// Restore.
@@ -6790,7 +6790,7 @@ abstract class AppLocalizations {
   /// Restore at start.
   ///
   /// In fr, this message translates to:
-  /// **'Restaurer cette sauvegarde ?'**
+  /// **'Restaurer cette sauvegarde ?'**
   String get startRestoreTitle;
 
   /// Restore at start.
@@ -6814,7 +6814,7 @@ abstract class AppLocalizations {
   /// Restore at start.
   ///
   /// In fr, this message translates to:
-  /// **'Vous retrouvez la langue, la devise et les réglages de la sauvegarde ; les étapes suivantes sont sautées.'**
+  /// **'Vous retrouvez la langue, la devise et les réglages de la sauvegarde ; les étapes suivantes sont sautées.'**
   String get startRestoreNote;
 
   /// Restore at start.
@@ -6868,13 +6868,13 @@ abstract class AppLocalizations {
   /// Aide et support: under the e-mail line.
   ///
   /// In fr, this message translates to:
-  /// **'Votre message part depuis votre téléphone. kibuo n’envoie aucune de vos données ; joignez une capture si elle aide.'**
+  /// **'Votre message part depuis votre téléphone. kibuo n’envoie aucune de vos données ; joignez une capture si elle aide.'**
   String get helpFootnote;
 
   /// Aide et support: under an answer.
   ///
   /// In fr, this message translates to:
-  /// **'Une autre question ? Écrivez-nous à {email}.'**
+  /// **'Une autre question ? Écrivez-nous à {email}.'**
   String helpOther(String email);
 
   /// Aide et support: no e-mail app.
@@ -6922,193 +6922,193 @@ abstract class AppLocalizations {
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Que veut dire « Disponible » ?'**
+  /// **'Que veut dire « Disponible » ?'**
   String get helpQAvailable;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Faut-il internet pour utiliser kibuo ?'**
+  /// **'Faut-il internet pour utiliser kibuo ?'**
   String get helpQOffline;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Mes données sont-elles envoyées quelque part ?'**
+  /// **'Mes données sont-elles envoyées quelque part ?'**
   String get helpQPrivacy;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Mon solde n’est pas juste : comment le corriger ?'**
+  /// **'Mon solde n’est pas juste : comment le corriger ?'**
   String get helpQFixBalance;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Comment changer un taux de change ?'**
+  /// **'Comment changer un taux de change ?'**
   String get helpQRate;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Comment répéter une opération chaque mois ?'**
+  /// **'Comment répéter une opération chaque mois ?'**
   String get helpQRepeat;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Qu’est-ce qu’un brouillon ?'**
+  /// **'Qu’est-ce qu’un brouillon ?'**
   String get helpQDraft;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Comment marche un budget ?'**
+  /// **'Comment marche un budget ?'**
   String get helpQBudget;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Comment changer le début du mois ?'**
+  /// **'Comment changer le début du mois ?'**
   String get helpQMonthStart;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Comment noter une dette, ou l’argent qu’on me doit ?'**
+  /// **'Comment noter une dette, ou l’argent qu’on me doit ?'**
   String get helpQDebt;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Comment mettre de l’argent de côté pour un projet ?'**
+  /// **'Comment mettre de l’argent de côté pour un projet ?'**
   String get helpQProject;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Comment changer de téléphone sans rien perdre ?'**
+  /// **'Comment changer de téléphone sans rien perdre ?'**
   String get helpQNewPhone;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'J’ai changé le mot de passe des sauvegardes : et les anciennes ?'**
+  /// **'J’ai changé le mot de passe des sauvegardes : et les anciennes ?'**
   String get helpQBackupPassword;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Que se passe-t-il si je désinstalle kibuo ?'**
+  /// **'Que se passe-t-il si je désinstalle kibuo ?'**
   String get helpQUninstall;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'Comment exporter mes opérations vers un tableur ?'**
+  /// **'Comment exporter mes opérations vers un tableur ?'**
   String get helpQExport;
 
   /// Aide et support: a question.
   ///
   /// In fr, this message translates to:
-  /// **'J’ai oublié mon code : que faire ?'**
+  /// **'J’ai oublié mon code : que faire ?'**
   String get helpQForgotPin;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Disponible, en haut de l’Accueil, c’est ce que vous pouvez dépenser librement : l’argent de tous vos comptes, moins ce que vous avez mis de côté pour vos projets.\n\nIl est en devise principale ; un compte dans une devise sans taux n’y entre pas. Vos dettes n’en sont pas retirées. Touchez-le pour voir vos comptes.'**
+  /// **'Disponible, en haut de l’Accueil, c’est ce que vous pouvez dépenser librement : l’argent de tous vos comptes, moins ce que vous avez mis de côté pour vos projets.\n\nIl est en devise principale ; un compte dans une devise sans taux n’y entre pas. Vos dettes n’en sont pas retirées. Touchez-le pour voir vos comptes.'**
   String get helpAAvailable;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Non. kibuo marche entièrement sans internet : vos comptes, vos opérations et vos rappels restent sur ce téléphone. Les taux de change ne se téléchargent pas : vous les tapez dans Plus › Réglages › Devises.\n\nInternet ne sert que si vous le choisissez : envoyer une sauvegarde ou un export, nous écrire, ou aider à améliorer kibuo.'**
+  /// **'Non. kibuo marche entièrement sans internet : vos comptes, vos opérations et vos rappels restent sur ce téléphone. Les taux de change ne se téléchargent pas : vous les tapez dans Plus › Réglages › Devises.\n\nInternet ne sert que si vous le choisissez : envoyer une sauvegarde ou un export, nous écrire, ou aider à améliorer kibuo.'**
   String get helpAOffline;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Vos données restent sur ce téléphone, dans une base chiffrée : kibuo n’envoie rien sans votre accord.\n\nSi vous avez accepté « Aider à améliorer kibuo », il envoie les écrans ouverts, les actions faites et les erreurs, avec un numéro tiré au sort : jamais vos montants, vos noms ni vos notes. Vous pouvez arrêter dans Plus › Réglages › Confidentialité.\n\nAvec un code de récupération, Android peut aussi copier kibuo dans la sauvegarde Google du téléphone, chiffré : seul ce code l’ouvre.'**
+  /// **'Vos données restent sur ce téléphone, dans une base chiffrée : kibuo n’envoie rien sans votre accord.\n\nSi vous avez accepté « Aider à améliorer kibuo », il envoie les écrans ouverts, les actions faites et les erreurs, avec un numéro tiré au sort : jamais vos montants, vos noms ni vos notes. Vous pouvez arrêter dans Plus › Réglages › Confidentialité.\n\nAvec un code de récupération, Android peut aussi copier kibuo dans la sauvegarde Google du téléphone, chiffré : seul ce code l’ouvre.'**
   String get helpAPrivacy;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvrez Plus › Comptes et touchez le compte. Dans « Solde actuel », tapez ce qu’il contient vraiment, puis touchez « Enregistrer » et « Ajouter la régularisation ».\n\nLa différence devient une dépense ou un revenu dans la catégorie « Régularisation », que vous pourrez modifier comme toute opération.\n\nSi l’écart vient d’une opération mal notée, corrigez-la plutôt : touchez-la dans Opérations, puis « Modifier ».'**
+  /// **'Ouvrez Plus › Comptes et touchez le compte. Dans « Solde actuel », tapez ce qu’il contient vraiment, puis touchez « Enregistrer » et « Ajouter la régularisation ».\n\nLa différence devient une dépense ou un revenu dans la catégorie « Régularisation », que vous pourrez modifier comme toute opération.\n\nSi l’écart vient d’une opération mal notée, corrigez-la plutôt : touchez-la dans Opérations, puis « Modifier ».'**
   String get helpAFixBalance;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvrez Plus › Réglages › Devises, puis touchez la devise.\n\nTapez le nouveau taux, puis touchez « Enregistrer le taux ».\n\nLes opérations déjà enregistrées gardent leur taux ; les suivantes prennent le nouveau.'**
+  /// **'Ouvrez Plus › Réglages › Devises, puis touchez la devise.\n\nTapez le nouveau taux, puis touchez « Enregistrer le taux ».\n\nLes opérations déjà enregistrées gardent leur taux ; les suivantes prennent le nouveau.'**
   String get helpARate;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'En notant l’opération, touchez « Répéter » : « Mois » est déjà choisi. Touchez « Enregistrer », puis enregistrez l’opération. kibuo l’ajoutera ensuite chaque mois, à la même date.\n\nDéjà notée ce mois-ci ? Faites de même dans Plus › Récurrences › « Nouvelle récurrence », avec la « Première fois » le mois prochain.\n\nSi le montant varie, choisissez « Préparer un brouillon » sous « À chaque échéance » : il attendra votre accord.'**
+  /// **'En notant l’opération, touchez « Répéter » : « Mois » est déjà choisi. Touchez « Enregistrer », puis enregistrez l’opération. kibuo l’ajoutera ensuite chaque mois, à la même date.\n\nDéjà notée ce mois-ci ? Faites de même dans Plus › Récurrences › « Nouvelle récurrence », avec la « Première fois » le mois prochain.\n\nSi le montant varie, choisissez « Préparer un brouillon » sous « À chaque échéance » : il attendra votre accord.'**
   String get helpARepeat;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Un brouillon est une opération préparée par une récurrence, qui attend votre accord : une facture dont le montant varie, par exemple. Tant qu’il n’est pas validé, il ne compte ni dans vos soldes ni dans les totaux.\n\nVous le trouvez dans Opérations et dans « À traiter », sur l’Accueil. Vérifiez le montant, puis touchez « Valider ». « Ignorer » le laisse de côté, sans le compter.'**
+  /// **'Un brouillon est une opération préparée par une récurrence, qui attend votre accord : une facture dont le montant varie, par exemple. Tant qu’il n’est pas validé, il ne compte ni dans vos soldes ni dans les totaux.\n\nVous le trouvez dans Opérations et dans « À traiter », sur l’Accueil. Vérifiez le montant, puis touchez « Valider ». « Ignorer » le laisse de côté, sans le compter.'**
   String get helpADraft;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Un budget fixe ce que vous voulez dépenser chaque mois dans une catégorie, sous-catégories comprises. Créez-le dans Plus › Budgets › « Ajouter un budget » : la catégorie, puis le montant par mois.\n\nChaque dépense de cette catégorie s’y ajoute, et kibuo vous prévient à 80 % puis à 100 %. Chaque mois repart de zéro : le reste ne se reporte pas.'**
+  /// **'Un budget fixe ce que vous voulez dépenser chaque mois dans une catégorie, sous-catégories comprises. Créez-le dans Plus › Budgets › « Ajouter un budget » : la catégorie, puis le montant par mois.\n\nChaque dépense de cette catégorie s’y ajoute, et kibuo vous prévient à 80 % puis à 100 %. Chaque mois repart de zéro : le reste ne se reporte pas.'**
   String get helpABudget;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvrez Plus › Réglages › Début du mois, choisissez le jour où votre mois commence, par exemple celui de la paie, puis touchez « Enregistrer ».\n\nUn mois porte le nom de celui où il se termine : avec le 25, il va du 25 du mois précédent au 24. La liste des opérations, l’Accueil et les budgets suivent aussitôt ; aucune opération ne bouge.'**
+  /// **'Ouvrez Plus › Réglages › Début du mois, choisissez le jour où votre mois commence, par exemple celui de la paie, puis touchez « Enregistrer ».\n\nUn mois porte le nom de celui où il se termine : avec le 25, il va du 25 du mois précédent au 24. La liste des opérations, l’Accueil et les budgets suivent aussitôt ; aucune opération ne bouge.'**
   String get helpAMonthStart;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvrez Plus › Dettes et créances, choisissez « Je dois » ou « On me doit », puis touchez « Nouvelle dette » ou « Nouvelle créance ».\n\nNotez le nom, le montant et, si vous voulez, une échéance. Le solde du compte choisi est mis à jour ; pour une dette ancienne, éteignez l’interrupteur du compte.\n\nÀ chaque paiement, touchez la ligne, puis « Rembourser » ou « Encaisser ».'**
+  /// **'Ouvrez Plus › Dettes et créances, choisissez « Je dois » ou « On me doit », puis touchez « Nouvelle dette » ou « Nouvelle créance ».\n\nNotez le nom, le montant et, si vous voulez, une échéance. Le solde du compte choisi est mis à jour ; pour une dette ancienne, éteignez l’interrupteur du compte.\n\nÀ chaque paiement, touchez la ligne, puis « Rembourser » ou « Encaisser ».'**
   String get helpADebt;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Créez le projet dans Plus › Projets : son nom, son objectif et le compte qui garde l’argent. La date est facultative.\n\nPuis touchez « Mettre de côté » sur sa carte. L’argent reste sur le compte, mais il est réservé au projet : il ne compte plus dans Disponible.\n\nAvec une date, kibuo vous propose un plan, une part par semaine, quinzaine ou mois, et vous le rappelle.'**
+  /// **'Créez le projet dans Plus › Projets : son nom, son objectif et le compte qui garde l’argent. La date est facultative.\n\nPuis touchez « Mettre de côté » sur sa carte. L’argent reste sur le compte, mais il est réservé au projet : il ne compte plus dans Disponible.\n\nAvec une date, kibuo vous propose un plan, une part par semaine, quinzaine ou mois, et vous le rappelle.'**
   String get helpAProject;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Sur l’ancien téléphone, ouvrez Plus › Sauvegarde et export, touchez « Sauvegarder maintenant », puis « Sauvegarder ». Touchez ensuite « Envoyer une copie » pour l’envoyer au nouveau (WhatsApp, Drive, e-mail…).\n\nSur le nouveau, installez kibuo, touchez « J’ai une sauvegarde » au premier écran, choisissez le fichier et, s’il en a un, tapez son mot de passe.\n\nVotre code et l’empreinte ne suivent pas : kibuo vous proposera un nouveau code.'**
+  /// **'Sur l’ancien téléphone, ouvrez Plus › Sauvegarde et export, touchez « Sauvegarder maintenant », puis « Sauvegarder ». Touchez ensuite « Envoyer une copie » pour l’envoyer au nouveau (WhatsApp, Drive, e-mail…).\n\nSur le nouveau, installez kibuo, touchez « J’ai une sauvegarde » au premier écran, choisissez le fichier et, s’il en a un, tapez son mot de passe.\n\nVotre code et l’empreinte ne suivent pas : kibuo vous proposera un nouveau code.'**
   String get helpANewPhone;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Les sauvegardes déjà faites gardent l’ancien mot de passe : le nouveau ne les ouvre pas. Seules les suivantes prennent le nouveau.\n\nGardez donc l’ancien. Pour restaurer une ancienne sauvegarde, choisissez-la dans Plus › Sauvegarde et export › « Choisir un fichier » : kibuo demande son mot de passe, tapez l’ancien. kibuo ne peut pas retrouver un mot de passe oublié.'**
+  /// **'Les sauvegardes déjà faites gardent l’ancien mot de passe : le nouveau ne les ouvre pas. Seules les suivantes prennent le nouveau.\n\nGardez donc l’ancien. Pour restaurer une ancienne sauvegarde, choisissez-la dans Plus › Sauvegarde et export › « Choisir un fichier » : kibuo demande son mot de passe, tapez l’ancien. kibuo ne peut pas retrouver un mot de passe oublié.'**
   String get helpABackupPassword;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Android efface kibuo et tout ce qu’il garde sur ce téléphone. Vos sauvegardes, elles, restent dans le dossier où vous les avez rangées.\n\nFaites-en donc une juste avant. Après avoir réinstallé kibuo, touchez « J’ai une sauvegarde » au premier écran pour retrouver vos données.\n\nAvec un code de récupération, Android peut aussi en garder une copie, qui s’ouvre avec ce code.'**
+  /// **'Android efface kibuo et tout ce qu’il garde sur ce téléphone. Vos sauvegardes, elles, restent dans le dossier où vous les avez rangées.\n\nFaites-en donc une juste avant. Après avoir réinstallé kibuo, touchez « J’ai une sauvegarde » au premier écran pour retrouver vos données.\n\nAvec un code de récupération, Android peut aussi en garder une copie, qui s’ouvre avec ce code.'**
   String get helpAUninstall;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Ouvrez Plus › Sauvegarde et export, puis touchez « Exporter en CSV », en bas de l’écran. Choisissez la période et les comptes : le bouton « Exporter » dit combien d’opérations partent.\n\nLe menu de partage du téléphone s’ouvre : envoyez le fichier où vous voulez, puis ouvrez-le dans Excel ou Google Sheets. Il n’est pas chiffré, et ne se restaure pas.'**
+  /// **'Ouvrez Plus › Sauvegarde et export, puis touchez « Exporter en CSV », en bas de l’écran. Choisissez la période et les comptes : le bouton « Exporter » dit combien d’opérations partent.\n\nLe menu de partage du téléphone s’ouvre : envoyez le fichier où vous voulez, puis ouvrez-le dans Excel ou Google Sheets. Il n’est pas chiffré, et ne se restaure pas.'**
   String get helpAExport;
 
   /// Aide et support: its answer; an empty line between paragraphs.
   ///
   /// In fr, this message translates to:
-  /// **'Sur l’écran « Entrez votre code », touchez « Code oublié ? ». « Utiliser l’empreinte » ouvre kibuo si elle est activée ; « Utiliser le code de récupération » l’ouvre aussi, puis vous propose un nouveau code.\n\nAprès l’empreinte, choisissez un nouveau code dans Plus › Réglages › Verrouillage.\n\nSans l’un ni l’autre, il reste « Effacer et repartir de zéro », puis restaurer une sauvegarde. Créez donc un code de récupération à l’avance.'**
+  /// **'Sur l’écran « Entrez votre code », touchez « Code oublié ? ». « Utiliser l’empreinte » ouvre kibuo si elle est activée ; « Utiliser le code de récupération » l’ouvre aussi, puis vous propose un nouveau code.\n\nAprès l’empreinte, choisissez un nouveau code dans Plus › Réglages › Verrouillage.\n\nSans l’un ni l’autre, il reste « Effacer et repartir de zéro », puis restaurer une sauvegarde. Créez donc un code de récupération à l’avance.'**
   String get helpAForgotPin;
 
   /// Aide et support: the link at the end of an answer, before ›.
@@ -7246,7 +7246,7 @@ abstract class AppLocalizations {
   /// Privacy policy (À propos).
   ///
   /// In fr, this message translates to:
-  /// **'Ce que vous y notez : comptes, opérations et leurs pièces jointes, catégories, budgets, récurrences, dettes et créances, projets, devises et taux, rappels, et vos réglages. kibuo ne demande ni votre nom, ni votre numéro, ni votre position, et ne lit ni vos contacts ni vos SMS.'**
+  /// **'Ce que vous y notez : comptes, opérations et leurs pièces jointes, catégories, budgets, récurrences, dettes et créances, projets, devises et taux, rappels, et vos réglages. kibuo ne demande ni votre nom, ni votre numéro, ni votre position, et ne lit ni vos contacts ni vos SMS.'**
   String get privacyKeepsBody;
 
   /// Privacy policy (À propos).
@@ -7282,7 +7282,7 @@ abstract class AppLocalizations {
   /// Privacy policy (À propos).
   ///
   /// In fr, this message translates to:
-  /// **'Une sauvegarde est un fichier que vous rangez où vous voulez. Avec un mot de passe, elle est chiffrée ; sans mot de passe, quiconque a le fichier peut la lire. Rangée dans un service en ligne ou partagée, elle suit les règles de ce service. Un export CSV n’est jamais chiffré : quiconque a le fichier peut le lire.'**
+  /// **'Une sauvegarde est un fichier que vous rangez où vous voulez. Avec un mot de passe, elle est chiffrée ; sans mot de passe, quiconque a le fichier peut la lire. Rangée dans un service en ligne ou partagée, elle suit les règles de ce service. Un export CSV n’est jamais chiffré : quiconque a le fichier peut le lire.'**
   String get privacyBackupsBody;
 
   /// Privacy policy (À propos).
@@ -7294,7 +7294,7 @@ abstract class AppLocalizations {
   /// Privacy policy (À propos).
   ///
   /// In fr, this message translates to:
-  /// **'Une fois le code de récupération créé, le système de votre appareil peut copier les données de kibuo dans sa sauvegarde en ligne ou vers un nouvel appareil. Elles y restent chiffrées et ne s’ouvrent qu’avec le code de récupération. Vous pouvez l’empêcher dans Réglages › Code de récupération.\n\nSur Android : la sauvegarde Google du téléphone, et le transfert vers un nouveau téléphone.'**
+  /// **'Une fois le code de récupération créé, le système de votre appareil peut copier les données de kibuo dans sa sauvegarde en ligne ou vers un nouvel appareil. Elles y restent chiffrées et ne s’ouvrent qu’avec le code de récupération. Vous pouvez l’empêcher dans Réglages › Code de récupération.\n\nSur Android : la sauvegarde Google du téléphone, et le transfert vers un nouveau téléphone.'**
   String get privacyCopyBody;
 
   /// Privacy policy (À propos).
@@ -7306,7 +7306,7 @@ abstract class AppLocalizations {
   /// Privacy policy (À propos).
   ///
   /// In fr, this message translates to:
-  /// **'L’empreinte ou le visage sont vérifiés par le système de l’appareil : kibuo ne les voit jamais. L’appareil photo et la galerie ne servent que lorsque vous ajoutez une pièce jointe.'**
+  /// **'L’empreinte ou le visage sont vérifiés par le système de l’appareil : kibuo ne les voit jamais. L’appareil photo et la galerie ne servent que lorsque vous ajoutez une pièce jointe.'**
   String get privacyDeviceBody;
 
   /// Privacy policy (À propos).
@@ -7318,7 +7318,7 @@ abstract class AppLocalizations {
   /// Privacy policy (À propos).
   ///
   /// In fr, this message translates to:
-  /// **'Désinstaller kibuo, ou effacer ses données dans les réglages du système, efface tout ce qu’il garde sur l’appareil. Vos sauvegardes restent là où vous les avez rangées.\n\nSur Android : appui long sur l’icône de kibuo › Désinstaller, ou Paramètres › Applications › kibuo › Stockage, puis effacer les données (les noms varient selon les téléphones).'**
+  /// **'Désinstaller kibuo, ou effacer ses données dans les réglages du système, efface tout ce qu’il garde sur l’appareil. Vos sauvegardes restent là où vous les avez rangées.\n\nSur Android : appui long sur l’icône de kibuo › Désinstaller, ou Paramètres › Applications › kibuo › Stockage, puis effacer les données (les noms varient selon les téléphones).'**
   String get privacyEraseBody;
 
   /// Privacy policy (À propos).
@@ -7336,7 +7336,7 @@ abstract class AppLocalizations {
   /// Usage measure (ADR 0013).
   ///
   /// In fr, this message translates to:
-  /// **'Aider à améliorer kibuo ?'**
+  /// **'Aider à améliorer kibuo ?'**
   String get usageTitle;
 
   /// Usage measure (ADR 0013).
@@ -7414,7 +7414,7 @@ abstract class AppLocalizations {
   /// Usage measure (ADR 0013).
   ///
   /// In fr, this message translates to:
-  /// **'Si vous acceptez « Aider à améliorer kibuo », kibuo envoie des données d’analyse qui nous permettent d’améliorer l’application : les écrans ouverts, les actions faites (sans leur contenu), les erreurs, et une description de l’appareil (modèle, système et sa version, langue, pays, devise principale). Elles portent un numéro tiré au sort, sans lien avec vous ni avec l’appareil. Jamais vos montants, vos noms, vos notes ni votre position, et votre adresse IP n’est pas gardée.\n\nCes données sont stockées en Europe, le temps de leur analyse, un an environ. Vous pouvez arrêter à tout moment dans Réglages › Confidentialité : le numéro et ce qui attendait d’être envoyé sont alors oubliés.'**
+  /// **'Si vous acceptez « Aider à améliorer kibuo », kibuo envoie des données d’analyse qui nous permettent d’améliorer l’application : les écrans ouverts, les actions faites (sans leur contenu), les erreurs, et une description de l’appareil (modèle, système et sa version, langue, pays, devise principale). Elles portent un numéro tiré au sort, sans lien avec vous ni avec l’appareil. Jamais vos montants, vos noms, vos notes ni votre position, et votre adresse IP n’est pas gardée.\n\nCes données sont stockées en Europe, le temps de leur analyse, un an environ. Vous pouvez arrêter à tout moment dans Réglages › Confidentialité : le numéro et ce qui attendait d’être envoyé sont alors oubliés.'**
   String get privacyStatsBody;
 
   /// Aperçu waiting screen (version 0.1).
@@ -7666,7 +7666,7 @@ abstract class AppLocalizations {
   /// Aperçu, Patrimoine tab.
   ///
   /// In fr, this message translates to:
-  /// **'En pointillés : ce qui est prévu jusqu’à la fin de la période.'**
+  /// **'En pointillés : ce qui est prévu jusqu’à la fin de la période.'**
   String get worthProjected;
 
   /// Aperçu, Patrimoine tab.
@@ -7732,7 +7732,7 @@ abstract class AppLocalizations {
   /// Aperçu, the transfer fees page: a transfer's fees.
   ///
   /// In fr, this message translates to:
-  /// **'frais : {amount}'**
+  /// **'frais : {amount}'**
   String overviewFeesOf(String amount);
 
   /// Aperçu, Catégories tab: the rest, folded.
@@ -7762,13 +7762,13 @@ abstract class AppLocalizations {
   /// Aperçu, a category's page.
   ///
   /// In fr, this message translates to:
-  /// **'{share} % des sorties · {count, plural, =1{1 opération} other{{count} opérations}}'**
+  /// **'{share} % des sorties · {count, plural, =1{1 opération} other{{count} opérations}}'**
   String categoryPageOut(int share, int count);
 
   /// Aperçu, a category's page.
   ///
   /// In fr, this message translates to:
-  /// **'{share} % des entrées · {count, plural, =1{1 opération} other{{count} opérations}}'**
+  /// **'{share} % des entrées · {count, plural, =1{1 opération} other{{count} opérations}}'**
   String categoryPageIn(int share, int count);
 
   /// Aperçu: the followed tiles' title.
@@ -7966,13 +7966,13 @@ abstract class AppLocalizations {
   /// Followed tile detail: Dépensé, for a day.
   ///
   /// In fr, this message translates to:
-  /// **'jour moyen : {amount}'**
+  /// **'jour moyen : {amount}'**
   String followedAverageDayDetail(String amount);
 
   /// Followed tile detail: Dépensé without a change.
   ///
   /// In fr, this message translates to:
-  /// **'par jour : {amount}'**
+  /// **'par jour : {amount}'**
   String followedPerDay(String amount);
 
   /// Followed tile detail: Reçu without a change.
@@ -7996,13 +7996,13 @@ abstract class AppLocalizations {
   /// Followed tile detail: Moyenne over a year.
   ///
   /// In fr, this message translates to:
-  /// **'le plus cher : {name}'**
+  /// **'le plus cher : {name}'**
   String followedPriciestOf(String name);
 
   /// Followed tile detail: the first category.
   ///
   /// In fr, this message translates to:
-  /// **'{amount} · {share} %'**
+  /// **'{amount} · {share} %'**
   String followedAmountShare(String amount, int share);
 
   /// Followed tile: nothing went out.
@@ -8128,7 +8128,7 @@ abstract class AppLocalizations {
   /// « Suivre » sheet.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque tuile s’adapte à la période choisie. Les 4 premières s’affichent, les autres sous « Voir les autres ».'**
+  /// **'Chaque tuile s’adapte à la période choisie. Les 4 premières s’affichent, les autres sous « Voir les autres ».'**
   String get followSheetHelp;
 
   /// « Suivre » sheet section.
@@ -8158,7 +8158,7 @@ abstract class AppLocalizations {
   /// « Suivre » sheet.
   ///
   /// In fr, this message translates to:
-  /// **'Comparé à la période choisie ; pour un jour, à une journée moyenne'**
+  /// **'Comparé à la période choisie ; pour un jour, à une journée moyenne'**
   String get followSpentHelp;
 
   /// « Suivre » sheet.
@@ -8242,13 +8242,13 @@ abstract class AppLocalizations {
   /// « Suivre » sheet: choosing the budget.
   ///
   /// In fr, this message translates to:
-  /// **'Quel budget suivre ?'**
+  /// **'Quel budget suivre ?'**
   String get followWhichBudget;
 
   /// « Suivre » sheet: choosing the project.
   ///
   /// In fr, this message translates to:
-  /// **'Quel projet suivre ?'**
+  /// **'Quel projet suivre ?'**
   String get followWhichProject;
 
   /// « Suivre » sheet: its title.
@@ -8260,7 +8260,7 @@ abstract class AppLocalizations {
   /// Aperçu, enlarged tile.
   ///
   /// In fr, this message translates to:
-  /// **'{period} à cette date : {amount}'**
+  /// **'{period} à cette date : {amount}'**
   String enlAtThisDate(String period, String amount);
 
   /// Aperçu, enlarged tile.
@@ -8290,7 +8290,7 @@ abstract class AppLocalizations {
   /// Aperçu, enlarged tile.
   ///
   /// In fr, this message translates to:
-  /// **'{share} % des entrées'**
+  /// **'{share} % des entrées'**
   String enlOfEntries(int share);
 
   /// Aperçu, enlarged tile.
@@ -8302,7 +8302,7 @@ abstract class AppLocalizations {
   /// Aperçu, enlarged tile.
   ///
   /// In fr, this message translates to:
-  /// **'{share} % gardés'**
+  /// **'{share} % gardés'**
   String enlKept(int share);
 
   /// Aperçu, enlarged tile.
@@ -8356,19 +8356,19 @@ abstract class AppLocalizations {
   /// Aperçu, enlarged tile.
   ///
   /// In fr, this message translates to:
-  /// **'{period} : {amount}'**
+  /// **'{period} : {amount}'**
   String enlPeriodValue(String period, String amount);
 
   /// Aperçu, enlarged tile.
   ///
   /// In fr, this message translates to:
-  /// **'{amount} · {share} % des sorties'**
+  /// **'{amount} · {share} % des sorties'**
   String enlOfExits(String amount, int share);
 
   /// Aperçu, enlarged tile.
   ///
   /// In fr, this message translates to:
-  /// **'Le reste : {share} % dans {count, plural, =1{1 catégorie} other{{count} catégories}}'**
+  /// **'Le reste : {share} % dans {count, plural, =1{1 catégorie} other{{count} catégories}}'**
   String enlRest(int share, int count);
 
   /// Aperçu, enlarged tile.
@@ -8428,7 +8428,7 @@ abstract class AppLocalizations {
   /// Aperçu, enlarged tile: the priciest day's share of the period.
   ///
   /// In fr, this message translates to:
-  /// **'{amount} · {share} % {scope, select, day{de la journée} week{de la semaine} month{du mois} year{de l’année} other{de la période}}'**
+  /// **'{amount} · {share} % {scope, select, day{de la journée} week{de la semaine} month{du mois} year{de l’année} other{de la période}}'**
   String enlShareOfPeriod(String amount, int share, String scope);
 
   /// Aperçu, enlarged tile: a day number under a chart.
@@ -8440,7 +8440,7 @@ abstract class AppLocalizations {
   /// Aperçu, enlarged tile: the compared average.
   ///
   /// In fr, this message translates to:
-  /// **'{period} : {amount} par {unit, select, week{semaine} month{mois} other{jour}}'**
+  /// **'{period} : {amount} par {unit, select, week{semaine} month{mois} other{jour}}'**
   String enlComparedPer(String period, String amount, String unit);
 
   /// Aperçu, enlarged tile: À venir.
@@ -8554,13 +8554,13 @@ abstract class AppLocalizations {
   /// Aperçu, enlarged tile.
   ///
   /// In fr, this message translates to:
-  /// **'{share} % déjà remboursé'**
+  /// **'{share} % déjà remboursé'**
   String enlRepaid(int share);
 
   /// Aperçu, enlarged tile.
   ///
   /// In fr, this message translates to:
-  /// **'{share} % déjà récupéré'**
+  /// **'{share} % déjà récupéré'**
   String enlRecovered(int share);
 
   /// Aperçu, enlarged tile.
@@ -8626,7 +8626,7 @@ abstract class AppLocalizations {
   /// Aperçu, enlarged tile.
   ///
   /// In fr, this message translates to:
-  /// **'plan : {amount}'**
+  /// **'plan : {amount}'**
   String enlPlanMark(String amount);
 
   /// Aperçu, enlarged tile.
@@ -8770,7 +8770,7 @@ abstract class AppLocalizations {
   /// CSV export: under « Les brouillons ».
   ///
   /// In fr, this message translates to:
-  /// **'Marqués « Brouillon » dans le fichier'**
+  /// **'Marqués « Brouillon » dans le fichier'**
   String get exportDraftsHelp;
 
   /// CSV export: a switch.
@@ -8788,7 +8788,7 @@ abstract class AppLocalizations {
   /// CSV export: the line under the cards.
   ///
   /// In fr, this message translates to:
-  /// **'Un fichier .csv qui s’ouvre dans Excel ou Google Sheets. Il ne sert pas à restaurer : pour cela, faites une sauvegarde.'**
+  /// **'Un fichier .csv qui s’ouvre dans Excel ou Google Sheets. Il ne sert pas à restaurer : pour cela, faites une sauvegarde.'**
   String get exportInfo;
 
   /// CSV export: the button at the bottom.
@@ -9022,7 +9022,7 @@ abstract class AppLocalizations {
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
   ///
   /// In fr, this message translates to:
-  /// **'Pour kibuo, choisissez « Sans restriction » ou « Ne pas optimiser ».'**
+  /// **'Pour kibuo, choisissez « Sans restriction » ou « Ne pas optimiser ».'**
   String get guideStep2Text;
 
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
@@ -9058,7 +9058,7 @@ abstract class AppLocalizations {
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
   ///
   /// In fr, this message translates to:
-  /// **'Elle arrive dans une à deux minutes. Verrouillez le téléphone : si elle sonne, vos rappels passeront aussi.'**
+  /// **'Elle arrive dans une à deux minutes. Verrouillez le téléphone : si elle sonne, vos rappels passeront aussi.'**
   String get guideTestNote;
 
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
@@ -9070,7 +9070,7 @@ abstract class AppLocalizations {
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
   ///
   /// In fr, this message translates to:
-  /// **'Les notifications sont bloquées : autorisez-les d’abord.'**
+  /// **'Les notifications sont bloquées : autorisez-les d’abord.'**
   String get guideTestBlocked;
 
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
@@ -9088,7 +9088,7 @@ abstract class AppLocalizations {
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
   ///
   /// In fr, this message translates to:
-  /// **'Les rappels n’arrivent pas ?'**
+  /// **'Les rappels n’arrivent pas ?'**
   String get remindersGuideLink;
 
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
@@ -9106,7 +9106,7 @@ abstract class AppLocalizations {
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).
   ///
   /// In fr, this message translates to:
-  /// **'Mes rappels n’arrivent pas : que faire ?'**
+  /// **'Mes rappels n’arrivent pas : que faire ?'**
   String get helpQReminders;
 
   /// Guide de réglage des notifications (owner, 7 and 8 December 2026).

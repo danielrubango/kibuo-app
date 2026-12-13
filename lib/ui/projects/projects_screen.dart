@@ -280,7 +280,7 @@ class _ProjectsScreenState extends State<ProjectsScreen> {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: '${(share * 100).round()} %',
+                      text: '${(share * 100).round()}\u00A0%',
                       style: TextStyle(color: KibuoColors.ink).weight(700),
                     ),
                     TextSpan(text: ' ${l.projectsOfTotal}'),
@@ -451,7 +451,7 @@ class _ProjectCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${(p.share * 100).round()} %',
+                    '${(p.share * 100).round()}\u00A0%',
                     style: KibuoType.body
                         .copyWith(
                           fontSize: 13,

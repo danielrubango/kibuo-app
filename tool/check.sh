@@ -25,6 +25,19 @@ if grep -nE '^  "[^@][^"]*": ".*[Oo]peration' lib/l10n/app_en.arb; then
   exit 1
 fi
 
+# French typography: a no-break space before ? ! : ; » % and after «, so
+# that a sign never starts a line alone (owner, 13 December 2026). The
+# French file writes it \u00A0; the code joins a number to its % the same way.
+echo "French spaces…"
+if grep -nE '^  "[^@][^"]*": ".*( [?!:;%]| »|« )' lib/l10n/app_fr.arb; then
+  printf '%s\n' 'In French, a no-break space (\u00A0) before ? ! : ; » % and after «.' >&2
+  exit 1
+fi
+if grep -rnE "[}a-z] %'" lib --include='*.dart' | grep -v '^lib/l10n/'; then
+  printf '%s\n' 'Join a number to its % with a no-break space (\u00A0%).' >&2
+  exit 1
+fi
+
 # In the users' time zone (Lubumbashi, UTC+2), not the Mac's: an account's
 # start once fell at 02:00 there and nobody saw it (docs/CAS-PARTICULIERS.md).
 echo "Tests, Lubumbashi time…"

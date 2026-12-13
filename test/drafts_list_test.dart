@@ -123,7 +123,7 @@ void main() {
     await list(tester);
     expect(find.byType(DraftCard), findsOneWidget);
     expect(find.text('Récurrence · M-Pesa'), findsOneWidget);
-    expect(find.text('0 % dépensés'), findsOneWidget);
+    expect(find.text(AppLocalizationsFr().listSpent(0)), findsOneWidget);
   });
 
   testWidgets('« Valider »: counted at once, with a toast', (tester) async {

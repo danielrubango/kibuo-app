@@ -250,7 +250,7 @@ void main() {
       'code is asked for, which can wait', (tester) async {
     await recovery.createCode();
     final lock = await start(tester, pin: '2468');
-    await tester.tap(find.text('Code oublié ?'));
+    await tester.tap(find.text(AppLocalizationsFr().lockForgot));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Utiliser le code de récupération'));
     await tester.pumpAndSettle();
@@ -310,7 +310,7 @@ void main() {
     tester,
   ) async {
     await start(tester, pin: '2468');
-    await tester.tap(find.text('Code oublié ?'));
+    await tester.tap(find.text(AppLocalizationsFr().lockForgot));
     await tester.pumpAndSettle();
 
     final hold = await tester.startGesture(

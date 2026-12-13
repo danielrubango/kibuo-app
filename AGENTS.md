@@ -10,7 +10,7 @@ The owner does not read Dart, Kotlin or Swift; agents write the code. Report in 
 
 ## Languages
 
-Code, identifiers and commits in English. Product docs, ADRs, glossary and backlog in French. User-facing text goes through localization (French and English from day one).
+Code, identifiers and commits in English. Product docs, ADRs, glossary and backlog in French. User-facing text goes through localization (French and English from day one). In French, a no-break space (`\u00A0` in `app_fr.arb`) goes before ? ! : ; » % and after « (`tool/check.sh` refuses a plain one).
 
 ## Rules of the codebase
 

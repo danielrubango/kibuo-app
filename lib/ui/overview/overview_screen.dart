@@ -923,7 +923,7 @@ class _FlowTile extends StatelessWidget {
                               ),
                               const SizedBox(width: 2),
                               Text(
-                                '${change.percent} %',
+                                '${change.percent}\u00A0%',
                                 style: KibuoType.caption.copyWith(
                                   fontWeight: FontWeight.w700,
                                   fontVariations: const [

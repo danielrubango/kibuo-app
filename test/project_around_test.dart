@@ -109,7 +109,8 @@ void main() {
       await projects.putAside(done, amount: 1000, date: DateTime(2026, 11, 2));
       final shown = await planned();
       expect(shown, [
-        '2026-12-01 09:00:00.000 Moto: Un peu de côté ce mois-ci ?',
+        '2026-12-01 09:00:00.000 Moto: '
+            '${AppLocalizationsFr().reminderProjectFreeMonth}',
       ]);
     },
   );

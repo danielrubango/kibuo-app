@@ -6,6 +6,7 @@ import 'package:kibuo/data/account_repository.dart';
 import 'package:kibuo/data/database.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/accounts/account_types_screen.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/theme/kibuo_theme.dart';
@@ -61,10 +62,7 @@ void main() {
     await show(tester, AccountTypesScreen(accounts: accounts));
     await tester.tap(find.text('Tontine'));
     await settle(tester);
-    expect(
-      find.text('1 compte est de ce type : changez-le d’abord.'),
-      findsOneWidget,
-    );
+    expect(find.text(AppLocalizationsFr().typeInUse(1)), findsOneWidget);
     final delete = tester.widget<TextButton>(
       find.ancestor(
         of: find.text('Supprimer ce type'),

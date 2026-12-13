@@ -49,6 +49,8 @@ Ce qui a déjà mal tourné et comment on l'a résolu, pour les agents ; déplac
 - **Une animation en boucle** bloque `pumpAndSettle` : pomper par durée.
 - **Appui long** (`HoldToConfirm`) : `startGesture`, puis un `pump()` vide (le remplissage commence à l'image suivante), puis des `pump(durée)` qui dépassent la durée totale.
 - **Montants** : les espaces fines insécables (U+202F, U+00A0) de `formatMoney` ; comparer avec un `plain()` qui les remplace.
+- **Les captures de l'aide** (`tool/help_images.sh`) prennent la date, l'heure et la version du jour : les refaire change toujours quelques images (le trait du jour d'un budget, l'heure d'une saisie, le nom d'une sauvegarde, la version en bas de Plus) sans que l'écran ait changé. Pour savoir si un changement les touche, rendre `tool/help_captures/` sur `main` le même jour (une copie détachée) et comparer les PNG au pixel ; ne commiter que celles qui changent vraiment (13 décembre 2026 : les espaces insécables n'en changeaient aucune).
+- **Textes français** : une espace insécable (U+00A0) avant ? ! : ; » % et après « (13 décembre 2026) ; un test qui écrit la phrase avec une espace ordinaire ne la trouve plus. Trouver un texte par sa clé, `AppLocalizationsFr().backupSheetTitle`, jamais par ses mots.
 - **Dates** : les données de test datées « aujourd'hui » à minuit (voir WORKING).
 - Un canal natif absent en test lève `MissingPluginException` : l'attraper dans l'adaptateur (voir `DeviceBackupFiles.takeOpened`).
 

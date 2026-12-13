@@ -38,6 +38,7 @@ import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/domain/recurrences/schedule.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/accounts/accounts_screen.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/backup/backup_files.dart';
@@ -320,7 +321,7 @@ void main() {
     );
     await type(tester, '2');
     await snap(tester, 'VerrouC2');
-    await tester.tap(find.text('Code oublié ?'));
+    await tester.tap(find.text(AppLocalizationsFr().lockForgot));
     await snap(tester, 'CodeOublie');
 
     final fresh = await lock(pin: false);
