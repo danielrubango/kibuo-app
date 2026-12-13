@@ -474,7 +474,10 @@ void main() {
     );
     await tester.tap(find.text('Supprimer l’opération'));
     await tester.pumpAndSettle();
-    expect(find.text('Supprimer cette dépense ?'), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsFr().entryDeleteExpenseTitle),
+      findsOneWidget,
+    );
     expect(
       textPlain(
         'Elle disparaît de la liste et le solde de M-Pesa reprend 5,00 \$.',

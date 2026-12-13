@@ -12,6 +12,7 @@ import 'package:kibuo/data/transaction_repository.dart';
 import 'package:kibuo/domain/money/exchange_rate.dart';
 import 'package:kibuo/domain/money/money.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/accounts/accounts_screen.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/kit/fields.dart';
@@ -184,7 +185,10 @@ void main() {
       await tester.tap(find.text('Enregistrer'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Corriger le solde de M-Pesa ?'), findsOneWidget);
+      expect(
+        find.text(AppLocalizationsFr().adjustTitle('M-Pesa')),
+        findsOneWidget,
+      );
       expect(textPlain('−20,00 \$'), findsOneWidget);
       expect(find.text('Régularisation'), findsOneWidget);
       await tester.tap(find.text('Ajouter la régularisation'));

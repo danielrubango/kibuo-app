@@ -642,7 +642,7 @@ class _Tiles {
       value: value,
       valueColor: valueColor,
       visual: visual,
-      detail: change == null ? precision : '${change.percent} %',
+      detail: change == null ? precision : '${change.percent}\u00A0%',
       detailColor: change == null
           ? KibuoColors.inkSecondary
           : change.good
@@ -990,7 +990,7 @@ class _Tiles {
     }
     return FollowedTile(
       name: l.followedBudgetNamed(name),
-      value: '${status.percent} %',
+      value: '${status.percent}\u00A0%',
       valueColor: level.ink,
       visual: TileBar(status.percent / 100, level.bar),
       detail: detail,
@@ -1085,7 +1085,7 @@ class _Tiles {
     final code = project.goal.currency;
     return FollowedTile(
       name: l.followedProjectNamed(project.name),
-      value: '${(project.share * 100).round()} %',
+      value: '${(project.share * 100).round()}\u00A0%',
       valueColor: KibuoColors.projectInk,
       visual: TileBar(project.share, KibuoColors.projectLine),
       detail: moved < 0

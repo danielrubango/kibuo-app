@@ -131,7 +131,10 @@ Future<bool?> _confirmMoved(
                 style: KibuoType.caption,
               ),
             ),
-            Text('${(after.share * 100).round()} %', style: KibuoType.caption),
+            Text(
+              '${(after.share * 100).round()}\u00A0%',
+              style: KibuoType.caption,
+            ),
           ],
         ),
       ],
@@ -399,7 +402,7 @@ class _MoneySheetState extends State<_MoneySheet> {
                       children: [
                         TextSpan(
                           text:
-                              ' · ${(after.clamp(0, goal) / goal * 100).round()} %',
+                              ' · ${(after.clamp(0, goal) / goal * 100).round()}\u00A0%',
                         ),
                       ],
                     ),

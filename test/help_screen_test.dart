@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kibuo/app_version.dart';
 import 'package:kibuo/domain/usage/usage_event.dart';
 import 'package:kibuo/l10n/app_localizations.dart';
+import 'package:kibuo/l10n/app_localizations_fr.dart';
 import 'package:kibuo/ui/app_language.dart';
 import 'package:kibuo/ui/help/help_screen.dart';
 import 'package:kibuo/ui/help/help_topics.dart';
@@ -54,16 +55,11 @@ void main() {
     final opened = <HelpLink>[];
     await start(tester, onLink: (link) async => opened.add(link));
 
-    await tester.tap(
-      find.text('Comment mettre de l’argent de côté pour un projet ?'),
-    );
+    await tester.tap(find.text(AppLocalizationsFr().helpQProject));
     await frames(tester);
     // The answer's page: the question as its title, then where to go.
     expect(find.byType(HelpAnswerScreen), findsOneWidget);
-    expect(
-      find.text('Comment mettre de l’argent de côté pour un projet ?'),
-      findsOneWidget,
-    );
+    expect(find.text(AppLocalizationsFr().helpQProject), findsOneWidget);
     // Under the answer's picture: brought into view first.
     await tester.ensureVisible(find.text('Ouvrir les projets ›'));
     await frames(tester);
@@ -77,10 +73,10 @@ void main() {
     await tester.tap(find.text('Toutes les questions'));
     await frames(tester);
     await tester.scrollUntilVisible(
-      find.text('Comment changer un taux de change ?'),
+      find.text(AppLocalizationsFr().helpQRate),
       200,
     );
-    await tester.tap(find.text('Comment changer un taux de change ?'));
+    await tester.tap(find.text(AppLocalizationsFr().helpQRate));
     await frames(tester);
     // Under the answer's picture: brought into view first.
     await tester.ensureVisible(find.text('Ouvrir les devises ›'));

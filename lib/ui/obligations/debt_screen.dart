@@ -248,7 +248,7 @@ class _DebtScreenState extends State<DebtScreen> {
                       ),
                     ),
                     Text(
-                      '${(d.repaidShare * 100).round()} %',
+                      '${(d.repaidShare * 100).round()}\u00A0%',
                       style: KibuoType.body.copyWith(
                         fontSize: 13,
                         color: KibuoColors.inkSecondary,
@@ -523,7 +523,7 @@ Future<_AfterRepay?> _confirmRepaid(
               ),
             ),
             Text(
-              '${(d.repaidShare * 100).round()} %',
+              '${(d.repaidShare * 100).round()}\u00A0%',
               style: KibuoType.caption,
             ),
           ],
@@ -845,7 +845,7 @@ class _RepaySheetState extends State<_RepaySheet> {
                       text: '+${context.money(_amount)}',
                       style: TextStyle(color: ink).weight(700),
                       children: [
-                        TextSpan(text: ' · ${(after * 100).round()} %'),
+                        TextSpan(text: ' · ${(after * 100).round()}\u00A0%'),
                       ],
                     ),
                     style: KibuoType.caption,

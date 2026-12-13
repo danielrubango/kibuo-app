@@ -167,7 +167,7 @@ void main() {
       findsWidgets,
       reason: 'the transfer is out',
     );
-    expect(find.text('49 % dépensés'), findsOneWidget);
+    expect(find.text(AppLocalizationsFr().listSpent(49)), findsOneWidget);
     expect(textPlain('+612,00 \$'), findsWidgets);
   });
 
@@ -185,7 +185,7 @@ void main() {
     expect(find.text('Loyer'), findsNothing);
     expect(textPlain('+1 200,00 \$'), findsWidgets);
     expect(textPlain('−588,00 \$'), findsWidgets);
-    expect(find.text('49 % dépensés'), findsOneWidget);
+    expect(find.text(AppLocalizationsFr().listSpent(49)), findsOneWidget);
   });
 
   testWidgets(

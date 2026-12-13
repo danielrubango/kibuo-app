@@ -515,7 +515,7 @@ class _BudgetTile extends StatelessWidget {
             : 4 +
                   textWidth(
                     context,
-                    TextSpan(text: '$percent %'),
+                    TextSpan(text: '$percent\u00A0%'),
                     style: _share,
                   )),
     style: _name,
@@ -554,7 +554,7 @@ class _BudgetTile extends StatelessWidget {
                                 style: _name,
                               ),
                               Text(
-                                '${s.percent} %',
+                                '${s.percent}\u00A0%',
                                 style: _share.copyWith(color: look.share),
                               ),
                             ],
@@ -569,7 +569,7 @@ class _BudgetTile extends StatelessWidget {
                   if (!shareUnder) ...[
                     const SizedBox(width: 4),
                     Text(
-                      '${s.percent} %',
+                      '${s.percent}\u00A0%',
                       style: _share.copyWith(color: look.share),
                     ),
                   ],

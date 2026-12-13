@@ -428,7 +428,7 @@ class TodoLook {
           icon: KibuoIcons.chartPieSlice,
           tint: over ? KibuoColors.dangerTint : KibuoColors.warningTint,
           ink: over ? KibuoColors.danger : KibuoColors.warningInk,
-          title: '$name · ${line.status.percent} %',
+          title: '$name · ${line.status.percent}\u00A0%',
           subtitle: over
               ? l.todoBudgetOverSub
               : l.todoBudgetNearSub(context.money(left)),

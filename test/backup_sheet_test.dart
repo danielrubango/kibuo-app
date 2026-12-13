@@ -204,7 +204,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text(AppLocalizationsFr().backupFailed), findsOneWidget);
-    expect(find.text('Sauvegarder maintenant ?'), findsOneWidget);
+    expect(find.text(AppLocalizationsFr().backupSheetTitle), findsOneWidget);
     expect(service.last, DateTime(2026, 11, 22));
     await tester.pumpAndSettle(const Duration(seconds: 10));
   });

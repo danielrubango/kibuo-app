@@ -297,6 +297,7 @@ Observé dans les textes validés ; le vocabulaire officiel est dans [GLOSSARY.m
 - **Phrases courtes et concrètes**, qui disent la conséquence : « Aucune opération : les 50,00 $ redeviennent libres sur Rawbank épargne. »
 - **Majuscule seulement en début de libellé** ; le nom de l'app toujours en minuscules : **kibuo**.
 - **Guillemets français** « … » avec espaces insécables ; « … » en points de suspension typographiques ; apostrophe typographique ’.
+- **Espace insécable** avant ? ! : ; » et %, et après « : le signe ne commence jamais une ligne seul (propriétaire, 13 décembre 2026 : « Sauvegarder maintenant » puis « ? » seul à 115 %). C'est l'espace insécable ordinaire (U+00A0), écrite `\u00A0` dans `app_fr.arb`, pas la fine (U+202F) : Plus Jakarta Sans, la police des titres, n'a pas la fine, qu'Android irait chercher dans une autre police ; l'ordinaire garde la largeur d'avant. Un nombre et son % se joignent de même dans le code (`'$share\u00A0%'`). `tool/check.sh` refuse une espace ordinaire à ces places.
 - **Boutons à l'infinitif ou au nom de l'action** : « Enregistrer », « Mettre de côté », « Reprendre », « Voir mes données ». Pas de « OK ».
 - **Une feuille demande par une question qui nomme l'objet** : « Revenir au 3 novembre ? », « Supprimer Voyage ? ».
 - **Le séparateur** des informations d'une ligne est « · » (« Dette · demain », « CDF · 20,00 $ libres »).

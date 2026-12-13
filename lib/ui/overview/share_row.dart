@@ -91,7 +91,7 @@ class ShareRow extends StatelessWidget {
                       SizedBox(
                         width: 44,
                         child: Text(
-                          '$percent %',
+                          '$percent\u00A0%',
                           textAlign: TextAlign.end,
                           style: KibuoType.caption.copyWith(fontSize: 12),
                         ),

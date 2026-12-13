@@ -49,6 +49,7 @@ Ce qui a déjà mal tourné et comment on l'a résolu, pour les agents ; déplac
 - **Une animation en boucle** bloque `pumpAndSettle` : pomper par durée.
 - **Appui long** (`HoldToConfirm`) : `startGesture`, puis un `pump()` vide (le remplissage commence à l'image suivante), puis des `pump(durée)` qui dépassent la durée totale.
 - **Montants** : les espaces fines insécables (U+202F, U+00A0) de `formatMoney` ; comparer avec un `plain()` qui les remplace.
+- **Textes français** : une espace insécable (U+00A0) avant ? ! : ; » % et après « (13 décembre 2026) ; un test qui écrit la phrase avec une espace ordinaire ne la trouve plus. Trouver un texte par sa clé, `AppLocalizationsFr().backupSheetTitle`, jamais par ses mots.
 - **Dates** : les données de test datées « aujourd'hui » à minuit (voir WORKING).
 - Un canal natif absent en test lève `MissingPluginException` : l'attraper dans l'adaptateur (voir `DeviceBackupFiles.takeOpened`).
 

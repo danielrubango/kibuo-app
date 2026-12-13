@@ -166,7 +166,10 @@ void main() {
   testWidgets('a backup: what is kept, the copy before, then « Données '
       'restaurées »', (tester) async {
     final (folders, replaced) = await open(tester, plain);
-    expect(find.text('Revenir au 3 novembre ?'), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsFr().restoreSheetTitle('3 novembre')),
+      findsOneWidget,
+    );
     expect(find.text(fileName('kibuo-2026-11-03-2104.kibuo')), findsOneWidget);
     // No operation yet: nothing to replace, a plain button.
     await tester.tap(find.text('Remplacer'));
@@ -204,7 +207,10 @@ void main() {
       'is encrypted', (tester) async {
     await service.rememberPassword('secret-123');
     final (folders, replaced) = await open(tester, locked);
-    expect(find.text('Revenir au 3 novembre ?'), findsOneWidget);
+    expect(
+      find.text(AppLocalizationsFr().restoreSheetTitle('3 novembre')),
+      findsOneWidget,
+    );
     expect(find.text(AppLocalizationsFr().restorePassword), findsNothing);
     await tester.tap(find.text('Remplacer'));
     await settle(tester);
