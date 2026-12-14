@@ -110,7 +110,8 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 
 ## Ensuite
 
-- **Prochaine case de la ROADMAP** : version 0.1, les captures qui accompagnent l'utilisateur sur la fiche Google Play, trois propositions de huit captures, avant la production (vers fin décembre) ([détail][0.1]).
+- **Les captures qui accompagnent**, pour la fiche Google Play : décisions Q1 à Q4 prises le 14 déc. ; le travail attend le moment où l'app pourra passer en production (le propriétaire) ([backlog/fiche-google-play.md](backlog/fiche-google-play.md)).
+- **En attendant la fin du test fermé**, les cases suivantes de la ROADMAP sont celles d'avant la 1.0 : la page d'accueil du site kibuo.app et la feuille de route en ligne ; puis la 1.0, avec le site en Laravel et le Compte kibuo dans le cloud ([ROADMAP.md](ROADMAP.md)).
 - Le prochain paquet de test est remis à plus tard (le propriétaire, 14 déc.) : il portera les corrections du 13 déc.
 
 Pour publier la 0.1 :
@@ -161,6 +162,7 @@ Toutes les décisions prises avec le propriétaire jusqu'au 24 novembre sont éc
 - Les corrections du 12 et du 13 décembre (Q1 à Q9, « comme recommandé ») : PRODUCT, « Rappels et alertes » (les canaux) et « Comptes et opérations » (le nom d'une opération, d'un brouillon, d'une récurrence) ; DIRECTION, « Relevé le 12 décembre 2026 ». Q10 : une espace insécable avant ? ! : ; » et %, et après « ; SYSTEM, « Le ton des textes », et AGENTS.md, « Languages ».
 - La fenêtre des guides garde la même marge de 8 de chaque côté et entoure toute la carte du groupe montré ; la fenêtre et la carte du guide sont dans le kit (`GuideSpotlight`, `GuideCard`) : DIRECTION, « Guides », 26 novembre.
 - Domaine et marque : on reste sur `kibuo.app`, `kibuo.com` n'est pas réservé pour l'instant ; « kibuo » est libre en RDC, confirmé : BRAND, 14 décembre.
+- Captures qui accompagnent : trois thèmes, une ouverture par thème, des écrans clairs avec une capture en Nuit, des chiffres vrais seulement ; repoussées au passage en production : backlog/fiche-google-play.md, 14 décembre.
 
 ## Questions ouvertes (attendent le propriétaire)
 

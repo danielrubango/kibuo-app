@@ -119,7 +119,7 @@ Ce que Google Play exige :
 - [x] Clé de signature de publication (créée par le propriétaire le 25 novembre 2026, hors du dépôt) et paquet AAB
 - [x] Site public minimal : la politique de confidentialité, en ligne le 26 novembre 2026 à kibuo.app/fr/confidentialite/ et /en/privacy/ ([backlog/site-public.md](backlog/site-public.md))
 - [x] Fiche Google Play : textes, captures, formulaire sur la sécurité des données, classification du contenu ([backlog/fiche-google-play.md](backlog/fiche-google-play.md)) : remplis par le propriétaire dans la Play Console, le test fermé tourne (12 décembre 2026)
-- [ ] Avant la production (vers fin décembre 2026) : des captures qui accompagnent l'utilisateur (flèches, parties d'écran mises en avant, chiffres), trois propositions de huit captures
+- [ ] Avant la production : des captures qui accompagnent l'utilisateur (flèches, parties d'écran mises en avant, chiffres), trois propositions de huit captures. Décisions du 14 décembre 2026 dans [backlog/fiche-google-play.md](backlog/fiche-google-play.md) ; le travail attend le moment où l'app pourra passer en production (le propriétaire)
 - [ ] Parcours complets sur le Poco X3 NFC et un émulateur Android 8, dont ce qui n'est vu que par les tests (STATE) — mis de côté par le propriétaire le 26 novembre 2026 : on avance sans eux, le test fermé fera remonter ce qui coince
 - [ ] Test fermé sur Google Play (12 testeurs pendant 14 jours, en accès privé, par adresse e-mail ; [backlog/test-ferme.md](backlog/test-ferme.md)), puis corrections : il tourne depuis plusieurs jours (le propriétaire, 12 décembre 2026)
 - [ ] Publication

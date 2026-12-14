@@ -34,6 +34,19 @@ Textes et images de la fiche de kibuo dans la Play Console. On avance point par 
 
 Contraintes de Google Play pour les captures : 2 à 8 par appareil, et le grand côté ne peut pas dépasser deux fois le petit. Les captures brutes de l'émulateur (1080 × 2424) sont refusées : il faut composer des images, par exemple en 1080 × 1920.
 
+## Décidé le 14 décembre 2026
+
+Les captures qui accompagnent l'utilisateur : questions Q1 à Q4, « comme recommandé ». Le propriétaire les **repousse au moment où l'app pourra passer en production**.
+
+- **Trois propositions de huit captures**, chacune avec son thème :
+  - A, « Votre argent au quotidien » : le disponible, une dépense notée, le mois jour par jour, l'Aperçu, les budgets, les rappels, les dettes, les projets ;
+  - B, « Vos données restent chez vous » : sans compte, sans connexion, base chiffrée, verrou par code ou empreinte, sauvegarde et restauration, export CSV, thème sombre ;
+  - C, « Pensée pour la vie d'ici » : francs et dollars avec vos propres taux, des comptes comme Poche ou M-Pesa, les dettes entre proches et le message pour réclamer, les projets comme la rentrée ou une moto, l'aide en français.
+- **Première capture** : propre à chaque thème. Google Play montre d'abord les deux ou trois premières : c'est là que les propositions doivent différer.
+- **Écrans** : en clair partout, plus une capture du thème sombre, côte à côte avec le clair, dans B.
+- **Chiffres** : seulement des chiffres vrais et visibles dans l'app, comme « 0 compte à créer » et « 0 publicité ». Jamais « n° 1 » ni « le meilleur », que Google refuse. Pas non plus « 3 touches pour une dépense », qui en demande plus. Deux exemples proposés sont corrigés ici : « francs et dollars, vos taux » plutôt que « 2 devises », car kibuo en gère plus de deux ; « tout marche sans connexion » plutôt que « 100 % hors ligne », car les statistiques, si on les accepte, partent par Internet.
+- Restent comme décidé le 26 novembre : le style A, les données de démonstration, le français d'abord puis l'anglais avant la publication, les flèches qui relient les captures. À faire le moment venu : de vraies captures de kibuo, et les trois propositions côte à côte sur la page « En cours » du canvas.
+
 ## Réponses pour la Play Console (validées le 26 novembre 2026)
 
 Tirées de ce que kibuo fait vraiment (manifeste fusionné de la version 0.1.0, `lib/domain/usage/`, ADR 0013) et des règles relevées dans [google-play.md](google-play.md). Les intitulés de la Play Console peuvent varier un peu.
