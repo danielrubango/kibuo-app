@@ -163,11 +163,11 @@ Toutes les décisions prises avec le propriétaire jusqu'au 24 novembre sont éc
 - La fenêtre des guides garde la même marge de 8 de chaque côté et entoure toute la carte du groupe montré ; la fenêtre et la carte du guide sont dans le kit (`GuideSpotlight`, `GuideCard`) : DIRECTION, « Guides », 26 novembre.
 - Domaine et marque : on reste sur `kibuo.app`, `kibuo.com` n'est pas réservé pour l'instant ; « kibuo » est libre en RDC, confirmé : BRAND, 14 décembre.
 - Captures qui accompagnent : trois thèmes, une ouverture par thème, des écrans clairs avec une capture en Nuit, des chiffres vrais seulement ; repoussées au passage en production : backlog/fiche-google-play.md, 14 décembre.
+- Aperçu : les précisions de mise en œuvre des livraisons 1 et 2 et de la tuile agrandie, et les écarts des points suivis, confirmés tels quels (la barre de Catégorie n° 1 a la couleur de sa catégorie) : PRODUCT et DIRECTION, 14 décembre.
 
 ## Questions ouvertes (attendent le propriétaire)
 
-- Les précisions de mise en œuvre de la tuile agrandie, notées « à confirmer » dans PRODUCT (27 novembre).
-- Les précisions de mise en œuvre des livraisons 1 et 2 de l'Aperçu, notées « à confirmer » dans PRODUCT, et les écarts de la livraison 2 notés dans DIRECTION (ordre des tuiles, couleur de Catégorie n° 1, budget sur une semaine).
+Aucune pour l'instant : les dernières, sur l'Aperçu, ont été confirmées le 14 décembre.
 
 ## Défauts connus et dettes
 
