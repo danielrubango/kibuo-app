@@ -34,6 +34,7 @@ Contrôlé le 9 novembre 2026 :
 | Noms proches | Kibu, Kiboo et Kibuu, hors finance ; une marque « kibubu » déposée aux États-Unis |
 | Revérifié le 17 novembre 2026 | `kibuo.com` et `kibuo.app` toujours libres ; aucune appli ni entreprise « kibuo » |
 | 26 novembre 2026 | `kibuo.app` acheté par le propriétaire |
+| 14 décembre 2026 | « kibuo » libre en RDC, confirmé par le propriétaire ; `kibuo.com` pas réservé pour l'instant : on reste sur `kibuo.app` |
 
 ### Recherche de marque, 26 novembre 2026
 
@@ -59,15 +60,15 @@ Recherches du 26 novembre 2026 : « kibuo » en exact et en approchant, puis kib
 
 Reste à vérifier à la main :
 
-- RDC : demander une recherche d'antériorité à la Direction de la propriété industrielle, à Kinshasa, avant tout dépôt.
+- RDC : fait. La marque y est libre, confirmé par le propriétaire le 14 décembre 2026.
 - INPI : relancer sur data.inpi.fr kiboo, kibuu, kibubu et kibo, en remplaçant le mot après `q=` dans le lien ci-dessus.
 - OAPI : sa base en ligne paraît incomplète ; si l'appli vise l'Afrique de l'Ouest et centrale, demander une recherche à l'OAPI.
 - Faire juger par un conseil en propriété industrielle le risque de confusion avec KIBO, KIBU et KIBOO (classes 9 et 42) et avec les applis de budget « Kibo ».
 
 ## À faire avant publication
 
-- [x] Chercher la marque auprès de l'OMPI, de l'EUIPO et de l'INPI (26 novembre 2026, avec l'USPTO, l'OAPI et les stores : non concluant, voir « Recherche de marque » ; restent la RDC et l'avis d'un conseil en propriété industrielle)
+- [x] Chercher la marque auprès de l'OMPI, de l'EUIPO et de l'INPI (26 novembre 2026, avec l'USPTO, l'OAPI et les stores : non concluant, voir « Recherche de marque » ; la RDC vérifiée le 14 décembre 2026 : libre, confirmé par le propriétaire ; reste l'avis d'un conseil en propriété industrielle)
 - [x] Réserver `kibuo.app` (acheté par le propriétaire le 26 novembre 2026)
-- [ ] Réserver aussi `kibuo.com` ? (à décider par le propriétaire)
+- [x] Réserver aussi `kibuo.com` ? Pas pour l'instant : on reste sur `kibuo.app` (le propriétaire, 14 décembre 2026)
 - [x] Ouvrir la boîte `contact@kibuo.app` : routage d'e-mails de Cloudflare vers la boîte habituelle du propriétaire, en place le 26 novembre 2026 (enregistrements MX de Cloudflare vérifiés ce jour-là) : À propos › Nous écrire y envoie depuis le 25 novembre 2026, et rien n'arrive tant que le domaine n'est pas pris
-- [ ] Fixer l'identifiant Android à partir du domaine réservé ; il ne pourra plus changer après publication. `app.kibuo`, tiré de `kibuo.app`, est désormais adossé à un domaine qui nous appartient (26 novembre 2026)
+- [x] Fixer l'identifiant Android à partir du domaine réservé ; il ne pourra plus changer après publication. `app.kibuo`, tiré de `kibuo.app`, est désormais adossé à un domaine qui nous appartient (26 novembre 2026) ; Google Play le garde depuis le premier paquet envoyé (`v0.1.0-alpha-1`, 25 novembre 2026)

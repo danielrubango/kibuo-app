@@ -110,13 +110,14 @@ Validés sur le canvas, absents de l'app : Noter kibuo (après la publication), 
 
 ## Ensuite
 
-- **Prochaine case de la ROADMAP** : version 0.1, vérifier la marque « kibuo » et réserver le domaine ([BRAND.md](BRAND.md), `kibuo.com` à décider) ([détail][0.1]).
+- **Prochaine case de la ROADMAP** : version 0.1, les captures qui accompagnent l'utilisateur sur la fiche Google Play, trois propositions de huit captures, avant la production (vers fin décembre) ([détail][0.1]).
+- Le prochain paquet de test est remis à plus tard (le propriétaire, 14 déc.) : il portera les corrections du 13 déc.
 
 Pour publier la 0.1 :
 
 - Point ouvert : une app de budget exige-t-elle un compte d'organisation (« produits et services financiers ») ? À voir dans la Play Console ([détail][0.1]).
 - Le test fermé tourne sur Google Play depuis plusieurs jours (le propriétaire, 12 déc.) : la fiche et les formulaires de la Play Console ne le bloquent plus.
-- Puis, dans la ROADMAP : les captures qui accompagnent (vers fin décembre), la fin du test fermé (12 testeurs pendant 14 jours), la publication.
+- Puis, dans la ROADMAP : la fin du test fermé (12 testeurs pendant 14 jours), la publication.
 
 À faire par le propriétaire :
 
@@ -159,6 +160,7 @@ Toutes les décisions prises avec le propriétaire jusqu'au 24 novembre sont éc
 - Ordre des catégories (10 décembre) : Q1 à Q6 « comme recommandé », puis la variante A sur place : PRODUCT, « Comptes et opérations » ; DIRECTION, « Ranger les catégories » ; la ligne soulevée en Nuit dans SYSTEM. Retirée, une sous-catégorie compte toujours avec sa catégorie : PRODUCT, même section.
 - Les corrections du 12 et du 13 décembre (Q1 à Q9, « comme recommandé ») : PRODUCT, « Rappels et alertes » (les canaux) et « Comptes et opérations » (le nom d'une opération, d'un brouillon, d'une récurrence) ; DIRECTION, « Relevé le 12 décembre 2026 ». Q10 : une espace insécable avant ? ! : ; » et %, et après « ; SYSTEM, « Le ton des textes », et AGENTS.md, « Languages ».
 - La fenêtre des guides garde la même marge de 8 de chaque côté et entoure toute la carte du groupe montré ; la fenêtre et la carte du guide sont dans le kit (`GuideSpotlight`, `GuideCard`) : DIRECTION, « Guides », 26 novembre.
+- Domaine et marque : on reste sur `kibuo.app`, `kibuo.com` n'est pas réservé pour l'instant ; « kibuo » est libre en RDC, confirmé : BRAND, 14 décembre.
 
 ## Questions ouvertes (attendent le propriétaire)
 

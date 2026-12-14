@@ -33,7 +33,7 @@ Les phases 0 à 6 ci-dessous sont l'historique de la construction.
 
 Rien n'est codé avant la fin de cette phase.
 
-- [ ] Vérifier les marques et réserver les domaines (déplacé en version 0.1)
+- [x] Vérifier les marques et réserver les domaines (déplacé en version 0.1, fait le 14 décembre 2026)
 - [x] Proposer quatre logos en SVG et en choisir un
 - [x] Proposer trois directions visuelles sur l'accueil et la saisie rapide, et en choisir une
 - [x] Maquetter le premier lancement
@@ -115,7 +115,7 @@ Ce qui manque dans l'app :
 Ce que Google Play exige :
 
 - [x] Vérifier les conditions actuelles de Google Play pour un nouveau compte personnel (test fermé obligatoire, nombre de testeurs, durée ; fait le 25 novembre 2026 : [backlog/google-play.md](backlog/google-play.md))
-- [ ] Vérifier la marque « kibuo » et réserver le domaine ([BRAND.md](BRAND.md))
+- [x] Vérifier la marque « kibuo » et réserver le domaine ([BRAND.md](BRAND.md)) : `kibuo.app` acheté le 26 novembre 2026, `kibuo.com` pas réservé pour l'instant ; la marque libre en RDC, confirmé par le propriétaire le 14 décembre 2026
 - [x] Clé de signature de publication (créée par le propriétaire le 25 novembre 2026, hors du dépôt) et paquet AAB
 - [x] Site public minimal : la politique de confidentialité, en ligne le 26 novembre 2026 à kibuo.app/fr/confidentialite/ et /en/privacy/ ([backlog/site-public.md](backlog/site-public.md))
 - [x] Fiche Google Play : textes, captures, formulaire sur la sécurité des données, classification du contenu ([backlog/fiche-google-play.md](backlog/fiche-google-play.md)) : remplis par le propriétaire dans la Play Console, le test fermé tourne (12 décembre 2026)
